@@ -41,6 +41,7 @@ La app no se abre a nadie sin la 007.
 
 - Dominio: no se compra todavía (2026-12-21). Hará falta antes de la 002 (correos) y de la 009 (tiendas). Propuesta:
   `miradas.app`; libres el 2026-12-21, en `docs/nombre.md`.
+  El identificador de la app ya es `app.miradas` (elegido el 2026-12-21), así que el dominio tiene que ser `miradas.app`.
 - Marca: búsqueda de «Miradas» en OEPM y EUIPO, clases 9, 42 y 45.
 - Apple Developer y Google Play Console, para publicar. Firebase, para los avisos en Android.
 - Asesor legal: privacidad, términos y evaluación de impacto (ubicación y orientación).
