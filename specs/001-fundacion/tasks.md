@@ -82,12 +82,12 @@ de la 3).
 **Objetivo**: cada pull request se comprueba sola.
 **Prueba independiente**: abrir una pull request y romper a propósito cada comprobación.
 
-- [ ] T036 [US4] Trabajo `check` en `.github/workflows/ci.yml`: mise, `pnpm install --frozen-lockfile`, `pnpm check` (formato, specs, tipos, arquitectura, tests y build) y gitleaks; acciones fijadas por su hash (FR-007)
-- [ ] T037 [US4] Trabajo `contract` en `.github/workflows/ci.yml`: regenera el cliente y falla si cambia algo sin commitear (principio VI)
-- [ ] T038 [US4] Trabajo `stack` en `.github/workflows/ci.yml`: `docker compose up --build --wait` y `curl` a `/v1/health`
-- [ ] T039 [P] [US4] Trabajo `android` en `.github/workflows/ci.yml`: `expo prebuild` y `assembleDebug` en Ubuntu, solo si cambian `apps/app` o `packages/`
-- [ ] T040 [P] [US4] Trabajo `ios` en `.github/workflows/ci.yml`: `expo prebuild` y `xcodebuild` para simulador sin firmar en macOS, con la misma condición
-- [ ] T041 [US4] Trabajo `e2e` en `.github/workflows/ci.yml`: emulador Android 14, compilación de depuración, la pila de Compose y los dos flujos de Maestro; la API se apaga y se enciende para `server-down.yaml`
+- [x] T036 [US4] Trabajo `check` en `.github/workflows/ci.yml`: mise, `pnpm install --frozen-lockfile`, `pnpm check` (formato, specs, tipos, arquitectura, tests y build) y gitleaks; acciones fijadas por su hash (FR-007)
+- [x] T037 [US4] Trabajo `contract` en `.github/workflows/ci.yml`: regenera el cliente y falla si cambia algo sin commitear (principio VI)
+- [x] T038 [US4] Trabajo `stack` en `.github/workflows/ci.yml`: `docker compose up --build --wait` y `curl` a `/v1/health`
+- [x] T039 [P] [US4] Trabajo `android` en `.github/workflows/ci.yml`: `expo prebuild` y `assembleDebug` en Ubuntu, solo si cambian `apps/app` o `packages/`
+- [x] T040 [P] [US4] Trabajo `ios` en `.github/workflows/ci.yml`: `expo prebuild` y `xcodebuild` para simulador sin firmar en macOS, con la misma condición
+- [x] T041 [US4] Trabajo `e2e` en `.github/workflows/ci.yml`: emulador Android 14, compilación de depuración, la pila de Compose y los dos flujos de Maestro; la API se apaga y se enciende para `server-down.yaml`
 - [ ] T042 [US4] Comprobar SC-004 en una rama de prueba que no se fusiona: un fallo de formato, de tipos, de arquitectura, de test, un secreto falso, un contrato desactualizado y una PR de código sin spec; cada uno rompe su trabajo. Anotar el resultado en `specs/001-fundacion/checklists/manual.md`
 
 ## Fase 7: Cierre
