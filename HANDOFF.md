@@ -22,6 +22,9 @@
   `miradas.app`, que hay que comprar antes de publicar; después de publicar no se puede cambiar.
 - Frase de la bienvenida: «Esa mirada no tiene por qué quedarse en nada.» (elegida por el propietario el 2026-12-21).
 
+- Versiones mínimas reales de Expo SDK 58: iOS 16.4 (el plan decía 16) y Xcode 26.4. La CI compila iOS en `macos-26`
+  con Xcode 26.6; con Xcode 26.3 falla `expo-modules-jsi`.
+
 ## Entorno local
 
 - Si nvm va delante de mise en el `PATH`, pnpm corre con otro Node. Comprobar `node --version` en el proyecto.
