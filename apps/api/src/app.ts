@@ -2,7 +2,7 @@ import 'reflect-metadata';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
-import { AppModule } from './app.module';
+import { appModule } from './app.module';
 import type { Config } from './config/env';
 
 /** Every route lives under /v1: installed apps are not updated with the server (principle VI). */
@@ -11,7 +11,7 @@ export const API_PREFIX = 'v1';
 export async function createApp(config: Config): Promise<NestFastifyApplication> {
   // Fastify's request log is off: the API does not record addresses or headers (principle III).
   const app = await NestFactory.create<NestFastifyApplication>(
-    AppModule.with(config),
+    appModule(config),
     new FastifyAdapter({ logger: false }),
     { logger: ['error', 'warn', 'log'] },
   );

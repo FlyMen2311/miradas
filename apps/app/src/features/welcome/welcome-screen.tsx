@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import Animated, { Easing, FadeInDown, ReduceMotion } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView as NativeSafeAreaView } from 'react-native-safe-area-context';
+import { withUniwind } from 'uniwind';
 import { ServerNotice } from '@/features/server-status/server-notice';
 import { useServerStatus } from '@/features/server-status/use-server-status';
 import { Button } from '@/ui/button';
 import { GlassPanel, GlassScreen } from '@/ui/glass-panel';
 import { Text } from '@/ui/text';
+
+// A native view from another library: Uniwind only reads className on it through withUniwind.
+const SafeAreaView = withUniwind(NativeSafeAreaView);
 
 /** Rise and focus in, 0.6 s, easing out, 80 ms apart; already in place with reduced motion (docs/diseno.md). */
 const enter = (order: number) =>
