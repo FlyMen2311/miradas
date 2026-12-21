@@ -1,7 +1,7 @@
 # Handoff
 
-- Spec 001 (fundación) implementada en la rama `feat/001-fundacion`, sin subir todavía. `pnpm check` en verde
-  (2026-12-21): Biome, specs, tipos, arquitectura, 19 tests de la app, 15 de la API (con PostgreSQL real) y compilación.
+- Spec 001 (fundación) implementada en la rama `feat/001-fundacion`, en la PR #4. `pnpm check` en verde
+  (2026-12-21): Biome, specs, tipos, arquitectura, 23 tests de la app, 15 de la API (con PostgreSQL real) y compilación.
 - Hecho: T001–T019, T021–T041, T043 y T046 (`/code-review`: dos fallos corregidos, la CI saltaba el extremo a extremo
   si solo cambiaba la API, y la app daba por bueno cualquier 200, como la página de un wifi de hotel).
 - T030 comprobada a mano: Miradas y Cuidacola a la vez, en `specs/001-fundacion/checklists/manual.md`.
@@ -31,10 +31,8 @@
 
 ## Siguiente tarea
 
-1. Subir la rama y abrir la pull request; la descripción empieza por `Spec 001`. Arreglar lo que falle en la CI.
+1. PR #4 abierta (https://github.com/FlyMen2311/miradas/pull/4): dejar la CI en verde; si algo falla, la causa.
 2. T042: en una rama de prueba que no se fusiona, romper cada comprobación y anotar el resultado en `manual.md`.
 3. Propietario: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama media) y
    T045 desde un ordenador sin nada instalado (con cachés tardó 85 s).
-4. Riesgos de las tiendas (conversación del 2026-12-21) para añadir a las specs 002, 003 y 009: ubicación en segundo
-   plano, filtro por nacionalidad (asesor legal), norma 4.3 de Apple, borrado de cuenta y «Iniciar sesión con Apple»,
-   búsqueda de la marca. Ninguna licencia del stack da problemas (todas MIT, Apache-2.0, ISC u OFL).
+4. Los requisitos de las tiendas ya están en `docs/roadmap.md`, por spec.

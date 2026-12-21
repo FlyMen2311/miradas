@@ -40,6 +40,22 @@ La app no se abre a nadie sin la 007.
     «Iniciar sesión con Apple» si se ofrece Google (norma 4.8); el correo sirve a quien no quiere usar ninguna de las
     dos. Se entre como se entre, la edad mínima de 18 años se comprueba igual.
 
+## Requisitos de las tiendas
+
+Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en sus requisitos.
+
+| Spec | Requisito | Por qué |
+| --- | --- | --- |
+| 002 | Borrar la cuenta desde la app, y también desde una página web | Apple 5.1.1(v); Google Play lo pide en la ficha de seguridad de datos |
+| 002 | «Iniciar sesión con Apple» junto a Google | Apple 4.8 |
+| 002 | Mayores de 18 y clasificación de edad de adultos en las dos tiendas | Principio II; apps de citas |
+| 003 | Ubicación en segundo plano: aviso propio antes del permiso del sistema, explicando para qué, y solo para quien lo activa | Google Play exige declaración y vídeo; Apple 5.1.5 pide justificarlo |
+| 003 | Filtrar por nacionalidad, solo después de la revisión del asesor legal | Normas contra la discriminación de las dos tiendas; RGPD |
+| 007 | Denunciar, bloquear, filtrar contenido y un contacto para quejas | Apple 1.2 y Google Play: contenido de usuarios |
+| 009 | Política de privacidad, ficha de privacidad de Apple y de seguridad de datos de Google | Las dos tiendas |
+| 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
+| 009 | Pantalla de licencias con los avisos de las dependencias | Licencias MIT, Apache-2.0, ISC y OFL: todas permiten una app comercial |
+
 ## Pendiente de cuentas o terceros
 
 - Dominio: no se compra todavía (2026-12-21). Hará falta antes de la 002 (correos) y de la 009 (tiendas). Propuesta:
