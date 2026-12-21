@@ -24,10 +24,11 @@ La app no se abre a nadie sin la 006.
 
 - Diseño: Cruce, Penumbra o Cartel (hace falta para la 001).
   Lienzo: https://claude.ai/artifact/X2XK3msLFqscMH2Cfo13TA
-- Dominio: `miradas.app` es la propuesta; hay que comprarlo.
 
 ## Pendiente de cuentas o terceros
 
+- Dominio: no se compra todavía (2026-12-21). Hará falta antes de la 002 (correos) y de la 008 (tiendas). Propuesta:
+  `miradas.app`; libres el 2026-12-21, en `docs/nombre.md`.
 - Marca: búsqueda de «Miradas» en OEPM y EUIPO, clases 9, 42 y 45.
 - Apple Developer y Google Play Console, para publicar. Firebase, para los avisos en Android.
 - Asesor legal: privacidad, términos y evaluación de impacto (ubicación y orientación).
