@@ -2,7 +2,7 @@
 
 **Rama**: `001-fundacion` | **Fecha**: 2026-12-21 | **Spec**: [spec.md](spec.md)
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobado por el propietario el 2026-12-21.
 
 ## Resumen
 

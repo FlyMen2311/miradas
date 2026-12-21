@@ -84,6 +84,6 @@ Cuentas, perfiles, ubicación, avisos y publicación en las tiendas.
 - El diseño es Brisa, elegido el 2026-12-21: tokens y movimiento en `docs/diseno.md`, pantallas en el lienzo
   (https://claude.ai/artifact/X2XK3msLFqscMH2Cfo13TA, filas D y D2).
 - La constitución y el roadmap se aprueban antes.
-- Probar en un iPhone real exige un Mac o un servicio de construcción en la nube, y una cuenta de Apple Developer. Hasta
-  tenerlos, la historia 1 queda comprobada solo en Android y así constará en las tareas.
+- Ver la app en un iPhone real no exige un Mac: basta Expo Go (plan, research D11). Publicarla en la App Store sí
+  necesitará un Mac o un servicio en la nube y la cuenta de Apple Developer (spec 009).
 - El stack es el de la constitución 1.1.0, elegido para Miradas; el plan fija versiones y estructura.
