@@ -6,7 +6,7 @@ Read `.specify/memory/constitution.md` first; it overrides everything else. Spec
 - One spec at a time. Do not start implementing before the spec and its plan are approved.
 - Everything goes through Spec Kit (`/speckit-specify`, `-clarify`, `-plan`, `-tasks`, `-analyze`, `-implement`).
 - Never commit on `main`: branch, Conventional Commits, pull request (`docs/git.md`).
-- Before copying a piece from the sister project Cuidacola, read it: bring only what the spec asks for.
+- The stack is chosen for Miradas (constitution, Stack). Cuidacola is a reference to consult, not a template to copy.
 
 ## Handoff between agents
 
