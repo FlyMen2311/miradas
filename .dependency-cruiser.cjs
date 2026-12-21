@@ -42,9 +42,8 @@ module.exports = {
     },
   ],
   options: {
-    includeOnly: '^(apps|packages|scripts)/',
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '(^|/)(node_modules|dist|\\.expo|android|ios)/' },
+    exclude: { path: '(^|/)(dist|\\.expo|android|ios)/' },
     tsPreCompilationDeps: true,
     enhancedResolveOptions: { extensions: ['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json'] },
   },

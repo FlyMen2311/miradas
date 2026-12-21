@@ -4,9 +4,22 @@ packages:
 
 allowBuilds:
   lefthook: true
+  # Install-time telemetry, pulled in by swagger-ui-dist.
+  '@scarf/scarf': false
+  # Optional or self-checking install scripts: the packages work without them.
+  '@swc/core': false
+  cpu-features: false
+  protobufjs: false
+  ssh2: false
 
 # Optional peers that pnpm would resolve to the newest release instead of the one matching React Native 0.88:
 # react-native leaves metro-config open, and expo-router pulls react-dom (web only, unused) wanting the next React.
+minimumReleaseAgeExclude:
+  - '@nestjs/common@12.7.4'
+  - '@nestjs/core@12.7.4'
+  - '@nestjs/platform-fastify@12.7.4'
+  - '@nestjs/testing@12.7.4'
+
 overrides:
   '@react-native/metro-config': 0.88.2
   react-dom: 19.3.0

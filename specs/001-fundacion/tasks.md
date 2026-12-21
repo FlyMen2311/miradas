@@ -51,16 +51,16 @@ de la 3).
 **Objetivo**: PostgreSQL y la API arrancan con una orden, a la vez que Cuidacola.
 **Prueba independiente**: `docker compose up --build --wait` y `curl http://127.0.0.1:3100/v1/health`.
 
-- [ ] T021 [US3] Crear la API NestJS 12 sobre Fastify en `apps/api` (`package.json`, `tsconfig.json`, `vitest.config.ts`) con `src/main.ts`: prefijo `/v1`, OpenAPI y escucha en `PORT`
-- [ ] T022 [US3] Validar la configuración con Zod en `apps/api/src/config/env.ts`; la API no arranca si falta una variable o es incorrecta
-- [ ] T023 [P] [US3] Test del dominio en `apps/api/src/modules/health/domain/health-status.test.ts`: `ok` solo si todas las sondas están en `ok`
-- [ ] T024 [P] [US3] Test del caso de uso en `apps/api/src/modules/health/application/check-health.test.ts` con una sonda falsa: sana, caída y lenta (más de 2 s)
-- [ ] T025 [US3] Dominio en `apps/api/src/modules/health/domain/health-status.ts` y caso de uso con el puerto `DatabaseProbe` en `apps/api/src/modules/health/application/check-health.ts` (FR-004, research D5)
-- [ ] T026 [US3] Adaptadores en `apps/api/src/modules/health/adapters/`: sonda de PostgreSQL con `SELECT 1` y límite de 2 s, y controlador `GET /health` que responde 200 o 503 según el contrato
-- [ ] T027 [US3] Test de integración en `apps/api/test/health.integration.test.ts` con Testcontainers: con PostgreSQL 18 real responde 200; con la base de datos parada, 503; la respuesta cumple `contracts/health.openapi.yaml`
-- [ ] T028 [US3] `apps/api/Dockerfile` en varias etapas, con usuario sin privilegios y comprobación de salud
-- [ ] T029 [US3] `compose.yaml` con el proyecto `miradas`: PostgreSQL 18 en `127.0.0.1:5442` y la API en `${MIRADAS_API_BIND:-127.0.0.1}:3100`, ambos con comprobación de salud (FR-006, research D7 y D8)
-- [ ] T030 [US3] Comprobar a mano que Miradas y Cuidacola arrancan a la vez y que `curl` a `/v1/health` da `ok`
+- [x] T021 [US3] Crear la API NestJS 12 sobre Fastify en `apps/api` (`package.json`, `tsconfig.json`, `vitest.config.ts`) con `src/main.ts`: prefijo `/v1`, OpenAPI y escucha en `PORT`
+- [x] T022 [US3] Validar la configuración con Zod en `apps/api/src/config/env.ts`; la API no arranca si falta una variable o es incorrecta
+- [x] T023 [P] [US3] Test del dominio en `apps/api/src/modules/health/domain/health-status.test.ts`: `ok` solo si todas las sondas están en `ok`
+- [x] T024 [P] [US3] Test del caso de uso en `apps/api/src/modules/health/application/check-health.test.ts` con una sonda falsa: sana, caída y lenta (más de 2 s)
+- [x] T025 [US3] Dominio en `apps/api/src/modules/health/domain/health-status.ts` y caso de uso con el puerto `DatabaseProbe` en `apps/api/src/modules/health/application/check-health.ts` (FR-004, research D5)
+- [x] T026 [US3] Adaptadores en `apps/api/src/modules/health/adapters/`: sonda de PostgreSQL con `SELECT 1` y límite de 2 s, y controlador `GET /health` que responde 200 o 503 según el contrato
+- [x] T027 [US3] Test de integración en `apps/api/test/health.integration.test.ts` con Testcontainers: con PostgreSQL 18 real responde 200; con la base de datos parada, 503; la respuesta cumple `contracts/health.openapi.yaml`
+- [x] T028 [US3] `apps/api/Dockerfile` en varias etapas, con usuario sin privilegios y comprobación de salud
+- [x] T029 [US3] `compose.yaml` con el proyecto `miradas`: PostgreSQL 18 en `127.0.0.1:5442` y la API en `${MIRADAS_API_BIND:-127.0.0.1}:3100`, ambos con comprobación de salud (FR-006, research D7 y D8)
+- [x] T030 [US3] Comprobar a mano que Miradas y Cuidacola arrancan a la vez y que `curl` a `/v1/health` da `ok`
 
 **Punto de control**: la historia 3 funciona sola.
 

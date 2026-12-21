@@ -10,7 +10,7 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "typecheck": "pnpm -r --if-present typecheck",
-    "arch": "depcruise . --config .dependency-cruiser.cjs",
+    "arch": "depcruise apps packages scripts --config .dependency-cruiser.cjs",
     "test": "node --test scripts/ && pnpm -r --if-present test",
     "build": "pnpm -r --if-present build",
     "specs": "node scripts/check-specs.mjs",

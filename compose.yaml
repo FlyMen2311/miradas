@@ -1,0 +1,39 @@
+# The whole server environment with one command: docker compose up --build --wait
+# Ports chosen not to clash with other local projects (research D8).
+name: miradas
+
+services:
+  postgres:
+    image: postgres:18.7-alpine3.25
+    environment:
+      POSTGRES_USER: miradas
+      POSTGRES_PASSWORD: miradas
+      POSTGRES_DB: miradas
+    # PostgreSQL never leaves this machine.
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U miradas -d miradas"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgres://miradas:miradas@postgres:5432/miradas
+      PORT: 3100
+      HOST: 0.0.0.0
+    # Only this machine by default; MIRADAS_API_BIND=0.0.0.0 lets a phone on the same network reach it (research D7).
+    ports:
+      - "${MIRADAS_API_BIND:-127.0.0.1}:3100:3100"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  postgres:
