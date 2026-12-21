@@ -1,0 +1,48 @@
+openapi: 3.1.0
+info:
+  title: Miradas API
+  version: 1.0.0
+paths:
+  /v1/health:
+    get:
+      operationId: getHealth
+      summary: Whether the server and its database are working
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: ok
+                checks:
+                  database: ok
+        "503":
+          description: Not healthy; the database does not answer within 2 seconds
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Health"
+              example:
+                status: unavailable
+                checks:
+                  database: down
+components:
+  schemas:
+    Health:
+      type: object
+      additionalProperties: false
+      required: [status, checks]
+      properties:
+        status:
+          type: string
+          enum: [ok, unavailable]
+        checks:
+          type: object
+          additionalProperties: false
+          required: [database]
+          properties:
+            database:
+              type: string
+              enum: [ok, down]
