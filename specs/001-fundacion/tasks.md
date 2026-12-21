@@ -12,11 +12,11 @@ de la 3).
 
 ## Fase 1: Preparación
 
-- [ ] T001 Fijar Node 26 y pnpm 12.30 en `mise.toml` y declarar el espacio de trabajo en `pnpm-workspace.yaml` (`apps/*`, `packages/*`)
-- [ ] T002 Crear `package.json` raíz con los scripts `lint`, `format`, `typecheck`, `arch`, `test`, `build`, `specs`, `api:generate` y `check`, y `tsconfig.base.json` estricto
-- [ ] T003 [P] Configurar Biome en `biome.json` (formato y reglas para TypeScript, JSON y CSS)
-- [ ] T004 [P] Configurar lefthook en `lefthook.yml`: Biome y gitleaks antes del commit, commitlint en el mensaje
-- [ ] T005 [P] Crear `.env.example` con `DATABASE_URL`, `PORT`, `MIRADAS_API_BIND` y `EXPO_PUBLIC_API_URL`, y ampliar `.gitignore` y `.dockerignore`
+- [x] T001 Fijar Node 26 y pnpm 12.30 en `mise.toml` y declarar el espacio de trabajo en `pnpm-workspace.yaml` (`apps/*`, `packages/*`)
+- [x] T002 Crear `package.json` raíz con los scripts `lint`, `format`, `typecheck`, `arch`, `test`, `build`, `specs`, `api:generate` y `check`, y `tsconfig.base.json` estricto
+- [x] T003 [P] Configurar Biome en `biome.json` (formato y reglas para TypeScript, JSON y CSS)
+- [x] T004 [P] Configurar lefthook en `lefthook.yml`: Biome y gitleaks antes del commit, commitlint en el mensaje
+- [x] T005 [P] Crear `.env.example` con `DATABASE_URL`, `PORT`, `MIRADAS_API_BIND` y `EXPO_PUBLIC_API_URL`, y ampliar `.gitignore` y `.dockerignore`
 
 ## Fase 2: Base común
 
