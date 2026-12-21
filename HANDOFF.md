@@ -1,3 +1,4 @@
 # Handoff
 
-- Next task: approval of the constitution and the roadmap, then of spec 001.
+- Branch `docs/constitution`: constitution 1.0.0 and roadmap, waiting for the owner.
+- Next task: once approved, spec 001 (branch `001-fundacion`), which also needs the design to be chosen.

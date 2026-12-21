@@ -1,0 +1,56 @@
+# Diseño: Brisa
+
+Elegido por el propietario el 2026-12-21 entre diez direcciones. Lienzo con las 12 pantallas de Brisa, en claro y en
+oscuro, que se pueden tocar: https://claude.ai/artifact/X2XK3msLFqscMH2Cfo13TA (filas D y D2).
+
+La idea: menta y cristal. Manchas de color suaves que se mueven detrás de todo, paneles translúcidos encima y las fotos
+de las personas como protagonistas. La app sigue el modo claro u oscuro del móvil.
+
+## Tokens
+
+Los valores viven en un único sitio del código (principio VII). Esta tabla es la referencia; si cambian, cambian aquí
+primero.
+
+| Token          | Claro                         | Oscuro                        | Uso                                                |
+| -------------- | ----------------------------- | ----------------------------- | -------------------------------------------------- |
+| `fondo`        | `#EEF7F3`                     | `#061513`                     | Fondo de la pantalla                               |
+| `texto`        | `#0B2621`                     | `#ECFFF8`                     | Texto principal                                    |
+| `texto-suave`  | `#4A665F`                     | `#9DBFB6`                     | Texto secundario e iconos del menú sin marcar      |
+| `acento`       | `#0A9A79`                     | `#5EE6C1`                     | Aros, puntos, interruptores. Nunca texto en claro  |
+| `acento-texto` | `#087A60`                     | `#5EE6C1`                     | Enlaces y texto en color de acento                 |
+| `boton`        | `#0B2621`                     | `#5EE6C1`                     | Botón principal                                    |
+| `boton-texto`  | `#FFFFFF`                     | `#04211B`                     | Texto del botón principal                          |
+| `aviso`        | `#FF5C7A`                     | `#FF5C7A`                     | Contador de miradas nuevas                         |
+| `mancha-1/2/3` | `#7DF0CF` `#9CCBFF` `#C9F59E` | `#0E7C66` `#1B4D8C` `#3A7D2C` | Manchas del fondo                                  |
+
+Contraste comprobado (WCAG 2.2 AA), claro y oscuro: texto 14,6 y 18,0; texto suave 5,7 y 9,4; acento como texto 4,9 y
+12,1; botón 16,0 y 11,0. El acento claro `#0A9A79` da 3,3 sobre el fondo: solo para elementos que no son texto.
+
+**Cristal**: fondo blanco al 55 % (oscuro: al 7 %), desenfoque de 22 y saturación 1,6, borde interior de 1 punto blanco
+al 85 % (oscuro: al 12 %) y sombra suave. Sobre una foto, el panel sube al 84 % (oscuro: `#061513` al 78 %) para que el
+texto se lea. Donde el sistema no desenfoca, se usa el color sólido equivalente.
+
+**Letra**: Plus Jakarta Sans. Títulos en 800 con interletraje −0,035 em; texto de 16 puntos; nada por debajo de 13.
+
+**Formas**: botones de 56 a 58 puntos de alto con radio 22; tarjetas de foto con radio 30 a 34; paneles con radio 24 a
+34. Objetivos táctiles de 44 puntos como mínimo.
+
+## Movimiento
+
+- Manchas del fondo: deriva lenta, de 14 a 19 segundos.
+- Entradas: subir y enfocar (0,55 a 0,7 s, curva suave al final), escalonadas 80 ms.
+- «Cerca»: carrusel con profundidad; la tarjeta del centro delante y las de los lados inclinadas y algo borrosas.
+- Enviar mirada: ondas que salen de la foto.
+- Os habéis mirado: las dos fotos llegan desde los lados, se juntan y salen burbujas de colores.
+- Menú: una burbuja marca la sección y se desliza al cambiar.
+- Con «reducir movimiento» activado no se mueve nada: todo aparece ya en su sitio.
+
+## Pantallas
+
+Bienvenida; registro en tres pasos (a quién conocer y edades, nacionalidades, segunda oportunidad); hacerse visible;
+Cerca; perfil, con mirada a una foto o a una respuesta concreta; mirada enviada; Miradas; os habéis mirado; chat;
+preferencias. Cada spec construye las suyas y añade los estados vacío, cargando y error, que el lienzo no muestra.
+
+## Fotos
+
+Las del lienzo son de Pexels, con su licencia, y solo para las maquetas. No entran en el repositorio ni en la app.
