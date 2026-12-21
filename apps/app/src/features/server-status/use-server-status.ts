@@ -1,6 +1,6 @@
 import { getHealth } from '@miradas/api-client';
 import { useCallback, useEffect, useReducer } from 'react';
-import { type HealthRequest, nextStatus, probeServer } from './server-status';
+import { answerStatus, type HealthRequest, nextStatus, probeServer } from './server-status';
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL;
 
@@ -10,9 +10,10 @@ const requestHealth: HealthRequest = async (signal) => {
     console.error('EXPO_PUBLIC_API_URL is not set: see docs/instalacion.md');
     throw new Error('EXPO_PUBLIC_API_URL is not set');
   }
-  const { response } = await getHealth({ baseUrl: API_URL, signal });
+  const { data, response } = await getHealth({ baseUrl: API_URL, signal });
   if (!response) throw new Error('No answer from the server');
-  return response.status;
+  // On a 200, `data` is the parsed body; if reading it failed it is undefined and the answer is refused.
+  return answerStatus(response.status, data);
 };
 
 /** Asks the server once when the screen opens, and again only when the person taps «Reintentar». */

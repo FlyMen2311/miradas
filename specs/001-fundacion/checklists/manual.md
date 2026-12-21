@@ -20,3 +20,10 @@ Pendiente.
 ## T044: rendimiento en un Android de gama media (SC-002, SC-005)
 
 Pendiente.
+
+## T045: SC-001, de una copia limpia a la API en marcha
+
+- **Fecha**: 2026-12-21. **Resultado**: parcial.
+- Clon nuevo de la rama, pasos de «Arrancar» de `docs/instalacion.md`: 85 s hasta `{"status":"ok"}`.
+- Con cachés: mise ya tenía las herramientas, pnpm su almacén y Docker las imágenes base. Falta medirlo en un ordenador
+  sin nada instalado.

@@ -95,7 +95,7 @@ de la 3).
 - [x] T043 [P] Pasar `quickstart.md` a `docs/instalacion.md` y enlazarla desde `README.md` (FR-008)
 - [ ] T044 Medir en un Android de gama media: bienvenida en menos de 3 s (SC-002) y animaciones a 60 imágenes por segundo (SC-005); anotar en `specs/001-fundacion/checklists/manual.md`
 - [ ] T045 Medir SC-001 desde una copia limpia siguiendo `docs/instalacion.md`, en menos de 10 minutos
-- [ ] T046 Revisión con `/code-review` de toda la implementación y actualizar `HANDOFF.md`
+- [x] T046 Revisión con `/code-review` de toda la implementación y actualizar `HANDOFF.md`
 
 ## Dependencias
 

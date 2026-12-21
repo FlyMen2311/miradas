@@ -23,6 +23,17 @@ export function nextStatus(state: ServerStatus, event: ServerEvent): ServerStatu
   return 'unreachable';
 }
 
+/**
+ * The status code of a health answer, as long as it is really our server answering. A 200 whose body is not a healthy
+ * Health (a Wi-Fi login page after a redirect, a body cut short by the time limit) means the server was not reached.
+ */
+export function answerStatus(httpStatus: number, body: unknown): number {
+  const healthy =
+    typeof body === 'object' && body !== null && (body as { status?: unknown }).status === 'ok';
+  if (httpStatus === 200 && !healthy) throw new Error('A 200 that is not a healthy answer');
+  return httpStatus;
+}
+
 /** Asks for the server's health and resolves with its status code; rejects when it cannot reach it. */
 export type HealthRequest = (signal: AbortSignal) => Promise<number>;
 

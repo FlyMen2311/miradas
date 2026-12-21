@@ -14,7 +14,8 @@ env:
   EXPO_PUBLIC_API_URL: http://10.0.2.2:3100
 
 jobs:
-  # Whether the app or what it shares changed: the mobile builds only run then.
+  # Whether the app, what it shares or the server it talks to changed: the mobile builds and the end-to-end tests
+  # (which run against the real API) only run then.
   changes:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -30,6 +31,8 @@ jobs:
             app:
               - 'apps/app/**'
               - 'packages/**'
+              - 'apps/api/**'
+              - 'compose.yaml'
               - 'pnpm-lock.yaml'
               - 'pnpm-workspace.yaml'
               - '.github/workflows/ci.yml'

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  answerStatus,
   type HealthRequest,
   nextStatus,
   probeServer,
@@ -65,5 +66,23 @@ describe('probeServer', () => {
     expect(await probeServer(request)).toEqual({ type: 'failed' });
     await vi.advanceTimersByTimeAsync(60_000);
     expect(request).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('answerStatus', () => {
+  it('keeps a 200 whose body says the server is ok', () => {
+    expect(answerStatus(200, { status: 'ok', checks: { database: 'ok' } })).toBe(200);
+  });
+
+  it('keeps a 503 as it is', () => {
+    expect(answerStatus(503, { status: 'unavailable', checks: { database: 'down' } })).toBe(503);
+  });
+
+  it.each([
+    ['a login page of a hotel Wi-Fi', '<html>Sign in</html>'],
+    ['a body cut short', undefined],
+    ['another JSON', { hello: 'world' }],
+  ])('refuses a 200 with %s: it is not our server answering', (_, body) => {
+    expect(() => answerStatus(200, body)).toThrow();
   });
 });
