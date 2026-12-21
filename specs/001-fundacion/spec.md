@@ -86,4 +86,4 @@ Cuentas, perfiles, ubicación, avisos y publicación en las tiendas.
 - La constitución y el roadmap se aprueban antes.
 - Probar en un iPhone real exige un Mac o un servicio de construcción en la nube, y una cuenta de Apple Developer. Hasta
   tenerlos, la historia 1 queda comprobada solo en Android y así constará en las tareas.
-- Se reutilizan de Cuidacola las piezas ya probadas que hagan falta; el plan dirá cuáles.
+- El stack es el de la constitución 1.1.0, elegido para Miradas; el plan fija versiones y estructura.
