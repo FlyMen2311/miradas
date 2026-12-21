@@ -36,6 +36,9 @@ La app no se abre a nadie sin la 007.
 8. Stack propio de Miradas (2026-12-21): Expo, NestJS, PostgreSQL y, desde la 003, Valkey para las posiciones.
    Constitución 1.1.0.
 9. Diseño: **Brisa**, menta y cristal, en claro y en oscuro según el móvil (2026-12-21). Detalle en `docs/diseno.md`.
+10. Formas de abrir cuenta (2026-12-21), para la 002: **Google**, **Apple** y **correo electrónico**. Apple exige
+    «Iniciar sesión con Apple» si se ofrece Google (norma 4.8); el correo sirve a quien no quiere usar ninguna de las
+    dos. Se entre como se entre, la edad mínima de 18 años se comprueba igual.
 
 ## Pendiente de cuentas o terceros
 
@@ -44,4 +47,6 @@ La app no se abre a nadie sin la 007.
   El identificador de la app ya es `app.miradas` (elegido el 2026-12-21), así que el dominio tiene que ser `miradas.app`.
 - Marca: búsqueda de «Miradas» en OEPM y EUIPO, clases 9, 42 y 45.
 - Apple Developer y Google Play Console, para publicar. Firebase, para los avisos en Android.
+- Proyecto de Google Cloud con su cliente OAuth, para entrar con Google (002). «Iniciar sesión con Apple» necesita la
+  cuenta de Apple Developer.
 - Asesor legal: privacidad, términos y evaluación de impacto (ubicación y orientación).
