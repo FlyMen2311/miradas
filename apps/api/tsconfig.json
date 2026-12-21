@@ -11,5 +11,5 @@
     "useDefineForClassFields": false,
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src", "test", "scripts", "vitest.config.ts"]
+  "include": ["src", "test", "scripts", "vitest.config.mts"]
 }

@@ -25,5 +25,10 @@ export function openApiDocument(app: NestFastifyApplication): OpenAPIObject {
     .setTitle('Miradas API')
     .setVersion('1.0.0')
     .setOpenAPIVersion('3.1.0');
-  return SwaggerModule.createDocument(app, info.build());
+  const document = SwaggerModule.createDocument(app, info.build());
+  // Bodies are closed: what is not in the contract is not sent, and the generated client can rely on it.
+  for (const schema of Object.values(document.components?.schemas ?? {})) {
+    if ('type' in schema && schema.type === 'object') schema.additionalProperties = false;
+  }
+  return document;
 }

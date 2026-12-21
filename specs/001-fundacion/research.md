@@ -18,6 +18,9 @@ existe, pero `@nestjs/swagger` solo admite hasta la 6.
 el ajuste del móvil y cambia solo si se cambia con la app abierta (historia 1, escenario 4).
 **Por qué**: cada color está en un solo sitio con sus dos valores (FR-002), sin repetir clases `dark:` por la app.
 **Descartado**: dos archivos de tema; clases `dark:` repartidas por los componentes.
+**Corrección al implementar (2026-12-21)**: Uniwind 1.14.1 no convierte `light-dark()` con colores literales (los pinta
+de negro y avisa al compilar). Los colores van en el mismo `theme.css`, en dos bloques `@variant light` y `@variant dark`,
+que es como documenta Uniwind sus temas. Sigue siendo un solo archivo, con el tema `system` y el cambio en vivo.
 
 ## D3. Cristal
 

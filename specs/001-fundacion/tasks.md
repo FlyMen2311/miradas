@@ -69,11 +69,11 @@ de la 3).
 **Objetivo**: la app avisa si no llega al servidor y deja reintentar.
 **Prueba independiente**: apagar la API y abrir la app.
 
-- [ ] T031 [US2] Generar el contrato `apps/api/openapi.json` desde la API y el cliente en `packages/api-client` con `@hey-api/openapi-ts` (script `api:generate`); el contrato generado coincide con `contracts/health.openapi.yaml`
-- [ ] T032 [P] [US2] Test de la máquina de estados en `apps/app/src/features/server-status/server-status.test.ts`: 200 da `listo`; 503, error de red y 10 s dan `sin-servidor`; «Reintentar» vuelve a `comprobando`; nada se repite solo
-- [ ] T033 [US2] Máquina de estados en `apps/app/src/features/server-status/server-status.ts` y hook `useServerStatus` con `AbortController` y el cliente generado, leyendo `EXPO_PUBLIC_API_URL` (FR-005, research D6)
-- [ ] T034 [US2] Aviso de servidor en `apps/app/src/features/server-status/server-notice.tsx` (panel de cristal, texto en `es.json`, botón «Reintentar», anunciado al lector de pantalla) y conectarlo a la bienvenida
-- [ ] T035 [US2] Flujo de Maestro `apps/app/.maestro/server-down.yaml`: sin API aparece el aviso; con la API de vuelta, «Reintentar» lo quita
+- [x] T031 [US2] Generar el contrato `apps/api/openapi.json` desde la API y el cliente en `packages/api-client` con `@hey-api/openapi-ts` (script `api:generate`); el contrato generado coincide con `contracts/health.openapi.yaml`
+- [x] T032 [P] [US2] Test de la máquina de estados en `apps/app/src/features/server-status/server-status.test.ts`: 200 da `listo`; 503, error de red y 10 s dan `sin-servidor`; «Reintentar» vuelve a `comprobando`; nada se repite solo
+- [x] T033 [US2] Máquina de estados en `apps/app/src/features/server-status/server-status.ts` y hook `useServerStatus` con `AbortController` y el cliente generado, leyendo `EXPO_PUBLIC_API_URL` (FR-005, research D6)
+- [x] T034 [US2] Aviso de servidor en `apps/app/src/features/server-status/server-notice.tsx` (panel de cristal, texto en `es.json`, botón «Reintentar», anunciado al lector de pantalla) y conectarlo a la bienvenida
+- [x] T035 [US2] Flujo de Maestro `apps/app/.maestro/server-down.yaml`: sin API aparece el aviso; con la API de vuelta, «Reintentar» lo quita (partido en `server-down.yaml` y `server-back.yaml`: la CI enciende la API entre los dos, con la app abierta)
 
 **Punto de control**: las historias 1, 2 y 3 funcionan juntas.
 

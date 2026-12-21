@@ -9,7 +9,7 @@ const DOCUMENTS = ['spec.md', 'plan.md', 'tasks.md'];
 
 /** What people use, what is stored and what the apps rely on. */
 const CODE =
-  /^(apps\/(api|app)\/src\/|apps\/api\/drizzle\/|apps\/app\/[^/]+\.(mjs|js|json)$|packages\/design-tokens\/theme\.css$|packages\/api-client\/(openapi\.json$|src\/))/;
+  /^(apps\/(api|app)\/src\/|apps\/api\/(drizzle\/|openapi\.json$)|apps\/app\/[^/]+\.(mjs|js|json)$|packages\/design-tokens\/theme\.css$|packages\/api-client\/src\/)/;
 const isCode = (file) => CODE.test(file) && !/(\.spec\.[mt]?[jt]sx?|\/package\.json)$/.test(file);
 
 const missing = (spec) => DOCUMENTS.filter((one) => !spec.files.includes(one));

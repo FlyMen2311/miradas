@@ -1,0 +1,13 @@
+# Story 2, first half: with the API stopped, the welcome shows the notice and «Reintentar».
+# The CI stops the API before this flow and starts it again before server-back.yaml.
+appId: app.miradas
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "No llegamos al servidor"
+    timeout: 20000
+- assertVisible: "Comprueba tu conexión e inténtalo de nuevo."
+- assertVisible: "Reintentar"
+# The welcome stays usable while the server is down.
+- assertVisible: "Crear cuenta"

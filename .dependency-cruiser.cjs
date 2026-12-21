@@ -36,8 +36,10 @@ module.exports = {
     },
     {
       name: 'no-circular',
+      comment:
+        'The generated API client has type-only cycles of its own; it is not edited by hand.',
       severity: 'error',
-      from: {},
+      from: { pathNot: '^packages/api-client/src/generated/' },
       to: { circular: true },
     },
   ],

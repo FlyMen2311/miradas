@@ -1,0 +1,10 @@
+# Story 2, second half: the app is still open on the notice and the API is back; «Reintentar» removes the notice.
+# No launchApp: it continues where server-down.yaml left the app.
+appId: app.miradas
+---
+- assertVisible: "No llegamos al servidor"
+- tapOn: "Reintentar"
+- extendedWaitUntil:
+    notVisible: "No llegamos al servidor"
+    timeout: 15000
+- assertVisible: "Crear cuenta"

@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, ScrollView, View } from 'react-native';
 import Animated, { Easing, FadeInDown, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { ServerNotice } from '@/features/server-status/server-notice';
+import { useServerStatus } from '@/features/server-status/use-server-status';
 import { Button } from '@/ui/button';
 import { GlassPanel, GlassScreen } from '@/ui/glass-panel';
 import { Text } from '@/ui/text';
@@ -17,6 +19,7 @@ const enter = (order: number) =>
 export function WelcomeScreen() {
   const { t } = useTranslation();
   const [notice, setNotice] = useState(false);
+  const server = useServerStatus();
 
   const showNotAvailable = () => {
     setNotice(true);
@@ -34,6 +37,8 @@ export function WelcomeScreen() {
             <Text variant="title">{t('welcome.name')}</Text>
             <Text variant="muted">{t('welcome.tagline')}</Text>
           </Animated.View>
+
+          <ServerNotice status={server.status} onRetry={server.retry} />
 
           <Animated.View entering={enter(1)}>
             <GlassPanel className="gap-3 p-5">

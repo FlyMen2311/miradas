@@ -78,7 +78,8 @@ test('the styles, the migrations and the contract count as code', () => {
   for (const file of [
     'packages/design-tokens/theme.css',
     'apps/api/drizzle/0033_x.sql',
-    'packages/api-client/openapi.json',
+    'apps/api/openapi.json',
+    'packages/api-client/src/generated/sdk.gen.ts',
     'apps/app/src/i18n/es.json',
   ]) {
     assert.match(judge({ body: '', files: [file] }), /Spec NNN/);
