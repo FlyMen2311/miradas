@@ -31,17 +31,17 @@ de la 3).
 **Objetivo**: la bienvenida de Brisa en Android e iOS, en claro y en oscuro, accesible.
 **Prueba independiente**: abrir la app en un Android y en un iPhone (Expo Go) y ver la bienvenida.
 
-- [ ] T009 [US1] Crear la app Expo SDK 58 en `apps/app` con Expo Router, TypeScript estricto, solo Android e iOS en vertical (`app.json`), sin permisos, y Metro en el puerto 8091 (FR-001, FR-006, FR-009)
-- [ ] T010 [US1] Instalar con `expo install` Reanimated, react-native-svg, expo-blur, expo-font, la fuente Plus Jakarta Sans, lucide-react-native, expo-localization, i18next y react-i18next en `apps/app/package.json`
-- [ ] T011 [US1] Configurar Uniwind con el tema `system` en `apps/app/metro.config.js` y `apps/app/src/global.css`, importando `@miradas/design-tokens/theme.css` (FR-002, research D2)
-- [ ] T012 [P] [US1] Configurar i18next en `apps/app/src/i18n/index.ts` con los textos de la bienvenida en `apps/app/src/i18n/es.json` (FR-003, research D12)
-- [ ] T013 [P] [US1] Componente `BlobBackground` en `apps/app/src/ui/blob-background.tsx`: tres degradados radiales SVG movidos con Reanimated, quietos con movimiento reducido (FR-010, research D4)
-- [ ] T014 [P] [US1] Test de la regla del cristal en `apps/app/src/ui/glass-support.test.ts`: desenfoque en iOS y en Android 12 o superior, color sólido en Android 11 o inferior
-- [ ] T015 [US1] Regla del cristal en `apps/app/src/ui/glass-support.ts` y componente `GlassPanel` en `apps/app/src/ui/glass-panel.tsx` con `expo-blur` y el color sólido de respaldo (FR-010, research D3)
-- [ ] T016 [P] [US1] Componentes `Button` y `Text` en `apps/app/src/ui/` con los tokens, objetivo táctil de 44 pt o más y etiquetas para el lector de pantalla (SC-003)
-- [ ] T017 [US1] Pantalla de bienvenida en `apps/app/src/features/welcome/welcome-screen.tsx`: nombre, frase, «Crear cuenta» y «Ya tengo cuenta» en un panel de cristal sobre el fondo; al tocar un botón, aviso de «aún no disponible»; entrada animada que se omite con movimiento reducido
-- [ ] T018 [US1] Raíz en `apps/app/src/app/_layout.tsx` (fuentes, i18n, tema según el sistema, barra de estado) y ruta `apps/app/src/app/index.tsx` con la bienvenida
-- [ ] T019 [US1] Flujo de Maestro `apps/app/.maestro/welcome.yaml`: ve el nombre, la frase y los dos botones; toca uno y ve el aviso
+- [x] T009 [US1] Crear la app Expo SDK 58 en `apps/app` con Expo Router, TypeScript estricto, solo Android e iOS en vertical (`app.json`), sin permisos, y Metro en el puerto 8091 (FR-001, FR-006, FR-009)
+- [x] T010 [US1] Instalar con `expo install` Reanimated, react-native-svg, expo-blur, expo-font, la fuente Plus Jakarta Sans, lucide-react-native, expo-localization, i18next y react-i18next en `apps/app/package.json`
+- [x] T011 [US1] Configurar Uniwind con el tema `system` en `apps/app/metro.config.js` y `apps/app/src/global.css`, importando `@miradas/design-tokens/theme.css` (FR-002, research D2)
+- [x] T012 [P] [US1] Configurar i18next en `apps/app/src/i18n/index.ts` con los textos de la bienvenida en `apps/app/src/i18n/es.json` (FR-003, research D12)
+- [x] T013 [P] [US1] Componente `BlobBackground` en `apps/app/src/ui/blob-background.tsx`: tres degradados radiales SVG movidos con Reanimated, quietos con movimiento reducido (FR-010, research D4)
+- [x] T014 [P] [US1] Test de la regla del cristal en `apps/app/src/ui/glass-support.test.ts`: desenfoque en iOS y en Android 12 o superior, color sólido en Android 11 o inferior
+- [x] T015 [US1] Regla del cristal en `apps/app/src/ui/glass-support.ts` y componente `GlassPanel` en `apps/app/src/ui/glass-panel.tsx` con `expo-blur` y el color sólido de respaldo (FR-010, research D3)
+- [x] T016 [P] [US1] Componentes `Button` y `Text` en `apps/app/src/ui/` con los tokens, objetivo táctil de 44 pt o más y etiquetas para el lector de pantalla (SC-003)
+- [x] T017 [US1] Pantalla de bienvenida en `apps/app/src/features/welcome/welcome-screen.tsx`: nombre, frase, «Crear cuenta» y «Ya tengo cuenta» en un panel de cristal sobre el fondo; al tocar un botón, aviso de «aún no disponible»; entrada animada que se omite con movimiento reducido
+- [x] T018 [US1] Raíz en `apps/app/src/app/_layout.tsx` (fuentes, i18n, tema según el sistema, barra de estado) y ruta `apps/app/src/app/index.tsx` con la bienvenida
+- [x] T019 [US1] Flujo de Maestro `apps/app/.maestro/welcome.yaml`: ve el nombre, la frase y los dos botones; toca uno y ve el aviso
 - [ ] T020 [US1] Comprobar a mano en un Android y en un iPhone con Expo Go: claro, oscuro, cambio de modo con la app abierta, letra grande, lector de pantalla, movimiento reducido y pantalla de 360 puntos de ancho; anotar el resultado en `specs/001-fundacion/checklists/manual.md`
 
 **Punto de control**: la historia 1 funciona sola, sin servidor (el aviso de la historia 2 aún no existe).

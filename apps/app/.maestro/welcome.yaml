@@ -1,0 +1,17 @@
+# Story 1: the welcome shows the name, the tagline and both buttons; a button says it is not available yet.
+appId: app.miradas
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Miradas"
+    timeout: 15000
+- assertVisible: "Conoce a quien te has cruzado, sin tener que abordarle en ese momento."
+- assertVisible: "Crear cuenta"
+- assertVisible: "Ya tengo cuenta"
+- tapOn: "Crear cuenta"
+- assertVisible: "Esta parte aún no está disponible. Muy pronto."
+- tapOn: "Entendido"
+- assertVisible: "Ya tengo cuenta"
+- tapOn: "Ya tengo cuenta"
+- assertVisible: "Esta parte aún no está disponible. Muy pronto."

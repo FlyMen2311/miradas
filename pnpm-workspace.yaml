@@ -4,3 +4,9 @@ packages:
 
 allowBuilds:
   lefthook: true
+
+# Optional peers that pnpm would resolve to the newest release instead of the one matching React Native 0.88:
+# react-native leaves metro-config open, and expo-router pulls react-dom (web only, unused) wanting the next React.
+overrides:
+  '@react-native/metro-config': 0.88.2
+  react-dom: 19.3.0

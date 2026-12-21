@@ -12,7 +12,8 @@
       "!.claude",
       "!.specify",
       "!packages/api-client/src/generated",
-      "!apps/api/openapi.json"
+      "!apps/api/openapi.json",
+      "!**/uniwind-types.d.ts"
     ]
   },
   "formatter": {

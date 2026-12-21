@@ -24,6 +24,8 @@
   --color-glass-photo: light-dark(rgb(255 255 255 / 0.84), rgb(6 21 19 / 0.78));
   /* Where the system does not blur: the glass colour laid over the background, opaque. */
   --color-glass-solid: light-dark(#f7fbfa, #172524);
+  /* The glass panel's soft shadow. */
+  --color-shadow: light-dark(rgb(11 38 33 / 0.12), rgb(0 0 0 / 0.45));
 
   /* Type: Plus Jakarta Sans. Body 16, nothing under 13, titles 800 with -0.035 em. */
   --font-sans: "PlusJakartaSans_400Regular";
