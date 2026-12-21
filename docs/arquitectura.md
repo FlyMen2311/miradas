@@ -1,0 +1,62 @@
+# Arquitectura
+
+Cómo está hecho Miradas y por qué. La constitución manda; las decisiones y sus alternativas descartadas están en el
+`research.md` de cada spec.
+
+## Stack y versiones
+
+Fijadas en `mise.toml` (herramientas) y `pnpm-lock.yaml` (paquetes). Cambiar una pieza pide spec y plan.
+
+| Pieza | Versión | Entró con |
+| --- | --- | --- |
+| Node | 26 LTS | 001 |
+| pnpm | 12.30 | 001 |
+| TypeScript | 6 (la 7 espera a `@nestjs/swagger`) | 001 |
+| Expo SDK, con Expo Router | 58 | 001 |
+| Reanimated | 4 | 001 |
+| Uniwind, con Tailwind | 1.14, 4.3 | 001 |
+| NestJS, sobre Fastify | 12.7, 5 | 001 |
+| PostgreSQL | 18 | 001 |
+| Vitest, Testcontainers, Maestro | | 001 |
+| Biome, dependency-cruiser, lefthook, gitleaks | | 001 |
+
+Entran más adelante, cada una con su spec: Drizzle (002), Better Auth (002), Valkey (003), almacén de fotos, WebSockets.
+
+## Estructura
+
+```text
+apps/
+├── api/                    NestJS: un módulo por contexto de negocio en src/modules/
+└── app/                    Expo: rutas en src/app/, funcionalidades en src/features/, piezas comunes en src/ui/
+packages/
+├── design-tokens/          theme.css: los tokens de Brisa, claro y oscuro
+└── api-client/             cliente generado desde el contrato OpenAPI de la API
+compose.yaml                PostgreSQL y la API, proyecto «miradas»
+```
+
+`apps/` es lo que se ejecuta; `packages/`, lo que se comparte. En la app el código va por funcionalidad, con la lógica
+que se prueba sin pantalla separada de los componentes.
+
+## Módulos hexagonales
+
+Un módulo con reglas tiene tres capas:
+
+- `domain/`: las reglas. Solo importa `domain/`.
+- `application/`: casos de uso y puertos (interfaces de lo que necesita de fuera). Solo importa `domain/` y
+  `application/`.
+- `adapters/`: controladores HTTP, repositorios, clientes de proveedores. Implementan los puertos.
+
+Nada de fuera del módulo importa sus `adapters/`, salvo el propio módulo de NestJS que los conecta. dependency-cruiser
+(`.dependency-cruiser.cjs`) lo comprueba en `pnpm arch` y la CI falla si se rompe.
+
+Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su primera regla.
+
+## Puertos locales
+
+Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, API en `3100`, Metro en
+`8091`. La API se publica solo en `127.0.0.1` salvo con `MIRADAS_API_BIND=0.0.0.0`, para probar desde un móvil real.
+
+## Comprobaciones
+
+`pnpm check` es lo mismo que corre la CI: formato y reglas (Biome), documentos de las specs, tipos (`tsc`), arquitectura
+(dependency-cruiser), pruebas (Vitest y `node --test`) y compilación.

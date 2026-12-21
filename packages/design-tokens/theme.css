@@ -1,0 +1,43 @@
+/*
+ * Brisa design tokens (docs/diseno.md). Every colour, font and shape of the app comes from here.
+ * Each colour holds its light and dark value; the app follows the phone's mode (research D2).
+ */
+@theme {
+  /* Colours */
+  --color-background: light-dark(#eef7f3, #061513);
+  --color-text: light-dark(#0b2621, #ecfff8);
+  --color-text-muted: light-dark(#4a665f, #9dbfb6);
+  /* Rings, dots and switches. Never text in light mode: 3.3 on the background. */
+  --color-accent: light-dark(#0a9a79, #5ee6c1);
+  --color-accent-text: light-dark(#087a60, #5ee6c1);
+  --color-button: light-dark(#0b2621, #5ee6c1);
+  --color-button-text: light-dark(#ffffff, #04211b);
+  --color-alert: light-dark(#ff5c7a, #ff5c7a);
+  --color-blob-1: light-dark(#7df0cf, #0e7c66);
+  --color-blob-2: light-dark(#9ccbff, #1b4d8c);
+  --color-blob-3: light-dark(#c9f59e, #3a7d2c);
+
+  /* Glass: white at 55 % (dark 7 %), inner border white at 85 % (dark 12 %). */
+  --color-glass: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.07));
+  --color-glass-border: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.12));
+  /* Over a photo the panel thickens so text stays legible. */
+  --color-glass-photo: light-dark(rgb(255 255 255 / 0.84), rgb(6 21 19 / 0.78));
+  /* Where the system does not blur: the glass colour laid over the background, opaque. */
+  --color-glass-solid: light-dark(#f7fbfa, #172524);
+
+  /* Type: Plus Jakarta Sans. Body 16, nothing under 13, titles 800 with -0.035 em. */
+  --font-sans: "PlusJakartaSans_400Regular";
+  --font-medium: "PlusJakartaSans_600SemiBold";
+  --font-display: "PlusJakartaSans_800ExtraBold";
+  --text-caption: 13px;
+  --text-body: 16px;
+  --text-title: 34px;
+  --tracking-title: -0.035em;
+
+  /* Shapes */
+  --radius-button: 22px;
+  --radius-panel: 28px;
+  --radius-photo: 32px;
+  --spacing-touch: 44px;
+  --spacing-button: 56px;
+}

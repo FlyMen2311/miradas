@@ -20,9 +20,9 @@ de la 3).
 
 ## Fase 2: Base común
 
-- [ ] T006 Crear `packages/design-tokens/theme.css` con todos los tokens de `docs/diseno.md` en claro y oscuro con `light-dark()`, y su `package.json`
-- [ ] T007 [P] Escribir `docs/arquitectura.md`: stack, versiones de research D1, estructura del plan y reglas hexagonales
-- [ ] T008 [P] Configurar dependency-cruiser en `.dependency-cruiser.cjs`: `domain/` solo importa `domain/`; `application/` solo `domain/` y `application/`; nada importa `adapters/` salvo el módulo
+- [x] T006 Crear `packages/design-tokens/theme.css` con todos los tokens de `docs/diseno.md` en claro y oscuro con `light-dark()`, y su `package.json`
+- [x] T007 [P] Escribir `docs/arquitectura.md`: stack, versiones de research D1, estructura del plan y reglas hexagonales
+- [x] T008 [P] Configurar dependency-cruiser en `.dependency-cruiser.cjs`: `domain/` solo importa `domain/`; `application/` solo `domain/` y `application/`; nada importa `adapters/` salvo el módulo
 
 **Punto de control**: `pnpm check` corre (aunque aún haya poco que comprobar).
 
