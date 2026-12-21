@@ -33,7 +33,9 @@ La app no se abre a nadie sin la 007.
    - Solo avisa si los dos os marcasteis, y a los dos a la vez; si es de un lado, nadie sabe nada.
    - El aviso dice que os habéis vuelto a cruzar, nunca dónde ni a qué distancia, y llega cuando ya os habéis separado.
    - Necesita ubicación en segundo plano: solo para quien lo activa, y se puede apagar cuando se quiera.
-8. Diseño: **Brisa**, menta y cristal, en claro y en oscuro según el móvil (2026-12-21). Detalle en `docs/diseno.md`.
+8. Stack propio de Miradas (2026-12-21): Expo, NestJS, PostgreSQL y, desde la 003, Valkey para las posiciones.
+   Constitución 1.1.0.
+9. Diseño: **Brisa**, menta y cristal, en claro y en oscuro según el móvil (2026-12-21). Detalle en `docs/diseno.md`.
 
 ## Pendiente de cuentas o terceros
 

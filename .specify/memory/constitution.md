@@ -66,7 +66,7 @@ permite igual, la spec lo dice.
 
 ### IX. No construir antes de necesitarlo
 Sin microservicios, colas, caché ni dependencias nuevas hasta que una spec lo exija y el plan lo justifique.
-De Cuidacola se copia lo ya probado, solo cuando una spec lo necesita y después de leerlo.
+Cada pieza del stack se elige por lo que necesita Miradas; otros proyectos se consultan, no se toman de molde.
 
 ### X. Reproducible
 Versiones fijadas (herramientas, dependencias, imágenes, acciones de GitHub por su hash). Todo el entorno del servidor
@@ -77,12 +77,17 @@ Todo fallo se reproduce, se identifica su causa y se corrige ahí, con la protec
 reintentar o rodear un error no es corregirlo.
 
 ## Stack
-El mismo que Cuidacola, donde ya está probado. Cambiar una pieza o añadir otra pide una spec y un plan.
+Elegido por lo que pide Miradas: ubicación en segundo plano, posiciones que duran minutos, tiempo real y un solo
+lenguaje en la app y el servidor. Cambiar una pieza o añadir otra pide una spec y un plan; cada pieza entra con la spec
+que la necesita, no antes.
 
-- **App:** Expo, React Native y Expo Router (Android e iOS); Tailwind con Uniwind; i18next.
-- **API:** NestJS sobre Fastify, en TypeScript; Better Auth; Zod y OpenAPI.
-- **Datos:** PostgreSQL con Drizzle. Archivos en un almacén compatible con S3.
-- **Herramientas:** monorepo con pnpm, mise, Docker Compose, Biome, Vitest y GitHub Actions.
+- **App:** Expo, React Native y Expo Router (Android e iOS); Reanimated; Tailwind con Uniwind; i18next.
+- **API:** NestJS sobre Fastify, en TypeScript; Better Auth; Zod y OpenAPI con cliente generado; WebSockets para el
+  tiempo real.
+- **Datos:** PostgreSQL con Drizzle. Las posiciones, en Valkey con caducidad, nunca en PostgreSQL ni en copias. Fotos
+  en un almacén compatible con S3.
+- **Pruebas:** Vitest, Testcontainers y Maestro.
+- **Herramientas:** monorepo con pnpm, mise, Docker Compose, Biome y GitHub Actions.
 
 ## Flujo y puertas de calidad
 - `main` siempre desplegable: ramas cortas, pull request pequeña, CI en verde, squash y el sí del propietario
@@ -98,4 +103,4 @@ subida de versión (mayor: se quita o cambia un principio; menor: se añade; par
 Cada plan dice cómo cumple los principios que le tocan. Si el código incumple uno, se corrige el código o se enmienda la
 constitución; mientras tanto queda escrito en `HANDOFF.md`.
 
-**Versión**: 1.0.0 | **Ratificada**: 2026-12-21 | **Última enmienda**: 2026-12-21
+**Versión**: 1.1.0 | **Ratificada**: 2026-12-21 | **Última enmienda**: 2026-12-21
