@@ -9,5 +9,7 @@ appId: app.miradas
     timeout: 20000
 - assertVisible: "Comprueba tu conexión e inténtalo de nuevo."
 - assertVisible: "Reintentar"
-# The welcome stays usable while the server is down.
-- assertVisible: "Crear cuenta"
+# The welcome stays usable while the server is down: on a small screen the buttons are reached by scrolling.
+- scrollUntilVisible:
+    element: "Crear cuenta"
+    direction: DOWN

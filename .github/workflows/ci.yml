@@ -148,6 +148,8 @@ jobs:
       AVD_API: 34
       AVD_TARGET: google_apis
       AVD_ARCH: x86_64
+      # 360 points wide, the smallest screen the spec names (edge cases).
+      AVD_PROFILE: Nexus 5
       # Part of the snapshot's cache key: a new runner version may create the emulator differently.
       EMULATOR_RUNNER: v2.38.0
     steps:
@@ -175,7 +177,7 @@ jobs:
           path: |
             ~/.android/avd/*
             ~/.android/adb*
-          key: avd-${{ env.AVD_API }}-${{ env.AVD_TARGET }}-${{ env.AVD_ARCH }}-${{ env.EMULATOR_RUNNER }}
+          key: avd-${{ env.AVD_API }}-${{ env.AVD_TARGET }}-${{ env.AVD_ARCH }}-${{ env.AVD_PROFILE }}-${{ env.EMULATOR_RUNNER }}
       - if: steps.avd.outputs.cache-hit != 'true'
         name: Create the emulator snapshot
         uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
@@ -183,6 +185,7 @@ jobs:
           api-level: ${{ env.AVD_API }}
           target: ${{ env.AVD_TARGET }}
           arch: ${{ env.AVD_ARCH }}
+          profile: ${{ env.AVD_PROFILE }}
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
@@ -193,6 +196,7 @@ jobs:
           api-level: ${{ env.AVD_API }}
           target: ${{ env.AVD_TARGET }}
           arch: ${{ env.AVD_ARCH }}
+          profile: ${{ env.AVD_PROFILE }}
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
@@ -204,6 +208,8 @@ jobs:
         with:
           name: e2e-output
           path: e2e-output
+          # Maestro keeps its screenshots and view hierarchy under a hidden .maestro folder.
+          include-hidden-files: true
           retention-days: 7
       - if: always()
         run: docker compose down --volumes
