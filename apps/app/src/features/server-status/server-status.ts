@@ -37,21 +37,28 @@ export function answerStatus(httpStatus: number, body: unknown): number {
 /** Asks for the server's health and resolves with its status code; rejects when it cannot reach it. */
 export type HealthRequest = (signal: AbortSignal) => Promise<number>;
 
-/** One request, abandoned (and aborted) after 10 s. Never retries. */
+/**
+ * One request, abandoned after 10 s. The limit wins the race on its own: it does not wait for the request to honour the
+ * abort, which only frees the connection. Never retries.
+ */
 export async function probeServer(
   request: HealthRequest,
   timeoutMs: number = SERVER_TIMEOUT_MS,
 ): Promise<Exclude<ServerEvent, { type: 'retry' }>> {
   const controller = new AbortController();
-  let timedOut = false;
-  const timer = setTimeout(() => {
-    timedOut = true;
-    controller.abort();
-  }, timeoutMs);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<{ type: 'timedOut' }>((resolve) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      resolve({ type: 'timedOut' });
+    }, timeoutMs);
+  });
+  const answer = request(controller.signal).then(
+    (httpStatus) => ({ type: 'answered' as const, httpStatus }),
+    () => ({ type: 'failed' as const }),
+  );
   try {
-    return { type: 'answered', httpStatus: await request(controller.signal) };
-  } catch {
-    return timedOut ? { type: 'timedOut' } : { type: 'failed' };
+    return await Promise.race([answer, limit]);
   } finally {
     clearTimeout(timer);
   }

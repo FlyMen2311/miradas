@@ -11,3 +11,4 @@ test-results/
 !.env.example
 coverage/
 .turbo/
+e2e-output/

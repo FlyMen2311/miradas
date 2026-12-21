@@ -55,6 +55,12 @@ describe('probeServer', () => {
     expect(aborted).toBe(true);
   });
 
+  it('gives up after 10 s even if the request ignores the abort', async () => {
+    const event = probeServer(() => new Promise<number>(() => {}));
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await event).toEqual({ type: 'timedOut' });
+  });
+
   it('reports the status code of an answer', async () => {
     expect(await probeServer(async () => 503)).toEqual({ type: 'answered', httpStatus: 503 });
   });
