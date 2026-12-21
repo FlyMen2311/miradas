@@ -20,8 +20,7 @@
   el APK pide algo más que `INTERNET` (FR-009).
 - Identificador de la app: `app.miradas` (Android e iOS), por el dominio propuesto `miradas.app`. Lo confirma el
   propietario antes de la 009; cambiarlo después de publicar no se puede.
-- Frase de la bienvenida: «Conoce a quien te has cruzado, sin tener que abordarle en ese momento.» Pendiente de visto
-  bueno del propietario.
+- Frase de la bienvenida: «Esa mirada no tiene por qué quedarse en nada.» (elegida por el propietario el 2026-12-21).
 
 ## Entorno local
 

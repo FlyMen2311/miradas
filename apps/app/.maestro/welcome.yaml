@@ -6,7 +6,7 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Miradas"
     timeout: 15000
-- assertVisible: "Conoce a quien te has cruzado, sin tener que abordarle en ese momento."
+- assertVisible: "Esa mirada no tiene por qué quedarse en nada."
 - assertVisible: "Crear cuenta"
 - assertVisible: "Ya tengo cuenta"
 - tapOn: "Crear cuenta"
