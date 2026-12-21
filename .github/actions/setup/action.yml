@@ -1,0 +1,22 @@
+name: setup
+description: Tools from mise.toml, the pnpm store from the cache, and the workspace's dependencies.
+inputs:
+  tools:
+    description: Tools of mise.toml to install, separated by spaces.
+    default: node pnpm
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      with: { install_args: "${{ inputs.tools }}" }
+    - id: store
+      shell: bash
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+    # Keyed on the lockfile: a new dependency starts a new cache, restored from the closest older one.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.store.outputs.path }}
+        key: pnpm-store-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: pnpm-store-${{ runner.os }}-${{ runner.arch }}-
+    - shell: bash
+      run: pnpm install --frozen-lockfile
