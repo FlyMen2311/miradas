@@ -98,4 +98,4 @@ subida de versión (mayor: se quita o cambia un principio; menor: se añade; par
 Cada plan dice cómo cumple los principios que le tocan. Si el código incumple uno, se corrige el código o se enmienda la
 constitución; mientras tanto queda escrito en `HANDOFF.md`.
 
-**Versión**: 1.0.0 | **Ratificada**: pendiente de aprobación | **Última enmienda**: 2026-12-21
+**Versión**: 1.0.0 | **Ratificada**: 2026-12-21 | **Última enmienda**: 2026-12-21
