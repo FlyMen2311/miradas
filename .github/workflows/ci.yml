@@ -121,8 +121,9 @@ jobs:
     if: needs.changes.outputs.app == 'true'
     # Expo SDK 58 needs Xcode 26.4 or later (docs.expo.dev/versions/v58.0.0), which only the macos-26 image has; Xcode
     # 26.3 fails on expo-modules-jsi's Swift 6 concurrency checks. Chosen explicitly, not the image's default.
-    # macos-26 runners can be short of capacity: a job may wait in the queue, which is not a failure of the code.
-    runs-on: macos-26
+    # The Intel (x64) runner: twice in a row no macos-26 arm64 runner picked the job up ("capacity constraints").
+    # The macos-26-intel image has the same Xcode 26.6.
+    runs-on: macos-26-intel
     timeout-minutes: 90
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer

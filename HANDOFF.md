@@ -32,6 +32,9 @@
 ## Siguiente tarea
 
 1. PR #4 abierta (https://github.com/FlyMen2311/miradas/pull/4): dejar la CI en verde; si algo falla, la causa.
+   Commits locales sin subir (se suben al acabar la ronda de la CI en curso, para no cancelarla): formas de abrir cuenta,
+   requisitos de las tiendas e iOS en `macos-26-intel` (en arm64 no había máquinas). Luego: activar la protección de
+   `main` en GitHub (aprobado por el propietario) y actualizar `docs/git.md`, que aún dice que el repositorio es privado.
 2. T042: en una rama de prueba que no se fusiona, romper cada comprobación y anotar el resultado en `manual.md`.
 3. Propietario: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama media) y
    T045 desde un ordenador sin nada instalado (con cachés tardó 85 s).
