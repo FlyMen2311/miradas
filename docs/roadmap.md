@@ -3,15 +3,16 @@
 | #   | Spec                   | Entrega                                                                                     | Estado    |
 | --- | ---------------------- | ------------------------------------------------------------------------------------------- | --------- |
 | 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño elegido, contenedores, CI                    | Borrador  |
-| 002 | Identidad y perfil     | Registro, mayoría de edad, foto, nacionalidad, a quién quieres conocer, borrado de cuenta   | Pendiente |
-| 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca», filtros | Pendiente |
+| 002 | Identidad y perfil     | Registro con sus preguntas (a quién conocer, edades, nacionalidades), foto, borrado        | Pendiente |
+| 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | Pendiente |
 | 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | Pendiente |
 | 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | Pendiente |
-| 006 | Seguridad              | Bloquear, denunciar, moderar y suspender                                                    | Pendiente |
-| 007 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje                                            | Pendiente |
-| 008 | Lanzamiento            | Servidor, copias, textos legales, App Store y Google Play                                   | Pendiente |
+| 006 | Segunda oportunidad    | Marcar a quien viste; si es mutuo y os volvéis a cruzar, aviso a los dos                    | Pendiente |
+| 007 | Seguridad              | Bloquear, denunciar, moderar y suspender                                                    | Pendiente |
+| 008 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje                                            | Pendiente |
+| 009 | Lanzamiento            | Servidor, copias, textos legales, App Store y Google Play                                   | Pendiente |
 
-La app no se abre a nadie sin la 006.
+La app no se abre a nadie sin la 007.
 
 ## Decisiones tomadas
 
@@ -19,12 +20,19 @@ La app no se abre a nadie sin la 006.
 2. Solo móvil, Android e iOS, sin web (2026-12-21).
 3. Sirve para cualquier sitio donde coincides con alguien, no solo el transporte (2026-12-21).
 4. Todo pasa por Spec Kit, como en Cuidacola (2026-12-21).
-5. Cada persona puede marcar qué nacionalidades quiere que le salgan (2026-12-21). Para la 002 y la 003:
+5. Cada persona puede marcar con qué nacionalidades quiere encontrarse (2026-12-21). Para la 002 y la 003:
    - La nacionalidad propia se declara en el perfil; quien no la declara aparece solo a quien no filtra por ella.
    - Se puede elegir más de una, o todas (lo de partida).
    - Nadie sabe que otro le ha filtrado, como con los rechazos (principio II).
    - Hay que revisar con el asesor legal que filtrar por nacionalidad cabe en el RGPD, en las normas de las tiendas y en
      la ley contra la discriminación, y que nunca se pide ni se infiere el origen étnico.
+6. Las preferencias se preguntan al registrarse y se cambian después desde el perfil (2026-12-21): a quién quieres
+   conocer, edades, nacionalidades y si activas la segunda oportunidad.
+7. Segunda oportunidad (2026-12-21), con estas reglas por el principio II:
+   - Solo se marca a alguien con quien ya coincidiste, nunca a desconocidos.
+   - Solo avisa si los dos os marcasteis, y a los dos a la vez; si es de un lado, nadie sabe nada.
+   - El aviso dice que os habéis vuelto a cruzar, nunca dónde ni a qué distancia, y llega cuando ya os habéis separado.
+   - Necesita ubicación en segundo plano: solo para quien lo activa, y se puede apagar cuando se quiera.
 
 ## Decisiones abiertas
 
