@@ -2,7 +2,7 @@
 
 | #   | Spec                   | Entrega                                                                                     | Estado    |
 | --- | ---------------------- | ------------------------------------------------------------------------------------------- | --------- |
-| 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño elegido, contenedores, CI                    | Borrador  |
+| 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño Brisa, contenedores, CI                      | Aprobada  |
 | 002 | Identidad y perfil     | Registro con sus preguntas (a quién conocer, edades, nacionalidades), foto, borrado        | Pendiente |
 | 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | Pendiente |
 | 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | Pendiente |

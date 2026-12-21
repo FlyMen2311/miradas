@@ -1,6 +1,7 @@
 # Handoff
 
-- Branch `001-fundacion`, on top of `docs/constitution`. No code yet.
-- Last done: constitution 1.0.0, roadmap, name check and the draft of spec 001.
-- Waiting for the owner: approve the constitution and the roadmap, choose the design, approve spec 001.
-- Next task: write the approvals and the design into the documents, merge, then `/speckit-plan` for 001.
+- Branch `001-fundacion`, on top of `main`. No code yet.
+- Done: constitution 1.0.0 ratified, roadmap, name check and the Brisa design (`docs/diseno.md`) are in `main`
+  (PR #1). Spec 001 approved by the owner on 2026-12-21.
+- Next task: `/speckit-plan` for 001, then ask the owner to approve the plan; then `/speckit-tasks` and
+  `/speckit-analyze`, and merge PR #2 before any code.

@@ -2,7 +2,7 @@
 
 **Rama**: `001-fundacion` · **Fecha**: 2026-12-21
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-21.
 
 **Objetivo**: que exista una app que se abre en un Android y en un iPhone con el diseño Brisa, habla con su servidor, y
 en la que cada cambio se comprueba solo. Todo lo demás se construye encima.
