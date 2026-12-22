@@ -6,8 +6,10 @@ on:
     branches: [main]
 permissions:
   contents: read
+# A new push to a pull request cancels its previous run. On main every commit keeps its own: a merge that only touches
+# documentation must not cancel the builds of the code merged just before it.
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 env:
   # The address of the API from the Android emulator, baked into the end-to-end build.
@@ -101,8 +103,17 @@ jobs:
         with: { cache-read-only: false }
       - working-directory: apps/app
         run: pnpm exec expo prebuild --platform android --no-install
-      - working-directory: apps/app/android
-        run: ./gradlew assembleRelease --no-daemon
+      # Everything Gradle says, with each repository's answer, goes to a file kept when the build fails: «plugin was not
+      # found» alone does not say why the download failed.
+      - name: Build the APK
+        working-directory: apps/app/android
+        run: ./gradlew assembleRelease --no-daemon --info > gradle.log 2>&1 || { grep -n -B5 -A30 'What went wrong' gradle.log || tail -n 60 gradle.log; exit 1; }
+      - if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: gradle-log
+          path: apps/app/android/gradle.log
+          retention-days: 14
       - name: The app asks for no permission (FR-009)
         working-directory: apps/app/android
         run: |
