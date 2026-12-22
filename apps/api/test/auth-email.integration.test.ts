@@ -151,6 +151,39 @@ describe('signing in with a code sent by mail', () => {
     expect(JSON.stringify(rows).toLowerCase()).not.toContain('eva@example.com');
   });
 
+  // The library ships many more routes, some of which send mail without passing the limit by address.
+  it('serves only the routes the app uses', async () => {
+    const before = (await mailbox.messages()).length;
+    for (const path of [
+      '/email-otp/request-password-reset',
+      '/forget-password/email-otp',
+      '/email-otp/check-verification-otp',
+      '/email-otp/send-verification-otp/',
+      '/x/../forget-password/email-otp',
+      '/sign-up/email',
+      '/update-user',
+    ]) {
+      const response = await post(path, { email: 'ana@example.com', type: 'forget-password' });
+      expect(response.statusCode, path).toBe(404);
+    }
+    expect((await mailbox.messages()).length).toBe(before);
+  });
+
+  it('keeps no name or picture sent along with the code', async () => {
+    await askCode('fran@example.com');
+    const response = await post('/sign-in/email-otp', {
+      email: 'fran@example.com',
+      otp: await codeFor('fran@example.com'),
+      name: 'Fran',
+      image: 'https://example.org/face.png',
+    });
+    expect(response.statusCode).toBe(200);
+    const { rows } = await db.query('select name, image from "user" where email = $1', [
+      'fran@example.com',
+    ]);
+    expect(rows[0]).toEqual({ name: '', image: null });
+  });
+
   it('never writes an address where the server logs', () => {
     expect(written.join('\n').toLowerCase()).not.toContain('@example.com');
   });

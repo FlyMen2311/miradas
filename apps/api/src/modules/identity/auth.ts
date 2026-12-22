@@ -50,6 +50,12 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
     rateLimit: { enabled: true, storage: 'database' },
     advanced: { ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] } },
     databaseHooks: {
+      user: {
+        create: {
+          // A request can send a name and a picture along with its code; the profile is where those live.
+          before: async (user) => ({ data: { ...user, name: '', image: null } }),
+        },
+      },
       session: {
         create: {
           // Neither the address nor the browser is kept with the session (principle III).

@@ -1,7 +1,18 @@
 import type { FastifyInstance } from 'fastify';
 import { AUTH_PATH, type Auth, CLIENT_IP_HEADER } from './auth';
 
-/** Hands every request under /v1/auth to Better Auth, as its Fastify guide does. */
+/**
+ * The only routes of Better Auth that are served: the ones the app uses. The library has many more (password reset by
+ * mail, profile and address changes), and some send mail without passing the limit by address. A new one is added here
+ * with its test.
+ */
+const SERVED = new Set(
+  ['/email-otp/send-verification-otp', '/sign-in/email-otp', '/get-session', '/sign-out'].map(
+    (path) => `${AUTH_PATH}${path}`,
+  ),
+);
+
+/** Hands the requests of those routes to Better Auth, as its Fastify guide does. */
 export function mountAuth(server: FastifyInstance, auth: Auth, baseUrl: string): void {
   server.route({
     method: ['GET', 'POST'],
@@ -15,8 +26,11 @@ export function mountAuth(server: FastifyInstance, auth: Auth, baseUrl: string):
       }
       headers.set(CLIENT_IP_HEADER, request.ip);
       // The configured address, not the Host header: a request cannot choose where its links point.
+      const url = new URL(request.url, baseUrl);
+      // Checked on the address as Better Auth will read it, after «..» and the like are resolved.
+      if (!SERVED.has(url.pathname)) return reply.status(404).send({ code: 'NOT_FOUND' });
       const response = await auth.handler(
-        new Request(new URL(request.url, baseUrl), {
+        new Request(url, {
           method: request.method,
           headers,
           ...(request.body ? { body: JSON.stringify(request.body) } : {}),
