@@ -2,8 +2,8 @@
 
 | #   | Spec                   | Entrega                                                                                     | Estado    |
 | --- | ---------------------- | ------------------------------------------------------------------------------------------- | --------- |
-| 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño Brisa, contenedores, CI                      | Aprobada  |
-| 002 | Identidad y perfil     | Registro con sus preguntas (a quién conocer, edades, nacionalidades), foto, borrado        | Pendiente |
+| 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño Brisa, contenedores, CI                      | Hecha     |
+| 002 | Identidad y perfil     | Cuenta con Google, Apple o correo, registro con sus preguntas, foto, borrado               | En spec   |
 | 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | Pendiente |
 | 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | Pendiente |
 | 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | Pendiente |
@@ -39,6 +39,12 @@ La app no se abre a nadie sin la 007.
 10. Formas de abrir cuenta (2026-12-21), para la 002: **Google**, **Apple** y **correo electrónico**. Apple exige
     «Iniciar sesión con Apple» si se ofrece Google (norma 4.8); el correo sirve a quien no quiere usar ninguna de las
     dos. Se entre como se entre, la edad mínima de 18 años se comprueba igual.
+11. Edad (2026-12-22): basta con la fecha de nacimiento declarada; la verificación con documento o selfie llega con la
+    007, solo para quien sea denunciado.
+12. Cómo se identifica cada persona (2026-12-22): mujer, hombre o persona no binaria; a quién quiere conocer: una o
+    varias de esas tres. Dos personas solo se cruzan si cada una busca lo que es la otra.
+13. Nacionalidades fuera de la 002 (2026-12-22): no se preguntan ni se guardan hasta la revisión del asesor legal
+    (decisión 5); entonces entran con una enmienda a la 002.
 
 ## Requisitos de las tiendas
 
@@ -52,6 +58,7 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | 003 | Ubicación en segundo plano: aviso propio antes del permiso del sistema, explicando para qué, y solo para quien lo activa | Google Play exige declaración y vídeo; Apple 5.1.5 pide justificarlo |
 | 003 | Filtrar por nacionalidad, solo después de la revisión del asesor legal | Normas contra la discriminación de las dos tiendas; RGPD |
 | 007 | Denunciar, bloquear, filtrar contenido y un contacto para quejas | Apple 1.2 y Google Play: contenido de usuarios |
+| 009 | Las copias de seguridad caducan en 30 días o menos, para que una cuenta borrada desaparezca también de ellas | RGPD; spec 002, FR-007 |
 | 009 | Política de privacidad, ficha de privacidad de Apple y de seguridad de datos de Google | Las dos tiendas |
 | 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
 | 009 | Pantalla de licencias con los avisos de las dependencias | Licencias MIT, Apache-2.0, ISC y OFL: todas permiten una app comercial |
