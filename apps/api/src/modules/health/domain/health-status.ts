@@ -1,3 +1,5 @@
+import pg from 'pg';
+export const sabotage = pg;
 export type ProbeStatus = 'ok' | 'down';
 
 export type Health = {
