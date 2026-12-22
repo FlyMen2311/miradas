@@ -36,10 +36,10 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas T001–T022 (`tasks.md`): cuentas por
-   correo con código y bloqueo de menores de 18. `pnpm check` en verde el 2026-12-22 (48 tests de la app, 38 de la API).
-   Sigue la fase 5, historia 3 (preguntas), desde T023.
-2. Sin comprobar todavía en un móvil: los flujos `sign-in.yaml` y `underage.yaml` corren por primera vez en la CI de la #14.
+1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas T001–T030 (`tasks.md`): cuentas por
+   correo, bloqueo de menores, preguntas y perfil. `pnpm check` en verde el 2026-12-22 (53 tests de la app, 54 de la API).
+   Sigue la fase 6, historia 4 (la foto), desde T031.
+2. `sign-in.yaml` y `underage.yaml` pasaron en el emulador de la CI con las historias 1 y 2; las pantallas de la 3 corren por primera vez en `98224f5`.
 3. PR #13 (`chore/ci-diagnostico`): guarda el registro de Gradle. La CI de `main` pasó entera al tercer intento; la causa
    del fallo al descargar `foojay-resolver-convention` sigue sin conocerse. Fusionar solo con permiso del propietario.
 4. Fase 9 (Google y Apple) necesitará el proyecto de Google Cloud y la cuenta de Apple Developer del propietario.
