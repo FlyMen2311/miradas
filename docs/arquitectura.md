@@ -70,6 +70,17 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 - Detrás de un proxy hay que dar su dirección en `TRUSTED_PROXIES`; si no, los límites por conexión cuentan a todos juntos.
 - Las migraciones están en `apps/api/drizzle/` y se aplican al arrancar la API, por turnos si arrancan varias copias.
 
+## Visibilidad y «Cerca» (003)
+
+- `encounters`: hacerse visible, recibir posiciones y «Cerca». Las posiciones están solo en Valkey, en memoria y durante
+  minutos; a PostgreSQL solo llega quiénes han coincidido y hasta cuándo se ve. Si Valkey no contesta, nadie es visible.
+- «Cerca» vuelve a comprobar en cada petición si los dos encajan y si hay un bloqueo. Quien no puede verse, sea por lo que
+  sea, da el mismo 404: la app no puede saber que alguien le ha bloqueado, quitado o dejado de encajar.
+- `safety`: bloqueos y denuncias, con el vale cifrado de cada tarjeta. Al borrarse una cuenta, un disparador les pone 1 año
+  de plazo; si vuelve el mismo correo, se recuperan al hacerse visible.
+- En la app, `visibility` decide en el móvil cuándo se ha alejado uno del sitio: el punto de partida nunca se envía.
+- La limpieza es cada hora en `encounters` y diaria en `account`.
+
 ## Puertos locales
 
 Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, Valkey en `6389`, API en `3100`, Metro en

@@ -57,6 +57,11 @@ describe.each(['light', 'dark'] as const)('text in %s mode (WCAG 2.2 AA, 4.5)', 
     return [ground, panel, over(colour, alpha, panel)];
   });
 
+  it('is readable on the bar of who is visible and on the main button', () => {
+    expect(contrast(solid('text'), solid('glass-solid'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(solid('button-text'), solid('button'))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each(['text', 'text-muted'])('%s is readable wherever it falls', (name) => {
     for (const ground of grounds) {
       expect(contrast(solid(name), ground)).toBeGreaterThanOrEqual(4.5);

@@ -88,10 +88,10 @@ vuelve a ver al otro; denunciar y comprobar que queda guardado.
 
 ## Fase 7: Cierre
 
-- [ ] T046 [P] Prueba de carga en `apps/api/test/load.mjs`: 1.000 personas visibles y 200 en un sitio, 95 % por debajo de 200 ms, en un minuto
-- [ ] T047 [P] Contraste, objetivos de 44 puntos, lector de pantalla y movimiento reducido en las pantallas nuevas (SC-008), con sus casos en `apps/app/src/ui/contrast.test.ts`
-- [ ] T048 [P] Documentación en `docs/arquitectura.md` y `docs/instalacion.md`, y en `docs/roadmap.md` los requisitos de la 009: declaración del servicio de ubicación con vídeo, aviso legal y prueba en un iPhone real
-- [ ] T049 Recorrer `quickstart.md`, y dejar en `specs/003-visibilidad-cercania/checklists/manual.md` lo que hace el propietario con dos móviles: SC-003, SC-004 y SC-007
+- [X] T046 [P] Prueba de carga en `apps/api/test/load.mjs`: 1.000 personas visibles y 200 en un sitio, 95 % por debajo de 200 ms, en un minuto
+- [X] T047 [P] Contraste, objetivos de 44 puntos, lector de pantalla y movimiento reducido en las pantallas nuevas (SC-008), con sus casos en `apps/app/src/ui/contrast.test.ts`
+- [X] T048 [P] Documentación en `docs/arquitectura.md` y `docs/instalacion.md`, y en `docs/roadmap.md` los requisitos de la 009: declaración del servicio de ubicación con vídeo, aviso legal y prueba en un iPhone real
+- [X] T049 Recorrer `quickstart.md`, y dejar en `specs/003-visibilidad-cercania/checklists/manual.md` lo que hace el propietario con dos móviles: SC-003, SC-004 y SC-007
 - [ ] T050 Pruebas del propietario con dos móviles según `checklists/manual.md`; ajustar los números de research D6 con el resultado. No para la fusión, pero la spec no se cierra sin ellas
 - [ ] T051 Revisión de código y revisión de seguridad; corregir lo que salga
 

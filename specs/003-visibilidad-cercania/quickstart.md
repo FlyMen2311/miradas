@@ -24,4 +24,4 @@
 | Volver con otra cuenta | El bloqueado borra la cuenta y se registra con el mismo correo | El bloqueo sigue |
 | Batería | 1 hora visible en un móvil de gama media | Menos del 5 % |
 
-Automático: `pnpm check`, la prueba de carga y la CI (visibilidad, coincidencia, «Cerca» y bloqueo en el emulador).
+Automático: `pnpm check`, la prueba de carga (`node apps/api/test/load.mjs`) y la CI (visibilidad, coincidencia, «Cerca» y bloqueo en el emulador).
