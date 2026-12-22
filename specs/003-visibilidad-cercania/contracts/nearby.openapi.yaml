@@ -1,0 +1,201 @@
+openapi: 3.1.0
+info:
+  title: Miradas, visibilidad y cercanía
+  version: '1'
+  description: >-
+    Todo exige sesión. Nunca se devuelve la posición, la distancia, el lugar, la hora ni el identificador de otra persona.
+    Una coincidencia caducada, bloqueada, incompatible o inexistente da siempre el mismo 404.
+security:
+  - session: []
+paths:
+  /v1/visibility:
+    get:
+      operationId: getVisibility
+      responses:
+        '200': { $ref: '#/components/responses/Visibility' }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    post:
+      operationId: becomeVisible
+      description: Sustituye a la visibilidad anterior, también la de otro móvil.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [minutes]
+              properties:
+                minutes: { type: integer, enum: [30, 60, 120] }
+      responses:
+        '201': { $ref: '#/components/responses/Visibility' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: hide
+      responses:
+        '204': { description: Oculto y con sus posiciones borradas. También si ya lo estaba. }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /v1/visibility/position:
+    put:
+      operationId: putPosition
+      description: Con 409, esa visibilidad ha terminado y el móvil deja de enviar.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [visibilityId, latitude, longitude, accuracy, simulated]
+              properties:
+                visibilityId: { type: string, format: uuid }
+                latitude: { type: number, minimum: -90, maximum: 90 }
+                longitude: { type: number, minimum: -180, maximum: 180 }
+                accuracy: { type: number, minimum: 0, description: Metros. }
+                simulated: { type: boolean }
+      responses:
+        '204': { description: Recibida. No dice si se ha descartado. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /v1/nearby:
+    get:
+      operationId: getNearby
+      parameters:
+        - { name: after, in: query, required: false, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: Personas con una coincidencia vigente, de 20 en 20 y en orden aleatorio estable.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Nearby' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: disappear
+      description: «Desaparecer de Cerca». Oculta y borra todas las coincidencias, para los dos lados.
+      responses:
+        '204': { description: Hecho. }
+        '401': { $ref: '#/components/responses/Error' }
+        '503': { $ref: '#/components/responses/Error' }
+  /v1/nearby/{id}/photo:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      operationId: getNearbyPhoto
+      responses:
+        '200':
+          description: La foto, sin guardar en caché.
+          content:
+            image/jpeg: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/nearby/{id}/dismissal:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: dismiss
+      responses:
+        '204': { description: Quitada solo para quien lo pide. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: undoDismissal
+      responses:
+        '204': { description: Deshecho. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/blocks:
+    post:
+      operationId: block
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ticket]
+              properties:
+                ticket: { type: string, maxLength: 500 }
+      responses:
+        '204': { description: Bloqueada. También si ya lo estaba. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/reports:
+    post:
+      operationId: report
+      description: Guarda la denuncia y bloquea, o ninguna de las dos cosas.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [ticket, reason]
+              properties:
+                ticket: { type: string, maxLength: 500 }
+                reason: { type: string, enum: [underage, impersonation, harassment, photo, other] }
+                text: { type: string, maxLength: 500 }
+      responses:
+        '204': { description: Recibida. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  schemas:
+    Visibility:
+      type: object
+      additionalProperties: false
+      required: [visible]
+      properties:
+        visible: { type: boolean }
+        id: { type: string, format: uuid }
+        until: { type: string, format: date-time }
+    Nearby:
+      type: object
+      additionalProperties: false
+      required: [people]
+      properties:
+        people:
+          type: array
+          maxItems: 20
+          items: { $ref: '#/components/schemas/Person' }
+        next: { type: string, format: uuid }
+    Person:
+      type: object
+      additionalProperties: false
+      required: [id, ticket, name, age]
+      properties:
+        id: { type: string, format: uuid, description: De la coincidencia, no de la persona. }
+        ticket: { type: string, description: Vale para bloquear o denunciar. }
+        name: { type: string }
+        age: { type: integer, minimum: 18 }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code: { type: string, description: 'Estable; la app lo traduce. Nunca lleva datos personales.' }
+  responses:
+    Visibility:
+      description: La propia visibilidad.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Visibility' }
+    Error:
+      description: No se ha podido.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
