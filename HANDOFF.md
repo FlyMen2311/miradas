@@ -45,10 +45,13 @@
 4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
    T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
    los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Spec 003 (`specs/003-visibilidad-cercania/`), en `feat/003-visibilidad`: hechas T001, T002 y T005–T024 (hacerse visible, en
-   la API y en la app). Son la primera de tres pull requests.
-   Faltan de esta parte: T003 y T004, que la ubicación siga con el móvil bloqueado solo con el permiso «mientras se usa»
-   (lo mide la PR #17, de usar y tirar: al acabar se cierra y se borra `test/003-location-probe`; si falla por el permiso, se para y
-   se consulta al propietario), y T025, el flujo `visibility.yaml` en el emulador. Después, T026 en otra rama.
+5. Spec 003 (`specs/003-visibilidad-cercania/`), en tres ramas apiladas, una por pull request:
+   - `feat/003-visibilidad` (PR #18): hacerse visible. Falta T004, la comprobación fija en iOS, según lo que mida la PR #17
+     (de usar y tirar: al acabar se cierra y se borra `test/003-location-probe`; si falla por el permiso, se para y se consulta
+     al propietario).
+   - `feat/003-coincidir`: T026–T030, sin subir.
+   - `feat/003-cerca`: T031–T044, sin subir. El flujo de T045 está escrito (`second-person.mjs`, `nearby.yaml`, `block.yaml`) y
+     aún no se ha ejecutado en el emulador. Después, T046–T051.
+   Al fusionar una con squash, la siguiente se pone sobre `main`.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

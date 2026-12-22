@@ -1,0 +1,17 @@
+# Spec 003, story 4: block whoever is left after nearby.yaml.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "Bloquear"
+- tapOn: "Bloquear"
+- extendedWaitUntil:
+    visible: "¿Bloquear a (Ana|Bea)\\?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Sí, bloquear"
+- tapOn: "Sí, bloquear"
+- extendedWaitUntil:
+    visible: "Todavía no hay nadie"
+    timeout: 15000

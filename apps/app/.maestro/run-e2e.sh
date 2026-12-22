@@ -53,6 +53,9 @@ adb shell cmd location set-location-enabled true
 ) &
 gps=$!
 flow visibility
+# Stories 2 to 4: two other people come to the same place, while the phone is locked and after.
+node apps/app/.maestro/second-person.mjs Ana:woman:non_binary Bea:woman:non_binary &
+others=$!
 adb shell input keyevent 223
 sleep 100
 locked_at=$(($(date +%s) - 60))
@@ -65,6 +68,9 @@ if [ -z "$last" ] || [ "$((${last%%.*} / 1000))" -lt "$locked_at" ]; then
 fi
 adb shell input keyevent 224
 adb shell wm dismiss-keyguard
+wait "$others"
+flow nearby
+flow block
 flow visibility-hide
 kill "$gps"
 gps=
@@ -73,8 +79,17 @@ if [ "$(valkey dbsize)" != 0 ]; then
   exit 1
 fi
 
+sql() {
+  docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
+}
+kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report)")
+if [ "$kept" != "0|2|1" ]; then
+  echo "Expected no coincidence, two blocks and a report, and there are: $kept" >&2
+  exit 1
+fi
+
 flow sign-out
 # The same address asks for a second code, which it may do only once a minute.
-docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "delete from rate_limit"'
+sql "delete from rate_limit"
 flow delete-account
 flow underage

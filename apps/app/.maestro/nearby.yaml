@@ -1,0 +1,59 @@
+# Spec 003, stories 3 and 4: see who was met, take out and undo, and report. After second-person.mjs, which are two.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- scrollUntilVisible:
+    element: "Volver"
+- tapOn: "Volver"
+- extendedWaitUntil:
+    visible: "(Ana|Bea), 3[0-9]"
+    timeout: 45000
+- assertVisible: "Foto de (Ana|Bea)"
+- assertNotVisible: "Ahora no podemos mostrar su foto."
+- scrollUntilVisible:
+    element: "Siguiente"
+- tapOn: "Siguiente"
+- scrollUntilVisible:
+    element: "Quitar"
+- tapOn: "Quitar"
+- extendedWaitUntil:
+    visible: "Has quitado a (Ana|Bea).*"
+    timeout: 15000
+- assertNotVisible: "Siguiente"
+- tapOn: "Deshacer"
+- extendedWaitUntil:
+    notVisible: "Has quitado a (Ana|Bea).*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Siguiente"
+    direction: UP
+- scrollUntilVisible:
+    element: "Denunciar"
+- tapOn: "Denunciar"
+- extendedWaitUntil:
+    visible: "Denunciar a (Ana|Bea)"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Otro motivo"
+- tapOn: "Otro motivo"
+- scrollUntilVisible:
+    element:
+      id: "report-text"
+- tapOn:
+    id: "report-text"
+- inputText: "Prueba"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Enviar la denuncia"
+- tapOn: "Enviar la denuncia"
+- extendedWaitUntil:
+    visible: "Hemos recibido tu denuncia"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Volver a «Cerca»"
+- tapOn: "Volver a «Cerca»"
+- extendedWaitUntil:
+    visible: "(Ana|Bea), 3[0-9]"
+    timeout: 15000
+- assertNotVisible: "Siguiente"

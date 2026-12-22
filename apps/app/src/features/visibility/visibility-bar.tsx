@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
@@ -14,11 +15,15 @@ const SafeAreaView = withUniwind(NativeSafeAreaView);
 /** Under every screen with a session: that one is visible and how to stop, or why it ended (FR-003, FR-012). */
 export function VisibilityBar() {
   const { t } = useTranslation();
+  const router = useRouter();
   const state = useVisibility();
   const until = state.status === 'visible' ? state.until : null;
   const ended = state.status === 'hidden' ? state.ended : undefined;
   const now = useNow(until !== null);
-  const reason = ended && t(`visibility.ended.${ended}`);
+  // Hiding by hand does not take one out of the others' «Cerca», and that has to be said (FR-018).
+  const [byHand, setByHand] = useState(false);
+  const explain = byHand && state.status === 'hidden' && !ended;
+  const reason = ended ? t(`visibility.ended.${ended}`) : explain && t('visibility.hidden');
 
   useEffect(() => {
     if (reason) AccessibilityInfo.announceForAccessibility(reason);
@@ -28,21 +33,42 @@ export function VisibilityBar() {
     if (until !== null && now >= until) void visibility.refresh();
   }, [until, now]);
 
+  useEffect(() => {
+    if (until !== null) setByHand(false);
+  }, [until]);
+
   if (until === null && !reason) return null;
+  const hide = () => {
+    setByHand(true);
+    void visibility.hide();
+  };
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} className="bg-glass-solid">
       <View className="gap-3 border-t border-glass-border px-6 py-3">
         <Text>
           {until === null ? reason : t('visibility.bar.left', { count: minutesLeft(until, now) })}
         </Text>
+        {explain && (
+          <Button
+            kind="secondary"
+            label={t('nearby.disappear.action')}
+            onPress={() => {
+              setByHand(false);
+              router.push('/cerca/desaparecer');
+            }}
+          />
+        )}
         {until === null ? (
           <Button
             kind="secondary"
             label={t('visibility.understood')}
-            onPress={() => visibility.dismiss()}
+            onPress={() => {
+              setByHand(false);
+              visibility.dismiss();
+            }}
           />
         ) : (
-          <Button label={t('visibility.hide')} onPress={() => void visibility.hide()} />
+          <Button label={t('visibility.hide')} onPress={hide} />
         )}
       </View>
     </SafeAreaView>

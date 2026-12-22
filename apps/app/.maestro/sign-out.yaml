@@ -3,8 +3,10 @@ appId: app.miradas
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: "Tu cuenta está lista"
+    visible: "Todavía no hay nadie"
     timeout: 15000
+- scrollUntilVisible:
+    element: "Mi perfil"
 - tapOn: "Mi perfil"
 - extendedWaitUntil:
     visible: "Cambiar la foto"

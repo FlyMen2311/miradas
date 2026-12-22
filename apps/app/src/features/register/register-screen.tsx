@@ -1,10 +1,8 @@
-import { useRouter } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { PhotoScreen } from '@/features/photo/photo-screen';
-import { BecomeVisibleButton } from '@/features/visibility/become-visible-button';
 import { Button } from '@/ui/button';
-import { FormScreen } from '@/ui/form-screen';
 import { BirthDateScreen } from './birth-date-screen';
 import { MeScreen } from './me-screen';
 import {
@@ -24,7 +22,8 @@ const QUESTIONS = {
   secondChance: SecondChanceQuestion,
 };
 
-/** Where a signed-in person lands: the question sign-up is at, according to what the server already has. */
+/** Where a signed-in person lands: the question sign-up is at, according to what the server already has,
+ * or «Cerca» once the account is complete. */
 export function RegisterScreen() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -47,18 +46,7 @@ export function RegisterScreen() {
             </PhotoScreen>
           );
         }
-        if (step === 'done') {
-          return (
-            <FormScreen title={t('register.done.title')} body={t('register.done.body')}>
-              <BecomeVisibleButton />
-              <Button
-                kind="secondary"
-                label={t('profile.open')}
-                onPress={() => router.push('/perfil')}
-              />
-            </FormScreen>
-          );
-        }
+        if (step === 'done') return <Redirect href="/cerca" />;
         const Question = QUESTIONS[step];
         return (
           <Question

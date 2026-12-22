@@ -46,6 +46,8 @@ export default function RootLayout() {
         </Stack.Protected>
         <Stack.Protected guard={signedIn === true} redirectTo="index">
           <Stack.Screen name="registro/index" />
+          <Stack.Screen name="cerca/index" />
+          <Stack.Screen name="cerca/desaparecer" />
           <Stack.Screen name="perfil/index" />
           <Stack.Screen name="perfil/borrar" />
           <Stack.Screen name="visible/index" />
