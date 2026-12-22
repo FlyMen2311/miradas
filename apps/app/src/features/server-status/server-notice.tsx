@@ -21,6 +21,32 @@ export function ServerNotice({ status, onRetry }: { status: ServerStatus; onRetr
     }
   }, [status, t]);
 
+  return (
+    <>
+      {/* The current state, for the end-to-end tests: out of the layout, invisible and silent. */}
+      <View
+        testID={`server-status-${status}`}
+        collapsable={false}
+        className="absolute h-px w-px opacity-0"
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      />
+      <Notice status={status} onRetry={onRetry} accent={accent} />
+    </>
+  );
+}
+
+function Notice({
+  status,
+  onRetry,
+  accent,
+}: {
+  status: ServerStatus;
+  onRetry: () => void;
+  accent: string;
+}) {
+  const { t } = useTranslation();
+
   if (status === 'ready') return null;
 
   if (status === 'checking') {
