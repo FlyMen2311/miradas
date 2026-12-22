@@ -25,8 +25,10 @@
 - Versiones mínimas reales de Expo SDK 58: iOS 16.4 (el plan decía 16) y Xcode 26.4. La CI compila iOS en
   `macos-26-intel` con Xcode 26.6: con Xcode 26.3 falla `expo-modules-jsi`, y en `macos-26` (arm64) GitHub no tenía
   máquinas.
-- El aviso de «No llegamos al servidor» aparece sin animación: en el emulador de la CI su fundido de entrada se quedaba
-  en opacidad 0 (hueco vacío en la captura, ningún texto en el árbol de vistas).
+- Sin las animaciones de entrada de Reanimated (`entering`): en el emulador de la CI, con las animaciones del sistema
+  quitadas, a veces se quedaban en opacidad 0 y la bienvenida salía en blanco (hueco en la captura, ningún texto en el
+  árbol de vistas). La bienvenida usa `src/ui/rise.tsx` (con «reducir movimiento», vista quieta; si no, `withTiming`) y
+  el aviso de «No llegamos al servidor» aparece sin animación.
 
 ## Entorno local
 
