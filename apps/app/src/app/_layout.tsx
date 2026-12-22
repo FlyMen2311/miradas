@@ -36,11 +36,12 @@ export default function RootLayout() {
     <>
       <StatusBar style="auto" />
       <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Protected guard={!signedIn}>
+        {/* Where to land is said here: left to itself, the router goes to the open screen with the shortest name. */}
+        <Stack.Protected guard={!signedIn} redirectTo="registro/index">
           <Stack.Screen name="index" />
           <Stack.Screen name="entrar/index" />
         </Stack.Protected>
-        <Stack.Protected guard={signedIn === true}>
+        <Stack.Protected guard={signedIn === true} redirectTo="index">
           <Stack.Screen name="registro/index" />
           <Stack.Screen name="perfil/index" />
           <Stack.Screen name="perfil/borrar" />

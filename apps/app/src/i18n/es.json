@@ -172,6 +172,7 @@
     "settings": "Abrir los ajustes",
     "error": {
       "noCamera": "Sin permiso no podemos usar la cámara. Puedes darlo en los ajustes del móvil, o elegir una foto de la galería.",
+      "unseen": "Tu foto está guardada, pero ahora no podemos mostrarla.",
       "unreadable": "No hemos podido abrir esa foto. Prueba con otra.",
       "notAPhoto": "Ese archivo no es una foto que podamos usar. Elige otra.",
       "tooLarge": "Esa foto es demasiado grande. Elige otra.",

@@ -28,13 +28,11 @@ appId: app.miradas
     element: "Continuar"
 - tapOn: "Continuar"
 - extendedWaitUntil:
-    visible: "Tu foto"
+    visible: "Tu cuenta está lista"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Mi perfil"
 - tapOn: "Mi perfil"
 - extendedWaitUntil:
-    visible: "Fecha de nacimiento"
+    visible: "Cambiar la foto"
     timeout: 15000
 - scrollUntilVisible:
     element: "Borrar mi cuenta"

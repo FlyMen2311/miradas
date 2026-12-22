@@ -1,7 +1,10 @@
 import { TextInput, type TextInputProps, View } from 'react-native';
 import { Text } from './text';
 
-/** Brisa text field: its label above, what is wrong below, read together by screen readers. */
+/**
+ * Brisa text field: its label above, what is wrong below, read together by screen readers. Its border is darker than
+ * the glass's: it is what shows where to write (WCAG 1.4.11).
+ */
 export function TextField({
   label,
   error,
@@ -13,7 +16,7 @@ export function TextField({
       <TextInput
         accessibilityLabel={label}
         accessibilityHint={error}
-        className="min-h-button rounded-button border border-glass-border bg-glass px-5 font-sans text-body text-text"
+        className="min-h-button rounded-button border border-text-muted bg-glass px-5 font-sans text-body text-text"
         placeholderTextColorClassName="accent-text-muted"
         {...props}
       />

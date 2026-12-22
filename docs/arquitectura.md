@@ -19,8 +19,12 @@ Fijadas en `mise.toml` (herramientas) y `pnpm-lock.yaml` (paquetes). Cambiar una
 | PostgreSQL | 18 | 001 |
 | Vitest, Testcontainers, Maestro | | 001 |
 | Biome, dependency-cruiser, lefthook, gitleaks | | 001 |
+| Better Auth (cuentas y sesiones) | 1.7 | 002 |
+| Drizzle (tablas y migraciones) | 0.45 | 002 |
+| RustFS (almacén de fotos, por S3), sharp | 1.1, 0.35 | 002 |
+| Nodemailer (correo); Mailpit como buzón local | 1.35 (Mailpit) | 002 |
 
-Entran más adelante, cada una con su spec: Drizzle (002), Better Auth (002), Valkey (003), almacén de fotos, WebSockets.
+Entran más adelante, cada una con su spec: Valkey (003), WebSockets.
 
 ## Estructura
 
@@ -31,7 +35,7 @@ apps/
 packages/
 ├── design-tokens/          theme.css: los tokens de Brisa, claro y oscuro
 └── api-client/             cliente generado desde el contrato OpenAPI de la API
-compose.yaml                PostgreSQL y la API, proyecto «miradas»
+compose.yaml                PostgreSQL, fotos, buzón de pruebas y la API, proyecto «miradas»
 ```
 
 `apps/` es lo que se ejecuta; `packages/`, lo que se comparte. En la app el código va por funcionalidad, con la lógica
@@ -51,10 +55,20 @@ Nada de fuera del módulo importa sus `adapters/`, salvo el propio módulo de Ne
 
 Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su primera regla.
 
+## Cuentas y datos personales (002)
+
+- `identity`: Better Auth bajo `/v1/auth`, y solo las rutas que usa la app (`auth.route.ts`). La sesión la renueva
+  `get-session`, que es quien devuelve la cookie nueva al móvil; `SessionGuard` solo la comprueba.
+- `profile`: respuestas y foto. `account`: borrado (app y página `/borrar-cuenta`) y limpieza diaria, con un bloqueo de
+  PostgreSQL para que solo la haga una copia de la API.
+- Todo cuelga de `user` y se borra con él. Un disparador de `photo` anota en `pending_object_deletion` cada imagen que
+  deja de usarse; si el almacén no contesta, la limpieza diaria la borra después.
+- Las migraciones están en `apps/api/drizzle/` y se aplican al arrancar la API.
+
 ## Puertos locales
 
 Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, API en `3100`, Metro en
-`8091`. La API se publica solo en `127.0.0.1` salvo con `MIRADAS_API_BIND=0.0.0.0`, para probar desde un móvil real.
+`8091`, almacén de fotos en `127.0.0.1:9010` y buzón de pruebas en `127.0.0.1:8035` (web) y `1035` (SMTP). La API se publica solo en `127.0.0.1` salvo con `MIRADAS_API_BIND=0.0.0.0`, para probar desde un móvil real.
 
 ## Comprobaciones
 

@@ -18,11 +18,14 @@ la versión de `mise.toml` dentro de la carpeta del proyecto.
 mise install                         # herramientas con sus versiones fijadas
 pnpm install
 pnpm exec lefthook install           # comprobaciones antes de cada commit
-docker compose up --build --wait     # PostgreSQL y la API (proyecto «miradas»)
+docker compose up --build --wait     # base de datos, fotos, buzón y API
 curl http://127.0.0.1:3100/v1/health # {"status":"ok","checks":{"database":"ok"}}
 ```
 
-Funciona con Cuidacola arrancada a la vez: Miradas usa los puertos 5442 (PostgreSQL), 3100 (API) y 8091 (Metro).
+Funciona con Cuidacola arrancada a la vez: Miradas usa los puertos 5442 (PostgreSQL), 3100 (API), 8091 (Metro),
+9010 (fotos), 1035 y 8035 (buzón de pruebas).
+
+Ningún correo sale del ordenador: los códigos para entrar o borrar la cuenta se leen en <http://127.0.0.1:8035>.
 
 Para trabajar en la API sin contenedor, con PostgreSQL ya arrancado por Compose:
 
@@ -56,12 +59,13 @@ PostgreSQL no sale nunca de `127.0.0.1`.
 
 ## Comprobar las historias de la 001
 
-1. **Abrir la app**: se ven el nombre, la frase y los botones «Crear cuenta» y «Ya tengo cuenta». Al tocar uno, sale que
-   aún no está disponible. Cambia el móvil a modo oscuro: la app cambia sola.
+1. **Abrir la app**: se ven el nombre, la frase y los botones «Crear cuenta» y «Ya tengo cuenta». Cambia el móvil a modo oscuro: la app cambia sola.
 2. **Servidor caído**: `docker compose stop api` y abre la app: aparece el aviso con «Reintentar».
    `docker compose start api` y reintenta: el aviso desaparece.
 3. **Una orden**: los pasos de «Arrancar».
 4. **CI**: abre una pull request y mira que todas las comprobaciones salen en verde.
+
+Las de la 002 están en `specs/002-identidad-perfil/quickstart.md`.
 
 ## Órdenes útiles
 

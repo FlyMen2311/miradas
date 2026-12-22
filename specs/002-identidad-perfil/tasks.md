@@ -105,7 +105,7 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 - [ ] T048 [P] Flujos de Maestro en `apps/app/.maestro/`: registro por correo (código leído de Mailpit), menor de 18, preguntas, foto y borrado; y `run-e2e.sh` con los servicios nuevos
 - [ ] T049 [P] Revisar en las pantallas nuevas los estados de cargando, vacío, error y éxito, el lector de pantalla, la letra grande, el contraste y los 44 puntos, y que el registro completo dura menos de 3 minutos (SC-001); anotar en `specs/002-identidad-perfil/checklists/manual.md` (SC-007)
-- [ ] T050 [P] Actualizar `docs/instalacion.md`, `docs/arquitectura.md` y `HANDOFF.md`
+- [X] T050 [P] Actualizar `docs/instalacion.md`, `docs/arquitectura.md` y `HANDOFF.md`
 - [ ] T051 Recorrer `quickstart.md`, `/code-review` y `/security-review` sobre la rama, y corregir; y en `apps/api/test/openapi.test.ts`, exigir que lo servido sea exactamente lo aprobado, ya con todas las rutas
 
 ## Dependencias y orden

@@ -1,0 +1,55 @@
+# Spec 002, story 4: a photo from the gallery, cropped and seen before it is saved, finishes the sign-up. Continues where
+# sign-in.yaml ends. The gallery and the crop are Android's, in the emulator's language.
+appId: app.miradas
+---
+- addMedia:
+    - "photo.jpg"
+- launchApp
+- extendedWaitUntil:
+    visible: "¿A quién quieres conocer?"
+    timeout: 15000
+- tapOn: "Mujeres"
+- scrollUntilVisible:
+    element: "Acepto que Miradas trate mi orientación para esto"
+- tapOn: "Acepto que Miradas trate mi orientación para esto"
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Segunda oportunidad"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Tiene que verse tu cara.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Elegir de la galería"
+- tapOn: "Elegir de la galería"
+- extendedWaitUntil:
+    visible: "Photo taken on.*"
+    timeout: 20000
+- tapOn:
+    text: "Photo taken on.*"
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: ".*crop_image_menu_crop"
+    timeout: 20000
+- tapOn:
+    id: ".*crop_image_menu_crop"
+- extendedWaitUntil:
+    visible: "Vista previa de tu foto"
+    timeout: 20000
+- scrollUntilVisible:
+    element: "Guardar la foto"
+- tapOn: "Guardar la foto"
+- extendedWaitUntil:
+    visible: "Tu cuenta está lista"
+    timeout: 60000
+- tapOn: "Mi perfil"
+- extendedWaitUntil:
+    visible: "Tu foto"
+    timeout: 15000
+- assertNotVisible: "Tu foto está guardada, pero ahora no podemos mostrarla."

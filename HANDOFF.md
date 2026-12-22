@@ -40,9 +40,9 @@
    correo, bloqueo de menores, preguntas, foto, borrado (app, web `/borrar-cuenta` y limpieza diaria) y cerrar sesión.
    `pnpm check` en verde el 2026-12-22 (63 tests de la app, 86 de la API).
    Siguen la fase 9 (T043–T047, Google y Apple; ver el punto 4) y la 10 (T048–T051), que no depende de cuentas externas.
-2. En el emulador de la CI han pasado las historias 1 y 2. La 3 falló en `98224f5` (la app se quedaba en «Un momento»
-   tras entrar); el arreglo está en `d4643ce` y se comprueba en la ronda 51032272233, de `f15fa23`. `sign-out.yaml` y
-   `delete-account.yaml` aún no se han ejecutado nunca. La foto no tiene prueba en el emulador (T048).
+2. En el emulador de la CI han pasado las historias 1 y 2. La 3 falló dos veces: tras entrar, expo-router iba al perfil
+   (la pantalla de nombre más corto) y no al registro. Arreglado con `redirectTo` en `_layout.tsx`, sin confirmar aún en
+   el emulador. `photo.yaml`, `sign-out.yaml` y `delete-account.yaml` no se han ejecutado nunca.
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. Fase 9 (Google y Apple) necesitará el proyecto de Google Cloud y la cuenta de Apple Developer del propietario.
