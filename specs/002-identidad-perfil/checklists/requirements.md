@@ -13,7 +13,7 @@
 
 ## Requirement Completeness
 
-- [ ] No [NEEDS CLARIFICATION] markers remain
+- [x] No [NEEDS CLARIFICATION] markers remain
 - [x] Requirements are testable and unambiguous
 - [x] Success criteria are measurable
 - [x] Success criteria are technology-agnostic (no implementation details)
@@ -31,6 +31,6 @@
 
 ## Notes
 
-- Three [NEEDS CLARIFICATION] markers wait for the owner: age check (story 2), gender and orientation options
-  (story 3), and nationality before or after the legal review (story 4).
+- The owner answered the three open questions on 2026-12-22: declared birth date (document check for reported people
+  in 007); woman, man or non-binary; nationalities out of 002 until the legal review.
 - Google and Apple are named because they are the product decision (decision 10), not an implementation choice.

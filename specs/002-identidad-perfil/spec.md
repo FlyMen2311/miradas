@@ -39,14 +39,18 @@ entrar.
    cuenta a medio crear se borra.
 3. **Dada** una fecha ya confirmada, **cuando** quiero cambiarla después, **entonces** no puedo hacerlo desde la app.
 
-[NEEDS CLARIFICATION: ¿basta con que la persona declare su fecha de nacimiento, o hay que verificar la edad con un
-documento o un servicio externo?]
+Decidido el 2026-12-22: basta con la fecha declarada. La verificación con documento o selfie llega con la 007, solo
+para quien sea denunciado.
 
 ### 3. Decir quién soy y a quién quiero conocer (P1)
 
 Al registrarse, Miradas hace sus preguntas, una por pantalla, y se pueden cambiar después desde el perfil.
 
 **Prueba independiente**: completar el registro y después cambiar cada respuesta desde el perfil.
+
+Decidido el 2026-12-22: me identifico como mujer, hombre o persona no binaria; quiero conocer a mujeres, a hombres o a
+personas no binarias, una o varias opciones. Dos personas solo pueden cruzarse si cada una busca lo que es la otra
+(eso se aplica en la 003).
 
 1. **Dado** el registro, **cuando** respondo, **entonces** se me pregunta, en este orden: mi nombre, cómo me identifico,
    a quién quiero conocer, entre qué edades, y si activo la segunda oportunidad.
@@ -62,24 +66,11 @@ Al registrarse, Miradas hace sus preguntas, una por pantalla, y se pueden cambia
    muestre después.
 7. **Dado** que retiro el consentimiento de la orientación desde el perfil, **cuando** lo confirmo, **entonces** esa
    respuesta se borra y dejo de ser visible para nadie hasta que la vuelva a dar.
+8. **Dada** la pregunta de cómo me identifico, **cuando** respondo, **entonces** elijo una de las tres opciones.
+9. **Dada** la pregunta de a quién quiero conocer, **cuando** respondo, **entonces** marco una o varias de las tres, y
+   no puedo seguir sin marcar ninguna.
 
-[NEEDS CLARIFICATION: ¿qué opciones hay para «cómo me identifico» y «a quién quiero conocer»?]
-
-### 4. Nacionalidades (P2)
-
-Decisión 5 del roadmap: cada persona declara la suya y puede elegir con qué nacionalidades quiere encontrarse.
-
-[NEEDS CLARIFICATION: el asesor legal aún no ha revisado si filtrar por nacionalidad cabe en el RGPD, en las normas de
-las tiendas y en la ley contra la discriminación. ¿La 002 ya pregunta la nacionalidad propia y la preferencia, o se
-deja todo para después de esa revisión?]
-
-1. **Dado** el perfil, **cuando** declaro mi nacionalidad, **entonces** puedo elegir una o ninguna; no es obligatoria.
-2. **Dada** la preferencia, **cuando** la elijo, **entonces** puedo marcar varias o todas, y de partida son todas.
-3. **Dado** que alguien me excluye por nacionalidad, **cuando** uso la app, **entonces** no tengo forma de saberlo.
-4. **Dado** que no declaro mi nacionalidad, **cuando** otros filtran, **entonces** solo me pueden ver quienes no filtran.
-5. En ningún momento se pregunta ni se deduce el origen étnico.
-
-### 5. Mi foto (P1)
+### 4. Mi foto (P1)
 
 **Prueba independiente**: subir una foto hecha con el móvil y comprobar que la guardada no lleva metadatos.
 
@@ -93,13 +84,13 @@ deja todo para después de esa revisión?]
 5. **Dado** que no doy permiso a la cámara o a la galería, **cuando** vuelvo, **entonces** se me explica cómo darlo y
    puedo usar la otra opción.
 
-### 6. Cerrar sesión (P2)
+### 5. Cerrar sesión (P2)
 
 1. **Dado** el perfil, **cuando** cierro sesión, **entonces** vuelvo a la bienvenida, y en ese móvil ya no se puede
    entrar en mi cuenta sin volver a identificarse.
 2. **Dada** la sesión abierta, **cuando** cierro la app y la vuelvo a abrir, **entonces** sigo dentro.
 
-### 7. Borrar mi cuenta (P1)
+### 6. Borrar mi cuenta (P1)
 
 Requisito de las dos tiendas y del RGPD.
 
@@ -156,8 +147,7 @@ Requisito de las dos tiendas y del RGPD.
 
 - **Cuenta**: una persona; sus formas de entrar (Google, Apple, correo) y sus sesiones abiertas.
 - **Perfil**: nombre, fecha de nacimiento, cómo se identifica, foto.
-- **Preferencias**: a quién quiere conocer (con su consentimiento y fecha), edades, segunda oportunidad; y las
-  nacionalidades, según la decisión de la historia 4.
+- **Preferencias**: a quién quiere conocer (con su consentimiento y fecha), edades y segunda oportunidad.
 - **Foto**: la imagen limpia de metadatos, de una sola persona dueña.
 
 ## Criterios de éxito
@@ -178,7 +168,10 @@ Requisito de las dos tiendas y del RGPD.
 - El funcionamiento de la segunda oportunidad (006): aquí solo se guarda la elección.
 - Moderar fotos, denunciar y bloquear (007).
 - Varias fotos, biografía u otros datos del perfil.
-- Verificar la identidad con un documento, salvo que la historia 2 lo decida.
+- Verificar la edad o la identidad con un documento o un selfie: llega con la 007, para quien sea denunciado.
+- Las nacionalidades (decisión 5 del roadmap): ni la propia ni la preferencia se preguntan ni se guardan hasta que el
+  asesor legal revise que caben en el RGPD, en las normas de las tiendas y en la ley contra la discriminación. Entonces
+  entran con una enmienda a esta spec, antes de la 003 si es posible.
 - Otros idiomas además del español.
 
 ## Supuestos y dependencias
