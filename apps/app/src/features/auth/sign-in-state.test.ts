@@ -15,6 +15,28 @@ const onCode: SignInEvent[] = [...asked, { type: 'done' }];
 const checking: SignInEvent[] = [...onCode, { type: 'code', value: '123456' }, { type: 'submit' }];
 
 describe('signing in', () => {
+  it('opens Google and, if it is cancelled, stays as it was', () => {
+    const typed: SignInEvent = { type: 'email', value: 'ana@example.com' };
+    expect(run(typed, { type: 'google' }).busy).toBe('google');
+    expect(run(typed, { type: 'google' }, { type: 'cancelled' })).toEqual(run(typed));
+  });
+
+  it('keeps what Google said until the code of that same address', () => {
+    const failure = { kind: 'notLinked', email: 'ana@example.com', idToken: 'token' } as const;
+    const refused: SignInEvent[] = [{ type: 'google' }, { type: 'failed', failure }];
+    expect(run(...refused)).toMatchObject({
+      step: 'email',
+      email: 'ana@example.com',
+      join: 'token',
+      busy: null,
+    });
+    expect(run(...refused, { type: 'submit' }, { type: 'done' })).toMatchObject({
+      step: 'code',
+      join: 'token',
+    });
+    expect(run(...refused, { type: 'email', value: 'otra@example.com' }).join).toBeNull();
+  });
+
   it('asks for a code only for something that looks like an address', () => {
     for (const value of ['', 'ana', 'ana@', 'ana@example', 'a na@example.com']) {
       const state = run({ type: 'email', value }, { type: 'submit' });
