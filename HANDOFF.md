@@ -22,8 +22,11 @@
   `miradas.app`, que hay que comprar antes de publicar; después de publicar no se puede cambiar.
 - Frase de la bienvenida: «Esa mirada no tiene por qué quedarse en nada.» (elegida por el propietario el 2026-12-21).
 
-- Versiones mínimas reales de Expo SDK 58: iOS 16.4 (el plan decía 16) y Xcode 26.4. La CI compila iOS en `macos-26`
-  con Xcode 26.6; con Xcode 26.3 falla `expo-modules-jsi`.
+- Versiones mínimas reales de Expo SDK 58: iOS 16.4 (el plan decía 16) y Xcode 26.4. La CI compila iOS en
+  `macos-26-intel` con Xcode 26.6: con Xcode 26.3 falla `expo-modules-jsi`, y en `macos-26` (arm64) GitHub no tenía
+  máquinas.
+- El aviso de «No llegamos al servidor» aparece sin animación: en el emulador de la CI su fundido de entrada se quedaba
+  en opacidad 0 (hueco vacío en la captura, ningún texto en el árbol de vistas).
 
 ## Entorno local
 
@@ -32,9 +35,8 @@
 ## Siguiente tarea
 
 1. PR #4 abierta (https://github.com/FlyMen2311/miradas/pull/4): dejar la CI en verde; si algo falla, la causa.
-   Commits locales sin subir (se suben al acabar la ronda de la CI en curso, para no cancelarla): formas de abrir cuenta,
-   requisitos de las tiendas e iOS en `macos-26-intel` (en arm64 no había máquinas). Luego: activar la protección de
-   `main` en GitHub (aprobado por el propietario) y actualizar `docs/git.md`, que aún dice que el repositorio es privado.
+   Ya pasan todos los trabajos salvo e2e (historia 2). Con la CI en verde: activar la protección de `main` en GitHub
+   (aprobado por el propietario) y actualizar `docs/git.md`, que aún dice que el repositorio es privado.
 2. T042: en una rama de prueba que no se fusiona, romper cada comprobación y anotar el resultado en `manual.md`.
 3. Propietario: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama media) y
    T045 desde un ordenador sin nada instalado (con cachés tardó 85 s).
