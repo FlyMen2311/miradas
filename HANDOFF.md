@@ -36,20 +36,15 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `main` (`e8258a7`, pull request #14) con el registro por correo; hechas 48 de 51 (`tasks.md`). Faltan T046 y
-   T047, el botón de Google, en una rama y una pull request nuevas, y lo de T049 que se mira en un móvil
-   (`checklists/manual.md`).
+1. Spec 002: 50 de 51. El botón de Google (T046 y T047) está en `main` (PR #20); solo falta lo que el
+   propietario mira en un móvil (T049, `checklists/manual.md`). El diálogo de Google no se ha probado en ningún móvil.
 2. En el emulador pasan los ocho flujos, con la foto, cerrar sesión y borrar la cuenta (`af28ffc`, ronda 51045140326).
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
-4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
-   T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
-   los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Spec 003 (`specs/003-visibilidad-cercania/`), en `feat/003-visibilidad`: hechas T001, T002 y T005–T024 (hacerse visible, en
-   la API y en la app). Son la primera de tres pull requests.
-   Faltan de esta parte: T003 y T004, que la ubicación siga con el móvil bloqueado solo con el permiso «mientras se usa»
-   (lo mide la PR #17, de usar y tirar: al acabar se cierra y se borra `test/003-location-probe`; si falla por el permiso, se para y
-   se consulta al propietario), y T025, el flujo `visibility.yaml` en el emulador. Después, T026 en otra rama.
+4. Los ID de cliente de Google están creados (`specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
+5. Spec 003 (`specs/003-visibilidad-cercania/`), en tres pull requests. La primera, `feat/003-visibilidad` (PR #18), tiene T001–T025
+   (hacerse visible) completas: la ubicación sigue en segundo plano solo con «mientras se usa», medido en Android y en iPhone
+   (`research.md`, D1). Siguen `feat/003-coincidir` (T026–T030) y `feat/003-cerca` (PR #19).
    `test/contract.ts` lista en `TO_BE_BUILT` las rutas aprobadas que aún no existen: se quitan según se hacen.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

@@ -55,6 +55,14 @@ La app busca el servidor en `EXPO_PUBLIC_API_URL`, que se fija al arrancar Metro
   3. Escanea el código QR con Expo Go (en el iPhone, con la cámara).
   4. Al terminar, vuelve a cerrar la API a la red: `docker compose up --wait` (sin `MIRADAS_API_BIND`).
 
+**Expo Go no tiene el módulo de Google**: allí solo se ofrece el código por correo. Para probar «Continuar con Google» hace
+falta la compilación de desarrollo, con el móvil Android conectado por USB, y que tu cuenta sea usuario de prueba del
+proyecto de Google Cloud (`specs/002-identidad-perfil/google.md`):
+
+```sh
+EXPO_PUBLIC_API_URL=http://192.168.1.20:3100 pnpm --filter @miradas/app exec expo run:android --device
+```
+
 PostgreSQL no sale nunca de `127.0.0.1`.
 
 ## Comprobar las historias de la 001

@@ -80,8 +80,8 @@ services:
       S3_ACCESS_KEY: miradas
       S3_SECRET_KEY: miradas-local-only
       S3_BUCKET: miradas-photos
-      # Google and Apple, optional: from .env, and without them only the mail code is offered.
-      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS:-}
+      # Google's client ids (web and iOS) are not secret; an empty value turns it off. Apple is optional, from .env.
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS-262326777418-thbitnr5sn1im4uq9ph50al8bl9jh2du.apps.googleusercontent.com,262326777418-0ahkh7ccuj7h9vcg0612meb42fhcrv9r.apps.googleusercontent.com}
       APPLE_BUNDLE_ID: ${APPLE_BUNDLE_ID:-}
       APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
       APPLE_KEY_ID: ${APPLE_KEY_ID:-}
