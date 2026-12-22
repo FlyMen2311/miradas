@@ -16,7 +16,7 @@ Si T003 o T004 fallan, se para y se consulta al propietario antes de seguir (pla
 - [ ] T001 Instalar `expo-location` y `expo-task-manager` 58 en `apps/app/package.json` y configurarlos en `apps/app/app.json`: solo «mientras se usa la app», modo `location` en iPhone, servicio en primer plano en Android, textos de permiso en español y `ACCESS_BACKGROUND_LOCATION` y `RECEIVE_BOOT_COMPLETED` bloqueados
 - [ ] T002 Actualizar en `.github/workflows/ci.yml` la lista de permisos del APK con los nuevos del plan y ninguno más
 - [ ] T003 Tarea de ubicación mínima en `apps/app/src/features/visibility/location-task.ts` y comprobación en el emulador de que siguen llegando posiciones con la pantalla apagada y solo ese permiso (`apps/app/.maestro/run-e2e.sh`)
-- [ ] T004 La misma comprobación en el simulador de iPhone en el trabajo `ios` de `.github/workflows/ci.yml`; anotar el resultado en `research.md` D1
+- [ ] T004 Comprobar en el simulador de iPhone, con la app en segundo plano, que siguen llegando posiciones con solo ese permiso, en el trabajo `ios` de `.github/workflows/ci.yml`; anotar el resultado en `research.md` D1 y dejar el móvil bloqueado para el iPhone real (009)
 
 ## Fase 2: Base común
 
@@ -37,11 +37,11 @@ ocultarse, y comprobar que caduca solo y al alejarse.
 - [ ] T013 [US1] Test de integración en `apps/api/test/visibility.integration.test.ts`: cuenta incompleta, caducidad en el servidor, segundo móvil, ocultarse sin dejar claves (SC-006), una posición tardía que no reaparece, Valkey caído y ninguna coordenada en los registros
 - [ ] T014 [US1] Almacén atómico en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` con las claves de data-model.md, y limpieza cada minuto de `geo` y `seen`
 - [ ] T015 [US1] Rutas `/v1/visibility` y `/v1/visibility/position` en `apps/api/src/modules/encounters/adapters/visibility.controller.ts`, con un límite de una posición cada 10 s
-- [ ] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, con test
+- [ ] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, y al retirar el consentimiento en `apps/api/src/modules/profile/application/update-me.ts`, con test
 - [ ] T017 [US1] Generar el cliente en `packages/api-client/` y `apps/api/openapi.json`
 - [ ] T018 [P] [US1] Tests y reglas del móvil en `apps/app/src/features/visibility/leaving.ts`: dos posiciones fiables seguidas a más de 300 m, un salto suelto no cuenta, «Voy de viaje»
-- [ ] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha queda oculta, 409 deja de enviar, sin conexión lo dice, fin de tiempo
-- [ ] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), nada guardado ni reenviado, y parada al acabar, al alejarse o al cerrar la app a la fuerza
+- [ ] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha se oculta si la visibilidad es de este móvil y se enseña con «Ocultarme» si es de otro, 409 deja de enviar, sin conexión lo dice, fin de tiempo
+- [ ] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), ninguna posición guardada ni reenviada, parada si el sistema la reinicia sin la sesión en memoria, y parada al acabar, al alejarse o al cerrar la app a la fuerza
 - [ ] T021 [US1] Aviso previo y permisos en `apps/app/src/features/visibility/permission-screen.tsx`: para qué, que nadie ve dónde estás, cuándo se borra, no usarlo en casa; negado, aproximado o ubicación apagada, con botón a los ajustes; notificaciones en Android (research D3)
 - [ ] T022 [US1] Elegir duración y «Voy de viaje» en `apps/app/src/features/visibility/start-screen.tsx`, en 3 toques como máximo desde que se abre la app (SC-001), y el aviso de por qué se terminó
 - [ ] T023 [US1] Barra con la cuenta atrás y «Ocultarme» en todas las pantallas con sesión, en `apps/app/src/features/visibility/visibility-bar.tsx` y `apps/app/src/app/_layout.tsx`
@@ -54,7 +54,7 @@ ocultarse, y comprobar que caduca solo y al alejarse.
 prueba, coinciden si toca y no coinciden si solo se cruzan, si una está oculta o si no encajan.
 
 - [ ] T026 [P] [US2] Tests y `canMeet` en `apps/api/src/modules/encounters/domain/can-meet.ts`: cuentas completas, lo que busca cada una, edades en sus límites y bloqueo en cualquiera de los dos sentidos
-- [ ] T027 [P] [US2] Tests y reglas de las posiciones en `apps/api/src/modules/encounters/domain/position.ts`: precisión, velocidad imposible, simulada; todos los números de research D6 en este archivo
+- [ ] T027 [P] [US2] Tests y reglas de las posiciones en `apps/api/src/modules/encounters/domain/position.ts`: precisión, dos saltos imposibles seguidos, simulada a la primera; todos los números de research D6 en este archivo
 - [ ] T028 [US2] Test de integración en `apps/api/test/encounters.integration.test.ts`: 5 minutos juntos, cruzarse, separarse 3 minutos, ocultarse antes, no encajar, posición simulada o imposible, renovación sin duplicados y dos avisos a la vez
 - [ ] T029 [US2] Script atómico de búsqueda y rato juntos en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` (research D6)
 - [ ] T030 [US2] Caso de uso en `apps/api/src/modules/encounters/application/receive-position.ts` y `coincidence` en `apps/api/src/modules/encounters/adapters/drizzle-coincidence-store.ts`
@@ -78,8 +78,8 @@ vuelve a ver al otro; denunciar y comprobar que queda guardado.
 
 - [ ] T037 [P] [US4] Tests y vale cifrado en `apps/api/src/modules/safety/domain/ticket.ts` y `apps/api/src/modules/safety/adapters/ticket-cipher.ts`: caducado, manipulado o de otra persona no sirve (research D9)
 - [ ] T038 [US4] Test de integración en `apps/api/test/safety.integration.test.ts`: bloqueo en los dos sentidos (SC-009), denuncia y bloqueo en una sola transacción, denunciar tras desaparecer el otro, volver con el mismo correo antes y después de 1 año, y que nada de lo que recibe la otra persona lo delate
-- [ ] T039 [US4] Bloqueos y denuncias en `apps/api/src/modules/safety/application/` y `apps/api/src/modules/safety/adapters/`, con las rutas `/v1/blocks` y `/v1/reports`
-- [ ] T040 [US4] Recuperar bloqueos y denuncias por la huella al hacerse visible, antes de poder coincidir (research D10), en `apps/api/src/modules/safety/application/recover.ts`
+- [ ] T039 [US4] Bloqueos y denuncias en `apps/api/src/modules/safety/application/` y `apps/api/src/modules/safety/adapters/`, con las rutas `/v1/blocks` y `/v1/reports`; dos denuncias a la misma persona se guardan las dos y el bloqueo no se repite
+- [ ] T040 [US4] Recuperar bloqueos y denuncias por la huella al hacerse visible, antes de poder coincidir (research D10), vaciando `block.expires_at` y `report.expires_at` (data-model.md), con test, en `apps/api/src/modules/safety/application/recover.ts`
 - [ ] T041 [US4] «Quitar», deshacer y «Desaparecer de Cerca» en `apps/api/src/modules/encounters/application/`, con test de las 24 horas de `dismissal.until` (data-model.md) y de que el otro no nota nada
 - [ ] T042 [US4] Acciones de la tarjeta en `apps/app/src/features/nearby/person-actions.tsx`: quitar con deshacer, bloquear avisando de que no se puede deshacer, y «Desaparecer de Cerca» con confirmación, también ofrecido al ocultarse
 - [ ] T043 [US4] Denunciar en `apps/app/src/features/nearby/report-screen.tsx`, con motivo y texto que no se pierden si falla la conexión, y su estado con test
@@ -92,7 +92,7 @@ vuelve a ver al otro; denunciar y comprobar que queda guardado.
 - [ ] T047 [P] Contraste, objetivos de 44 puntos, lector de pantalla y movimiento reducido en las pantallas nuevas (SC-008), con sus casos en `apps/app/src/ui/contrast.test.ts`
 - [ ] T048 [P] Documentación en `docs/arquitectura.md` y `docs/instalacion.md`, y en `docs/roadmap.md` los requisitos de la 009: declaración del servicio de ubicación con vídeo, aviso legal y prueba en un iPhone real
 - [ ] T049 Recorrer `quickstart.md`, y dejar en `specs/003-visibilidad-cercania/checklists/manual.md` lo que hace el propietario con dos móviles: SC-003, SC-004 y SC-007
-- [ ] T050 Pruebas del propietario con dos móviles; ajustar los números de research D6 con el resultado
+- [ ] T050 Pruebas del propietario con dos móviles según `checklists/manual.md`; ajustar los números de research D6 con el resultado. No para la fusión, pero la spec no se cierra sin ellas
 - [ ] T051 Revisión de código y revisión de seguridad; corregir lo que salga
 
 ## Dependencias

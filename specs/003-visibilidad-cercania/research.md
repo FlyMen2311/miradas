@@ -28,7 +28,7 @@ funciona igual y Android lo enseña en su lista de apps activas
 
 ## D4. La sesión con el móvil bloqueado
 `expo-secure-store` guarda en iPhone con acceso solo desbloqueado. Al hacerse visible, la app deja en memoria la sesión, el fin
-y el punto de partida, y la tarea los usa de ahí. No se rebaja la protección de lo guardado.
+y el punto de partida, y la tarea los usa de ahí. Si el sistema reinicia la tarea sin esa memoria, para: queda oculto. No se rebaja la protección de lo guardado.
 
 ## D5. Posiciones en Valkey
 **Decisión**: Valkey 9.2.2 sin disco (`--save "" --appendonly no`, sin volumen) y el cliente `iovalkey` 0.4.0. Si se cae o se
@@ -40,8 +40,9 @@ aquí no aporta); PostgreSQL con PostGIS (lo prohíbe la constitución).
 
 ## D6. Cuándo coinciden dos personas
 Al llegar una posición fiable de A:
-1. Se descarta si es simulada, si su precisión es peor que 65 m o si implica más de 100 m/s desde la anterior. Lo simulado y lo
-   imposible, además, impiden coincidir durante 10 minutos y borran el rato acumulado.
+1. Se descarta si es simulada, si su precisión es peor que 65 m o si implica más de 100 m/s desde la última fiable. Una
+   simulada, o dos saltos imposibles seguidos, impiden además coincidir durante 10 minutos y borran el rato acumulado. Un
+   salto suelto es normal en interiores y solo se descarta.
 2. Se buscan personas visibles a 50 m o menos con posición de hace menos de 90 s, las 200 más cercanas.
 3. Con cada una se anota desde cuándo están juntas. Si pasan 3 minutos sin verse juntas, se empieza de cero.
 4. A los 5 minutos se mira en PostgreSQL si pueden coincidir (D7). Si pueden, se crea o renueva la coincidencia. En todo caso
