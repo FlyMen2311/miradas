@@ -15,7 +15,8 @@ export class BeVisible {
   async start(userId: string, body: unknown): Promise<StartResult> {
     const minutes = parseStart(body);
     if (!minutes) return { refused: 'INVALID_MINUTES' };
-    if (!(await this.people.isComplete(userId))) return { refused: 'INCOMPLETE' };
+    const [person] = await this.people.read([userId]);
+    if (!person?.complete) return { refused: 'INCOMPLETE' };
     const until = new Date(this.clock().getTime() + minutes * 60_000);
     const started = { id: this.newId(), until };
     await this.store.start(userId, started);

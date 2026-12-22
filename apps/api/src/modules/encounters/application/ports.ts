@@ -1,3 +1,5 @@
+import type { Person } from '../domain/can-meet';
+import type { Last, Verdict } from '../domain/position';
 import type { Position, Visibility } from '../domain/visibility';
 
 export const VISIBILITY_STORE = Symbol('VisibilityStore');
@@ -16,7 +18,16 @@ export interface VisibilityStore {
   /** Forgets the turn and every position and stay of that person. */
   hide(userId: string): Promise<void>;
   /** Refused if that turn is over or another phone's, or if the last one came too recently. */
-  place(userId: string, position: Position, now: Date): Promise<'placed' | 'ended' | 'too soon'>;
+  arrive(
+    userId: string,
+    visibilityId: string,
+    now: Date,
+  ): Promise<{ last: Last | null } | 'ended' | 'too soon'>;
+  /**
+   * Keeps the position according to what was judged of it, and tells with whom a stay has just been completed. Those
+   * stays start again. Nothing if the turn ended meanwhile.
+   */
+  place(userId: string, position: Position, verdict: Verdict, now: Date): Promise<string[]>;
   /** Forgets the positions of those who have not sent one since then. */
   forgetSilent(before: Date): Promise<void>;
 }
@@ -24,5 +35,15 @@ export interface VisibilityStore {
 export const PEOPLE = Symbol('People');
 
 export interface People {
-  isComplete(userId: string): Promise<boolean>;
+  /** Those that exist, in any order. */
+  read(ids: string[]): Promise<Person[]>;
+  /** Which of the others have a block with that person, whoever made it. */
+  blockedWith(userId: string, others: string[]): Promise<Set<string>>;
+}
+
+export const COINCIDENCE_STORE = Symbol('CoincidenceStore');
+
+export interface CoincidenceStore {
+  /** One for each pair, however many times they meet and whoever is named first. */
+  renew(userId: string, others: string[], expiresAt: Date): Promise<void>;
 }

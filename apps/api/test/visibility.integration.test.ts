@@ -179,7 +179,7 @@ describe('being visible', () => {
     await store.forgetSilent(new Date(Date.now() - 60_000));
     expect(await valkey.zcard('geo')).toBe(1);
     await store.forgetSilent(new Date(Date.now() + 1_000));
-    expect(await valkey.keys('*')).toEqual([`visible:${userId}`]);
+    expect((await valkey.keys('*')).sort()).toEqual([`sent:${userId}`, `visible:${userId}`]);
   });
 
   it('ends when the consent is withdrawn and when the account is deleted', async () => {

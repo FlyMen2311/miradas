@@ -6,11 +6,14 @@
 | `visible:{user}` | `visibility_id` aleatorio | al acabar el tiempo elegido |
 | `geo` | posición de cada persona visible | se retira a los 2 minutos sin noticias; la clave entera, a los 15 minutos |
 | `seen` | hora de la última posición de cada persona | igual que `geo` |
-| `together:{a}:{b}` | desde cuándo están juntas | 3 minutos sin verse juntas |
+| `sent:{user}` | cuándo llegó su última posición, para no admitir otra antes de 10 segundos | 10 segundos |
+| `jumped:{user}` | que su última posición fue un salto imposible | 10 minutos, o con la siguiente buena |
+| `together:{a}:{b}` | desde cuándo están juntas y la última vez que se vieron juntas | 3 minutos sin verse juntas |
 | `pairs:{user}` | con quién tiene un rato empezado, para borrarlo al ocultarse | 15 minutos |
 | `distrust:{user}` | posición simulada, o dos saltos imposibles seguidos | 10 minutos |
 
-Ocultarse borra en el momento todas las de esa persona. Una tarea cada minuto retira las posiciones viejas de `geo` y `seen`.
+Ocultarse borra en el momento todas las de esa persona, salvo `distrust`: si no, bastaría con ocultarse y volver. No dice dónde
+estuvo. Una tarea cada minuto retira las posiciones viejas de `geo` y `seen`.
 
 ## En PostgreSQL
 Ninguna tabla guarda lugar.
