@@ -22,7 +22,9 @@
         "android.permission.VIBRATE",
         "android.permission.ACCESS_WIFI_STATE",
         "android.permission.USE_BIOMETRIC",
-        "android.permission.USE_FINGERPRINT"
+        "android.permission.USE_FINGERPRINT",
+        "android.permission.ACCESS_BACKGROUND_LOCATION",
+        "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
       "adaptiveIcon": {
         "backgroundColor": "#EEF7F3",
@@ -46,6 +48,18 @@
           "cameraPermission": "Miradas usa la cámara solo cuando quieres hacerte la foto de tu perfil.",
           "photosPermission": "Miradas solo ve la foto que elijas para tu perfil.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Miradas usa tu ubicación solo mientras eres visible, para saber con quién has coincidido. Nadie ve dónde estás.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": false,
+          "locationFullAccuracyPermission": "Sin la ubicación exacta no se puede saber si has coincidido con alguien. Nadie ve dónde estás.",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
         }
       ]
     ],
