@@ -15,7 +15,7 @@
 - Maestro de la historia 2 en dos archivos (`server-down.yaml` y `server-back.yaml`): la CI enciende la API entre los
   dos con la app abierta.
 - Pruebas de extremo a extremo con un APK release (lleva el JavaScript dentro). Solo con `MIRADAS_E2E=1` puede llamar
-  por HTTP a la API local (`apps/app/plugins/with-e2e-cleartext.js`).
+  por HTTP a la API local (`apps/app/plugins/with-e2e-build.js`).
 - `app.json` bloquea los permisos que añaden las librerías (almacenamiento, superposición, vibración), y la CI falla si
   el APK pide algo más que `INTERNET` (FR-009).
 - Identificador de la app: `app.miradas` (Android e iOS), elegido por el propietario el 2026-12-21. Va con el dominio
