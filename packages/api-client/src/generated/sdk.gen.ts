@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses } from './types.gen';
+import type { GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -27,6 +27,35 @@ export const getMe = <ThrowOnError extends boolean = false>(options?: Options<Ge
 
 export const putBirthDate = <ThrowOnError extends boolean = false>(options: Options<PutBirthDateData, ThrowOnError>): RequestResult<PutBirthDateResponses, PutBirthDateErrors, ThrowOnError> => (options.client ?? client).put<PutBirthDateResponses, PutBirthDateErrors, ThrowOnError>({
     url: '/v1/me/birth-date',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const putProfile = <ThrowOnError extends boolean = false>(options: Options<PutProfileData, ThrowOnError>): RequestResult<PutProfileResponses, PutProfileErrors, ThrowOnError> => (options.client ?? client).put<PutProfileResponses, PutProfileErrors, ThrowOnError>({
+    url: '/v1/me/profile',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const withdrawSeeks = <ThrowOnError extends boolean = false>(options?: Options<WithdrawSeeksData, ThrowOnError>): RequestResult<WithdrawSeeksResponses, unknown, ThrowOnError> => (options?.client ?? client).delete<WithdrawSeeksResponses, unknown, ThrowOnError>({ url: '/v1/me/seeks', ...options });
+
+export const putSeeks = <ThrowOnError extends boolean = false>(options: Options<PutSeeksData, ThrowOnError>): RequestResult<PutSeeksResponses, PutSeeksErrors, ThrowOnError> => (options.client ?? client).put<PutSeeksResponses, PutSeeksErrors, ThrowOnError>({
+    url: '/v1/me/seeks',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const putAgeRange = <ThrowOnError extends boolean = false>(options: Options<PutAgeRangeData, ThrowOnError>): RequestResult<PutAgeRangeResponses, PutAgeRangeErrors, ThrowOnError> => (options.client ?? client).put<PutAgeRangeResponses, PutAgeRangeErrors, ThrowOnError>({
+    url: '/v1/me/age-range',
     ...options,
     headers: {
         'Content-Type': 'application/json',

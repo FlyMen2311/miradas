@@ -25,6 +25,7 @@ describe('migrations on a real PostgreSQL', () => {
     expect(rows.map((row) => row.table_name)).toEqual([
       'account',
       'blocked_identity',
+      'preference',
       'profile',
       'rate_limit',
       'session',

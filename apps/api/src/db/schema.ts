@@ -106,3 +106,13 @@ export const blockedIdentity = pgTable('blocked_identity', {
   hash: text('hash').primaryKey(),
   expiresAt: at('expires_at').notNull(),
 });
+
+/** Who the person wants to meet. `seeks` and the two consent columns are filled and emptied together (FR-004). */
+export const preference = pgTable('preference', {
+  userId: userId().primaryKey(),
+  seeks: text('seeks', { enum: ['woman', 'man', 'non_binary'] }).array(),
+  consentAt: at('consent_at'),
+  consentVersion: text('consent_version'),
+  ageMin: integer('age_min'),
+  ageMax: integer('age_max'),
+});

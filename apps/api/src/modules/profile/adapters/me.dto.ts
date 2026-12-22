@@ -44,3 +44,33 @@ export class BirthDateDto {
   @ApiProperty({ format: 'date' })
   birthDate!: string;
 }
+
+@ApiSchema({ name: 'ProfilePatch' })
+export class ProfilePatchDto {
+  @ApiProperty({ required: false, minLength: 1, maxLength: 30 })
+  name?: string;
+
+  @ApiProperty({ enum: [...GENDERS], required: false })
+  gender?: Gender;
+
+  @ApiProperty({ required: false })
+  secondChance?: boolean;
+}
+
+@ApiSchema({ name: 'Seeks' })
+export class SeeksDto {
+  @ApiProperty({ type: 'array', items: { ...gender } })
+  seeks!: Gender[];
+
+  @ApiProperty()
+  consentVersion!: string;
+}
+
+@ApiSchema({ name: 'AgeRange' })
+export class AgeRangeDto {
+  @ApiProperty({ type: 'integer', minimum: 18, maximum: 99 })
+  min!: number;
+
+  @ApiProperty({ type: 'integer', minimum: 18, maximum: 99 })
+  max!: number;
+}

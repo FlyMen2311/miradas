@@ -13,6 +13,10 @@ function setUp(savedDate?: string) {
       ...(savedDate ? { birthDate: savedDate } : {}),
     })),
     saveBirthDate: vi.fn(async () => true),
+    saveProfile: vi.fn(async () => {}),
+    saveSeeks: vi.fn(async () => {}),
+    saveAgeRange: vi.fn(async () => {}),
+    markCompleted: vi.fn(async () => {}),
     refuseUnderage: vi.fn(async () => {}),
   } satisfies ProfileStore;
   return { store, setBirthDate: new SetBirthDate(store, () => NOW) };

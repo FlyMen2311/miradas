@@ -33,6 +33,22 @@ export type BirthDate = {
     birthDate: string;
 };
 
+export type ProfilePatch = {
+    name?: string;
+    gender?: 'woman' | 'man' | 'non_binary';
+    secondChance?: boolean;
+};
+
+export type Seeks = {
+    seeks: Array<'woman' | 'man' | 'non_binary'>;
+    consentVersion: string;
+};
+
+export type AgeRange = {
+    min: number;
+    max: number;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -97,3 +113,73 @@ export type PutBirthDateResponses = {
 };
 
 export type PutBirthDateResponse = PutBirthDateResponses[keyof PutBirthDateResponses];
+
+export type PutProfileData = {
+    body: ProfilePatch;
+    path?: never;
+    query?: never;
+    url: '/v1/me/profile';
+};
+
+export type PutProfileErrors = {
+    400: Error;
+};
+
+export type PutProfileError = PutProfileErrors[keyof PutProfileErrors];
+
+export type PutProfileResponses = {
+    200: Me;
+};
+
+export type PutProfileResponse = PutProfileResponses[keyof PutProfileResponses];
+
+export type WithdrawSeeksData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/seeks';
+};
+
+export type WithdrawSeeksResponses = {
+    200: Me;
+};
+
+export type WithdrawSeeksResponse = WithdrawSeeksResponses[keyof WithdrawSeeksResponses];
+
+export type PutSeeksData = {
+    body: Seeks;
+    path?: never;
+    query?: never;
+    url: '/v1/me/seeks';
+};
+
+export type PutSeeksErrors = {
+    400: Error;
+};
+
+export type PutSeeksError = PutSeeksErrors[keyof PutSeeksErrors];
+
+export type PutSeeksResponses = {
+    200: Me;
+};
+
+export type PutSeeksResponse = PutSeeksResponses[keyof PutSeeksResponses];
+
+export type PutAgeRangeData = {
+    body: AgeRange;
+    path?: never;
+    query?: never;
+    url: '/v1/me/age-range';
+};
+
+export type PutAgeRangeErrors = {
+    400: Error;
+};
+
+export type PutAgeRangeError = PutAgeRangeErrors[keyof PutAgeRangeErrors];
+
+export type PutAgeRangeResponses = {
+    200: Me;
+};
+
+export type PutAgeRangeResponse = PutAgeRangeResponses[keyof PutAgeRangeResponses];

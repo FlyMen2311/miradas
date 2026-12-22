@@ -55,11 +55,11 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 **Prueba independiente**: completar las preguntas y cambiarlas después desde el perfil.
 
-- [ ] T023 [US3] Tests de dominio en `apps/api/src/modules/profile/domain/preference.test.ts` y `completion.test.ts`: consentimiento obligatorio, retirada, edades y cuándo una cuenta está completa (data-model.md `preference.seeks`, `preference.consent_at`, `preference.consent_version`, `preference.age_min`, `preference.age_max`, `profile.name`, `profile.gender`, `profile.second_chance`, `user.completed_at`)
-- [ ] T024 [US3] Reglas en `apps/api/src/modules/profile/domain/` y tabla `preference` con su migración
-- [ ] T025 [US3] Test de integración en `apps/api/test/me.integration.test.ts`: contrato de `contracts/me.openapi.yaml`, 401 sin sesión y nadie lee ni cambia lo de otro (FR-006, SC-006), y ningún nombre, fecha ni respuesta en los registros (FR-012)
-- [ ] T026 [US3] Casos de uso y controlador de `GET /v1/me`, `PUT /v1/me/profile`, `PUT` y `DELETE /v1/me/seeks` y `PUT /v1/me/age-range` en `apps/api/src/modules/profile/`
-- [ ] T027 [US3] Unir los dos contratos en `apps/api/test/contract.ts` y `openapi.test.ts`, y regenerar `apps/api/openapi.json` y `packages/api-client` con `pnpm api:generate`
+- [X] T023 [US3] Tests de dominio en `apps/api/src/modules/profile/domain/preference.test.ts` y `completion.test.ts`: consentimiento obligatorio, retirada, edades y cuándo una cuenta está completa (data-model.md `preference.seeks`, `preference.consent_at`, `preference.consent_version`, `preference.age_min`, `preference.age_max`, `profile.name`, `profile.gender`, `profile.second_chance`, `user.completed_at`)
+- [X] T024 [US3] Reglas en `apps/api/src/modules/profile/domain/` y tabla `preference` con su migración
+- [X] T025 [US3] Test de integración en `apps/api/test/me.integration.test.ts`: contrato de `contracts/me.openapi.yaml`, 401 sin sesión y nadie lee ni cambia lo de otro (FR-006, SC-006), y ningún nombre, fecha ni respuesta en los registros (FR-012)
+- [X] T026 [US3] Casos de uso y controlador de `GET /v1/me`, `PUT /v1/me/profile`, `PUT` y `DELETE /v1/me/seeks` y `PUT /v1/me/age-range` en `apps/api/src/modules/profile/`
+- [X] T027 [US3] Unir los dos contratos en `apps/api/test/contract.ts` y `openapi.test.ts`, y regenerar `apps/api/openapi.json` y `packages/api-client` con `pnpm api:generate`
 - [ ] T028 [P] [US3] Test del orden y la reanudación del registro en `apps/app/src/features/register/steps.test.ts` (lo respondido no se pierde; se sigue donde se dejó)
 - [ ] T029 [US3] Pasos en `apps/app/src/features/register/steps.ts` y una pantalla por pregunta en `apps/app/src/app/registro/`, con la fecha de nacimiento la primera y el consentimiento explícito antes de la orientación
 - [ ] T030 [US3] Pantalla de perfil para cambiar respuestas y retirar el consentimiento en `apps/app/src/app/perfil/`
@@ -106,7 +106,7 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 - [ ] T048 [P] Flujos de Maestro en `apps/app/.maestro/`: registro por correo (código leído de Mailpit), menor de 18, preguntas, foto y borrado; y `run-e2e.sh` con los servicios nuevos
 - [ ] T049 [P] Revisar en las pantallas nuevas los estados de cargando, vacío, error y éxito, el lector de pantalla, la letra grande, el contraste y los 44 puntos, y que el registro completo dura menos de 3 minutos (SC-001); anotar en `specs/002-identidad-perfil/checklists/manual.md` (SC-007)
 - [ ] T050 [P] Actualizar `docs/instalacion.md`, `docs/arquitectura.md` y `HANDOFF.md`
-- [ ] T051 Recorrer `quickstart.md`, `/code-review` y `/security-review` sobre la rama, y corregir
+- [ ] T051 Recorrer `quickstart.md`, `/code-review` y `/security-review` sobre la rama, y corregir; y en `apps/api/test/openapi.test.ts`, exigir que lo servido sea exactamente lo aprobado, ya con todas las rutas
 
 ## Dependencias y orden
 

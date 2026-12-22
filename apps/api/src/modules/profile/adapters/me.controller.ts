@@ -3,6 +3,7 @@ import {
   Body,
   ConflictException,
   Controller,
+  Delete,
   ForbiddenException,
   Get,
   Inject,
@@ -14,7 +15,8 @@ import { SessionGuard, UserId } from '../../identity/session.guard';
 import type { ProfileStore } from '../application/profile-store';
 import { PROFILE_STORE } from '../application/profile-store';
 import { SetBirthDate } from '../application/set-birth-date';
-import { BirthDateDto, ErrorDto, MeDto } from './me.dto';
+import { UpdateMe, type UpdateMeResult } from '../application/update-me';
+import { AgeRangeDto, BirthDateDto, ErrorDto, MeDto, ProfilePatchDto, SeeksDto } from './me.dto';
 
 /** The person's own account (specs/002-identidad-perfil/contracts/me.openapi.yaml). */
 @Controller('me')
@@ -23,6 +25,7 @@ export class MeController {
   constructor(
     @Inject(PROFILE_STORE) private readonly store: ProfileStore,
     private readonly setBirthDate: SetBirthDate,
+    private readonly update: UpdateMe,
   ) {}
 
   @Get()
@@ -53,4 +56,43 @@ export class MeController {
     if (result.refused === 'underage') throw new ForbiddenException({ code: 'UNDERAGE' });
     throw new ConflictException({ code: 'BIRTH_DATE_ALREADY_SET' });
   }
+
+  @Put('profile')
+  @ApiOperation({ operationId: 'putProfile' })
+  @ApiBody({ type: ProfilePatchDto })
+  @ApiResponse({ status: 200, type: MeDto })
+  @ApiResponse({ status: 400, type: ErrorDto })
+  async putProfile(@UserId() userId: string, @Body() body: unknown): Promise<MeDto> {
+    return saved(await this.update.profile(userId, body));
+  }
+
+  @Put('seeks')
+  @ApiOperation({ operationId: 'putSeeks' })
+  @ApiBody({ type: SeeksDto })
+  @ApiResponse({ status: 200, type: MeDto })
+  @ApiResponse({ status: 400, type: ErrorDto })
+  async putSeeks(@UserId() userId: string, @Body() body: unknown): Promise<MeDto> {
+    return saved(await this.update.seeks(userId, body));
+  }
+
+  @Delete('seeks')
+  @ApiOperation({ operationId: 'withdrawSeeks' })
+  @ApiResponse({ status: 200, type: MeDto })
+  withdrawSeeks(@UserId() userId: string): Promise<MeDto> {
+    return this.update.withdrawSeeks(userId);
+  }
+
+  @Put('age-range')
+  @ApiOperation({ operationId: 'putAgeRange' })
+  @ApiBody({ type: AgeRangeDto })
+  @ApiResponse({ status: 200, type: MeDto })
+  @ApiResponse({ status: 400, type: ErrorDto })
+  async putAgeRange(@UserId() userId: string, @Body() body: unknown): Promise<MeDto> {
+    return saved(await this.update.ageRange(userId, body));
+  }
+}
+
+function saved(result: UpdateMeResult): MeDto {
+  if ('saved' in result) return result.saved;
+  throw new BadRequestException({ code: result.refused });
 }

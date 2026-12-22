@@ -1,12 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { eq, isNull } from 'drizzle-orm';
+import { and, eq, isNull } from 'drizzle-orm';
 import { CONFIG, type Config } from '../../../config/env';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { profile } from '../../../db/schema';
+import { preference, profile, user } from '../../../db/schema';
 import { removeAndBlock } from '../../identity/blocks';
 import type { ProfileStore } from '../application/profile-store';
-import type { Me } from '../domain/me';
+import { isComplete } from '../domain/completion';
+import type { Gender, Me } from '../domain/me';
+import type { ProfilePatch } from '../domain/preference';
 
 @Injectable()
 export class DrizzleProfileStore implements ProfileStore {
@@ -16,16 +18,55 @@ export class DrizzleProfileStore implements ProfileStore {
   ) {}
 
   async read(userId: string): Promise<Me> {
-    const [row] = await this.db.select().from(profile).where(eq(profile.userId, userId));
-    return {
-      // Preferences and photo come with stories 3 and 4; until then no account is complete.
-      complete: false,
-      ...(row?.name ? { name: row.name } : {}),
-      ...(row?.birthDate ? { birthDate: row.birthDate } : {}),
-      ...(row?.gender ? { gender: row.gender } : {}),
-      secondChance: row?.secondChance ?? false,
+    const [own] = await this.db.select().from(profile).where(eq(profile.userId, userId));
+    const [wanted] = await this.db.select().from(preference).where(eq(preference.userId, userId));
+    const answers = {
+      ...(own?.name ? { name: own.name } : {}),
+      ...(own?.birthDate ? { birthDate: own.birthDate } : {}),
+      ...(own?.gender ? { gender: own.gender } : {}),
+      ...(wanted?.seeks ? { seeks: wanted.seeks } : {}),
+      ...(wanted?.ageMin != null && wanted.ageMax != null
+        ? { ageMin: wanted.ageMin, ageMax: wanted.ageMax }
+        : {}),
+      secondChance: own?.secondChance ?? false,
+      // Story 4 adds the photo; until then no account is complete.
       hasPhoto: false,
     };
+    return { complete: isComplete(answers), ...answers };
+  }
+
+  async saveProfile(userId: string, patch: ProfilePatch): Promise<void> {
+    await this.db.update(profile).set(patch).where(eq(profile.userId, userId));
+  }
+
+  async saveSeeks(
+    userId: string,
+    answer: { seeks: Gender[]; consentAt: Date; version: string } | null,
+  ): Promise<void> {
+    const values = {
+      seeks: answer?.seeks ?? null,
+      consentAt: answer?.consentAt ?? null,
+      consentVersion: answer?.version ?? null,
+    };
+    await this.db
+      .insert(preference)
+      .values({ userId, ...values })
+      .onConflictDoUpdate({ target: preference.userId, set: values });
+  }
+
+  async saveAgeRange(userId: string, range: { min: number; max: number }): Promise<void> {
+    const values = { ageMin: range.min, ageMax: range.max };
+    await this.db
+      .insert(preference)
+      .values({ userId, ...values })
+      .onConflictDoUpdate({ target: preference.userId, set: values });
+  }
+
+  async markCompleted(userId: string, at: Date): Promise<void> {
+    await this.db
+      .update(user)
+      .set({ completedAt: at })
+      .where(and(eq(user.id, userId), isNull(user.completedAt)));
   }
 
   async saveBirthDate(userId: string, birthDate: string): Promise<boolean> {
