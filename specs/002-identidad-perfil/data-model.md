@@ -8,6 +8,9 @@ A `user` se le añaden `completed_at` (primera vez que terminó el registro), `l
 
 ## Propias
 
+Mientras el registro está a medias, `profile.name`, `profile.gender` y `profile.birth_date` pueden estar vacíos; las reglas de
+abajo se aplican a lo que se guarda, y sin los tres la cuenta no está completa.
+
 ### profile (una por usuario)
 | Campo | Reglas |
 | --- | --- |

@@ -66,7 +66,7 @@ Quién puede leer un perfil se decide en un solo sitio (`profile/application`): 
 
 1. Base: tablas y migraciones, RustFS y Mailpit en `compose.yaml`.
 2. Cuentas por correo, de punta a punta (P1; no necesita cuentas externas).
-3. Edad y preguntas del registro.
+3. Edad y preguntas del registro; la fecha de nacimiento se pide la primera, para parar a un menor antes de guardar más.
 4. Foto.
 5. Cerrar sesión y borrado (app, web y limpiezas diarias).
 6. Google y Apple (necesitan las cuentas de abajo).
