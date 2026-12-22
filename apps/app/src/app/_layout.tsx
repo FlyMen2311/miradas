@@ -11,6 +11,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useSignedIn } from '@/features/auth/use-signed-in';
+import { probeLocation } from '@/features/visibility/probe';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -28,6 +29,10 @@ export default function RootLayout() {
   useEffect(() => {
     // Without the fonts the app still opens, in the system font: better than staying on the splash screen.
     if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  useEffect(() => {
+    if (ready) setTimeout(probeLocation, 3000);
   }, [ready]);
 
   if (!ready) return null;

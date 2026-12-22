@@ -152,7 +152,8 @@ jobs:
         run: >-
           xcodebuild -workspace Miradas.xcworkspace -scheme Miradas -configuration Release
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
-          CODE_SIGNING_ALLOWED=NO build
+          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - run: bash scripts/probe-ios.sh
 
   # Stories 1 and 2 end to end, on an Android 14 emulator against the real server environment.
   e2e:
@@ -206,7 +207,6 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
           script: echo "Emulator snapshot created."
-      - run: docker compose up --build --wait
       - uses: ReactiveCircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ env.AVD_API }}
@@ -216,7 +216,7 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
-          script: bash apps/app/.maestro/run-e2e.sh
+          script: bash scripts/probe-android.sh
       - if: failure()
         run: docker compose logs
       - if: failure()
