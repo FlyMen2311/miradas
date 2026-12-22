@@ -34,9 +34,8 @@
 
 ## Siguiente tarea
 
-1. PR #4 abierta (https://github.com/FlyMen2311/miradas/pull/4): dejar la CI en verde; si algo falla, la causa.
-   Ya pasan todos los trabajos salvo e2e (historia 2). Con la CI en verde: activar la protección de `main` en GitHub
-   (aprobado por el propietario) y actualizar `docs/git.md`, que aún dice que el repositorio es privado.
+1. PR #4 (https://github.com/FlyMen2311/miradas/pull/4) con la CI entera en verde, historias 1 y 2 incluidas, el
+   2026-12-22. `main` está protegida en GitHub (ver `docs/git.md`). La fusión la aprueba y la hace el propietario.
 2. T042: en una rama de prueba que no se fusiona, romper cada comprobación y anotar el resultado en `manual.md`.
 3. Propietario: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama media) y
    T045 desde un ordenador sin nada instalado (con cachés tardó 85 s).
