@@ -1,4 +1,5 @@
 import type { PhotoStore } from '../../profile/application/photo-ports';
+import type { ApplePermission } from './apple-permission';
 import type { AccountMailer, AccountStore } from './ports';
 
 const CODE_MINUTES = 10;
@@ -9,19 +10,20 @@ export class DeleteAccount {
     private readonly accounts: AccountStore,
     private readonly photos: PhotoStore,
     private readonly mailer: AccountMailer,
+    private readonly apple: ApplePermission,
     private readonly clock: () => Date,
     private readonly newCode: () => string,
   ) {}
 
   async execute(userId: string): Promise<void> {
     const { objectKey } = await this.accounts.remove(userId);
+    // The account is gone. If the photo store or Apple do not answer, what is left is queued for the daily cleanup.
+    await Promise.allSettled([this.removePhoto(objectKey), this.apple.giveBack()]);
+  }
+
+  private async removePhoto(objectKey: string | null): Promise<void> {
     if (!objectKey) return;
-    try {
-      await this.photos.delete(objectKey);
-    } catch {
-      // The account is gone all the same; the photo stays queued and the daily cleanup removes it.
-      return;
-    }
+    await this.photos.delete(objectKey);
     await this.accounts.unqueueObject(objectKey);
   }
 

@@ -73,14 +73,9 @@ describe('OpenAPI', () => {
     await app?.close();
   });
 
-  // While spec 002 is being built the API serves part of its contract (T027 makes this an exact match).
-  it('serves only operations of the approved contracts, as they are written there', () => {
+  it('serves the operations of the approved contracts, all of them and no other', () => {
     const generated = surface(openApiDocument(app) as unknown as Json);
-    const approved = surface(contract);
-    expect(Object.keys(generated)).toContain('GET /v1/health');
-    expect(generated).toEqual(
-      Object.fromEntries(Object.keys(generated).map((key) => [key, approved[key]])),
-    );
+    expect(generated).toEqual(surface(contract));
   });
 
   it('is what openapi.json holds; run `pnpm api:generate` after changing the API', () => {

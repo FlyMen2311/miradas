@@ -60,3 +60,43 @@ describe('loadConfig', () => {
     );
   });
 });
+
+describe('the keys of Google and Apple', () => {
+  const load = (extra: Record<string, string>) =>
+    loadConfig({
+      DATABASE_URL: 'postgres://a@b/c',
+      PORT: '1',
+      AUTH_URL: 'http://a',
+      AUTH_SECRET: 'a'.repeat(32),
+      IDENTITY_HASH_KEY: 'b'.repeat(32),
+      SMTP_URL: 'smtp://a',
+      MAIL_FROM: 'a@b',
+      S3_ENDPOINT: 'http://a',
+      S3_ACCESS_KEY: 'a',
+      S3_SECRET_KEY: 'a',
+      S3_BUCKET: 'abc',
+      ...extra,
+    });
+
+  it('are optional, and empty is the same as absent', () => {
+    const config = load({ GOOGLE_CLIENT_IDS: '', APPLE_BUNDLE_ID: '', APPLE_PRIVATE_KEY: '' });
+    expect(config.GOOGLE_CLIENT_IDS).toBeUndefined();
+    expect(config.APPLE_BUNDLE_ID).toBeUndefined();
+  });
+
+  it('are read as they come in a .env file', () => {
+    const config = load({
+      GOOGLE_CLIENT_IDS: 'web, ios',
+      APPLE_BUNDLE_ID: 'app.miradas',
+      APPLE_TEAM_ID: 'T',
+      APPLE_KEY_ID: 'K',
+      APPLE_PRIVATE_KEY: String.raw`a\nb`,
+    });
+    expect(config.GOOGLE_CLIENT_IDS).toEqual(['web', 'ios']);
+    expect(config.APPLE_PRIVATE_KEY).toBe('a\nb');
+  });
+
+  it('go together for Apple', () => {
+    expect(() => load({ APPLE_BUNDLE_ID: 'app.miradas' })).toThrow('APPLE_');
+  });
+});

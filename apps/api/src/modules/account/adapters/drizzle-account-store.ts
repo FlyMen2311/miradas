@@ -5,7 +5,9 @@ import { CONFIG, type Config } from '../../../config/env';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
 import {
+  appleToken,
   blockedIdentity,
+  pendingAppleRevocation,
   pendingObjectDeletion,
   photo,
   rateLimit,
@@ -14,6 +16,7 @@ import {
 } from '../../../db/schema';
 import { fingerprint } from '../../identity/fingerprint';
 import type { AccountStore } from '../application/ports';
+import { decrypt, encrypt } from './encryption';
 
 const ATTEMPTS = 5;
 const deletionCode = (email: string) => `delete-account-otp-${email}`;
@@ -89,6 +92,26 @@ export class DrizzleAccountStore implements AccountStore {
       await tx.delete(user).where(eq(user.id, userId));
       return { objectKey: own?.key ?? null };
     });
+  }
+
+  async saveAppleToken(userId: string, token: string): Promise<void> {
+    const refreshToken = encrypt(this.config.AUTH_SECRET, token);
+    await this.db
+      .insert(appleToken)
+      .values({ userId, refreshToken })
+      .onConflictDoUpdate({ target: appleToken.userId, set: { refreshToken } });
+  }
+
+  async queuedRevocations(): Promise<{ id: string; refreshToken: string }[]> {
+    const rows = await this.db.select().from(pendingAppleRevocation);
+    return rows.map((row) => ({
+      id: row.refreshToken,
+      refreshToken: decrypt(this.config.AUTH_SECRET, row.refreshToken),
+    }));
+  }
+
+  async unqueueRevocation(id: string): Promise<void> {
+    await this.db.delete(pendingAppleRevocation).where(eq(pendingAppleRevocation.refreshToken, id));
   }
 
   async removeUnfinished(startedBefore: Date): Promise<void> {

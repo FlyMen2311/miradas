@@ -24,7 +24,9 @@ describe('migrations on a real PostgreSQL', () => {
     await pool.end();
     expect(rows.map((row) => row.table_name)).toEqual([
       'account',
+      'apple_token',
       'blocked_identity',
+      'pending_apple_revocation',
       'pending_object_deletion',
       'photo',
       'preference',

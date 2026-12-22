@@ -10,6 +10,12 @@ export interface AccountStore {
   /** Removes the account with all its rows; what its photo was called stays queued for removal. */
   remove(userId: string): Promise<{ objectKey: string | null }>;
 
+  /** Replaces what was kept for that person, whose permission is then given back. */
+  saveAppleToken(userId: string, refreshToken: string): Promise<void>;
+  /** Permissions of accounts that no longer exist, each with the name it is queued under. */
+  queuedRevocations(): Promise<{ id: string; refreshToken: string }[]>;
+  unqueueRevocation(id: string): Promise<void>;
+
   removeUnfinished(startedBefore: Date): Promise<void>;
   /** Those last seen before then and not warned since. */
   toWarn(seenBefore: Date): Promise<{ userId: string; email: string }[]>;
@@ -28,4 +34,13 @@ export interface AccountStore {
 export interface AccountMailer {
   sendDeletionCode(to: string, code: string): Promise<void>;
   sendInactivityWarning(to: string, removal: Date): Promise<void>;
+}
+
+export const APPLE = Symbol('Apple');
+
+/** Apple's side of «Sign in with Apple»; absent from a server without its keys. */
+export interface Apple {
+  /** Changes the code that the phone got for a lasting token, or null if Apple does not take it. */
+  exchange(code: string): Promise<string | null>;
+  revoke(refreshToken: string): Promise<void>;
 }

@@ -7,9 +7,14 @@ import { AUTH_PATH, type Auth, CLIENT_IP_HEADER } from './auth';
  * with its test.
  */
 const SERVED = new Set(
-  ['/email-otp/send-verification-otp', '/sign-in/email-otp', '/get-session', '/sign-out'].map(
-    (path) => `${AUTH_PATH}${path}`,
-  ),
+  [
+    '/email-otp/send-verification-otp',
+    '/sign-in/email-otp',
+    '/sign-in/social',
+    '/link-social',
+    '/get-session',
+    '/sign-out',
+  ].map((path) => `${AUTH_PATH}${path}`),
 );
 
 /** Hands the requests of those routes to Better Auth, as its Fastify guide does. */

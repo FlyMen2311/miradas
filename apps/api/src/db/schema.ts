@@ -136,3 +136,14 @@ export const pendingObjectDeletion = pgTable('pending_object_deletion', {
   objectKey: text('object_key').primaryKey(),
   createdAt: createdAt(),
 });
+
+/** What lets the server give back the permission to use someone's Apple account, encrypted (research D6). */
+export const appleToken = pgTable('apple_token', {
+  userId: userId().primaryKey(),
+  refreshToken: text('refresh_token').notNull(),
+});
+
+/** Permissions still to be given back, filled by a trigger of `apple_token` as with the photos. Nothing says whose. */
+export const pendingAppleRevocation = pgTable('pending_apple_revocation', {
+  refreshToken: text('refresh_token').primaryKey(),
+});

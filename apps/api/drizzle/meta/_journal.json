@@ -36,6 +36,20 @@
       "when": 1797934022327,
       "tag": "0004_photo-trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797937124807,
+      "tag": "0005_apple-token",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797937125170,
+      "tag": "0006_apple-token-trigger",
+      "breakpoints": true
     }
   ]
 }

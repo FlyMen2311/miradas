@@ -397,6 +397,41 @@
           "Photo"
         ]
       }
+    },
+    "/v1/me/apple-authorization": {
+      "put": {
+        "operationId": "putAppleAuthorization",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AppleAuthorizationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Kept until the account is deleted."
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Account"
+        ]
+      }
     }
   },
   "info": {
@@ -585,6 +620,18 @@
         "required": [
           "min",
           "max"
+        ],
+        "additionalProperties": false
+      },
+      "AppleAuthorizationDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "code"
         ],
         "additionalProperties": false
       }

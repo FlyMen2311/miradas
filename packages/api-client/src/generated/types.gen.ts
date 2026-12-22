@@ -49,6 +49,10 @@ export type AgeRange = {
     max: number;
 };
 
+export type AppleAuthorizationDto = {
+    code: string;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -247,3 +251,25 @@ export type PutPhotoResponses = {
 };
 
 export type PutPhotoResponse = PutPhotoResponses[keyof PutPhotoResponses];
+
+export type PutAppleAuthorizationData = {
+    body: AppleAuthorizationDto;
+    path?: never;
+    query?: never;
+    url: '/v1/me/apple-authorization';
+};
+
+export type PutAppleAuthorizationErrors = {
+    400: ErrorDto;
+};
+
+export type PutAppleAuthorizationError = PutAppleAuthorizationErrors[keyof PutAppleAuthorizationErrors];
+
+export type PutAppleAuthorizationResponses = {
+    /**
+     * Kept until the account is deleted.
+     */
+    204: void;
+};
+
+export type PutAppleAuthorizationResponse = PutAppleAuthorizationResponses[keyof PutAppleAuthorizationResponses];

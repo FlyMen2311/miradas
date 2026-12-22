@@ -34,6 +34,9 @@ abajo se aplican a lo que se guarda, y sin los tres la cuenta no está completa.
 ### apple_token
 `user_id` (clave), `refresh_token` cifrado.
 
+### pending_apple_revocation
+`refresh_token` cifrado (clave). Un disparador lo anota al borrar o cambiar `apple_token`; se vacía al revocarlo en Apple.
+
 ### blocked_identity
 `hash` (clave), `expires_at`. Sin relación con ningún usuario.
 
