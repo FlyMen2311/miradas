@@ -36,16 +36,17 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas T001–T045 y T050 (`tasks.md`): todo menos
-   los botones de Google y Apple en la app (T046, T047), confirmar T048 en el emulador, lo de T049 que se mira en un
-   móvil (`checklists/manual.md`) y las revisiones de T051. El servidor ya acepta Google y Apple, probado con claves de
-   prueba. `pnpm check` en verde el 2026-12-22 (67 tests de la app, 105 de la API).
+1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas 47 de 51 (`tasks.md`). Faltan los botones
+   de Google y Apple en la app (T046, T047), confirmar T048 en el emulador y lo de T049 que se mira en un móvil
+   (`checklists/manual.md`). Revisiones de código y de seguridad hechas y corregidas; `quickstart.md` recorrido contra
+   Docker, menos Google, Apple y las pantallas. `pnpm check` en verde el 2026-12-22 (67 tests de la app, 115 de la API).
 2. En el emulador de la CI han pasado las historias 1 y 2. La 3 falló dos veces: tras entrar, expo-router iba al perfil
    (la pantalla de nombre más corto) y no al registro. Arreglado con `redirectTo` en `_layout.tsx`, sin confirmar aún en
    el emulador. `photo.yaml`, `sign-out.yaml` y `delete-account.yaml` no se han ejecutado nunca.
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
-4. T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
+4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
+   T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
    los pasos están en `specs/002-identidad-perfil/google.md`) y la cuenta de Apple Developer del propietario.
 5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
