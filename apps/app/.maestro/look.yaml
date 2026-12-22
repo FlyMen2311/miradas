@@ -1,0 +1,46 @@
+# Spec 004, stories 1 and 3: looks at Dora in two taps, and «Os habéis mirado» opens by itself when she accepts.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- tapOn: "Cerca"
+- extendedWaitUntil:
+    visible: "(Ana|Bea|Dora), 3[0-9]"
+    timeout: 45000
+- repeat:
+    times: 3
+    commands:
+      - runFlow:
+          when:
+            notVisible: "Dora, 3[0-9]"
+          commands:
+            - scrollUntilVisible:
+                element: "Siguiente"
+            - tapOn: "Siguiente"
+            - scrollUntilVisible:
+                element: "(Ana|Bea|Dora), 3[0-9]"
+                direction: UP
+- scrollUntilVisible:
+    element: "Mirar a Dora"
+- tapOn: "Mirar a Dora"
+- extendedWaitUntil:
+    visible: "Ahora"
+    timeout: 5000
+- tapOn: "Ahora"
+- extendedWaitUntil:
+    visible: "Enviada"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Volver"
+- tapOn: "Volver"
+# Ten seconds since she accepts, which takes her script one or two (SC-002).
+- extendedWaitUntil:
+    visible: "Dora y tú habéis querido.*"
+    timeout: 14000
+- scrollUntilVisible:
+    element: "Seguir"
+- tapOn: "Seguir"
+- extendedWaitUntil:
+    visible: "(Ana|Bea), 3[0-9]"
+    timeout: 15000
+- assertNotVisible: "Dora, 3[0-9]"

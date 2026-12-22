@@ -1,0 +1,77 @@
+import { type MutualPerson, seeMutualLook } from '@miradas/api-client';
+import { Redirect, useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { answered } from '@/features/api/answered';
+import { nearby } from '@/features/nearby/nearby';
+import { useActing } from '@/features/nearby/use-acting';
+import { PrivatePhoto } from '@/features/photo/private-photo';
+import { Button } from '@/ui/button';
+import { FormScreen } from '@/ui/form-screen';
+import { MeetingPhotos } from '@/ui/meeting-photos';
+import { looks, meeting, refreshLists } from './looks';
+
+/** Both have looked at each other (story 3). It opens by itself, once. */
+export function MutualScreen() {
+  // Taken once: another one can be waiting for its turn.
+  const [person] = useState(() => meeting.person);
+  return person ? <Both person={person} /> : <Redirect href="/miradas" />;
+}
+
+function Both({ person }: { person: MutualPerson }) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const [gone, setGone] = useState(false);
+  const acting = useActing(() => setGone(true));
+  const { id, name } = person;
+
+  useEffect(() => {
+    meeting.opened.add(id);
+    // If the server cannot be told, it is new again the next time the app opens, and nothing else.
+    void answered((signal) => seeMutualLook({ path: { id }, signal })).then(() =>
+      Promise.all([looks.refresh(), refreshLists(), nearby.refresh()]),
+    );
+  }, [id]);
+
+  if (acting.screen) return acting.screen;
+  if (gone) return <Redirect href="/miradas" />;
+  const photo = 'aspect-square w-full rounded-photo';
+  return (
+    <FormScreen title={t('looks.mutual.title')} body={t('looks.mutual.body', { name })}>
+      <MeetingPhotos
+        left={
+          <PrivatePhoto
+            path="/me/photo?v=0"
+            label={t('photo.own')}
+            unseen={t('nearby.unseen')}
+            className={photo}
+          />
+        }
+        right={
+          <PrivatePhoto
+            path={`/looks/mutual/${id}/photo`}
+            label={t('nearby.photo', { name })}
+            unseen={t('nearby.unseen')}
+            className={photo}
+          />
+        }
+      />
+      <Button label={t('looks.mutual.go')} onPress={() => router.back()} />
+      <View className="flex-row flex-wrap gap-3">
+        <Button
+          kind="secondary"
+          label={t('nearby.block.action')}
+          accessibilityLabel={t('looks.blockWho', { name })}
+          onPress={() => acting.block(person)}
+        />
+        <Button
+          kind="secondary"
+          label={t('nearby.report.action')}
+          accessibilityLabel={t('looks.reportWho', { name })}
+          onPress={() => acting.report(person)}
+        />
+      </View>
+    </FormScreen>
+  );
+}

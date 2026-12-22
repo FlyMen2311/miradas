@@ -46,11 +46,9 @@ appId: app.miradas
     element: "Guardar la foto"
 - tapOn: "Guardar la foto"
 - extendedWaitUntil:
-    visible: "Todavía no hay nadie"
+    visible: "Ahora no hay nadie"
     timeout: 60000
-- scrollUntilVisible:
-    element: "Mi perfil"
-- tapOn: "Mi perfil"
+- tapOn: "Perfil"
 - extendedWaitUntil:
     visible: "Tu foto"
     timeout: 15000

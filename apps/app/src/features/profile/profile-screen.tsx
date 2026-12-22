@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
 import { signOutHere } from '@/features/auth/auth-client';
+import { Sections } from '@/features/looks/sections';
 import { OwnPhoto } from '@/features/photo/own-photo';
 import { PhotoScreen } from '@/features/photo/photo-screen';
 import { longDate } from '@/features/register/birth-date-state';
@@ -83,7 +84,10 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
   ];
 
   return (
-    <FormScreen title={t('profile.title')}>
+    <FormScreen
+      title={t('profile.title')}
+      {...(me.complete ? { footer: <Sections current="profile" /> } : {})}
+    >
       {me.hasPhoto && <OwnPhoto version={photoVersion} />}
       <Button
         kind="secondary"
@@ -114,7 +118,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
           onPress={() => setEditing('withdraw')}
         />
       )}
-      <Button label={t('profile.back')} onPress={() => router.back()} />
+      {!me.complete && <Button label={t('profile.back')} onPress={() => router.back()} />}
       <SignOut />
       <Button
         kind="secondary"

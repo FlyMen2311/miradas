@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, specs 002 and 003), from the repository root, with the compose stack up.
+# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, specs 002 to 004), from the repository root, with the compose stack up.
 # Maestro's screenshots and view hierarchy, and the phone's log, are kept in e2e-output/ to find the cause of a failure.
 set -euo pipefail
 
@@ -61,9 +61,11 @@ adb shell cmd location set-location-enabled true
 ) &
 gps=$!
 flow visibility
-# Stories 2 to 4: two other people come to the same place, while the phone is locked and after.
-node apps/app/.maestro/second-person.mjs Ana:woman:non_binary Bea:woman:non_binary &
+# Stories 2 to 4: other people come to the same place, while the phone is locked and after. Cleo and Dora are for spec 004.
+node apps/app/.maestro/second-person.mjs Ana:woman:non_binary Bea:woman:non_binary Cleo:woman:non_binary:look &
 others=$!
+node apps/app/.maestro/second-person.mjs Dora:woman:non_binary:accept > "$out/dora.log" 2>&1 &
+dora=$!
 adb shell input keyevent 223
 sleep 100
 locked_at=$(($(date +%s) - 60))
@@ -77,6 +79,10 @@ fi
 adb shell input keyevent 224
 adb shell wm dismiss-keyguard
 wait "$others"
+until grep -q "has met" "$out/dora.log" || ! kill -0 "$dora" 2> /dev/null; do sleep 2; done
+flow answer
+flow look
+wait "$dora" || { cat "$out/dora.log" >&2; exit 1; }
 flow nearby
 flow block
 flow visibility-hide
@@ -90,9 +96,9 @@ fi
 sql() {
   docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
 }
-kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report)")
-if [ "$kept" != "0|2|1" ]; then
-  echo "Expected no coincidence, two blocks and a report, and there are: $kept" >&2
+kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report), (select count(*) from mutual), (select count(*) from look where arrives_at is not null)")
+if [ "$kept" != "0|2|1|2|0" ]; then
+  echo "Expected no coincidence, two blocks, a report, two mutual looks and none pending, and there are: $kept" >&2
   exit 1
 fi
 

@@ -1,0 +1,39 @@
+# Spec 004, stories 2 and 3: Cleo has looked at this person. Letting it pass, undoing it and accepting it.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Miradas, 1 nueva"
+    timeout: 20000
+- tapOn: "Miradas, 1 nueva"
+- extendedWaitUntil:
+    visible: "Cleo, 3[0-9]"
+    timeout: 15000
+- assertVisible: "Foto de Cleo"
+- scrollUntilVisible:
+    element: "Dejar pasar"
+- tapOn: "Dejar pasar"
+- extendedWaitUntil:
+    visible: "Has dejado pasar la mirada de Cleo.*"
+    timeout: 15000
+- tapOn: "Deshacer"
+- extendedWaitUntil:
+    notVisible: "Has dejado pasar la mirada de Cleo.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Yo también"
+- tapOn: "Yo también"
+- extendedWaitUntil:
+    visible: "Cleo y tú habéis querido.*"
+    timeout: 15000
+- assertVisible: "Foto de Cleo"
+- assertNotVisible: "Ahora no podemos mostrar su foto."
+- scrollUntilVisible:
+    element: "Seguir"
+- tapOn: "Seguir"
+- extendedWaitUntil:
+    visible: "Ahora no tienes miradas por responder."
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Cleo, 3[0-9]"

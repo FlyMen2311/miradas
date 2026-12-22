@@ -1,21 +1,19 @@
 import type { Person } from '@miradas/api-client';
 
-export type Page = { people: Person[]; next?: string };
-export type NearbyState =
-  | { status: 'loading' }
-  | { status: 'error' }
-  | { status: 'ready'; people: Person[]; next?: string };
+export type Page<T extends Person = Person> = { people: T[]; next?: string | undefined };
+export type NearbyState<T extends Person = Person> =
+  { status: 'loading' } | { status: 'error' } | { status: 'ready'; people: T[]; next?: string };
 
-/** The people of «Cerca» as the server last gave them. Nothing of it is written in the phone. */
-export class NearbyList {
-  state: NearbyState = { status: 'loading' };
+/** The people of «Cerca», or of a list of «Miradas», as the server last gave them. Nothing of it is written in the phone. */
+export class NearbyList<T extends Person = Person> {
+  state: NearbyState<T> = { status: 'loading' };
   private readonly listeners = new Set<() => void>();
   /** Grows with each change, so that an answer asked for before it is not used. */
   private version = 0;
   private adding = false;
 
   /** Gives null if it could not be read. */
-  constructor(private readonly read: (after?: string) => Promise<Page | null>) {}
+  constructor(private readonly read: (after?: string) => Promise<Page<T> | null>) {}
 
   subscribe = (listener: () => void) => {
     this.listeners.add(listener);
@@ -65,11 +63,11 @@ export class NearbyList {
     this.set({ status: 'loading' });
   }
 
-  private show(people: Person[], next?: string) {
+  private show(people: T[], next?: string) {
     this.set({ status: 'ready', people, ...(next ? { next } : {}) });
   }
 
-  private set(state: NearbyState) {
+  private set(state: NearbyState<T>) {
     this.state = state;
     for (const listener of this.listeners) listener();
   }

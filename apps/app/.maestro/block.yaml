@@ -13,5 +13,5 @@ appId: app.miradas
     element: "Sí, bloquear"
 - tapOn: "Sí, bloquear"
 - extendedWaitUntil:
-    visible: "Todavía no hay nadie"
+    visible: "Ahora no hay nadie"
     timeout: 15000

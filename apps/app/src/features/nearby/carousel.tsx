@@ -10,9 +10,9 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
 } from 'react-native-reanimated';
-import { PersonCard } from './person-card';
+import { type From, PersonCard } from './person-card';
 
-type Props = { people: Person[]; index: number; onIndex: (index: number) => void };
+type Props = { people: Person[]; index: number; onIndex: (index: number) => void; from: From };
 
 /**
  * The card of the centre in front and those at its sides tilted and a little blurred (docs/diseno.md). It can be
@@ -21,11 +21,11 @@ type Props = { people: Person[]; index: number; onIndex: (index: number) => void
 export function Carousel(props: Props) {
   const person = props.people[props.index];
   if (useReducedMotion())
-    return person ? <PersonCard key={person.id} person={person} near /> : null;
+    return person ? <PersonCard key={person.id} person={person} near from={props.from} /> : null;
   return <Moving {...props} />;
 }
 
-function Moving({ people, index, onIndex }: Props) {
+function Moving({ people, index, onIndex, from }: Props) {
   const list = useAnimatedRef<Animated.ScrollView>();
   const position = useSharedValue(index);
   const [width, setWidth] = useState(0);
@@ -76,7 +76,7 @@ function Moving({ people, index, onIndex }: Props) {
           width={width}
           current={place === index}
         >
-          <PersonCard person={person} near={Math.abs(place - index) <= 1} />
+          <PersonCard person={person} near={Math.abs(place - index) <= 1} from={from} />
         </Tilted>
       ))}
     </Animated.ScrollView>

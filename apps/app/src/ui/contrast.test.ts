@@ -62,6 +62,11 @@ describe.each(['light', 'dark'] as const)('text in %s mode (WCAG 2.2 AA, 4.5)', 
     expect(contrast(solid('button-text'), solid('button'))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('is readable on the number of new looks and on the section the menu marks', () => {
+    expect(contrast(solid('alert-text'), solid('alert'))).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(solid('text-muted'), solid('glass-solid'))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it.each(['text', 'text-muted'])('%s is readable wherever it falls', (name) => {
     for (const ground of grounds) {
       expect(contrast(solid(name), ground)).toBeGreaterThanOrEqual(4.5);

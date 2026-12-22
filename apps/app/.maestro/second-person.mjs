@@ -1,6 +1,7 @@
 // Other people for the end-to-end run (spec 003, research D14): they use the API as the app does, stay where the
 // emulator is, and it ends well once each has met somebody. The 5 minutes are the real ones.
-// Usage: node second-person.mjs Ana:woman:non_binary Bea:woman:non_binary
+// With a fourth part, spec 004: `look` looks at whoever they meet, and `accept` waits for a look and accepts it.
+// Usage: node second-person.mjs Ana:woman:non_binary Cleo:woman:non_binary:look Dora:woman:non_binary:accept
 import { readFile } from 'node:fs/promises';
 
 const API = 'http://127.0.0.1:3100/v1';
@@ -57,8 +58,25 @@ async function signUp(name, gender, seeks) {
   return cookie;
 }
 
+async function lookAt(name, cookie, { id }) {
+  await call(`/nearby/${id}/look`, { method: 'PUT', cookie, body: { when: 'now' } });
+  process.stdout.write(`${name} has looked\n`);
+}
+
+async function acceptOne(name, cookie) {
+  for (const end = Date.now() + LIMIT_MS; Date.now() < end; await wait(1_000)) {
+    const { people } = await (await call('/looks/received', { cookie })).json();
+    if (people[0]) {
+      await call(`/looks/received/${people[0].id}/acceptance`, { method: 'PUT', cookie });
+      process.stdout.write(`${name} has accepted\n`);
+      return;
+    }
+  }
+  throw new Error(`Nobody has looked at ${name}`);
+}
+
 async function stayUntilMet(person) {
-  const [name, gender, seeks] = person.split(':');
+  const [name, gender, seeks, then] = person.split(':');
   const cookie = await signUp(name, gender, seeks);
   const started = await call('/visibility', { method: 'POST', cookie, body: { minutes: 30 } });
   const { id: visibilityId } = await started.json();
@@ -70,6 +88,8 @@ async function stayUntilMet(person) {
       const { people } = await (await call('/nearby', { cookie })).json();
       if (people.length > 0) {
         process.stdout.write(`${name} has met ${people.map((met) => met.name).join(', ')}\n`);
+        if (then === 'look') await lookAt(name, cookie, people[0]);
+        if (then === 'accept') await acceptOne(name, cookie);
         return;
       }
     }

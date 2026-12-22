@@ -3,9 +3,6 @@ appId: app.miradas
 ---
 - launchApp:
     stopApp: false
-- scrollUntilVisible:
-    element: "Volver"
-- tapOn: "Volver"
 - extendedWaitUntil:
     visible: "(Ana|Bea), 3[0-9]"
     timeout: 45000
@@ -51,8 +48,8 @@ appId: app.miradas
     visible: "Hemos recibido tu denuncia"
     timeout: 15000
 - scrollUntilVisible:
-    element: "Volver a «Cerca»"
-- tapOn: "Volver a «Cerca»"
+    element: "Volver"
+- tapOn: "Volver"
 - extendedWaitUntil:
     visible: "(Ana|Bea), 3[0-9]"
     timeout: 15000
