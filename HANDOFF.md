@@ -46,6 +46,6 @@
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
-   sus pasos están en `cuidacola/specs/002-identidad/google.md`) y la cuenta de Apple Developer del propietario.
+   los pasos están en `specs/002-identidad-perfil/google.md`) y la cuenta de Apple Developer del propietario.
 5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
