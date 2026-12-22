@@ -7,6 +7,15 @@ Estado: borrador, pendiente de aprobación del propietario.
 **Objetivo**: que una persona pueda decirle a alguien con quien ha coincidido que le interesa, con un gesto y sin
 abordarle, y que las dos lo sepan solo si las dos quieren. Es el paso entre «Cerca» (003) y hablar (005).
 
+## Clarifications
+
+### Session 2026-12-22
+
+- Q: ¿Cuánto tiempo hay para responder a una mirada? → A: 3 días desde que llega.
+- Q: ¿Cuántas miradas se pueden enviar? → A: 5 en 24 horas.
+- Q: Si alguien no responde, ¿cuándo se le puede volver a mirar? → A: A los 30 días de haberle mirado, si vuelven a
+  coincidir.
+
 ## Historias de usuario
 
 ### 1. Enviar una mirada (P1)
@@ -43,9 +52,8 @@ Alguien con quien coincidí me ha mirado. Decido con calma y sin tener que dar e
 2. **Dada** una mirada recibida, **cuando** la acepto, **entonces** los dos pasamos a «Os habéis mirado».
 3. **Dada** una mirada recibida, **cuando** la dejo pasar, **entonces** desaparece de mis miradas y de mi «Cerca», puedo
    deshacerlo en el momento, y quien me miró no nota ningún cambio.
-4. **Dada** una mirada recibida, **cuando** no hago nada, **entonces** caduca sola
-   [NEEDS CLARIFICATION: ¿cuánto tiempo hay para responder a una mirada?] y a quien me miró le pasa lo mismo que si la
-   hubiera dejado pasar.
+4. **Dada** una mirada recibida, **cuando** no hago nada, **entonces** caduca a los 3 días de llegarme, y a quien me miró le pasa
+   lo mismo que si la hubiera dejado pasar.
 5. **Dada** una mirada recibida, **cuando** quiero bloquear o denunciar a esa persona, **entonces** lo tengo a un toque y
    funciona igual que en «Cerca».
 
@@ -78,8 +86,8 @@ los tres casos.
 
 1. **Dado** que he enviado miradas, **cuando** abro «Miradas», **entonces** veo a quién y «Enviada», sin saber si se ha
    visto, si ha llegado o si la han dejado pasar.
-2. **Dada** una mirada sin respuesta, **cuando** acaba su tiempo, **entonces** desaparece de mis enviadas a la vez en
-   todos los casos y sin ningún mensaje de rechazo.
+2. **Dada** una mirada sin respuesta, **cuando** pasan 4 días desde que la envié, **entonces** desaparece de mis
+   enviadas, igual en todos los casos y sin ningún mensaje de rechazo.
 
 ## Casos límite
 
@@ -91,10 +99,12 @@ los tres casos.
 - Me oculto: las miradas pendientes siguen su curso.
 - Elijo «Cuando nos separemos» y alguno está oculto, sin conexión o con el móvil apagado: cuenta como no estar en el mismo
   sitio, y la mirada llega pasados los 15 minutos.
-- Seguimos juntos hasta que acaban las 24 horas de «Cerca»: la mirada llega entonces.
+- Seguimos juntos 24 horas después de enviarla, por ejemplo en un viaje: la mirada llega entonces.
 - He enviado una «Cuando nos separemos» y me llega una suya: puedo aceptarla y pasamos a «Os habéis mirado» en ese momento.
 - Los dos aceptan, miran o bloquean a la vez: hay un solo resultado para los dos, y si alguien bloquea, manda el bloqueo.
-- Vuelvo a coincidir con alguien que no respondió a mi mirada: se aplica FR-009.
+- Vuelvo a coincidir con alguien que no respondió a mi mirada: antes de 30 días leo en su tarjeta que ya le he mirado, lo
+  mismo que si la mirada siguiera pendiente; después puedo volver a mirarle.
+- Nos hemos mirado y después uno cambia lo que busca: seguimos en «Miradas», porque los dos ya dijimos que sí.
 - Vuelvo a coincidir con alguien con quien ya me he mirado: no sale en «Cerca», porque ya está en «Miradas».
 
 ## Requisitos
@@ -102,33 +112,33 @@ los tres casos.
 - **FR-001**: solo DEBE poder mirarse a alguien con quien se tiene una coincidencia vigente. Lo decide el servidor.
 - **FR-002**: una mirada NO DEBE llevar texto, foto ni nada escrito: nadie escribe a nadie hasta que los dos quieran.
 - **FR-003**: «Cuando nos separemos» DEBE llegar tras 15 minutos seguidos sin estar los dos en el mismo sitio, y como tarde
-  al acabar la coincidencia.
+  24 horas después de enviarla, aunque la coincidencia acabe antes.
 - **FR-004**: ni quien envía ni quien recibe DEBEN poder deducir por la app si el otro está cerca, si se ha ido o dónde
   está. Quien envía no sabe cuándo llega; quien recibe no sabe qué opción se eligió ni cuándo se envió.
 - **FR-005**: quien mira DEBE ver lo mismo si la otra persona no ha abierto la app, la ha visto, la ha dejado pasar o le
   quitó de su «Cerca». Tampoco DEBE poder distinguirse por lo que responde el servidor.
-- **FR-006**: cada persona DEBE poder enviar un máximo de
-  [NEEDS CLARIFICATION: ¿cuántas miradas al día?] en 24 horas. Aceptar una mirada no gasta ninguna.
-- **FR-007**: una mirada sin respuesta DEBE caducar sola, y el plazo DEBE contarse de forma que a quien mira le
-  desaparezca a la vez en todos los casos de FR-005.
+- **FR-006**: cada persona DEBE poder enviar un máximo de 5 miradas en 24 horas, contadas en el servidor. Aceptar una mirada no gasta ninguna.
+- **FR-007**: una mirada sin respuesta DEBE caducar a los 3 días de llegar. A quien la envió DEBE desaparecerle siempre a
+  los 4 días de enviarla, elija la opción que elija: así el plazo no revela cuándo llegó ni qué hizo la otra persona.
 - **FR-008**: aceptar DEBE pasar a los dos a «Os habéis mirado» a la vez; también dos miradas cruzadas que ya han llegado.
 - **FR-009**: tras una mirada sin respuesta, quien miró NO DEBE poder volver a mirar a esa persona
-  [NEEDS CLARIFICATION: ¿nunca más, durante un tiempo, o en cuanto vuelvan a coincidir?]. La otra persona sí puede mirarle
+  hasta 30 días después de haberla enviado, y solo si vuelven a coincidir. La otra persona sí puede mirarle
   si coinciden de nuevo.
 - **FR-010**: la foto de otra persona DEBE servirse también a quien tiene de ella una mirada recibida y pendiente, a quien
   se la ha enviado mientras no caduque, y a quien se ha mirado con ella. Amplía el FR-010 de la 003; a nadie más.
 - **FR-011**: bloquear y denunciar DEBEN estar a un toque en «Miradas», en cada mirada recibida o enviada y en «Os habéis
   mirado», con las mismas reglas que en la 003. Bloquear borra toda mirada entre los dos.
 - **FR-012**: al borrarse la cuenta DEBEN borrarse sus miradas, enviadas y recibidas, para los dos lados.
-- **FR-013**: de una mirada solo DEBE guardarse quién, a quién, su estado y sus plazos. Al caducar se borra, y queda solo lo
-  imprescindible para cumplir FR-009. Ni posición ni lugar.
+- **FR-013**: de una mirada solo DEBE guardarse quién, a quién, su estado y sus plazos. Al caducar se borra, y queda solo
+  quién miró a quién y cuándo, hasta cumplir los 30 días de FR-009. Ni posición ni lugar.
 - **FR-014**: la app DEBE enseñar que hay miradas nuevas mientras está abierta y al abrirla. Fuera de ella, nada (008).
 - **FR-015**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles, y las
   animaciones DEBEN respetar «reducir movimiento».
 
 ## Entidades
 
-- **Mirada**: de quién, a quién, si espera a que se separen, si está pendiente o dejada pasar, y cuándo caduca.
+- **Mirada**: de quién, a quién, cuándo se envió, si espera a que se separen, si está pendiente o dejada pasar, y cuándo
+  caduca.
 - **Se han mirado**: dos personas que quieren las dos. Dura hasta que una bloquea, borra su cuenta o lo deshace (005).
 - **Miradas del día**: cuántas ha enviado cada persona en las últimas 24 horas.
 
@@ -136,7 +146,8 @@ los tres casos.
 
 - **SC-001**: desde «Cerca», enviar una mirada cuesta 2 toques.
 - **SC-002**: con conexión y la app abierta, una mirada «Ahora» y un «Os habéis mirado» se ven en menos de 10 segundos.
-- **SC-003**: comparando lo que ve y recibe quien mira, no hay diferencia entre no abierta, vista, dejada pasar y quitada.
+- **SC-003**: comparando lo que ve y recibe quien mira, no hay diferencia entre no abierta, vista, dejada pasar,
+  caducada y quitada, tampoco en los plazos.
 - **SC-004**: ninguna persona puede superar el límite diario, tampoco enviando desde dos móviles a la vez.
 - **SC-005**: nadie recibe una mirada de alguien a quien bloqueó o que le bloqueó, en ningún orden de los hechos.
 - **SC-006**: ninguna respuesta del servidor permite saber dónde está otra persona, si se ha ido ni cuándo coincidieron.
@@ -156,6 +167,8 @@ los tres casos.
   no esta spec.
 - «El mismo sitio» es lo mismo que en la 003. Los 15 minutos son el tiempo en que se borran las posiciones, así que no
   hace falta guardar nada más.
+- Quien borra su cuenta y vuelve con el mismo correo empieza de cero: el plazo de 30 días no se conserva. Para no volver a
+  ver a alguien está el bloqueo, que sí se conserva (003, FR-015).
 - Quien recibe una mirada ve quién es: ya le tenía en «Cerca» o le tuvo hace poco.
 - Una mirada recibida se puede responder aunque hayan pasado las 24 horas de «Cerca».
 - La app sigue sin abrirse a nadie hasta tener la 007.
