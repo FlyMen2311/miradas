@@ -60,9 +60,9 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 - [X] T025 [US3] Test de integración en `apps/api/test/me.integration.test.ts`: contrato de `contracts/me.openapi.yaml`, 401 sin sesión y nadie lee ni cambia lo de otro (FR-006, SC-006), y ningún nombre, fecha ni respuesta en los registros (FR-012)
 - [X] T026 [US3] Casos de uso y controlador de `GET /v1/me`, `PUT /v1/me/profile`, `PUT` y `DELETE /v1/me/seeks` y `PUT /v1/me/age-range` en `apps/api/src/modules/profile/`
 - [X] T027 [US3] Unir los dos contratos en `apps/api/test/contract.ts` y `openapi.test.ts`, y regenerar `apps/api/openapi.json` y `packages/api-client` con `pnpm api:generate`
-- [ ] T028 [P] [US3] Test del orden y la reanudación del registro en `apps/app/src/features/register/steps.test.ts` (lo respondido no se pierde; se sigue donde se dejó)
-- [ ] T029 [US3] Pasos en `apps/app/src/features/register/steps.ts` y una pantalla por pregunta en `apps/app/src/app/registro/`, con la fecha de nacimiento la primera y el consentimiento explícito antes de la orientación
-- [ ] T030 [US3] Pantalla de perfil para cambiar respuestas y retirar el consentimiento en `apps/app/src/app/perfil/`
+- [X] T028 [P] [US3] Test del orden y la reanudación del registro en `apps/app/src/features/register/steps.test.ts` (lo respondido no se pierde; se sigue donde se dejó)
+- [X] T029 [US3] Pasos en `apps/app/src/features/register/steps.ts` y una pantalla por pregunta en `apps/app/src/app/registro/`, con la fecha de nacimiento la primera y el consentimiento explícito antes de la orientación
+- [X] T030 [US3] Pantalla de perfil para cambiar respuestas y retirar el consentimiento en `apps/app/src/app/perfil/`
 
 ## Fase 6: Historia 4, mi foto (P1)
 

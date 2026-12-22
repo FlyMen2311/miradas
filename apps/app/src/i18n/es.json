@@ -47,13 +47,13 @@
       "blocked": "Con este correo no puedes registrarte: Miradas es solo para mayores de 18 años."
     }
   },
-  "signedIn": {
-    "title": "Ya estás dentro",
-    "body": "Las preguntas para completar tu cuenta llegan enseguida."
-  },
   "register": {
     "loading": "Un momento",
-    "loadingBody": "Estamos abriendo tu cuenta."
+    "loadingBody": "Estamos abriendo tu cuenta.",
+    "photo": {
+      "title": "Falta tu foto",
+      "body": "Ya has respondido todo. La foto es el último paso y llega enseguida."
+    }
   },
   "birthDate": {
     "title": "¿Cuándo naciste?",
@@ -78,5 +78,79 @@
     "title": "Todavía no puedes registrarte",
     "body": "Miradas es solo para personas de 18 años o más. Hemos borrado la cuenta que acababas de crear y no hemos guardado tus datos. Solo una huella cifrada, que no dice quién eres, para no admitirte durante un año.",
     "back": "Volver al inicio"
+  },
+  "question": {
+    "continue": "Continuar",
+    "name": {
+      "title": "¿Cómo te llamas?",
+      "body": "Es el nombre que verán los demás.",
+      "label": "Nombre",
+      "invalid": "Escribe un nombre de 1 a 30 caracteres."
+    },
+    "gender": {
+      "title": "¿Cómo te identificas?",
+      "woman": "Mujer",
+      "man": "Hombre",
+      "non_binary": "Persona no binaria",
+      "missing": "Elige una de las tres."
+    },
+    "seeks": {
+      "title": "¿A quién quieres conocer?",
+      "sensitive": "Esta respuesta revela tu orientación sexual, un dato especialmente protegido. Solo la usamos para enseñarte a quien corresponde, nadie más la ve y puedes retirarla cuando quieras.",
+      "woman": "Mujeres",
+      "man": "Hombres",
+      "non_binary": "Personas no binarias",
+      "consent": "Acepto que Miradas trate mi orientación para esto",
+      "missing": {
+        "choice": "Marca al menos una opción.",
+        "consent": "Sin tu consentimiento no puedes terminar el registro: sin esta respuesta Miradas no puede mostrarte a nadie."
+      }
+    },
+    "ageRange": {
+      "title": "¿Entre qué edades?",
+      "body": "De 18 a 99 años.",
+      "min": "Desde",
+      "max": "Hasta",
+      "invalid": "Escribe dos edades de 18 a 99, la menor primero."
+    },
+    "secondChance": {
+      "title": "Segunda oportunidad",
+      "body": "Si marcas a alguien con quien ya coincidiste y esa persona te marca a ti, os avisaremos cuando volváis a cruzaros. Si no es mutuo, nadie lo sabe. Llegará más adelante y puedes cambiarlo cuando quieras.",
+      "activate": "Activar la segunda oportunidad"
+    },
+    "error": {
+      "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.",
+      "invalid": "No se ha podido guardar. Revisa la respuesta."
+    }
+  },
+  "profile": {
+    "open": "Mi perfil",
+    "title": "Mi perfil",
+    "birthDate": "Fecha de nacimiento",
+    "name": "Nombre",
+    "gender": "Me identifico como",
+    "seeks": "Quiero conocer",
+    "ageRange": "Edades",
+    "secondChance": "Segunda oportunidad",
+    "none": "Sin respuesta",
+    "ages": "De {{min}} a {{max}} años",
+    "on": "Activada",
+    "off": "Desactivada",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "change": {
+      "name": "Cambiar el nombre",
+      "gender": "Cambiar cómo me identifico",
+      "seeks": "Cambiar a quién quiero conocer",
+      "ageRange": "Cambiar las edades",
+      "secondChance": "Cambiar la segunda oportunidad"
+    },
+    "withdraw": {
+      "action": "Retirar mi consentimiento",
+      "title": "¿Retirar el consentimiento?",
+      "body": "Borraremos a quién quieres conocer y dejarás de verte con nadie hasta que vuelvas a responder.",
+      "confirm": "Sí, retirarlo"
+    }
   }
 }

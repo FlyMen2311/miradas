@@ -42,6 +42,7 @@ export default function RootLayout() {
         </Stack.Protected>
         <Stack.Protected guard={signedIn === true}>
           <Stack.Screen name="registro/index" />
+          <Stack.Screen name="perfil/index" />
         </Stack.Protected>
         {/* Open to everyone: it is shown as the session of a refused account is being forgotten. */}
         <Stack.Screen name="registro/no-puedes" />

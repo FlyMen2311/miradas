@@ -1,5 +1,6 @@
 import { getMe, type Me } from '@miradas/api-client';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { answered } from '@/features/api/answered';
 import { authClient } from '@/features/auth/auth-client';
 
@@ -10,21 +11,27 @@ export function useMe() {
   const [state, setState] = useState<MeState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` only asks again.
-  useEffect(() => {
-    let current = true;
-    setState({ status: 'loading' });
-    answered((signal) => getMe({ signal })).then((result) => {
-      if (!current) return;
-      if (result?.data) setState({ status: 'ready', me: result.data });
-      else if (result?.response?.status === 401) authClient.signOut();
-      else setState({ status: 'error' });
-    });
-    return () => {
-      current = false;
-    };
-  }, [attempt]);
+  // Asked each time the screen comes to the front, as another screen may have changed it. What is already shown stays
+  // while it is read again.
+  useFocusEffect(
+    // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` only asks again.
+    useCallback(() => {
+      let current = true;
+      setState((shown) => (shown.status === 'ready' ? shown : { status: 'loading' }));
+      answered((signal) => getMe({ signal })).then((result) => {
+        if (!current) return;
+        if (result?.data) setState({ status: 'ready', me: result.data });
+        else if (result?.response?.status === 401) authClient.signOut();
+        else setState((shown) => (shown.status === 'ready' ? shown : { status: 'error' }));
+      });
+      return () => {
+        current = false;
+      };
+    }, [attempt]),
+  );
 
   const reload = useCallback(() => setAttempt((n) => n + 1), []);
-  return { state, reload };
+  /** After a change the server answers with the account as it is now. */
+  const replace = useCallback((me: Me) => setState({ status: 'ready', me }), []);
+  return { state, reload, replace };
 }
