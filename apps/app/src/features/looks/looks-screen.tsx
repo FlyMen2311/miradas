@@ -114,7 +114,7 @@ function List<T extends Person>({
   const rows = typeof children === 'function';
   return (
     <View className="gap-3 pb-6">
-      <Text accessibilityRole="header" className="font-medium">
+      <Text accessibilityRole="header" variant="strong">
         {title}
       </Text>
       {state.status === 'loading' && (

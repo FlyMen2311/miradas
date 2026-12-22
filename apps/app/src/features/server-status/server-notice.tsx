@@ -35,7 +35,7 @@ export function ServerNotice({ status, onRetry }: { status: ServerStatus; onRetr
   // opacity 0, leaving an empty gap where the notice was.
   return (
     <GlassPanel className="gap-3 p-5" accessibilityLiveRegion="assertive">
-      <Text className="font-medium">{t('serverStatus.down.title')}</Text>
+      <Text variant="strong">{t('serverStatus.down.title')}</Text>
       <Text variant="muted">{t('serverStatus.down.body')}</Text>
       <Button kind="secondary" label={t('serverStatus.down.retry')} onPress={onRetry} />
     </GlassPanel>

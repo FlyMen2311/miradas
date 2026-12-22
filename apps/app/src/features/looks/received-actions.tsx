@@ -61,7 +61,7 @@ export function ReceivedActions({ person }: { person: Person | undefined }) {
   return (
     <>
       {text && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {text}
         </Text>
       )}

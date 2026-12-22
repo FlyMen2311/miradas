@@ -23,7 +23,7 @@ export type QuestionProps = {
 function Problem({ message }: { message: string | undefined }) {
   if (!message) return null;
   return (
-    <Text accessibilityLiveRegion="polite" className="font-medium">
+    <Text accessibilityLiveRegion="polite" variant="strong">
       {message}
     </Text>
   );

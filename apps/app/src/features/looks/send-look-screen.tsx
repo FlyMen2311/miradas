@@ -65,13 +65,13 @@ export function SendLookScreen({ person, onClose }: { person: NearbyPerson; onCl
   return (
     <FormScreen title={t('looks.lookAt', { name })} body={t('looks.explain')}>
       {(state === 'failed' || state === 'gone') && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {t(state === 'gone' ? 'looks.gone' : 'nearby.failed')}
         </Text>
       )}
       {none && (
         <>
-          <Text accessibilityLiveRegion="polite" className="font-medium">
+          <Text accessibilityLiveRegion="polite" variant="strong">
             {t('looks.none.title')}
           </Text>
           <Text>{time ? t('looks.none.until', { time }) : t('looks.none.body')}</Text>

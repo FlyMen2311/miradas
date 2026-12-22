@@ -64,12 +64,12 @@ function People() {
       )}
       {state.status === 'ready' && !person && (
         <>
-          <Text className="font-medium">{t('nearby.empty.title')}</Text>
+          <Text variant="strong">{t('nearby.empty.title')}</Text>
           <Text>{t(visible ? 'nearby.empty.visible' : 'nearby.empty.hidden')}</Text>
         </>
       )}
       {person && <Pager people={people} index={index} go={go} from="nearby" />}
-      {person?.looked && <Text className="font-medium">{t('looks.looked')}</Text>}
+      {person?.looked && <Text variant="strong">{t('looks.looked')}</Text>}
       {person && !person.looked && (
         <Button
           label={t('looks.look')}

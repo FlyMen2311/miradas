@@ -33,7 +33,7 @@ export function DisappearScreen() {
   return (
     <FormScreen title={t('nearby.disappear.title')} body={t('nearby.disappear.body')}>
       {message && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {message}
         </Text>
       )}

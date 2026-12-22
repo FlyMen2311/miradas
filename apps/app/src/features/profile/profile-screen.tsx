@@ -144,7 +144,7 @@ function SignOut() {
   return (
     <>
       {state === 'failed' && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {t('profile.signOut.failed')}
         </Text>
       )}

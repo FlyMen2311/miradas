@@ -34,7 +34,7 @@ export function PersonRow({
           />
         </View>
         <View className="flex-1">
-          <Text className="font-medium">{t('nearby.person', { name, age })}</Text>
+          <Text variant="strong">{t('nearby.person', { name, age })}</Text>
           <Text variant="muted">{status}</Text>
         </View>
       </View>
