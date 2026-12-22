@@ -21,12 +21,21 @@ function setUp(...reads: Partial<Me>[]) {
     unqueueObject: vi.fn(async () => {}),
     refuseUnderage: vi.fn(async () => {}),
   } satisfies ProfileStore;
-  return { store, update: new UpdateMe(store, () => NOW) };
+  const visible = { hide: vi.fn(async () => {}) };
+  return { store, visible, update: new UpdateMe(store, visible, () => NOW) };
 }
 
 const birthDate = '1990-05-03';
 
 describe('updating the answers', () => {
+  it('hides who withdraws the consent, and withdraws it even if that fails', async () => {
+    const { store, visible, update } = setUp({ birthDate, seeks: ['man'] }, { birthDate });
+    visible.hide.mockRejectedValue(new Error('down'));
+    await update.withdrawSeeks('u');
+    expect(store.saveSeeks).toHaveBeenCalledWith('u', null);
+    expect(visible.hide).toHaveBeenCalledWith('u');
+  });
+
   it('saves the consent with its date', async () => {
     const { store, update } = setUp({ birthDate }, { birthDate });
     await update.seeks('u', { seeks: ['man'], consentVersion: '2026-12-22' });

@@ -49,6 +49,24 @@ export type AgeRange = {
     max: number;
 };
 
+export type Visibility = {
+    visible: boolean;
+    id?: string;
+    until?: string;
+};
+
+export type StartVisibility = {
+    minutes: 30 | 60 | 120;
+};
+
+export type Position = {
+    visibilityId: string;
+    latitude: number;
+    longitude: number;
+    accuracy: number;
+    simulated: boolean;
+};
+
 export type AppleAuthorizationDto = {
     code: string;
 };
@@ -251,6 +269,91 @@ export type PutPhotoResponses = {
 };
 
 export type PutPhotoResponse = PutPhotoResponses[keyof PutPhotoResponses];
+
+export type HideData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/visibility';
+};
+
+export type HideErrors = {
+    401: ErrorDto;
+    503: ErrorDto;
+};
+
+export type HideError = HideErrors[keyof HideErrors];
+
+export type HideResponses = {
+    204: void;
+};
+
+export type HideResponse = HideResponses[keyof HideResponses];
+
+export type GetVisibilityData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/visibility';
+};
+
+export type GetVisibilityErrors = {
+    401: ErrorDto;
+    503: ErrorDto;
+};
+
+export type GetVisibilityError = GetVisibilityErrors[keyof GetVisibilityErrors];
+
+export type GetVisibilityResponses = {
+    200: Visibility;
+};
+
+export type GetVisibilityResponse = GetVisibilityResponses[keyof GetVisibilityResponses];
+
+export type BecomeVisibleData = {
+    body: StartVisibility;
+    path?: never;
+    query?: never;
+    url: '/v1/visibility';
+};
+
+export type BecomeVisibleErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    409: ErrorDto;
+    503: ErrorDto;
+};
+
+export type BecomeVisibleError = BecomeVisibleErrors[keyof BecomeVisibleErrors];
+
+export type BecomeVisibleResponses = {
+    201: Visibility;
+};
+
+export type BecomeVisibleResponse = BecomeVisibleResponses[keyof BecomeVisibleResponses];
+
+export type PutPositionData = {
+    body: Position;
+    path?: never;
+    query?: never;
+    url: '/v1/visibility/position';
+};
+
+export type PutPositionErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    409: ErrorDto;
+    429: ErrorDto;
+    503: ErrorDto;
+};
+
+export type PutPositionError = PutPositionErrors[keyof PutPositionErrors];
+
+export type PutPositionResponses = {
+    204: void;
+};
+
+export type PutPositionResponse = PutPositionResponses[keyof PutPositionResponses];
 
 export type PutAppleAuthorizationData = {
     body: AppleAuthorizationDto;

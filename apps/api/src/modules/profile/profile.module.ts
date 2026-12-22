@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { Module } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../clock';
+import { BeVisible } from '../encounters/application/be-visible';
+import { EncountersModule } from '../encounters/encounters.module';
 import { DrizzleProfileStore } from './adapters/drizzle-profile-store';
 import { MeController } from './adapters/me.controller';
 import { PhotoController } from './adapters/photo.controller';
@@ -18,6 +20,7 @@ import { SetPhoto } from './application/set-photo';
 import { UpdateMe } from './application/update-me';
 
 @Module({
+  imports: [EncountersModule],
   controllers: [MeController, PhotoController],
   providers: [
     { provide: PROFILE_STORE, useClass: DrizzleProfileStore },
@@ -28,8 +31,9 @@ import { UpdateMe } from './application/update-me';
     },
     {
       provide: UpdateMe,
-      useFactory: (store: ProfileStore, clock: Clock) => new UpdateMe(store, clock),
-      inject: [PROFILE_STORE, CLOCK],
+      useFactory: (store: ProfileStore, visible: BeVisible, clock: Clock) =>
+        new UpdateMe(store, visible, clock),
+      inject: [PROFILE_STORE, BeVisible, CLOCK],
     },
     { provide: PHOTO_STORE, useClass: S3PhotoStore },
     { provide: PHOTO_CLEANER, useClass: SharpPhotoCleaner },

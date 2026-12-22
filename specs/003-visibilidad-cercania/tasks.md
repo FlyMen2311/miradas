@@ -33,12 +33,12 @@ Si T003 o T004 fallan, se para y se consulta al propietario antes de seguir (pla
 **Objetivo**: activarlo a mano, ver cuánto queda y ocultarse. **Prueba independiente**: activar, ver la cuenta atrás,
 ocultarse, y comprobar que caduca solo y al alejarse.
 
-- [ ] T012 [US1] Tests y reglas de la visibilidad en `apps/api/src/modules/encounters/domain/visibility.ts`: duraciones permitidas, solo con la cuenta completa, una por persona
-- [ ] T013 [US1] Test de integración en `apps/api/test/visibility.integration.test.ts`: cuenta incompleta, caducidad en el servidor, segundo móvil, ocultarse sin dejar claves (SC-006), una posición tardía que no reaparece, Valkey caído y ninguna coordenada en los registros
-- [ ] T014 [US1] Almacén atómico en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` con las claves de data-model.md, y limpieza cada minuto de `geo` y `seen`
-- [ ] T015 [US1] Rutas `/v1/visibility` y `/v1/visibility/position` en `apps/api/src/modules/encounters/adapters/visibility.controller.ts`, con un límite de una posición cada 10 s
-- [ ] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, y al retirar el consentimiento en `apps/api/src/modules/profile/application/update-me.ts`, con test
-- [ ] T017 [US1] Generar el cliente en `packages/api-client/` y `apps/api/openapi.json`
+- [X] T012 [US1] Tests y reglas de la visibilidad en `apps/api/src/modules/encounters/domain/visibility.ts`: duraciones permitidas, solo con la cuenta completa, una por persona
+- [X] T013 [US1] Test de integración en `apps/api/test/visibility.integration.test.ts`: cuenta incompleta, caducidad en el servidor, segundo móvil, ocultarse sin dejar claves (SC-006), una posición tardía que no reaparece, Valkey caído y ninguna coordenada en los registros
+- [X] T014 [US1] Almacén atómico en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` con las claves de data-model.md, y limpieza cada minuto de `geo` y `seen`
+- [X] T015 [US1] Rutas `/v1/visibility` y `/v1/visibility/position` en `apps/api/src/modules/encounters/adapters/visibility.controller.ts`, con un límite de una posición cada 10 s
+- [X] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, y al retirar el consentimiento en `apps/api/src/modules/profile/application/update-me.ts`, con test
+- [X] T017 [US1] Generar el cliente en `packages/api-client/` y `apps/api/openapi.json`
 - [ ] T018 [P] [US1] Tests y reglas del móvil en `apps/app/src/features/visibility/leaving.ts`: dos posiciones fiables seguidas a más de 300 m, un salto suelto no cuenta, «Voy de viaje»
 - [ ] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha se oculta si la visibilidad es de este móvil y se enseña con «Ocultarme» si es de otro, 409 deja de enviar, sin conexión lo dice, fin de tiempo
 - [ ] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), ninguna posición guardada ni reenviada, parada si el sistema la reinicia sin la sesión en memoria, y parada al acabar, al alejarse o al cerrar la app a la fuerza

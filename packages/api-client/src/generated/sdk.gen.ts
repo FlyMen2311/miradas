@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { DeleteMeData, DeleteMeErrors, DeleteMeResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
+import type { BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -73,6 +73,28 @@ export const putPhoto = <ThrowOnError extends boolean = false>(options: Options<
     ...options,
     headers: {
         'Content-Type': null,
+        ...options.headers
+    }
+});
+
+export const hide = <ThrowOnError extends boolean = false>(options?: Options<HideData, ThrowOnError>): RequestResult<HideResponses, HideErrors, ThrowOnError> => (options?.client ?? client).delete<HideResponses, HideErrors, ThrowOnError>({ url: '/v1/visibility', ...options });
+
+export const getVisibility = <ThrowOnError extends boolean = false>(options?: Options<GetVisibilityData, ThrowOnError>): RequestResult<GetVisibilityResponses, GetVisibilityErrors, ThrowOnError> => (options?.client ?? client).get<GetVisibilityResponses, GetVisibilityErrors, ThrowOnError>({ url: '/v1/visibility', ...options });
+
+export const becomeVisible = <ThrowOnError extends boolean = false>(options: Options<BecomeVisibleData, ThrowOnError>): RequestResult<BecomeVisibleResponses, BecomeVisibleErrors, ThrowOnError> => (options.client ?? client).post<BecomeVisibleResponses, BecomeVisibleErrors, ThrowOnError>({
+    url: '/v1/visibility',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const putPosition = <ThrowOnError extends boolean = false>(options: Options<PutPositionData, ThrowOnError>): RequestResult<PutPositionResponses, PutPositionErrors, ThrowOnError> => (options.client ?? client).put<PutPositionResponses, PutPositionErrors, ThrowOnError>({
+    url: '/v1/visibility/position',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
         ...options.headers
     }
 });

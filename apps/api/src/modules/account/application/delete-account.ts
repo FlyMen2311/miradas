@@ -1,3 +1,4 @@
+import type { Hides } from '../../encounters/application/hides';
 import type { PhotoStore } from '../../profile/application/photo-ports';
 import type { ApplePermission } from './apple-permission';
 import type { AccountMailer, AccountStore } from './ports';
@@ -11,14 +12,17 @@ export class DeleteAccount {
     private readonly photos: PhotoStore,
     private readonly mailer: AccountMailer,
     private readonly apple: ApplePermission,
+    private readonly visible: Hides,
     private readonly clock: () => Date,
     private readonly newCode: () => string,
   ) {}
 
   async execute(userId: string): Promise<void> {
     const { objectKey, revocation } = await this.accounts.remove(userId);
-    // The account is gone. If the photo store or Apple do not answer, what is left is queued for the daily cleanup.
+    // The account is gone. If the photo store or Apple do not answer, what is left is queued for the daily cleanup;
+    // where the person was is forgotten in minutes in any case.
     await Promise.allSettled([
+      this.visible.hide(userId),
       this.removePhoto(objectKey),
       revocation ? this.apple.giveBack(revocation) : null,
     ]);
