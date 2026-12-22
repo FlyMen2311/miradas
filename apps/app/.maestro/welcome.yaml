@@ -1,8 +1,8 @@
 # Story 1: the welcome shows the name, the tagline and both buttons; both buttons open the sign-in.
 appId: app.miradas
 ---
-- launchApp:
-    clearState: true
+# run-e2e.sh has just erased the app's data.
+- launchApp
 - extendedWaitUntil:
     visible: "Miradas"
     timeout: 15000
