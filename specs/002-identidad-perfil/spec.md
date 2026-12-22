@@ -32,7 +32,7 @@ Quien instala Miradas entra con la cuenta que ya tiene (Google o Apple) o con su
 
 **Por qué primero**: todo lo demás necesita saber quién es quién.
 
-**Prueba independiente**: desde la bienvenida, crear una cuenta con cada una de las tres formas.
+**Prueba independiente**: desde la bienvenida, crear una cuenta con cada forma de entrar que ofrece el móvil.
 
 1. **Dada** la bienvenida, **cuando** toco «Crear cuenta», **entonces** puedo elegir entre Google, Apple y correo
    electrónico; en iPhone aparecen las tres y en Android, Google y correo.
