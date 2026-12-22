@@ -1,4 +1,5 @@
 // The real services of the compose stack, one container each (principle V). Same images as compose.yaml.
+import { HeadObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { PostgreSqlContainer } from '@testcontainers/postgresql';
 import { GenericContainer, Wait } from 'testcontainers';
 import { POSTGRES_IMAGE } from './postgres';
@@ -14,8 +15,21 @@ export async function startPhotoStore() {
     .withExposedPorts(9000)
     .withWaitStrategy(Wait.forHttp('/health/ready', 9000))
     .start();
+  const endpoint = `http://${container.getHost()}:${container.getMappedPort(9000)}`;
+  const client = new S3Client({
+    endpoint,
+    region: 'us-east-1',
+    forcePathStyle: true,
+    credentials: { accessKeyId: 'test', secretAccessKey: 'test-only-password' },
+  });
   return {
-    endpoint: `http://${container.getHost()}:${container.getMappedPort(9000)}`,
+    endpoint,
+    /** Whether the bucket of the tests holds that object. */
+    has: (key: string) =>
+      client.send(new HeadObjectCommand({ Bucket: 'miradas-photos', Key: key })).then(
+        () => true,
+        () => false,
+      ),
     stop: () => container.stop(),
   };
 }

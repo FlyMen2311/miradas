@@ -68,9 +68,9 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 **Prueba independiente**: subir una foto con ubicación y comprobar que la guardada no lleva metadatos.
 
-- [ ] T031 [US4] Test de integración en `apps/api/test/photo.integration.test.ts`: sin metadatos, orientación aplicada, archivo que no es imagen (415), más de 10 MB (413), imagen gigante en píxeles, la anterior se borra y solo su dueño la ve (SC-004; data-model.md `photo.object_key`)
-- [ ] T032 [US4] Tablas `photo` y `pending_object_deletion` y su migración; almacén S3 en `apps/api/src/modules/profile/adapters/s3-photo-store.ts`, que crea el contenedor de fotos si no existe
-- [ ] T033 [US4] Limpieza con `sharp` y `PUT`/`GET /v1/me/photo` en `apps/api/src/modules/profile/`
+- [X] T031 [US4] Test de integración en `apps/api/test/photo.integration.test.ts`: sin metadatos, orientación aplicada, archivo que no es imagen (415), más de 10 MB (413), imagen gigante en píxeles, la anterior se borra y solo su dueño la ve (SC-004; data-model.md `photo.object_key`)
+- [X] T032 [US4] Tablas `photo` y `pending_object_deletion` y su migración; almacén S3 en `apps/api/src/modules/profile/adapters/s3-photo-store.ts`, que crea el contenedor de fotos si no existe
+- [X] T033 [US4] Limpieza con `sharp` y `PUT`/`GET /v1/me/photo` en `apps/api/src/modules/profile/`
 - [ ] T034 [US4] Instalar con `expo install` expo-image-picker y expo-image-manipulator; textos de permiso y solo el de cámara en `apps/app/app.json`, y actualizar la lista de permisos de `.github/workflows/ci.yml` (FR-011)
 - [ ] T035 [US4] Pantalla de foto (cámara o galería, recortar, ver, explicar cómo dar el permiso) en `apps/app/src/app/registro/foto.tsx` y cambiarla desde el perfil
 
@@ -84,7 +84,7 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 - [ ] T037 [US6] Caso de uso y `DELETE /v1/me` en `apps/api/src/modules/account/`
 - [ ] T038 [US6] Página `/borrar-cuenta` en `apps/api/src/modules/account/adapters/delete-page.ts`, con código por correo, sin datos en la dirección y sin decir si el correo tiene cuenta, explicando qué correo poner a quien lo ocultó con Apple o cómo borrarla desde la app; su test
 - [ ] T039 [US6] Borrar desde el perfil con confirmación en `apps/app/src/app/perfil/borrar.tsx`
-- [ ] T040 [US6] Tests con reloj adelantado y tarea diaria en `apps/api/src/modules/account/application/cleanup.ts`: sin terminar a los 7 días (nunca una que estuvo completa), bloqueos al año, aviso y borrado a los 2 años, objetos pendientes, y un solo ejecutor con bloqueo de PostgreSQL (FR-009, FR-014, SC-008; data-model.md `user.last_seen_at`, `user.inactivity_warned_at`)
+- [ ] T040 [US6] Tests con reloj adelantado y tarea diaria en `apps/api/src/modules/account/application/cleanup.ts`: sin terminar a los 7 días (nunca una que estuvo completa), bloqueos al año, aviso y borrado a los 2 años, objetos pendientes, y un solo ejecutor con bloqueo de PostgreSQL (FR-009, FR-014, SC-008; data-model.md `user.last_seen_at`, `user.inactivity_warned_at`); de `pending_object_deletion` solo borra lo anotado hace más de una hora, para no cruzarse con una subida en curso
 
 ## Fase 8: Historia 5, cerrar sesión (P2)
 

@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import multipart from '@fastify/multipart';
 import { NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
@@ -17,6 +18,10 @@ export async function createApp(config: Config): Promise<NestFastifyApplication>
     new FastifyAdapter({ logger: false }),
     { logger: ['error', 'warn', 'log'] },
   );
+  // One file of at most 10 MB: the photo.
+  await app.register(multipart, {
+    limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0, parts: 1 },
+  });
   app.setGlobalPrefix(API_PREFIX);
   app.enableShutdownHooks();
   mountAuth(app.getHttpAdapter().getInstance(), app.get(AUTH), config.AUTH_URL);

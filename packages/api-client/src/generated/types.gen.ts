@@ -183,3 +183,45 @@ export type PutAgeRangeResponses = {
 };
 
 export type PutAgeRangeResponse = PutAgeRangeResponses[keyof PutAgeRangeResponses];
+
+export type GetPhotoData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/photo';
+};
+
+export type GetPhotoErrors = {
+    404: Error;
+};
+
+export type GetPhotoError = GetPhotoErrors[keyof GetPhotoErrors];
+
+export type GetPhotoResponses = {
+    200: Blob | File;
+};
+
+export type GetPhotoResponse = GetPhotoResponses[keyof GetPhotoResponses];
+
+export type PutPhotoData = {
+    body: {
+        photo: Blob | File;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/me/photo';
+};
+
+export type PutPhotoErrors = {
+    409: Error;
+    413: Error;
+    415: Error;
+};
+
+export type PutPhotoError = PutPhotoErrors[keyof PutPhotoErrors];
+
+export type PutPhotoResponses = {
+    200: Me;
+};
+
+export type PutPhotoResponse = PutPhotoResponses[keyof PutPhotoResponses];

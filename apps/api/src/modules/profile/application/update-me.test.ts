@@ -15,6 +15,10 @@ function setUp(...reads: Partial<Me>[]) {
     saveSeeks: vi.fn(async () => {}),
     saveAgeRange: vi.fn(async () => {}),
     markCompleted: vi.fn(async () => {}),
+    photoKey: vi.fn(async () => null),
+    queueObject: vi.fn(async () => {}),
+    savePhoto: vi.fn(async () => {}),
+    unqueueObject: vi.fn(async () => {}),
     refuseUnderage: vi.fn(async () => {}),
   } satisfies ProfileStore;
   return { store, update: new UpdateMe(store, () => NOW) };

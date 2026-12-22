@@ -106,6 +106,8 @@ paths:
                 photo: { type: string, format: binary }
       responses:
         '200': { $ref: '#/components/responses/Me' }
+        # Falta la fecha de nacimiento: no se guarda la foto de quien aún no ha dicho su edad.
+        '409': { $ref: '#/components/responses/Error' }
         '413': { $ref: '#/components/responses/Error' }
         '415': { $ref: '#/components/responses/Error' }
   /v1/me/apple-authorization:

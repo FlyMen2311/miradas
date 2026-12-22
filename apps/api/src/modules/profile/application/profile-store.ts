@@ -16,6 +16,15 @@ export interface ProfileStore {
   saveAgeRange(userId: string, range: { min: number; max: number }): Promise<void>;
   /** Remembers the first time the account was complete; such an account is never removed as abandoned. */
   markCompleted(userId: string, at: Date): Promise<void>;
+  photoKey(userId: string): Promise<string | null>;
+  /** Notes an object before it is stored, so that it is removed if saving its row never happens. */
+  queueObject(key: string): Promise<void>;
+  /** Saves the row and takes its object off the queue, in one transaction. */
+  savePhoto(
+    userId: string,
+    photo: { key: string; width: number; height: number; bytes: number },
+  ): Promise<void>;
+  unqueueObject(key: string): Promise<void>;
   /** Removes the account and refuses its ways in until `until`. */
   refuseUnderage(userId: string, until: Date): Promise<void>;
 }

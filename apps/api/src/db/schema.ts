@@ -116,3 +116,23 @@ export const preference = pgTable('preference', {
   ageMin: integer('age_min'),
   ageMax: integer('age_max'),
 });
+
+/** The clean photo of each person; the image itself is in the object store. */
+export const photo = pgTable('photo', {
+  userId: userId().primaryKey(),
+  /** Random: it says nothing about whose it is. */
+  objectKey: text('object_key').notNull(),
+  width: integer('width').notNull(),
+  height: integer('height').notNull(),
+  bytes: integer('bytes').notNull(),
+  createdAt: createdAt(),
+});
+
+/**
+ * Objects still to be removed from the store. A trigger of `photo` adds the key of every row that is deleted or
+ * replaced, so no path, removal of the account included, can leave an image behind.
+ */
+export const pendingObjectDeletion = pgTable('pending_object_deletion', {
+  objectKey: text('object_key').primaryKey(),
+  createdAt: createdAt(),
+});
