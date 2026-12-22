@@ -2,7 +2,7 @@
 
 **Rama**: `002-identidad-perfil` · **Fecha**: 2026-12-22
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-22.
 
 **Objetivo**: que una persona adulta pueda abrir su cuenta en Miradas, decir a quién quiere conocer y tener un perfil con
 nombre y foto; y que pueda cerrar sesión o borrarlo todo cuando quiera. Sin esto no hay nadie a quien cruzarse (003).
