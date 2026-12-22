@@ -36,17 +36,14 @@
 
 ## Siguiente tarea
 
-1. Spec 002, sin el botón de Google: pull request #14, que el propietario pidió fusionar con la CI en verde (2026-12-22).
-   Hechas 48 de 51 (`tasks.md`). Faltan T046 y T047 (Google), en una rama y una pull request nuevas, y lo de T049 que se
-   mira en un móvil (`checklists/manual.md`). Revisiones de código y de seguridad hechas y corregidas; `quickstart.md`
-   recorrido contra Docker, menos Google y las pantallas. `pnpm check` en verde (67 tests de la app, 115 de la API).
+1. Spec 002 en `main` (`e8258a7`, pull request #14) con el registro por correo; hechas 48 de 51 (`tasks.md`). Faltan T046 y
+   T047, el botón de Google, en una rama y una pull request nuevas, y lo de T049 que se mira en un móvil
+   (`checklists/manual.md`).
 2. En el emulador pasan los ocho flujos, con la foto, cerrar sesión y borrar la cuenta (`af28ffc`, ronda 51045140326).
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
    T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
-   los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple pasa a la 009, aprobado por el
-   propietario el 2026-12-22: el cambio de la spec está en la rama `docs/002-apple-en-009` y va en su propia pull request,
-   sin código, como exige `check-specs.mjs`.
+   los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
 5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

@@ -3,7 +3,7 @@
 | #   | Spec                   | Entrega                                                                                     | Estado    |
 | --- | ---------------------- | ------------------------------------------------------------------------------------------- | --------- |
 | 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño Brisa, contenedores, CI                      | Hecha     |
-| 002 | Identidad y perfil     | Cuenta con Google, Apple o correo, registro con sus preguntas, foto, borrado               | En spec   |
+| 002 | Identidad y perfil     | Cuenta con Google o correo, registro con sus preguntas, foto, borrado                       | En curso  |
 | 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | Pendiente |
 | 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | Pendiente |
 | 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | Pendiente |
@@ -38,7 +38,8 @@ La app no se abre a nadie sin la 007.
 9. Diseño: **Brisa**, menta y cristal, en claro y en oscuro según el móvil (2026-12-21). Detalle en `docs/diseno.md`.
 10. Formas de abrir cuenta (2026-12-21), para la 002: **Google**, **Apple** y **correo electrónico**. Apple exige
     «Iniciar sesión con Apple» si se ofrece Google (norma 4.8); el correo sirve a quien no quiere usar ninguna de las
-    dos. Se entre como se entre, la edad mínima de 18 años se comprueba igual.
+    dos. Se entre como se entre, la edad mínima de 18 años se comprueba igual. El botón de Apple entra con la 009
+    (2026-12-22): el servidor ya lo admite.
 11. Edad (2026-12-22): basta con la fecha de nacimiento declarada; la verificación con documento o selfie llega con la
     007, solo para quien sea denunciado.
 12. Cómo se identifica cada persona (2026-12-22): mujer, hombre o persona no binaria; a quién quiere conocer: una o
@@ -53,7 +54,7 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | Spec | Requisito | Por qué |
 | --- | --- | --- |
 | 002 | Borrar la cuenta desde la app, y también desde una página web | Apple 5.1.1(v); Google Play lo pide en la ficha de seguridad de datos |
-| 002 | «Iniciar sesión con Apple» junto a Google | Apple 4.8 |
+| 009 | «Iniciar sesión con Apple» junto a Google, en iPhone: el botón, el envío de su código a `PUT /v1/me/apple-authorization` y las claves del servidor | Apple 4.8; sin él no se publica en la App Store |
 | 002 | Mayores de 18 y clasificación de edad de adultos en las dos tiendas | Principio II; apps de citas |
 | 003 | Ubicación en segundo plano: aviso propio antes del permiso del sistema, explicando para qué, y solo para quien lo activa | Google Play exige declaración y vídeo; Apple 5.1.5 pide justificarlo |
 | 003 | Filtrar por nacionalidad, solo después de la revisión del asesor legal | Normas contra la discriminación de las dos tiendas; RGPD |
@@ -70,6 +71,6 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
   El identificador de la app ya es `app.miradas` (elegido el 2026-12-21), así que el dominio tiene que ser `miradas.app`.
 - Marca: búsqueda de «Miradas» en OEPM y EUIPO, clases 9, 42 y 45.
 - Apple Developer y Google Play Console, para publicar. Firebase, para los avisos en Android.
-- Proyecto de Google Cloud con su cliente OAuth, para entrar con Google (002). «Iniciar sesión con Apple» necesita la
-  cuenta de Apple Developer.
+- Proyecto de Google Cloud con su cliente OAuth, para entrar con Google (002). «Iniciar sesión con Apple» (009) necesita
+  la cuenta de Apple Developer.
 - Asesor legal: privacidad, términos y evaluación de impacto (ubicación y orientación).
