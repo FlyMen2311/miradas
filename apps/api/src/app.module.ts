@@ -1,5 +1,6 @@
 import { type DynamicModule, Module } from '@nestjs/common';
 import { CONFIG, type Config } from './config/env';
+import { DatabaseModule } from './db/database.module';
 import { HealthModule } from './modules/health/health.module';
 
 @Module({})
@@ -19,6 +20,7 @@ export function appModule(config: Config): DynamicModule {
         providers: [{ provide: CONFIG, useValue: config }],
         exports: [CONFIG],
       },
+      DatabaseModule,
       HealthModule,
     ],
   };

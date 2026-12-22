@@ -19,10 +19,10 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 ## Fase 2: Base común
 
-- [ ] T005 Esquema en `apps/api/src/db/schema.ts` y primera migración en `apps/api/drizzle/`: las tablas de Better Auth y `user.completed_at`, `user.last_seen_at`, `user.inactivity_warned_at` (data-model.md)
-- [ ] T006 Conexión y aplicación de migraciones al arrancar en `apps/api/src/db/database.module.ts`, copiando `drizzle/` en `apps/api/Dockerfile`
-- [ ] T007 [P] Utilidades de integración con PostgreSQL, RustFS y Mailpit reales en `apps/api/test/services.ts` (Testcontainers)
-- [ ] T008 [P] Reloj inyectable en `apps/api/src/clock.ts`, para probar plazos
+- [X] T005 Esquema en `apps/api/src/db/schema.ts` y primera migración en `apps/api/drizzle/`: las tablas de Better Auth y `user.completed_at`, `user.last_seen_at`, `user.inactivity_warned_at` (data-model.md)
+- [X] T006 Conexión y aplicación de migraciones al arrancar en `apps/api/src/db/database.module.ts`, copiando `drizzle/` en `apps/api/Dockerfile`
+- [X] T007 [P] Utilidades de integración con PostgreSQL, RustFS y Mailpit reales en `apps/api/test/services.ts` (Testcontainers)
+- [X] T008 [P] Reloj inyectable en `apps/api/src/clock.ts`, para probar plazos
 
 ## Fase 3: Historia 1, abrir una cuenta por correo (P1)
 

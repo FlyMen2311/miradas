@@ -1,8 +1,10 @@
 import { createApp } from './app';
 import { loadConfig } from './config/env';
+import { migrateDatabase } from './db/database';
 
 async function main() {
   const config = loadConfig();
+  await migrateDatabase(config.DATABASE_URL);
   const app = await createApp(config);
   await app.listen(config.PORT, config.HOST);
 }

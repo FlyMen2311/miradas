@@ -17,6 +17,8 @@ WORKDIR /app
 COPY --from=build /out/package.json ./
 COPY --from=build /out/node_modules ./node_modules
 COPY --from=build /out/dist ./dist
+# The migrations, applied before listening.
+COPY --from=build /repo/apps/api/drizzle ./drizzle
 # The image's unprivileged user; the files stay owned by root, so the process cannot change them.
 USER node
 EXPOSE 3100
