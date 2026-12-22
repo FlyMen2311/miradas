@@ -20,6 +20,8 @@ mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004)
   denuncia? → A: Sí, 1 año desde que la borra; solo se guardan una huella cifrada, el bloqueo y la denuncia.
 - Q: Si me voy del sitio donde me hice visible, ¿sigo visible? → A: No: a unos 300 metros quedo oculto, salvo que al
   activarlo marque «Voy de viaje». El punto de partida se guarda solo en el móvil.
+- Q: ¿Puedo quitar de «Cerca» a alguien sin bloquearlo? → A: Sí, «Quitar»: solo desaparece para mí, se puede deshacer y
+  puede volver a salir si coincidimos otra vez pasadas 24 horas.
 
 ## Historias de usuario
 
@@ -108,6 +110,11 @@ denunciar y comprobar que queda guardado con su motivo.
 4. **Dado** que alguien a quien bloqueé borra su cuenta y se registra otra vez con el mismo correo antes de 1 año,
    **cuando** volvemos a coincidir, **entonces** ninguno ve al otro.
 
+5. **Dada** una persona en «Cerca» que no me interesa, **cuando** toco «Quitar», **entonces** desaparece solo de mi
+   «Cerca», puedo deshacerlo en el momento, y ella sigue viéndome igual y no se entera.
+6. **Dado** que quité a alguien, **cuando** coincidimos otra vez antes de 24 horas, **entonces** no me vuelve a salir;
+   pasadas 24 horas desde que lo quité, una coincidencia nueva sí lo muestra.
+
 ## Casos límite
 
 - Edificios altos o interiores: si la posición es demasiado imprecisa, no cuenta para coincidir. Mejor perder una
@@ -151,7 +158,9 @@ denunciar y comprobar que queda guardado con su motivo.
 - **FR-016**: al alejarse unos 300 metros de donde se activó, la visibilidad DEBE terminar sola, también con el móvil
   bloqueado, salvo que se marcara «Voy de viaje», que hay que marcar cada vez. El punto de partida no sale del móvil y se
   borra al terminar.
-- **FR-017**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
+- **FR-017**: «Quitar» DEBE esconder a esa persona solo a quien la quita, durante 24 horas, con opción de deshacer, y sin
+  que nada de lo que recibe la otra persona cambie.
+- **FR-018**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
 
 ## Entidades
 
@@ -187,7 +196,7 @@ denunciar y comprobar que queda guardado con su motivo.
 - Necesita la 002 en `main`; el botón de Google no la bloquea.
 - «El mismo sitio» son unos 50 metros, teniendo en cuenta el error del móvil. La cifra se ajusta con pruebas reales y no
   se enseña a nadie.
-- Una coincidencia da siempre a los dos lo mismo: si yo te veo, tú me ves.
+- Una coincidencia da a los dos lo mismo: si yo te veo, tú me ves. La única diferencia es a quién ha quitado cada uno.
 - La edad se enseña en años; la fecha de nacimiento, nunca. Cómo se identifica cada uno y a quién busca no se enseñan.
 - La posición de las personas es un dato delicado: antes de abrir la app a nadie, el asesor legal revisa el aviso previo y
   la evaluación de impacto (009).
