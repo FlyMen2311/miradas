@@ -1,0 +1,243 @@
+openapi: 3.1.0
+info:
+  title: Miradas
+  version: '1'
+  description: >-
+    Todo exige sesión. A quien mira nunca se le dice si su mirada ha llegado, se ha visto o se ha dejado pasar. Lo caducado,
+    bloqueado, incompatible o inexistente da siempre el mismo 404. Bloquear y denunciar usan el vale de cada persona (003).
+security:
+  - session: []
+paths:
+  /v1/nearby:
+    get:
+      operationId: getNearby
+      description: >-
+        Como en la 003, con `looked` en cada persona. No incluye a quien ya está en «Os habéis mirado».
+      parameters:
+        - { $ref: '#/components/parameters/After' }
+      responses:
+        '200':
+          description: Personas con una coincidencia vigente.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [people]
+                properties:
+                  people:
+                    type: array
+                    maxItems: 20
+                    items: { $ref: '#/components/schemas/NearbyPerson' }
+                  next: { type: string, format: uuid }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/nearby/{id}/look:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: look
+      description: Si ya se le ha mirado, no hace ni gasta nada. Con 429, `GET /v1/looks` dice cuándo se recupera una.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [when]
+              properties:
+                when: { type: string, enum: [now, apart] }
+      responses:
+        '204': { description: Enviada. No dice nada de la otra persona. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '429': { $ref: '#/components/responses/Error' }
+  /v1/looks:
+    get:
+      operationId: getLooks
+      responses:
+        '200':
+          description: Lo que enseña el menú y cuántas miradas quedan.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Looks' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/looks/received:
+    get:
+      operationId: getReceivedLooks
+      parameters:
+        - { $ref: '#/components/parameters/After' }
+      responses:
+        '200': { $ref: '#/components/responses/People' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/looks/received/{id}/photo:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      operationId: getReceivedLookPhoto
+      responses:
+        '200': { $ref: '#/components/responses/Photo' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/looks/received/{id}/acceptance:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: acceptLook
+      responses:
+        '200':
+          description: Se han mirado. También si ya lo estaban.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MutualPerson' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/looks/received/{id}/pass:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: passLook
+      responses:
+        '204': { description: Dejada pasar. No se avisa a nadie. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: undoPassLook
+      responses:
+        '204': { description: Vuelve a estar por responder. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/looks/sent:
+    get:
+      operationId: getSentLooks
+      parameters:
+        - { $ref: '#/components/parameters/After' }
+      responses:
+        '200': { $ref: '#/components/responses/People' }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/looks/sent/{id}/photo:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      operationId: getSentLookPhoto
+      responses:
+        '200': { $ref: '#/components/responses/Photo' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/looks/mutual:
+    get:
+      operationId: getMutualLooks
+      parameters:
+        - { $ref: '#/components/parameters/After' }
+      responses:
+        '200':
+          description: Con quién se ha mirado, de 20 en 20.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [people]
+                properties:
+                  people:
+                    type: array
+                    maxItems: 20
+                    items: { $ref: '#/components/schemas/MutualPerson' }
+                  next: { type: string, format: uuid }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/looks/mutual/{id}/photo:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    get:
+      operationId: getMutualLookPhoto
+      responses:
+        '200': { $ref: '#/components/responses/Photo' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/looks/mutual/{id}/seen:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: seeMutualLook
+      responses:
+        '204': { description: Ya no cuenta como nueva para quien lo pide. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    After: { name: after, in: query, required: false, schema: { type: string, format: uuid } }
+  schemas:
+    Looks:
+      type: object
+      additionalProperties: false
+      required: [received, mutual, left]
+      properties:
+        received: { type: integer, minimum: 0, description: Por responder. }
+        mutual: { type: integer, minimum: 0, description: Parejas nuevas sin abrir. }
+        left: { type: integer, minimum: 0, maximum: 5 }
+        nextAt: { type: string, format: date-time, description: 'Solo si no queda ninguna: cuándo se recupera una.' }
+    Person:
+      type: object
+      additionalProperties: false
+      required: [id, ticket, name, age]
+      properties:
+        id: { type: string, format: uuid, description: 'De la mirada, no de la persona.' }
+        ticket: { type: string, description: Vale para bloquear o denunciar. }
+        name: { type: string }
+        age: { type: integer, minimum: 18 }
+    NearbyPerson:
+      type: object
+      additionalProperties: false
+      required: [id, ticket, name, age, looked]
+      properties:
+        id: { type: string, format: uuid, description: 'De la coincidencia, no de la persona.' }
+        ticket: { type: string }
+        name: { type: string }
+        age: { type: integer, minimum: 18 }
+        looked: { type: boolean, description: Si quien pregunta le ha mirado hace menos de 30 días. }
+    MutualPerson:
+      type: object
+      additionalProperties: false
+      required: [id, ticket, name, age, new]
+      properties:
+        id: { type: string, format: uuid, description: 'De la pareja, no de la persona.' }
+        ticket: { type: string }
+        name: { type: string }
+        age: { type: integer, minimum: 18 }
+        new: { type: boolean, description: Si quien pregunta no lo ha abierto todavía. }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code: { type: string, description: 'Estable; la app lo traduce. Nunca lleva datos personales.' }
+  responses:
+    People:
+      description: Personas, de 20 en 20 y en orden aleatorio estable. Sin horas ni estado.
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [people]
+            properties:
+              people:
+                type: array
+                maxItems: 20
+                items: { $ref: '#/components/schemas/Person' }
+              next: { type: string, format: uuid }
+    Photo:
+      description: La foto, sin guardar en caché.
+      content:
+        image/jpeg: { schema: { type: string, format: binary } }
+    Error:
+      description: No se ha podido.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
