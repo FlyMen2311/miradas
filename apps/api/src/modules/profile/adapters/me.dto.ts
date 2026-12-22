@@ -34,10 +34,6 @@ export class MeDto implements Me {
 }
 
 @ApiSchema({ name: 'Error' })
-export class ErrorDto {
-  @ApiProperty()
-  code!: string;
-}
 
 @ApiSchema({ name: 'BirthDate' })
 export class BirthDateDto {

@@ -8,7 +8,7 @@ import type { Config } from './config/env';
 import { AUTH } from './modules/identity/auth';
 import { mountAuth } from './modules/identity/auth.route';
 
-/** Every route lives under /v1: installed apps are not updated with the server (principle VI). */
+/** Installed apps are not updated with the server, so all they use lives under /v1 (principle VI). */
 export const API_PREFIX = 'v1';
 
 export async function createApp(config: Config): Promise<NestFastifyApplication> {
@@ -22,7 +22,8 @@ export async function createApp(config: Config): Promise<NestFastifyApplication>
   await app.register(multipart, {
     limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0, parts: 1 },
   });
-  app.setGlobalPrefix(API_PREFIX);
+  // The page to delete an account is for people, not for the app: its address has no version.
+  app.setGlobalPrefix(API_PREFIX, { exclude: ['borrar-cuenta', 'borrar-cuenta/*path'] });
   app.enableShutdownHooks();
   mountAuth(app.getHttpAdapter().getInstance(), app.get(AUTH), config.AUTH_URL);
   return app;

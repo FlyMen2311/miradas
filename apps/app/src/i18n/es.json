@@ -152,7 +152,12 @@
       "title": "¿Retirar el consentimiento?",
       "body": "Borraremos a quién quieres conocer y dejarás de verte con nadie hasta que vuelvas a responder.",
       "confirm": "Sí, retirarlo"
-    }
+    },
+    "signOut": {
+      "action": "Cerrar sesión",
+      "failed": "No hemos podido conectar. Tu sesión sigue abierta: inténtalo de nuevo."
+    },
+    "delete": "Borrar mi cuenta"
   },
   "photo": {
     "title": "Tu foto",
@@ -172,5 +177,14 @@
       "tooLarge": "Esa foto es demasiado grande. Elige otra.",
       "offline": "No hemos podido conectar. Tu foto sigue aquí: inténtalo de nuevo."
     }
+  },
+  "deleteAccount": {
+    "title": "¿Borrar tu cuenta?",
+    "body": "Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer.",
+    "confirm": "Sí, borrar mi cuenta",
+    "busy": "Borrando…",
+    "keep": "No, conservarla",
+    "done": "Tu cuenta está borrada.",
+    "failed": "No sabemos si se ha borrado, porque el servidor no contesta. Inténtalo de nuevo."
   }
 }

@@ -80,16 +80,16 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 **Prueba independiente**: borrar una cuenta desde la app y otra desde la web, y no queda nada.
 
-- [ ] T036 [US6] Test de integración en `apps/api/test/delete-account.integration.test.ts`: ninguna fila ni objeto, sesión inválida, el mismo correo empieza de cero, fallo del almacén que se reintenta (SC-005)
-- [ ] T037 [US6] Caso de uso y `DELETE /v1/me` en `apps/api/src/modules/account/`
-- [ ] T038 [US6] Página `/borrar-cuenta` en `apps/api/src/modules/account/adapters/delete-page.ts`, con código por correo, sin datos en la dirección y sin decir si el correo tiene cuenta, explicando qué correo poner a quien lo ocultó con Apple o cómo borrarla desde la app; su test
-- [ ] T039 [US6] Borrar desde el perfil con confirmación en `apps/app/src/app/perfil/borrar.tsx`
-- [ ] T040 [US6] Tests con reloj adelantado y tarea diaria en `apps/api/src/modules/account/application/cleanup.ts`: sin terminar a los 7 días (nunca una que estuvo completa), bloqueos al año, aviso y borrado a los 2 años, objetos pendientes, y un solo ejecutor con bloqueo de PostgreSQL (FR-009, FR-014, SC-008; data-model.md `user.last_seen_at`, `user.inactivity_warned_at`); de `pending_object_deletion` solo borra lo anotado hace más de una hora, para no cruzarse con una subida en curso
+- [X] T036 [US6] Test de integración en `apps/api/test/delete-account.integration.test.ts`: ninguna fila ni objeto, sesión inválida, el mismo correo empieza de cero, fallo del almacén que se reintenta (SC-005)
+- [X] T037 [US6] Caso de uso y `DELETE /v1/me` en `apps/api/src/modules/account/`
+- [X] T038 [US6] Página `/borrar-cuenta` en `apps/api/src/modules/account/adapters/delete-page.ts`, con código por correo, sin datos en la dirección y sin decir si el correo tiene cuenta, explicando qué correo poner a quien lo ocultó con Apple o cómo borrarla desde la app; su test
+- [X] T039 [US6] Borrar desde el perfil con confirmación en `apps/app/src/app/perfil/borrar.tsx`
+- [X] T040 [US6] Tests con reloj adelantado y tarea diaria en `apps/api/src/modules/account/application/cleanup.ts`: sin terminar a los 7 días (nunca una que estuvo completa), bloqueos al año, aviso y borrado a los 2 años, objetos pendientes, y un solo ejecutor con bloqueo de PostgreSQL (FR-009, FR-014, SC-008; data-model.md `user.last_seen_at`, `user.inactivity_warned_at`); de `pending_object_deletion` solo borra lo anotado hace más de una hora, para no cruzarse con una subida en curso
 
 ## Fase 8: Historia 5, cerrar sesión (P2)
 
-- [ ] T041 [US5] Test de integración en `apps/api/test/session.integration.test.ts`: la sesión cerrada no vale, caduca a los 90 días sin uso y se alarga al usarse (FR-008)
-- [ ] T042 [US5] Cerrar sesión en `apps/app/src/app/perfil/index.tsx`, borrando lo guardado en el móvil
+- [X] T041 [US5] Test de integración en `apps/api/test/session.integration.test.ts`: la sesión cerrada no vale, caduca a los 90 días sin uso y se alarga al usarse (FR-008)
+- [X] T042 [US5] Cerrar sesión en `apps/app/src/app/perfil/index.tsx`, borrando lo guardado en el móvil
 
 ## Fase 9: Google y Apple (historia 1)
 

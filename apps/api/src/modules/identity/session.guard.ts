@@ -20,7 +20,9 @@ export class SessionGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<SignedRequest>();
     const headers = new Headers();
     if (request.headers.cookie) headers.set('cookie', request.headers.cookie);
-    const session = await this.auth.api.getSession({ headers });
+    // Not renewed here: this answer does not carry the new cookie, and the phone's would end before the session. The
+    // app asks for its session each time it is opened, and that renews both.
+    const session = await this.auth.api.getSession({ headers, query: { disableRefresh: true } });
     if (!session) throw new UnauthorizedException({ code: 'NO_SESSION' });
     request.userId = session.user.id;
     return true;

@@ -25,11 +25,11 @@ export type Me = {
     hasPhoto: boolean;
 };
 
-export type Error = {
+export type ErrorDto = {
     code: string;
 };
 
-export type BirthDate = {
+export type Error = {
     birthDate: string;
 };
 
@@ -74,6 +74,28 @@ export type GetHealthResponses = {
 
 export type GetHealthResponse = GetHealthResponses[keyof GetHealthResponses];
 
+export type DeleteMeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me';
+};
+
+export type DeleteMeErrors = {
+    401: ErrorDto;
+};
+
+export type DeleteMeError = DeleteMeErrors[keyof DeleteMeErrors];
+
+export type DeleteMeResponses = {
+    /**
+     * The account is gone.
+     */
+    204: void;
+};
+
+export type DeleteMeResponse = DeleteMeResponses[keyof DeleteMeResponses];
+
 export type GetMeData = {
     body?: never;
     path?: never;
@@ -82,7 +104,7 @@ export type GetMeData = {
 };
 
 export type GetMeErrors = {
-    401: Error;
+    401: ErrorDto;
 };
 
 export type GetMeError = GetMeErrors[keyof GetMeErrors];
@@ -94,16 +116,16 @@ export type GetMeResponses = {
 export type GetMeResponse = GetMeResponses[keyof GetMeResponses];
 
 export type PutBirthDateData = {
-    body: BirthDate;
+    body: Error;
     path?: never;
     query?: never;
     url: '/v1/me/birth-date';
 };
 
 export type PutBirthDateErrors = {
-    400: Error;
-    403: Error;
-    409: Error;
+    400: ErrorDto;
+    403: ErrorDto;
+    409: ErrorDto;
 };
 
 export type PutBirthDateError = PutBirthDateErrors[keyof PutBirthDateErrors];
@@ -122,7 +144,7 @@ export type PutProfileData = {
 };
 
 export type PutProfileErrors = {
-    400: Error;
+    400: ErrorDto;
 };
 
 export type PutProfileError = PutProfileErrors[keyof PutProfileErrors];
@@ -154,7 +176,7 @@ export type PutSeeksData = {
 };
 
 export type PutSeeksErrors = {
-    400: Error;
+    400: ErrorDto;
 };
 
 export type PutSeeksError = PutSeeksErrors[keyof PutSeeksErrors];
@@ -173,7 +195,7 @@ export type PutAgeRangeData = {
 };
 
 export type PutAgeRangeErrors = {
-    400: Error;
+    400: ErrorDto;
 };
 
 export type PutAgeRangeError = PutAgeRangeErrors[keyof PutAgeRangeErrors];
@@ -192,7 +214,7 @@ export type GetPhotoData = {
 };
 
 export type GetPhotoErrors = {
-    404: Error;
+    404: ErrorDto;
 };
 
 export type GetPhotoError = GetPhotoErrors[keyof GetPhotoErrors];
@@ -213,9 +235,9 @@ export type PutPhotoData = {
 };
 
 export type PutPhotoErrors = {
-    409: Error;
-    413: Error;
-    415: Error;
+    409: ErrorDto;
+    413: ErrorDto;
+    415: ErrorDto;
 };
 
 export type PutPhotoError = PutPhotoErrors[keyof PutPhotoErrors];

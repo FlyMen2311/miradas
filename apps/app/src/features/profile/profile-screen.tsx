@@ -3,7 +3,8 @@ import { type Me, withdrawSeeks } from '@miradas/api-client';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { AccessibilityInfo, View } from 'react-native';
+import { signOutHere } from '@/features/auth/auth-client';
 import { OwnPhoto } from '@/features/photo/own-photo';
 import { PhotoScreen } from '@/features/photo/photo-screen';
 import { longDate } from '@/features/register/birth-date-state';
@@ -110,7 +111,42 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
         />
       )}
       <Button label={t('profile.back')} onPress={() => router.back()} />
+      <SignOut />
+      <Button
+        kind="secondary"
+        label={t('profile.delete')}
+        onPress={() => router.push('/perfil/borrar')}
+      />
     </FormScreen>
+  );
+}
+
+/** Closes the session here and on the server. Without a connection it says so, instead of leaving it open there. */
+function SignOut() {
+  const { t } = useTranslation();
+  const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
+  const signOut = async () => {
+    setState('busy');
+    const closed = await signOutHere();
+    if (!closed) {
+      AccessibilityInfo.announceForAccessibility(t('profile.signOut.failed'));
+      setState('failed');
+    }
+  };
+  return (
+    <>
+      {state === 'failed' && (
+        <Text accessibilityLiveRegion="polite" className="font-medium">
+          {t('profile.signOut.failed')}
+        </Text>
+      )}
+      <Button
+        kind="secondary"
+        label={t('profile.signOut.action')}
+        disabled={state === 'busy'}
+        onPress={signOut}
+      />
+    </>
   );
 }
 

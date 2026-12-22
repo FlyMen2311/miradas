@@ -36,13 +36,15 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas T001–T030 (`tasks.md`): cuentas por
-   correo, bloqueo de menores, preguntas y perfil. `pnpm check` en verde el 2026-12-22 (53 tests de la app, 54 de la API).
-   Sigue la fase 6, historia 4 (la foto), desde T031.
-2. `sign-in.yaml` y `underage.yaml` pasaron en el emulador de la CI con las historias 1 y 2; las pantallas de la 3 corren por primera vez en `98224f5`.
+1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas T001–T042 (`tasks.md`): cuentas por
+   correo, bloqueo de menores, preguntas, foto, borrado (app, web `/borrar-cuenta` y limpieza diaria) y cerrar sesión.
+   `pnpm check` en verde el 2026-12-22 (63 tests de la app, 86 de la API).
+   Siguen la fase 9 (T043–T047, Google y Apple; ver el punto 4) y la 10 (T048–T051), que no depende de cuentas externas.
+2. En el emulador de la CI han pasado las historias 1 y 2. La 3 falló en `98224f5` (la app se quedaba en «Un momento»
+   tras entrar); el arreglo está en `d4643ce` y se comprueba en la ronda 51032272233, de `f15fa23`. `sign-out.yaml` y
+   `delete-account.yaml` aún no se han ejecutado nunca. La foto no tiene prueba en el emulador (T048).
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
-   registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse. Antes de
-   fusionar la #14 hay que traer `main` a su rama.
+   registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. Fase 9 (Google y Apple) necesitará el proyecto de Google Cloud y la cuenta de Apple Developer del propietario.
 5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

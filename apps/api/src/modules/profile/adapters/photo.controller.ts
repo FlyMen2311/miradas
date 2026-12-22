@@ -14,11 +14,12 @@ import {
 } from '@nestjs/common';
 import { ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import type { FastifyReply, FastifyRequest } from 'fastify';
+import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
 import { PHOTO_STORE, type PhotoStore } from '../application/photo-ports';
 import { PROFILE_STORE, type ProfileStore } from '../application/profile-store';
 import { SetPhoto } from '../application/set-photo';
-import { ErrorDto, MeDto } from './me.dto';
+import { MeDto } from './me.dto';
 
 const notAPhoto = () => new UnsupportedMediaTypeException({ code: 'NOT_A_PHOTO' });
 const tooLarge = () => new PayloadTooLargeException({ code: 'PHOTO_TOO_LARGE' });

@@ -44,5 +44,7 @@ import { UpdateMe } from './application/update-me';
       inject: [PROFILE_STORE, PHOTO_STORE, PHOTO_CLEANER, CLOCK],
     },
   ],
+  // The account's removal takes its photo too.
+  exports: [PHOTO_STORE],
 })
 export class ProfileModule {}

@@ -11,12 +11,13 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
+import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
 import type { ProfileStore } from '../application/profile-store';
 import { PROFILE_STORE } from '../application/profile-store';
 import { SetBirthDate } from '../application/set-birth-date';
 import { UpdateMe, type UpdateMeResult } from '../application/update-me';
-import { AgeRangeDto, BirthDateDto, ErrorDto, MeDto, ProfilePatchDto, SeeksDto } from './me.dto';
+import { AgeRangeDto, BirthDateDto, MeDto, ProfilePatchDto, SeeksDto } from './me.dto';
 
 /** The person's own account (specs/002-identidad-perfil/contracts/me.openapi.yaml). */
 @Controller('me')

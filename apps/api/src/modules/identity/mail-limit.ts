@@ -5,29 +5,35 @@ import { rateLimit } from '../../db/schema';
 import { fingerprint } from './fingerprint';
 
 /** One code a minute and five an hour for each address, whoever asks (research D4, FR-013). */
-const WINDOWS = [
+const MAIL_WINDOWS = [
   { name: 'mail-gap', milliseconds: 60_000, sends: 1 },
   { name: 'mail-hour', milliseconds: 3_600_000, sends: 5 },
-] as const;
+];
+
+type Window = { name: string; milliseconds: number; sends: number };
+
+export const takeMailSend = (db: Database, key: string, email: string, clock: Clock) =>
+  take(db, key, email, MAIL_WINDOWS, clock);
 
 /**
- * Counts a send to the address and returns 0, or returns the seconds to wait without counting it. Only the address's
- * fingerprint is stored.
+ * Counts one more for `whom` and returns 0, or returns the seconds to wait without counting it. Only a fingerprint of
+ * `whom` is stored.
  */
-export async function takeMailSend(
+export async function take(
   db: Database,
   key: string,
-  email: string,
+  whom: string,
+  windows: Window[],
   clock: Clock,
 ): Promise<number> {
-  const who = fingerprint(key, email);
+  const who = fingerprint(key, whom);
   return db.transaction(async (tx) => {
     // Two requests for one address wait for each other instead of both passing.
     await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${who}))`);
     const now = clock().getTime();
     const counters = [];
     let wait = 0;
-    for (const window of WINDOWS) {
+    for (const window of windows) {
       const id = `${window.name}:${who}`;
       const [row] = await tx.select().from(rateLimit).where(eq(rateLimit.key, id));
       // lastRequest is when the current window started.
