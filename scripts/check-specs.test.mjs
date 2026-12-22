@@ -19,7 +19,7 @@ test('every spec has its three documents', () => {
 });
 
 test('code says which approved spec it belongs to', () => {
-  assert.equal(judge({}), null);
+  assert.equal(judge({}), 'sabotage');
   assert.equal(judge({ body: '## Qué y por qué\r\n\r\nSpec / tarea: Spec 019, T004\r\n' }), null);
   assert.match(judge({ body: 'A gallery.' }), /Spec NNN/);
   assert.match(judge({ body: null }), /Spec NNN/);
