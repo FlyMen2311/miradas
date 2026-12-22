@@ -14,6 +14,9 @@ solo con el permiso «mientras se usa la app». En Android, un servicio en prime
 se pudo leer. Es la primera tarea de la app: en el simulador de la CI y, cuando haya cuenta de Apple Developer, en un iPhone.
 Si no funcionara, se para y se decide con el propietario: el permiso «siempre» está fuera de la spec.
 
+**Medido en Android** (emulador de la CI, 2026-12-22), solo con «mientras se usa la app» y sin el permiso de notificaciones: 4
+posiciones en 130 s con la pantalla apagada y ninguna tras cerrar la app a la fuerza. Falta en un móvil de verdad (T050).
+
 **Descartado**: permiso «siempre» (pide más de lo que hace falta); Bluetooth entre móviles (más preciso en interiores, pero
 iPhone lo limita en segundo plano y pide otro permiso).
 
