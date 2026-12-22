@@ -36,24 +36,18 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `main` (`e8258a7`, pull request #14) con el registro por correo; hechas 48 de 51 (`tasks.md`). Faltan T046 y
-   T047, el botón de Google, en una rama y una pull request nuevas, y lo de T049 que se mira en un móvil
-   (`checklists/manual.md`).
+1. Spec 002: 50 de 51. El botón de Google (T046 y T047) está en `main` (PR #20); solo falta lo que el
+   propietario mira en un móvil (T049, `checklists/manual.md`). El diálogo de Google no se ha probado en ningún móvil.
 2. En el emulador pasan los ocho flujos, con la foto, cerrar sesión y borrar la cuenta (`af28ffc`, ronda 51045140326).
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
-4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
-   T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
-   los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Spec 003 (`specs/003-visibilidad-cercania/`), en tres ramas apiladas, una por pull request:
-   - `feat/003-visibilidad` (PR #18): hacerse visible. Falta T004, la comprobación fija en iOS, según lo que mida la PR #17
-     (de usar y tirar: al acabar se cierra y se borra `test/003-location-probe`; si falla por el permiso, se para y se consulta
-     al propietario).
-   - `feat/003-coincidir`: T026–T030, sin subir.
-   - `feat/003-cerca` (PR #19, en borrador): T031–T049 y T051, con la revisión de código (ocho fallos corregidos) y la de
-     seguridad (sin hallazgos). Pasa la CI entera, con «Cerca» y el bloqueo en el emulador (`39442f4`, ronda 51112561168).
-     T050 es del propietario.
-   Comprobado el 2026-12-22 en `feat/003-cerca`: tipos, formato, arquitectura, 108 tests de la app y los de la API en verde.
-   Al fusionar una con squash, la siguiente se pone sobre `main`.
+4. Los ID de cliente de Google están creados (`specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
+5. Spec 003 (`specs/003-visibilidad-cercania/`): 50 de 51, en tres pull requests que se fusionan en este orden:
+   `feat/003-visibilidad` (PR #18, T001–T025), `feat/003-coincidir` (T026–T030) y `feat/003-cerca` (PR #19, T031–T049 y T051).
+   - La ubicación sigue en segundo plano solo con «mientras se usa», medido en Android y en iPhone (`research.md`, D1).
+   - Revisión de código con ocho fallos corregidos y de seguridad sin hallazgos. «Cerca» y el bloqueo pasan en el emulador
+     (`39442f4`, ronda 51112561168).
+   - Falta T050, la prueba del propietario con dos móviles (`checklists/manual.md`): no frena las fusiones, pero la spec no se
+     cierra sin ella.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

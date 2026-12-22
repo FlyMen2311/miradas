@@ -2,7 +2,9 @@
 // screen only has to send the request that `busy` names.
 
 export type Failure =
-  | { kind: 'wrongCode' | 'expiredCode' | 'tooManyAttempts' | 'blocked' | 'offline' }
+  | { kind: 'wrongCode' | 'expiredCode' | 'tooManyAttempts' | 'blocked' | 'offline' | 'google' }
+  /** Google's address already has an account: its code proves it, and then they are joined. */
+  | { kind: 'notLinked'; email: string; idToken: string }
   /** `retryAfter`: seconds until another code can be asked for, when the server says. */
   | { kind: 'tooMany'; retryAfter?: number };
 
@@ -10,15 +12,17 @@ export type SignInState = {
   step: 'email' | 'code';
   email: string;
   code: string;
-  busy: null | 'sending' | 'verifying';
+  busy: null | 'sending' | 'verifying' | 'google';
   error: Failure | { kind: 'invalidEmail' | 'incompleteCode' } | null;
+  /** Google's token to join to the account once the code of `email` is right. */
+  join: string | null;
   /** Another code has just been sent. */
   resent: boolean;
 };
 
 export type SignInEvent =
   | { type: 'email' | 'code'; value: string }
-  | { type: 'submit' | 'resend' | 'changeEmail' | 'haveCode' | 'done' }
+  | { type: 'submit' | 'resend' | 'changeEmail' | 'haveCode' | 'done' | 'google' | 'cancelled' }
   | { type: 'failed'; failure: Failure };
 
 export const initialSignIn: SignInState = {
@@ -27,6 +31,7 @@ export const initialSignIn: SignInState = {
   code: '',
   busy: null,
   error: null,
+  join: null,
   resent: false,
 };
 
@@ -34,7 +39,15 @@ const CODE_LENGTH = 6;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function signInReducer(state: SignInState, event: SignInEvent): SignInState {
-  if (event.type === 'failed') return { ...state, busy: null, error: event.failure };
+  if (event.type === 'failed') {
+    const { failure } = event;
+    const joining =
+      failure.kind === 'notLinked'
+        ? { email: failure.email || state.email, join: failure.idToken }
+        : {};
+    return { ...state, ...joining, busy: null, error: failure };
+  }
+  if (event.type === 'cancelled') return { ...state, busy: null };
   if (event.type === 'done') {
     // After the right code the session changes and another screen replaces this one.
     if (state.busy !== 'sending') return state;
@@ -50,7 +63,7 @@ export function signInReducer(state: SignInState, event: SignInEvent): SignInSta
   if (state.busy) return state;
   switch (event.type) {
     case 'email':
-      return { ...state, email: event.value, error: null };
+      return { ...state, email: event.value, error: null, join: null };
     case 'code':
       return {
         ...state,
@@ -68,6 +81,8 @@ export function signInReducer(state: SignInState, event: SignInEvent): SignInSta
         ? { ...state, email, busy: 'sending', error: null }
         : { ...state, error: { kind: 'invalidEmail' } };
     }
+    case 'google':
+      return { ...state, busy: 'google', error: null, join: null };
     case 'resend':
       return { ...state, busy: 'sending', error: null, resent: false };
     case 'haveCode':

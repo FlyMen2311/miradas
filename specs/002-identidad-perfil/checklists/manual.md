@@ -20,3 +20,9 @@ un teléfono de verdad y está **pendiente del propietario**.
 - [ ] Letra del sistema al máximo: ningún texto cortado ni botón fuera de alcance.
 - [ ] Foto con la cámara; y con el permiso denegado, la explicación y el botón de los ajustes.
 - [ ] Registro completo en menos de 3 minutos (SC-001), con cronómetro.
+
+## Entrar con Google (en Android, con la compilación de desarrollo)
+
+- [ ] «Continuar con Google» con una cuenta nueva: llega a la fecha de nacimiento.
+- [ ] Cerrar la ventana de Google: vuelve a la misma pantalla, sin error.
+- [ ] Con un correo que ya tiene cuenta por código: lo explica, pide el código y después se puede entrar con Google.

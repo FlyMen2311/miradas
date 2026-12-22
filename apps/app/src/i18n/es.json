@@ -22,6 +22,10 @@
       "sending": "Enviando…",
       "haveCode": "Ya tengo un código"
     },
+    "google": {
+      "enter": "Continuar con Google",
+      "opening": "Abriendo Google…"
+    },
     "code": {
       "title": "Escribe el código",
       "body": "Lo hemos enviado a {{email}}. Sirve durante 10 minutos.",
@@ -33,6 +37,8 @@
       "changeEmail": "Cambiar de correo"
     },
     "error": {
+      "google": "No hemos podido entrar con Google. Inténtalo de nuevo o usa tu correo.",
+      "notLinked": "Ya hay una cuenta con este correo. Te enviamos un código para comprobar que es tuya y poder entrar también con Google.",
       "invalidEmail": "Escribe un correo válido, como nombre@ejemplo.com.",
       "incompleteCode": "El código tiene 6 cifras.",
       "wrongCode": "Ese código no es correcto. Revísalo.",
