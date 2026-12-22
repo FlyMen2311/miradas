@@ -51,24 +51,24 @@ lo que recibe cada lado.
 
 **Objetivo**: ver quién me ha mirado y decidir. **Prueba independiente**: aceptar una y dejar pasar otra.
 
-- [ ] T022 [P] [US2] Estado de las miradas en `apps/app/src/features/looks/looks-state.ts` con sus tests, y consulta cada 8 segundos solo con la app delante en `apps/app/src/features/looks/looks.ts` (research D7); se borra al cerrar sesión
-- [ ] T023 [P] [US2] Menú en `apps/app/src/ui/section-menu.tsx`: Cerca, Miradas y Perfil, con el número por responder dicho también por el lector de pantalla (FR-014); convive con la barra «Ocultarme» con la letra al máximo
-- [ ] T024 [US2] Pantalla «Miradas» en `apps/app/src/app/miradas/index.tsx` y `apps/app/src/features/looks/looks-screen.tsx`, con cargando, vacío y error (FR-015); bloquear y denunciar con las pantallas de la 003 (FR-011)
-- [ ] T025 [US2] Aceptar, dejar pasar y deshacer en `apps/app/src/features/looks/received-actions.tsx`, sin perder nada si falla la conexión
+- [X] T022 [P] [US2] Estado de las miradas en `apps/app/src/features/looks/looks-state.ts` con sus tests, y consulta cada 8 segundos solo con la app delante en `apps/app/src/features/looks/looks.ts` (research D7); se borra al cerrar sesión
+- [X] T023 [P] [US2] Menú en `apps/app/src/ui/section-menu.tsx`: Cerca, Miradas y Perfil, con el número por responder dicho también por el lector de pantalla (FR-014); convive con la barra «Ocultarme» con la letra al máximo
+- [X] T024 [US2] Pantalla «Miradas» en `apps/app/src/app/miradas/index.tsx` y `apps/app/src/features/looks/looks-screen.tsx`, con cargando, vacío y error (FR-015); bloquear y denunciar con las pantallas de la 003 (FR-011)
+- [X] T025 [US2] Aceptar, dejar pasar y deshacer en `apps/app/src/features/looks/received-actions.tsx`, sin perder nada si falla la conexión
 
 ## Fase 5: App, enviar y mirarse (historias 1, 3 y 4)
 
-- [ ] T026 [US1] «Mirar» en la tarjeta y elegir cuándo en `apps/app/src/features/looks/send-look.tsx`: las dos opciones explicadas, cuántas quedan, sin miradas, ya mirado y sin conexión; 2 toques (SC-001)
-- [ ] T027 [US3] «Os habéis mirado» en `apps/app/src/features/looks/mutual-screen.tsx`, que se abre sola con la app delante o al volver, y la lista en «Miradas» con la frase de que hablar llegará más adelante; bloquear y denunciar a un toque (FR-011)
-- [ ] T028 [P] [US4] Enviadas en `apps/app/src/features/looks/sent-list.tsx`, solo con «Enviada», y bloquear y denunciar a un toque (FR-011)
-- [ ] T029 [US1] Decir en `apps/app/src/features/nearby/disappear-screen.tsx` que se borran las miradas pendientes y no a quien ya te has mirado; textos en `apps/app/src/i18n/es.json`
-- [ ] T030 [P] [US3] Animaciones de `docs/diseno.md` (ondas al enviar y fotos que se juntan) con Reanimated, quietas con «reducir movimiento»
-- [ ] T031 [US3] La segunda persona mira y acepta en `apps/app/.maestro/second-person.mjs`, y flujos `look.yaml`, `answer.yaml` y `mutual.yaml`: las tres historias P1 en el emulador, con los 10 segundos de SC-002
+- [X] T026 [US1] «Mirar» en la tarjeta y elegir cuándo en `apps/app/src/features/looks/send-look-screen.tsx`: las dos opciones explicadas, cuántas quedan, sin miradas, ya mirado y sin conexión; 2 toques (SC-001)
+- [X] T027 [US3] «Os habéis mirado» en `apps/app/src/features/looks/mutual-screen.tsx`, que se abre sola con la app delante o al volver, y la lista en «Miradas» con la frase de que hablar llegará más adelante; bloquear y denunciar a un toque (FR-011)
+- [X] T028 [P] [US4] Enviadas en `apps/app/src/features/looks/person-row.tsx`, solo con «Enviada», y bloquear y denunciar a un toque (FR-011)
+- [X] T029 [US1] Decir en `apps/app/src/features/nearby/disappear-screen.tsx` que se borran las miradas pendientes y no a quien ya te has mirado; textos en `apps/app/src/i18n/es.json`
+- [X] T030 [P] [US3] Animaciones de `docs/diseno.md` (ondas al enviar y fotos que se juntan) con Reanimated, quietas con «reducir movimiento»
+- [ ] T031 [US3] La segunda persona mira y acepta en `apps/app/.maestro/second-person.mjs`, y flujos `look.yaml` y `answer.yaml` («Os habéis mirado» se comprueba en los dos): las tres historias P1 en el emulador, con los 10 segundos de SC-002
 
 ## Fase 6: Cierre
 
 - [ ] T032 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo y movimiento reducido en lo nuevo (SC-007), con sus casos en `apps/app/src/ui/contrast.test.ts`
-- [ ] T033 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`
+- [X] T033 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`
 - [ ] T034 Recorrer `quickstart.md` con dos emuladores y dejar en `specs/004-miradas/checklists/manual.md` el repaso del propietario
 - [ ] T035 Revisión de código y revisión de seguridad; corregir lo que salga
 

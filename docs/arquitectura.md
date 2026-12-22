@@ -89,6 +89,9 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 - Cada cambio entre dos personas espera a los demás entre ellas (cerrojo de las dos, siempre en el mismo orden). Un bloqueo
   borra sus miradas con un disparador.
 - Una tarea de cada minuto aplaza las de «Cuando nos separemos» de quienes siguen juntos y une las que se han cruzado.
+- En la app, `features/looks`: pregunta cuántas hay cada 8 segundos solo con la app delante, y no guarda nada en el móvil.
+  «Os habéis mirado» se abre sola desde las pantallas con menú, nunca encima de una pregunta o de una denuncia a medias.
+- Bloquear y denunciar salen de un único sitio, `features/nearby/use-acting.tsx`, en todas las pantallas con otra persona.
 
 ## Puertos locales
 

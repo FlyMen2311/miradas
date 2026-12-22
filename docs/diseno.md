@@ -44,7 +44,8 @@ texto se lea. Donde el sistema no desenfoca, se usa el color sólido equivalente
 - «Cerca»: carrusel con profundidad; la tarjeta del centro delante y las de los lados inclinadas y algo borrosas.
 - Enviar mirada: ondas que salen de la foto.
 - Os habéis mirado: las dos fotos llegan desde los lados, se juntan y salen burbujas de colores.
-- Menú: una burbuja marca la sección y se desliza al cambiar.
+- Menú (Cerca, Miradas y Perfil): una burbuja marca la sección y se desliza al cambiar. Su letra crece hasta 1,5 veces,
+  porque son tres en una fila; el lector de pantalla dice la sección y cuántas miradas nuevas hay.
 - Con «reducir movimiento» activado no se mueve nada: todo aparece ya en su sitio.
 
 ## Pantallas
