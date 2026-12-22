@@ -36,7 +36,7 @@
 
 1. PR #4 (https://github.com/FlyMen2311/miradas/pull/4) con la CI entera en verde, historias 1 y 2 incluidas, el
    2026-12-22. `main` está protegida en GitHub (ver `docs/git.md`). La fusión la aprueba y la hace el propietario.
-2. T042: en una rama de prueba que no se fusiona, romper cada comprobación y anotar el resultado en `manual.md`.
+2. T042 hecho: los siete fallos provocados los para su trabajo de la CI (`checklists/manual.md`).
 3. Propietario: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama media) y
    T045 desde un ordenador sin nada instalado (con cachés tardó 85 s).
 4. Los requisitos de las tiendas ya están en `docs/roadmap.md`, por spec.
