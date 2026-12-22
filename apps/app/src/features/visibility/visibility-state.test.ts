@@ -151,7 +151,7 @@ describe('from this phone', () => {
     server = null;
     expect(await mine.hide()).toBe(false);
     expect(fix).toBeNull();
-    expect(mine.state).toEqual({ status: 'hidden', ended: 'pending' });
+    expect(mine.state).toEqual({ status: 'hidden', ended: 'pending', untold: true });
     server = { visibility: visibility ?? null };
     await mine.refresh();
     expect(server.visibility).toBeNull();
@@ -197,6 +197,55 @@ describe('opening the app', () => {
     const mine = phone();
     await mine.refresh();
     expect(mine.state).toEqual({ status: 'unknown' });
+  });
+
+  it('still tells the server after the notice was read, by hand or having left', async () => {
+    for (const leaves of [false, true]) {
+      server = { visibility: null };
+      const mine = phone();
+      await mine.start(60, false);
+      const { visibility } = server;
+      if (leaves) {
+        await position(here);
+        await position(away);
+        server = null;
+        await position(away);
+      } else {
+        server = null;
+        await mine.hide();
+      }
+      await mine.dismiss();
+      expect(mine.state).toEqual({ status: 'hidden', untold: true });
+      server = { visibility };
+      await mine.refresh();
+      expect(server.visibility).toBeNull();
+      expect(mine.state).toEqual({ status: 'hidden' });
+    }
+  });
+
+  it('hides the visibility of another phone later, if there was no connection', async () => {
+    const visibility = { id: 'other', until: now + 60 * MINUTE };
+    server = { visibility };
+    const mine = phone();
+    await mine.refresh();
+    server = null;
+    await mine.hide();
+    server = { visibility };
+    await mine.refresh();
+    expect(server.visibility).toBeNull();
+    expect(mine.state).toEqual({ status: 'hidden' });
+  });
+
+  it('undoes a start whose answer was lost', async () => {
+    server = null;
+    const mine = phone();
+    expect(await mine.start(60, false)).toBe('offline');
+    await settled();
+    expect(mine.state).toEqual({ status: 'hidden', untold: true });
+    server = { visibility: { id: 'orphan', until: now + 60 * MINUTE } };
+    await mine.refresh();
+    expect(server.visibility).toBeNull();
+    expect(mine.state).toEqual({ status: 'hidden' });
   });
 
   it('forgets everything when the session ends', async () => {

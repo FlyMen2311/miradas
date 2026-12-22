@@ -39,7 +39,7 @@ export function VisibilityBar() {
           <Button
             kind="secondary"
             label={t('visibility.understood')}
-            onPress={() => visibility.dismiss()}
+            onPress={() => void visibility.dismiss()}
           />
         ) : (
           <Button label={t('visibility.hide')} onPress={() => void visibility.hide()} />

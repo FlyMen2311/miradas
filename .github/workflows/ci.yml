@@ -137,7 +137,8 @@ jobs:
     # Expo SDK 58 needs Xcode 26.4 or later (docs.expo.dev/versions/v58.0.0), which only the macos-26 image has; Xcode
     # 26.3 fails on expo-modules-jsi's Swift 6 concurrency checks. Chosen explicitly, not the image's default.
     # The Intel (x64) runner: twice in a row no macos-26 arm64 runner picked the job up ("capacity constraints").
-    # The macos-26-intel image has the same Xcode 26.6.
+    # The macos-26-intel image has the same Xcode 26.6. Built only for its processor: a generic destination compiles
+    # everything twice, also for arm64.
     runs-on: macos-26-intel
     timeout-minutes: 90
     env:
@@ -152,7 +153,7 @@ jobs:
         run: >-
           xcodebuild -workspace Miradas.xcworkspace -scheme Miradas -configuration Release
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
-          CODE_SIGNING_ALLOWED=NO build
+          ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
 
   # Stories 1 and 2 end to end, on an Android 14 emulator against the real server environment.
   e2e:
