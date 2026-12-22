@@ -10,6 +10,8 @@ const KEPT = 'miradas.visibility';
 
 /** The session of the turn, in memory: with the phone locked the secure store cannot be read (research D4). */
 let cookie: string | undefined;
+/** The server answered that it cannot reach its position store. */
+let storeDown = false;
 const headers = async () => ({ cookie: cookie ?? (await authClient.getCookie()) });
 
 /** This phone's visibility, one for the whole app: it goes on while screens come and go. */
@@ -31,8 +33,12 @@ export const visibility = new Visibility({
     },
     async hide() {
       const answer = await answered(async (signal) => hide({ headers: await headers(), signal }));
-      // Without its position store the server shows nobody, and without a session there is nobody to hide.
-      return [204, 401, 503].includes(answer?.response?.status ?? 0);
+      // Of this turn only: after signing in again it would be the one of a closed session.
+      cookie = undefined;
+      const status = answer?.response?.status;
+      storeDown = status === 503;
+      // Without a session there is nobody to hide.
+      return status === 204 || status === 401;
     },
     async send(id, { latitude, longitude, accuracy }, simulated) {
       const answer = await answered(async (signal) =>
@@ -82,4 +88,8 @@ export const visibility = new Visibility({
   now: Date.now,
 });
 
-export const hideHere = () => visibility.hide();
+/**
+ * Before closing the session. A server without its position store must not prevent it: this phone no longer sends, and
+ * the last position stops counting in a minute and a half.
+ */
+export const hideHere = async () => (await visibility.hide()) || storeDown;
