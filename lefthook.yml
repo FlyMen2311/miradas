@@ -15,18 +15,11 @@ commit-msg:
 # docs/git.md: nothing is pushed to main, and what the CI would reject is caught before pushing.
 pre-push:
   jobs:
-    # Git says on stdin where each ref goes. The current branch does not: `git push origin HEAD:main` leaves from any.
+    # A script and not a `run`: lefthook skips a `run` when the current branch has nothing new to push, whatever is pushed.
     - name: not-main
+      script: not-main.sh
+      runner: sh
       use_stdin: true
-      # Without files lefthook skips the job, and a push may change none.
-      files: echo lefthook.yml
-      run: |
-        while read -r _ _ remote_ref _; do
-          if [ "$remote_ref" = "refs/heads/main" ]; then
-            echo "Do not push to main: open a pull request (docs/git.md)."
-            exit 1
-          fi
-        done
     - name: typecheck
       run: pnpm typecheck
     - name: arch
