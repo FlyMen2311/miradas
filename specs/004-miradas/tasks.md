@@ -13,39 +13,39 @@ En las rutas, `encounters/` es `apps/api/src/modules/encounters/`.
 
 ## Fase 1: Base común
 
-- [ ] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `look.id`, `look.sender`, `look.recipient`, `look.sent_at`, `look.arrives_at`, `look.passed`, `look_spent.id`, `look_spent.person`, `look_spent.spent_at`, `mutual.id`, `mutual.person_a`, `mutual.person_b`, `mutual.seen_a` y `mutual.seen_b`
-- [ ] T002 Disparador que borra `look` y `mutual` entre dos personas al insertar un bloqueo, en una migración de `apps/api/drizzle/`, con test en `apps/api/test/database.integration.test.ts`; también que borrar una cuenta borra sus filas (FR-012)
-- [ ] T003 [P] Añadir el contrato de la 004 a `apps/api/test/contract.ts`, con sus parámetros, y `looked` en `getNearby`
-- [ ] T004 [P] Tests y reglas en `encounters/domain/look.ts`: 5 en 24 horas y cuándo se recupera una, 3 días para responder, 4 días para quien envía, 30 días sin repetir, 15 minutos con tope de 24 horas (research D3 y D4)
-- [ ] T005 [P] Test y función que dice si una pareja que se ha mirado se puede ver, en `encounters/domain/can-meet.ts` (research D5)
-- [ ] T006 Puerto `LookStore` en `encounters/application/ports.ts` y almacén en `encounters/adapters/drizzle-look-store.ts`: todo cambio con el cerrojo de las dos personas, en orden (research D6)
+- [X] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `look.id`, `look.sender`, `look.recipient`, `look.sent_at`, `look.arrives_at`, `look.passed`, `look_spent.id`, `look_spent.person`, `look_spent.spent_at`, `mutual.id`, `mutual.person_a`, `mutual.person_b`, `mutual.seen_a` y `mutual.seen_b`
+- [X] T002 Disparador que borra `look` y `mutual` entre dos personas al insertar un bloqueo, en una migración de `apps/api/drizzle/`, con test en `apps/api/test/database.integration.test.ts`; también que borrar una cuenta borra sus filas (FR-012)
+- [X] T003 [P] Añadir el contrato de la 004 a `apps/api/test/contract.ts`, con sus parámetros, y `looked` en `getNearby`
+- [X] T004 [P] Tests y reglas en `encounters/domain/look.ts`: 5 en 24 horas y cuándo se recupera una, 3 días para responder, 4 días para quien envía, 30 días sin repetir, 15 minutos con tope de 24 horas (research D3 y D4)
+- [X] T005 [P] Test y función que dice si una pareja que se ha mirado se puede ver, en `encounters/domain/can-meet.ts` (research D5)
+- [X] T006 Puerto `LookStore` en `encounters/application/ports.ts` y almacén en `encounters/adapters/drizzle-look-store.ts`: todo cambio con el cerrojo de las dos personas, en orden (research D6)
 
 ## Fase 2: Servidor de enviar una mirada (historia 1, P1)
 
 **Objetivo**: mirar una vez, ahora o al separarse, sin saltarse el límite. **Prueba independiente**: enviar de cada forma
 con el reloj de las pruebas y comprobar cuándo llega.
 
-- [ ] T007 [US1] Test de integración en `apps/api/test/looks.integration.test.ts`: solo con coincidencia vigente (FR-001), cuerpo con cualquier otro campo rechazado (FR-002), sexta mirada con 429 y su hora (FR-006), dos móviles a la vez (SC-004), repetir sin gastar, y que bloquear o borrar una cuenta no devuelve miradas
-- [ ] T008 [US1] Enviar en `encounters/application/send-look.ts` y `PUT /v1/nearby/{id}/look` en `encounters/adapters/looks.controller.ts`; si la otra persona le había quitado, se guarda como dejada pasar con la misma respuesta
-- [ ] T009 [US1] Saber si dos personas siguen juntas en `encounters/adapters/valkey-visibility-store.ts`, con test en `apps/api/test/valkey.integration.test.ts`
-- [ ] T010 [US1] Aplazar cada minuto las que esperan en `encounters/application/hold-looks.ts` y `encounters/adapters/looks-timer.ts`, con test: juntos no llega, separados u ocultos llega a los 15 minutos, tope de 24 horas y Valkey caído (FR-003)
-- [ ] T011 [US1] En `encounters/application/see-nearby.ts`, `looked` y quitar de «Cerca» a quien ya está en `mutual`, con test
+- [X] T007 [US1] Test de integración en `apps/api/test/looks.integration.test.ts`: solo con coincidencia vigente (FR-001), cuerpo con cualquier otro campo rechazado (FR-002), sexta mirada con 429 y su hora (FR-006), dos móviles a la vez (SC-004), repetir sin gastar, y que bloquear o borrar una cuenta no devuelve miradas
+- [X] T008 [US1] Enviar en `encounters/application/send-look.ts` y `PUT /v1/nearby/{id}/look` en `encounters/adapters/nearby.controller.ts`; si la otra persona le había quitado, se guarda como dejada pasar con la misma respuesta
+- [X] T009 [US1] Saber si dos personas siguen juntas en `encounters/adapters/valkey-visibility-store.ts`, con test en `apps/api/test/encounters.integration.test.ts`
+- [X] T010 [US1] Aplazar cada minuto las que esperan en `encounters/application/move-looks.ts` y `encounters/adapters/looks-timer.ts`, con test: juntos no llega, separados u ocultos llega a los 15 minutos, tope de 24 horas y Valkey caído (FR-003)
+- [X] T011 [US1] En `encounters/application/see-nearby.ts`, `looked` y quitar de «Cerca» a quien ya está en `mutual`, con test
 
 ## Fase 3: Servidor de responder y de mirarse (historias 2, 3 y 4)
 
 **Objetivo**: aceptar o dejar pasar, sin que un rechazo se note. **Prueba independiente**: con miradas de prueba, comparar
 lo que recibe cada lado.
 
-- [ ] T012 [US4] Test que compara todas las respuestas a quien mira, a lo largo de 5 días, entre no abierta, vista, dejada pasar, caducada y quitada (FR-005, FR-007, SC-003), en `apps/api/test/looks-secrecy.integration.test.ts`; también que ninguna respuesta lleva hora de llegada, opción elegida ni datos del lugar (FR-004, SC-006)
-- [ ] T013 [US2] Test de integración en `apps/api/test/looks.integration.test.ts`: aceptar sin gastar ninguna, dejar pasar, deshacer, caducar a los 3 días, dejar de encajar, bloqueo en cualquier orden (SC-005) y aceptar pasadas las 24 horas de «Cerca»
-- [ ] T014 [US2] Listar y responder en `encounters/application/answer-look.ts` y las rutas `/v1/looks/received`; dejar pasar y «Quitar» van juntos, y deshacer también (data-model.md)
-- [ ] T015 [US3] Test de integración en `apps/api/test/looks.integration.test.ts`: aceptar los dos a la vez, miradas cruzadas «Ahora» y al separarse, aceptar y bloquear a la vez, y que la pareja sigue pasadas 24 horas y al cambiar preferencias (FR-008)
-- [ ] T016 [US3] Pasar a «Os habéis mirado» al enviar, al aceptar y en la tarea de cada minuto, y las rutas `/v1/looks/mutual` con `seen`, en `encounters/application/meet-eyes.ts`
-- [ ] T017 [US4] Rutas `/v1/looks/sent` y `GET /v1/looks` con lo que queda, en `encounters/application/see-looks.ts`
-- [ ] T018 [US2] Las tres rutas de foto, con test de quién puede verla y quién ya no (FR-010)
-- [ ] T019 [US1] «Desaparecer de Cerca» cierra las pendientes de los dos lados y no toca `mutual`, en `encounters/application/see-nearby.ts`, con test; una nueva coincidencia no permite repetir antes de 30 días (FR-009)
-- [ ] T020 Limpieza de cada hora en `encounters/adapters/cleanup-timer.ts`: cerrar, borrar y olvidar gastadas (FR-013), con test
-- [ ] T021 Generar `apps/api/openapi.json` y el cliente de `packages/api-client/`
+- [X] T012 [US4] Test que compara todas las respuestas a quien mira, a lo largo de 5 días, entre no abierta, vista, dejada pasar, caducada y quitada (FR-005, FR-007, SC-003), en `apps/api/test/looks-secrecy.integration.test.ts`; también que ninguna respuesta lleva hora de llegada, opción elegida ni datos del lugar (FR-004, SC-006)
+- [X] T013 [US2] Test de integración en `apps/api/test/looks.integration.test.ts`: aceptar sin gastar ninguna, dejar pasar, deshacer, caducar a los 3 días, dejar de encajar, bloqueo en cualquier orden (SC-005) y aceptar pasadas las 24 horas de «Cerca»
+- [X] T014 [US2] Listar y responder en `encounters/application/answer-look.ts` y las rutas `/v1/looks/received`; dejar pasar y «Quitar» van juntos, y deshacer también (data-model.md)
+- [X] T015 [US3] Test de integración en `apps/api/test/looks.integration.test.ts`: aceptar los dos a la vez, miradas cruzadas «Ahora» y al separarse, aceptar y bloquear a la vez, y que la pareja sigue pasadas 24 horas y al cambiar preferencias (FR-008)
+- [X] T016 [US3] Pasar a «Os habéis mirado» al enviar, al aceptar y en la tarea de cada minuto, y las rutas `/v1/looks/mutual` con `seen`, en `encounters/application/move-looks.ts` y `see-looks.ts`
+- [X] T017 [US4] Rutas `/v1/looks/sent` y `GET /v1/looks` con lo que queda, en `encounters/application/see-looks.ts`
+- [X] T018 [US2] Las tres rutas de foto, con test de quién puede verla y quién ya no (FR-010)
+- [X] T019 [US1] «Desaparecer de Cerca» cierra las pendientes de los dos lados y no toca `mutual`, en `encounters/application/see-nearby.ts`, con test; una nueva coincidencia no permite repetir antes de 30 días (FR-009)
+- [X] T020 Limpieza de cada hora en `encounters/adapters/cleanup-timer.ts`: cerrar, borrar y olvidar gastadas (FR-013), con test
+- [X] T021 Generar `apps/api/openapi.json` y el cliente de `packages/api-client/`
 
 ## Fase 4: App, responder a una mirada (historia 2, P1)
 

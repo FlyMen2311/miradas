@@ -226,4 +226,23 @@ describe('spending a while in the same place', () => {
     }
     expect(await met()).toEqual([]);
   });
+
+  it('knows who are together now, in either order, until they part or one hides', async () => {
+    const ask = () =>
+      store.togetherNow([
+        ['julia', 'Marcos'],
+        ['Marcos', 'julia'],
+        ['julia', 'other'],
+      ]);
+    expect(await store.togetherNow([])).toEqual([]);
+    expect(await ask()).toEqual([false, false, false]);
+    await together(1);
+    expect(await ask()).toEqual([true, true, false]);
+    // The key ends by itself, three minutes after the last time.
+    const [key = ''] = await valkey.keys('together:*');
+    const left = await valkey.pttl(key);
+    expect(left > 0 && left <= 3 * MINUTE).toBe(true);
+    await store.hide('Marcos');
+    expect(await ask()).toEqual([false, false, false]);
+  });
 });

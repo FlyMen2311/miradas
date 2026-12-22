@@ -8,6 +8,7 @@ const CONTRACTS = [
   '001-fundacion/contracts/health.openapi.yaml',
   '002-identidad-perfil/contracts/me.openapi.yaml',
   '003-visibilidad-cercania/contracts/nearby.openapi.yaml',
+  '004-miradas/contracts/looks.openapi.yaml',
 ];
 
 const documents = CONTRACTS.map((path) =>
@@ -19,7 +20,13 @@ const merged = (
 ) => Object.assign({}, ...documents.map((document) => document.components?.[part]));
 
 export const contract = {
-  paths: Object.assign({}, ...documents.map((document) => document.paths)),
+  // A later spec may change one operation of a path and leave the others as they were.
+  paths: documents.reduce((all, { paths }) => {
+    for (const [path, methods] of Object.entries(paths)) {
+      all[path] = { ...all[path], ...(methods as object) };
+    }
+    return all;
+  }, {}),
   components: {
     schemas: merged('schemas'),
     responses: merged('responses'),

@@ -33,7 +33,13 @@ describe('«Cerca»', () => {
     expect(fitsSchema('Nearby', answer.json()).errors).toBe('No errors');
     expect(answer.json().next).toBeUndefined();
     const [card] = answer.json().people;
-    expect(card).toEqual({ id, name: 'Bea', age: expect.any(Number), ticket: expect.any(String) });
+    expect(card).toEqual({
+      id,
+      name: 'Bea',
+      age: expect.any(Number),
+      ticket: expect.any(String),
+      looked: false,
+    });
     expect(answer.body).not.toContain(bea.userId);
     expect(await api.cards(bea)).toEqual([expect.objectContaining({ id, name: 'Ana' })]);
   });

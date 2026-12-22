@@ -160,6 +160,19 @@ export class ValkeyVisibilityStore implements VisibilityStore {
     return new Set(ids.filter((_, at) => turns[at] !== null));
   }
 
+  async togetherNow(pairs: [string, string][]): Promise<boolean[]> {
+    if (pairs.length === 0) return [];
+    // The key says them in the store's own order, and ends by itself when they stop being seen together.
+    const pipeline = this.valkey.pipeline();
+    for (const [a, b] of pairs) pipeline.exists(`together:${a}:${b}`, `together:${b}:${a}`);
+    const answers = (await reached(pipeline.exec())) ?? [];
+    return pairs.map((_, at) => {
+      const [error, found] = answers[at] ?? [new Error()];
+      if (error) throw new Unavailable('The position store does not answer');
+      return found === 1;
+    });
+  }
+
   async forgetSilent(before: Date): Promise<void> {
     await this.run(FORGET_SILENT, before.getTime());
   }
