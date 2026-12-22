@@ -20,11 +20,16 @@ function walk(...fixes: Fix[]) {
 }
 
 it('ends after two reliable positions in a row further than 300 metres', () => {
-  expect(walk(start, at(310), at(320))).toEqual([false, false, true]);
+  expect(walk(start, at(340), at(350))).toEqual([false, false, true]);
 });
 
 it('goes on nearer than that', () => {
-  expect(walk(start, at(290), at(295), at(290))).toEqual([false, false, false, false]);
+  expect(walk(start, at(290), at(295), at(290))).not.toContain(true);
+});
+
+it('gives the benefit of the doubt of how precise each position is', () => {
+  expect(walk(start, at(370, 60), at(370, 60))).not.toContain(true);
+  expect(walk(start, at(380, 60), at(380, 60))).toContain(true);
 });
 
 it('does not take one jump of the signal for leaving', () => {

@@ -15,7 +15,7 @@ Si T003 o T004 fallan, se para y se consulta al propietario antes de seguir (pla
 
 - [X] T001 Instalar `expo-location` y `expo-task-manager` 58 en `apps/app/package.json` y configurarlos en `apps/app/app.json`: solo «mientras se usa la app», modo `location` en iPhone, servicio en primer plano en Android, textos de permiso en español y `ACCESS_BACKGROUND_LOCATION` y `RECEIVE_BOOT_COMPLETED` bloqueados
 - [X] T002 Actualizar en `.github/workflows/ci.yml` la lista de permisos del APK con los nuevos del plan y ninguno más
-- [ ] T003 Tarea de ubicación mínima en `apps/app/src/features/visibility/location-task.ts` y comprobación en el emulador de que siguen llegando posiciones con la pantalla apagada y solo ese permiso (`apps/app/.maestro/run-e2e.sh`)
+- [X] T003 Tarea de ubicación mínima en `apps/app/src/features/visibility/location-task.ts` y comprobación en el emulador de que siguen llegando posiciones con la pantalla apagada y solo ese permiso (`apps/app/.maestro/run-e2e.sh`)
 - [ ] T004 Comprobar en el simulador de iPhone, con la app en segundo plano, que siguen llegando posiciones con solo ese permiso, en el trabajo `ios` de `.github/workflows/ci.yml`; anotar el resultado en `research.md` D1 y dejar el móvil bloqueado para el iPhone real (009)
 
 ## Fase 2: Base común
@@ -46,7 +46,7 @@ ocultarse, y comprobar que caduca solo y al alejarse.
 - [X] T022 [US1] Elegir duración y «Voy de viaje» en `apps/app/src/features/visibility/start-screen.tsx`, en 3 toques como máximo desde que se abre la app (SC-001), y el aviso de por qué se terminó
 - [X] T023 [US1] Barra con la cuenta atrás y «Ocultarme» en todas las pantallas con sesión, en `apps/app/src/features/visibility/visibility-bar.tsx` y `apps/app/src/app/_layout.tsx`
 - [X] T024 [US1] Ocultarse antes de cerrar sesión en `apps/app/src/features/auth/close-session.ts`, con test
-- [ ] T025 [US1] Flujo `apps/app/.maestro/visibility.yaml`: hacerse visible, bloquear la pantalla, ocultarse y permiso negado
+- [X] T025 [US1] Flujo `apps/app/.maestro/visibility.yaml`: hacerse visible, bloquear la pantalla, ocultarse y permiso negado
 
 ## Fase 4: Coincidir con alguien (historia 2, P1)
 

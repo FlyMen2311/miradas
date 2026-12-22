@@ -12,7 +12,9 @@ const RELIABLE_METRES = 65;
 export function follow(place: Place, fix: Fix): { place: Place; left: boolean } {
   if (fix.accuracy > RELIABLE_METRES) return { place, left: false };
   if (!place.start) return { place: { start: fix, far: false }, left: false };
-  const far = metresBetween(place.start, fix) > AWAY_METRES;
+  // The nearest it can be, as neither position is exact (research D11).
+  const metres = metresBetween(place.start, fix) - place.start.accuracy - fix.accuracy;
+  const far = metres > AWAY_METRES;
   return { place: { ...place, far }, left: far && place.far };
 }
 
