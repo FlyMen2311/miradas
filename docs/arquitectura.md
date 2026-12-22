@@ -23,8 +23,10 @@ Fijadas en `mise.toml` (herramientas) y `pnpm-lock.yaml` (paquetes). Cambiar una
 | Drizzle (tablas y migraciones) | 0.45 | 002 |
 | RustFS (almacén de fotos, por S3), sharp | 1.1, 0.35 | 002 |
 | Nodemailer (correo); Mailpit como buzón local | 1.35 (Mailpit) | 002 |
+| Valkey (posiciones, solo en memoria y durante minutos), iovalkey | 9.2, 0.4 | 003 |
+| expo-location, expo-task-manager | 58 | 003 |
 
-Entran más adelante, cada una con su spec: Valkey (003), WebSockets.
+Entra más adelante, con su spec: WebSockets.
 
 ## Estructura
 
@@ -70,7 +72,7 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 
 ## Puertos locales
 
-Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, API en `3100`, Metro en
+Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, Valkey en `6389`, API en `3100`, Metro en
 `8091`, almacén de fotos en `127.0.0.1:9010` y buzón de pruebas en `127.0.0.1:8035` (web) y `1035` (SMTP). La API se publica solo en `127.0.0.1` salvo con `MIRADAS_API_BIND=0.0.0.0`, para probar desde un móvil real.
 
 ## Comprobaciones

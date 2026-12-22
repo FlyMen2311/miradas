@@ -36,14 +36,15 @@
 
 ## Siguiente tarea
 
-1. Spec 002: 50 de 51. El botón de Google (T046 y T047) está en `feat/002-google`; con él fusionado solo falta lo que el
+1. Spec 002: 50 de 51. El botón de Google (T046 y T047) está en `main` (PR #20); solo falta lo que el
    propietario mira en un móvil (T049, `checklists/manual.md`). El diálogo de Google no se ha probado en ningún móvil.
 2. En el emulador pasan los ocho flujos, con la foto, cerrar sesión y borrar la cuenta (`af28ffc`, ronda 51045140326).
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. Los ID de cliente de Google están creados (`specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Spec 003 (`specs/003-visibilidad-cercania/`): spec y plan aprobados el 2026-12-22, 51 tareas y análisis corregido. Cuando su
-   pull request esté en `main`, se implementa desde T001 en una rama `feat/…`, en tres pull requests (`tasks.md`, Estrategia).
-   T003 y T004 van primero: si fallan, se para y se consulta.
+5. Spec 003 (`specs/003-visibilidad-cercania/`), en tres pull requests. La primera, `feat/003-visibilidad` (PR #18), tiene T001–T025
+   (hacerse visible) completas: la ubicación sigue en segundo plano solo con «mientras se usa», medido en Android y en iPhone
+   (`research.md`, D1). Siguen `feat/003-coincidir` (T026–T030) y `feat/003-cerca` (PR #19).
+   `test/contract.ts` lista en `TO_BE_BUILT` las rutas aprobadas que aún no existen: se quitan según se hacen.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

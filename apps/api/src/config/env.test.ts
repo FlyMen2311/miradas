@@ -7,6 +7,7 @@ const valid = {
   AUTH_URL: 'http://127.0.0.1:3100',
   AUTH_SECRET: 'a'.repeat(32),
   IDENTITY_HASH_KEY: 'b'.repeat(32),
+  VALKEY_URL: 'redis://127.0.0.1:6389',
   SMTP_URL: 'smtp://127.0.0.1:1035',
   MAIL_FROM: 'Miradas <hola@miradas.test>',
   S3_ENDPOINT: 'http://127.0.0.1:9010',
@@ -23,6 +24,12 @@ describe('loadConfig', () => {
       HOST: '127.0.0.1',
       S3_REGION: 'us-east-1',
     });
+  });
+
+  it('refuses a position store that is not one', () => {
+    expect(() => loadConfig({ ...valid, VALKEY_URL: 'http://127.0.0.1:6389' })).toThrow(
+      /VALKEY_URL/,
+    );
   });
 
   it('refuses a missing variable', () => {
@@ -69,6 +76,7 @@ describe('the keys of Google and Apple', () => {
       AUTH_URL: 'http://a',
       AUTH_SECRET: 'a'.repeat(32),
       IDENTITY_HASH_KEY: 'b'.repeat(32),
+      VALKEY_URL: 'redis://a',
       SMTP_URL: 'smtp://a',
       MAIL_FROM: 'a@b',
       S3_ENDPOINT: 'http://a',

@@ -1,0 +1,32 @@
+import { parseStart, type Visibility } from '../domain/visibility';
+import type { People, VisibilityStore } from './ports';
+
+export type StartResult = { started: Visibility } | { refused: 'INVALID_MINUTES' | 'INCOMPLETE' };
+
+/** Nobody is visible without choosing it each time, and only for a while (FR-001, FR-002). */
+export class BeVisible {
+  constructor(
+    private readonly store: VisibilityStore,
+    private readonly people: People,
+    private readonly clock: () => Date,
+    private readonly newId: () => string,
+  ) {}
+
+  async start(userId: string, body: unknown): Promise<StartResult> {
+    const minutes = parseStart(body);
+    if (!minutes) return { refused: 'INVALID_MINUTES' };
+    if (!(await this.people.isComplete(userId))) return { refused: 'INCOMPLETE' };
+    const until = new Date(this.clock().getTime() + minutes * 60_000);
+    const started = { id: this.newId(), until };
+    await this.store.start(userId, started);
+    return { started };
+  }
+
+  read(userId: string): Promise<Visibility | null> {
+    return this.store.read(userId);
+  }
+
+  hide(userId: string): Promise<void> {
+    return this.store.hide(userId);
+  }
+}

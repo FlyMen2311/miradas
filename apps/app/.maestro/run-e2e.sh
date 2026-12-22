@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, spec 002), from the repository root, with the compose stack up.
+# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, specs 002 and 003), from the repository root, with the compose stack up.
 # Maestro's screenshots and view hierarchy, and the phone's log, are kept in e2e-output/ to find the cause of a failure.
 set -euo pipefail
 
 out=e2e-output
 mkdir -p "$out"
-trap 'adb logcat -d > "$out/logcat.txt" || true' EXIT
+gps=
+trap 'adb logcat -d > "$out/logcat.txt" || true; [ -z "$gps" ] || kill "$gps" 2> /dev/null || true' EXIT
 
 flow() {
   maestro test --debug-output "$out/$1" "apps/app/.maestro/$1.yaml"
@@ -36,6 +37,42 @@ docker compose up --wait api
 flow server-back
 flow sign-in
 flow photo
+
+# Spec 003, story 1. The emulator's own GPS, moving a few metres: positions from another app would count as made up.
+valkey() {
+  docker compose exec -T valkey valkey-cli "$@"
+}
+adb shell cmd location set-location-enabled true
+(
+  step=0
+  while true; do
+    step=$(((step + 1) % 10))
+    adb emu geo fix "-3.70340$step" 40.416900 > /dev/null || true
+    sleep 3
+  done
+) &
+gps=$!
+flow visibility
+adb shell input keyevent 223
+sleep 100
+locked_at=$(($(date +%s) - 60))
+last=$(valkey zrange seen 0 -1 withscores | tail -1)
+echo "Last position with the phone locked: ${last:-none}"
+if [ -z "$last" ] || [ "$((${last%%.*} / 1000))" -lt "$locked_at" ]; then
+  echo "The phone sent no position in the last minute while it was locked." >&2
+  adb logcat -d | grep -E "ReactNativeJS|LocationTaskService" | tail -30 >&2
+  exit 1
+fi
+adb shell input keyevent 224
+adb shell wm dismiss-keyguard
+flow visibility-hide
+kill "$gps"
+gps=
+if [ "$(valkey dbsize)" != 0 ]; then
+  echo "Hiding left something in the position store: $(valkey keys '*')" >&2
+  exit 1
+fi
+
 flow sign-out
 # The same address asks for a second code, which it may do only once a minute.
 docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "delete from rate_limit"'

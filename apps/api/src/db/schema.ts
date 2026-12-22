@@ -1,15 +1,19 @@
-// The tables of spec 002 (data-model.md). The first five are Better Auth's: property names are its field names, which
+// The tables of specs 002 and 003 (their data-model.md). The first five are Better Auth's: property names are its field names, which
 // its Drizzle adapter looks up; `better-auth/db` getAuthTables() lists them for our configuration.
 import { sql } from 'drizzle-orm';
 import {
   bigint,
   boolean,
+  check,
   date,
   index,
   integer,
   pgTable,
+  primaryKey,
   text,
   timestamp,
+  unique,
+  uuid,
 } from 'drizzle-orm/pg-core';
 
 const at = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
@@ -147,3 +151,91 @@ export const appleToken = pgTable('apple_token', {
 export const pendingAppleRevocation = pgTable('pending_apple_revocation', {
   refreshToken: text('refresh_token').primaryKey(),
 });
+
+const person = (name: string) =>
+  text(name)
+    .notNull()
+    .references(() => user.id, { onDelete: 'cascade' });
+
+/** Two people who spent a while in the same place. Never which place, nor when (spec 003, FR-006 and FR-007). */
+export const coincidence = pgTable(
+  'coincidence',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    personA: person('person_a'),
+    personB: person('person_b'),
+    /** 24 hours after the last time they completed it. */
+    expiresAt: at('expires_at').notNull(),
+  },
+  (table) => [
+    unique('coincidence_pair').on(table.personA, table.personB),
+    // By code point, as the API orders them: the database's own language may order letters differently.
+    check('coincidence_order', sql`${table.personA} collate "C" < ${table.personB} collate "C"`),
+    index('coincidence_person_b').on(table.personB),
+    index('coincidence_expires_at').on(table.expiresAt),
+  ],
+);
+
+/** «Quitar»: who does not want to see whom for a while. Only the first one ever notices. */
+export const dismissal = pgTable(
+  'dismissal',
+  { viewer: person('viewer'), person: person('person'), until: at('until').notNull() },
+  (table) => [primaryKey({ columns: [table.viewer, table.person] })],
+);
+
+/** Whose account is gone. The fingerprint lets the row find them again if they come back with the same address. */
+const goneAccount = (name: string) =>
+  text(name).references(() => user.id, { onDelete: 'set null' });
+
+/**
+ * A trigger gives the row a year when the blocked account is deleted, whatever deletes it (research D10); until then it
+ * has no end.
+ */
+export const block = pgTable(
+  'block',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    blocker: person('blocker'),
+    blocked: goneAccount('blocked'),
+    blockedHash: text('blocked_hash').notNull(),
+    expiresAt: at('expires_at'),
+  },
+  (table) => [
+    unique('block_pair').on(table.blocker, table.blocked),
+    index('block_blocked').on(table.blocked),
+    index('block_blocked_hash').on(table.blockedHash),
+  ],
+);
+
+export const REPORT_REASONS = [
+  'underage',
+  'impersonation',
+  'harassment',
+  'photo',
+  'other',
+] as const;
+
+/** For the moderation of spec 007. The same trigger as in `block` gives it its end. */
+export const report = pgTable(
+  'report',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    createdAt: createdAt(),
+    reporter: goneAccount('reporter'),
+    reported: goneAccount('reported'),
+    reportedHash: text('reported_hash').notNull(),
+    reason: text('reason', { enum: REPORT_REASONS }).notNull(),
+    text: text('text'),
+    expiresAt: at('expires_at'),
+  },
+  (table) => [
+    index('report_reporter').on(table.reporter),
+    index('report_reported').on(table.reported),
+    index('report_reported_hash').on(table.reportedHash),
+    check(
+      'report_reason',
+      sql`${table.reason} in ('underage', 'impersonation', 'harassment', 'photo', 'other')`,
+    ),
+    check('report_text', sql`char_length(${table.text}) <= 500`),
+  ],
+);

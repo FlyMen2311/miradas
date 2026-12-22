@@ -58,7 +58,7 @@
     "loadingBody": "Estamos abriendo tu cuenta.",
     "done": {
       "title": "Tu cuenta está lista",
-      "body": "Ya está todo. Muy pronto podrás ver con quién te cruzas."
+      "body": "Hazte visible un rato donde estés. Tú decides cuándo empieza, y termina solo."
     }
   },
   "birthDate": {
@@ -193,5 +193,64 @@
     "keep": "No, conservarla",
     "done": "Tu cuenta está borrada.",
     "failed": "No sabemos si se ha borrado, porque el servidor no contesta. Inténtalo de nuevo."
+  },
+  "visibility": {
+    "become": "Hacerme visible",
+    "hide": "Ocultarme",
+    "back": "Ahora no",
+    "understood": "Entendido",
+    "bar": {
+      "left_one": "Visible. Queda 1 minuto",
+      "left_other": "Visible. Quedan {{count}} minutos"
+    },
+    "ended": {
+      "time": "Se acabó el tiempo. Ya no eres visible.",
+      "left": "Te has alejado del sitio, así que ya no eres visible. Si quieres seguir, actívalo otra vez.",
+      "interrupted": "Has dejado de ser visible antes de tiempo. Puede pasar si se cierra la app o si te haces visible en otro móvil.",
+      "pending": "Tu móvil ya no envía dónde estás. No hay conexión: el servidor te ocultará cuando vuelva o cuando acabe el tiempo."
+    },
+    "notification": {
+      "title": "Eres visible en Miradas",
+      "body": "Abre la app para ocultarte cuando quieras."
+    },
+    "start": {
+      "title": "¿Cuánto rato?",
+      "body": "Las personas que encajen contigo y pasen un rato en el mismo sitio podrán encontrarte. Mejor no lo actives en casa.",
+      "minutes": {
+        "30": "30 minutos",
+        "60": "1 hora",
+        "120": "2 horas"
+      },
+      "travelling": "Voy de viaje",
+      "travellingBody": "Si te alejas unos 300 metros te ocultamos solo. Marca esto en un tren o un autobús para que no pase, y ocúltate al llegar.",
+      "error": {
+        "offline": "No llegamos al servidor. Sigues sin ser visible.",
+        "incomplete": "Termina tu registro para poder hacerte visible.",
+        "location": "Tu móvil no nos ha dado la ubicación. Sigues sin ser visible."
+      }
+    },
+    "access": {
+      "ask": {
+        "title": "Para saber quién está cerca",
+        "body": "Usamos tu ubicación solo mientras eres visible, también con el móvil bloqueado, para saber con quién coincides. Nadie ve dónde estás, ni en un mapa ni a qué distancia. Tus posiciones se borran en 15 minutos como máximo. Te recomendamos no hacerte visible en casa.",
+        "note": "Ahora tu móvil te pedirá permiso. Elige la ubicación precisa. En Android también te pediremos mostrar un aviso mientras seas visible.",
+        "action": "Continuar"
+      },
+      "denied": {
+        "title": "Falta el permiso de ubicación",
+        "body": "Sin él no podemos saber con quién coincides. Actívalo en los ajustes: basta con «mientras se usa la app».",
+        "action": "Abrir los ajustes"
+      },
+      "approximate": {
+        "title": "Falta la ubicación precisa",
+        "body": "Con la aproximada no se distingue si dos personas están en el mismo sitio. Activa la ubicación precisa en los ajustes. Nadie la verá.",
+        "action": "Abrir los ajustes"
+      },
+      "off": {
+        "title": "La ubicación está apagada",
+        "body": "Enciende la ubicación del móvil y vuelve aquí.",
+        "action": "Abrir los ajustes"
+      }
+    }
   }
 }

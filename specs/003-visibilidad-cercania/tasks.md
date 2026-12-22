@@ -13,40 +13,40 @@ dependencias pendientes). Historias: US1 hacerse visible, US2 coincidir, US3 «C
 
 Si T003 o T004 fallan, se para y se consulta al propietario antes de seguir (plan, Riesgos).
 
-- [ ] T001 Instalar `expo-location` y `expo-task-manager` 58 en `apps/app/package.json` y configurarlos en `apps/app/app.json`: solo «mientras se usa la app», modo `location` en iPhone, servicio en primer plano en Android, textos de permiso en español y `ACCESS_BACKGROUND_LOCATION` y `RECEIVE_BOOT_COMPLETED` bloqueados
-- [ ] T002 Actualizar en `.github/workflows/ci.yml` la lista de permisos del APK con los nuevos del plan y ninguno más
-- [ ] T003 Tarea de ubicación mínima en `apps/app/src/features/visibility/location-task.ts` y comprobación en el emulador de que siguen llegando posiciones con la pantalla apagada y solo ese permiso (`apps/app/.maestro/run-e2e.sh`)
-- [ ] T004 Comprobar en el simulador de iPhone, con la app en segundo plano, que siguen llegando posiciones con solo ese permiso, en el trabajo `ios` de `.github/workflows/ci.yml`; anotar el resultado en `research.md` D1 y dejar el móvil bloqueado para el iPhone real (009)
+- [X] T001 Instalar `expo-location` y `expo-task-manager` 58 en `apps/app/package.json` y configurarlos en `apps/app/app.json`: solo «mientras se usa la app», modo `location` en iPhone, servicio en primer plano en Android, textos de permiso en español y `ACCESS_BACKGROUND_LOCATION` y `RECEIVE_BOOT_COMPLETED` bloqueados
+- [X] T002 Actualizar en `.github/workflows/ci.yml` la lista de permisos del APK con los nuevos del plan y ninguno más
+- [X] T003 Tarea de ubicación mínima en `apps/app/src/features/visibility/location-task.ts` y comprobación en el emulador de que siguen llegando posiciones con la pantalla apagada y solo ese permiso (`apps/app/.maestro/run-e2e.sh`)
+- [X] T004 Comprobar en el simulador de iPhone, con la app en segundo plano, que siguen llegando posiciones con solo ese permiso, en el trabajo `ios` de `.github/workflows/ci.yml`; anotar el resultado en `research.md` D1 y dejar el móvil bloqueado para el iPhone real (009)
 
 ## Fase 2: Base común
 
-- [ ] T005 [P] Añadir Valkey 9.2.2 sin disco ni volumen a `compose.yaml`, con comprobación de salud y `VALKEY_URL` para `api`; la misma variable en `.env.example` y en `apps/api/src/config/env.ts`, con su test
-- [ ] T006 Instalar `iovalkey` 0.4.0 en `apps/api/package.json` y la conexión en `apps/api/src/valkey/valkey.module.ts`; si no responde, las rutas que la usan dan 503 y el resto de la API sigue
-- [ ] T007 [P] Valkey real en `apps/api/test/services.ts` (Testcontainers)
-- [ ] T008 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `coincidence.id`, `coincidence.person_a`, `coincidence.person_b`, `coincidence.expires_at`, `dismissal.viewer`, `dismissal.person`, `dismissal.until`, `block.id`, `block.blocker`, `block.blocked`, `block.blocked_hash`, `block.expires_at`, `report.id`, `report.created_at`, `report.reporter`, `report.reported`, `report.reported_hash`, `report.reason`, `report.text` y `report.expires_at`
-- [ ] T009 Disparador que pone `block.expires_at` y `report.expires_at` (data-model.md) al borrarse la cuenta por cualquier vía, en una migración de `apps/api/drizzle/`, con test de integración en `apps/api/test/database.integration.test.ts`
-- [ ] T010 [P] Añadir el contrato de la 003 a `apps/api/test/contract.ts`, con sus parámetros
-- [ ] T011 [P] Módulos `encounters` y `safety` en `.dependency-cruiser.cjs`, comprobado en `scripts/arch-rules.test.mjs`
+- [X] T005 [P] Añadir Valkey 9.2.2 sin disco ni volumen a `compose.yaml`, con comprobación de salud y `VALKEY_URL` para `api`; la misma variable en `.env.example` y en `apps/api/src/config/env.ts`, con su test
+- [X] T006 Instalar `iovalkey` 0.4.0 en `apps/api/package.json` y la conexión en `apps/api/src/valkey/valkey.module.ts`; si no responde, las rutas que la usan dan 503 y el resto de la API sigue
+- [X] T007 [P] Valkey real en `apps/api/test/services.ts` (Testcontainers)
+- [X] T008 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `coincidence.id`, `coincidence.person_a`, `coincidence.person_b`, `coincidence.expires_at`, `dismissal.viewer`, `dismissal.person`, `dismissal.until`, `block.id`, `block.blocker`, `block.blocked`, `block.blocked_hash`, `block.expires_at`, `report.id`, `report.created_at`, `report.reporter`, `report.reported`, `report.reported_hash`, `report.reason`, `report.text` y `report.expires_at`
+- [X] T009 Disparador que pone `block.expires_at` y `report.expires_at` (data-model.md) al borrarse la cuenta por cualquier vía, en una migración de `apps/api/drizzle/`, con test de integración en `apps/api/test/database.integration.test.ts`
+- [X] T010 [P] Añadir el contrato de la 003 a `apps/api/test/contract.ts`, con sus parámetros
+- [X] T011 [P] Módulos `encounters` y `safety` en `.dependency-cruiser.cjs`, comprobado en `scripts/arch-rules.test.mjs`
 
 ## Fase 3: Hacerse visible un rato (historia 1, P1)
 
 **Objetivo**: activarlo a mano, ver cuánto queda y ocultarse. **Prueba independiente**: activar, ver la cuenta atrás,
 ocultarse, y comprobar que caduca solo y al alejarse.
 
-- [ ] T012 [US1] Tests y reglas de la visibilidad en `apps/api/src/modules/encounters/domain/visibility.ts`: duraciones permitidas, solo con la cuenta completa, una por persona
-- [ ] T013 [US1] Test de integración en `apps/api/test/visibility.integration.test.ts`: cuenta incompleta, caducidad en el servidor, segundo móvil, ocultarse sin dejar claves (SC-006), una posición tardía que no reaparece, Valkey caído y ninguna coordenada en los registros
-- [ ] T014 [US1] Almacén atómico en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` con las claves de data-model.md, y limpieza cada minuto de `geo` y `seen`
-- [ ] T015 [US1] Rutas `/v1/visibility` y `/v1/visibility/position` en `apps/api/src/modules/encounters/adapters/visibility.controller.ts`, con un límite de una posición cada 10 s
-- [ ] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, y al retirar el consentimiento en `apps/api/src/modules/profile/application/update-me.ts`, con test
-- [ ] T017 [US1] Generar el cliente en `packages/api-client/` y `apps/api/openapi.json`
-- [ ] T018 [P] [US1] Tests y reglas del móvil en `apps/app/src/features/visibility/leaving.ts`: dos posiciones fiables seguidas a más de 300 m, un salto suelto no cuenta, «Voy de viaje»
-- [ ] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha se oculta si la visibilidad es de este móvil y se enseña con «Ocultarme» si es de otro, 409 deja de enviar, sin conexión lo dice, fin de tiempo
-- [ ] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), ninguna posición guardada ni reenviada, parada si el sistema la reinicia sin la sesión en memoria, y parada al acabar, al alejarse o al cerrar la app a la fuerza
-- [ ] T021 [US1] Aviso previo y permisos en `apps/app/src/features/visibility/permission-screen.tsx`: para qué, que nadie ve dónde estás, cuándo se borra, no usarlo en casa; negado, aproximado o ubicación apagada, con botón a los ajustes; notificaciones en Android (research D3)
-- [ ] T022 [US1] Elegir duración y «Voy de viaje» en `apps/app/src/features/visibility/start-screen.tsx`, en 3 toques como máximo desde que se abre la app (SC-001), y el aviso de por qué se terminó
-- [ ] T023 [US1] Barra con la cuenta atrás y «Ocultarme» en todas las pantallas con sesión, en `apps/app/src/features/visibility/visibility-bar.tsx` y `apps/app/src/app/_layout.tsx`
-- [ ] T024 [US1] Ocultarse antes de cerrar sesión en `apps/app/src/features/auth/close-session.ts`, con test
-- [ ] T025 [US1] Flujo `apps/app/.maestro/visibility.yaml`: hacerse visible, bloquear la pantalla, ocultarse y permiso negado
+- [X] T012 [US1] Tests y reglas de la visibilidad en `apps/api/src/modules/encounters/domain/visibility.ts`: duraciones permitidas, solo con la cuenta completa, una por persona
+- [X] T013 [US1] Test de integración en `apps/api/test/visibility.integration.test.ts`: cuenta incompleta, caducidad en el servidor, segundo móvil, ocultarse sin dejar claves (SC-006), una posición tardía que no reaparece, Valkey caído y ninguna coordenada en los registros
+- [X] T014 [US1] Almacén atómico en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` con las claves de data-model.md, y limpieza cada minuto de `geo` y `seen`
+- [X] T015 [US1] Rutas `/v1/visibility` y `/v1/visibility/position` en `apps/api/src/modules/encounters/adapters/visibility.controller.ts`, con un límite de una posición cada 10 s
+- [X] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, y al retirar el consentimiento en `apps/api/src/modules/profile/application/update-me.ts`, con test
+- [X] T017 [US1] Generar el cliente en `packages/api-client/` y `apps/api/openapi.json`
+- [X] T018 [P] [US1] Tests y reglas del móvil en `apps/app/src/features/visibility/leaving.ts`: dos posiciones fiables seguidas a más de 300 m, un salto suelto no cuenta, «Voy de viaje»
+- [X] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha se oculta si la visibilidad es de este móvil y se enseña con «Ocultarme» si es de otro, 409 deja de enviar, sin conexión lo dice, fin de tiempo
+- [X] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), ninguna posición guardada ni reenviada, parada si el sistema la reinicia sin la sesión en memoria, y parada al acabar, al alejarse o al cerrar la app a la fuerza
+- [X] T021 [US1] Aviso previo y permisos en `apps/app/src/features/visibility/permission-screen.tsx`: para qué, que nadie ve dónde estás, cuándo se borra, no usarlo en casa; negado, aproximado o ubicación apagada, con botón a los ajustes; notificaciones en Android (research D3)
+- [X] T022 [US1] Elegir duración y «Voy de viaje» en `apps/app/src/features/visibility/start-screen.tsx`, en 3 toques como máximo desde que se abre la app (SC-001), y el aviso de por qué se terminó
+- [X] T023 [US1] Barra con la cuenta atrás y «Ocultarme» en todas las pantallas con sesión, en `apps/app/src/features/visibility/visibility-bar.tsx` y `apps/app/src/app/_layout.tsx`
+- [X] T024 [US1] Ocultarse antes de cerrar sesión en `apps/app/src/features/auth/close-session.ts`, con test
+- [X] T025 [US1] Flujo `apps/app/.maestro/visibility.yaml`: hacerse visible, bloquear la pantalla, ocultarse y permiso negado
 
 ## Fase 4: Coincidir con alguien (historia 2, P1)
 

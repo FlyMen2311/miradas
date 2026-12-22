@@ -2,6 +2,8 @@ import { randomInt } from 'node:crypto';
 import { Module } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../clock';
 import { CONFIG } from '../../config/env';
+import { BeVisible } from '../encounters/application/be-visible';
+import { EncountersModule } from '../encounters/encounters.module';
 import { MAILER } from '../identity/mailer';
 import { PHOTO_STORE, type PhotoStore } from '../profile/application/photo-ports';
 import { ProfileModule } from '../profile/profile.module';
@@ -25,7 +27,7 @@ const sixDigits = () => String(randomInt(1_000_000)).padStart(6, '0');
 
 /** The end of accounts: asked for by the person, or because they were kept long enough. */
 @Module({
-  imports: [ProfileModule],
+  imports: [ProfileModule, EncountersModule],
   controllers: [AccountController, DeletePage],
   providers: [
     { provide: ACCOUNT_STORE, useClass: DrizzleAccountStore },
@@ -43,9 +45,10 @@ const sixDigits = () => String(randomInt(1_000_000)).padStart(6, '0');
         photos: PhotoStore,
         mailer: AccountMailer,
         apple: ApplePermission,
+        visible: BeVisible,
         clock: Clock,
-      ) => new DeleteAccount(accounts, photos, mailer, apple, clock, sixDigits),
-      inject: [ACCOUNT_STORE, PHOTO_STORE, MAILER, ApplePermission, CLOCK],
+      ) => new DeleteAccount(accounts, photos, mailer, apple, visible, clock, sixDigits),
+      inject: [ACCOUNT_STORE, PHOTO_STORE, MAILER, ApplePermission, BeVisible, CLOCK],
     },
     {
       provide: Cleanup,

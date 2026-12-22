@@ -1,0 +1,13 @@
+# Spec 003, story 1: still visible after the phone was locked, and hidden with one tap. After visibility.yaml.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Visible. Quedan .* minutos"
+    timeout: 15000
+- tapOn: "Ocultarme"
+- extendedWaitUntil:
+    notVisible: "Visible. Quedan .* minutos"
+    timeout: 15000
+- assertNotVisible: "Tu móvil ya no envía.*"

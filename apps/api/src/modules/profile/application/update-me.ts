@@ -1,3 +1,4 @@
+import type { Hides } from '../../encounters/application/hides';
 import type { Me } from '../domain/me';
 import { CONSENT_VERSION, parseAgeRange, parseProfile, parseSeeks } from '../domain/preference';
 import type { ProfileStore } from './profile-store';
@@ -10,6 +11,7 @@ export type UpdateMeResult =
 export class UpdateMe {
   constructor(
     private readonly store: ProfileStore,
+    private readonly visible: Hides,
     private readonly clock: () => Date,
   ) {}
 
@@ -32,10 +34,12 @@ export class UpdateMe {
     return this.save(userId, () => this.store.saveAgeRange(userId, range));
   }
 
-  /** Withdrawing the consent erases the answer it covered. */
+  /** Withdrawing the consent erases the answer it covered, and without it nobody can be visible. */
   async withdrawSeeks(userId: string): Promise<Me> {
     const before = await this.store.read(userId);
     if (before.seeks) await this.store.saveSeeks(userId, null);
+    // If the position store does not answer, nobody meets anyone, and without the answer this person fits no one.
+    await this.visible.hide(userId).catch(() => undefined);
     return this.store.read(userId);
   }
 
