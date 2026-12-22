@@ -22,6 +22,8 @@ mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004)
   activarlo marque «Voy de viaje». El punto de partida se guarda solo en el móvil.
 - Q: ¿Puedo quitar de «Cerca» a alguien sin bloquearlo? → A: Sí, «Quitar»: solo desaparece para mí, se puede deshacer y
   puede volver a salir si coincidimos otra vez pasadas 24 horas.
+- Q: Al ocultarme, ¿desaparezco del «Cerca» de quien ya me tiene? → A: No, sigo hasta que pasen las 24 horas y la app lo
+  dice. Un botón aparte, «Desaparecer de Cerca», borra todas mis coincidencias al momento, para mí y para los demás.
 
 ## Historias de usuario
 
@@ -114,6 +116,10 @@ denunciar y comprobar que queda guardado con su motivo.
    «Cerca», puedo deshacerlo en el momento, y ella sigue viéndome igual y no se entera.
 6. **Dado** que quité a alguien, **cuando** coincidimos otra vez antes de 24 horas, **entonces** no me vuelve a salir;
    pasadas 24 horas desde que lo quité, una coincidencia nueva sí lo muestra.
+7. **Dado** que me oculto, **cuando** hay personas que ya me tienen en «Cerca», **entonces** leo que me seguirán viendo
+   hasta que pasen las 24 horas, con el botón «Desaparecer de Cerca» a mano.
+8. **Dado** que toco «Desaparecer de Cerca» y lo confirmo, **entonces** quedo oculto y se borran todas mis coincidencias,
+   para mí y para los demás, sin avisar a nadie.
 
 ## Casos límite
 
@@ -126,6 +132,8 @@ denunciar y comprobar que queda guardado con su motivo.
 - Dos móviles con la misma cuenta: solo el último que se hace visible envía posición.
 - Reiniciar el móvil o cerrar la app a la fuerza: no vuelve a hacer visible a nadie por su cuenta.
 - Las mismas dos personas coinciden otra vez: es la misma coincidencia, con el plazo renovado; no salen repetidas.
+- Permiso de ubicación solo aproximada: no basta para coincidir. No se hace visible a la persona; se le explica y se le
+  lleva a los ajustes.
 - Casa y trabajo: hacerse visible siempre es a mano, el aviso previo recomienda no hacerlo en casa y, al irse del sitio,
   termina solo. «Voy de viaje» avisa de que hay que ocultarse al llegar.
 - Un salto de la señal dentro de un edificio no oculta a nadie: hace falta más de una posición fiable lejos del inicio.
@@ -153,20 +161,23 @@ denunciar y comprobar que queda guardado con su motivo.
   los dos sentidos, sin fecha de fin; una denuncia guarda quién, a quién, el motivo y cuándo, y bloquea.
 - **FR-014**: una coincidencia DEBE verse durante 24 horas desde la última vez que se completó, y después borrarse.
 - **FR-015**: si una persona bloqueada o denunciada borra su cuenta, el bloqueo y la denuncia DEBEN seguir valiendo 1 año
-  para quien vuelva con el mismo correo, y después borrarse solos. De esa persona solo se conserva una huella cifrada que
-  no permite saber quién es. Es la única excepción al borrado completo de la 002, y la pantalla de borrar la cuenta lo dice.
+  para quien vuelva con el mismo correo, y después borrarse solos. De esa persona solo se conserva una huella cifrada, de
+  la que no se puede sacar su correo, y lo que diga la denuncia. Es una excepción al borrado completo de la 002, y las
+  pantallas de borrar la cuenta, en la app y en la web, lo dicen.
 - **FR-016**: al alejarse unos 300 metros de donde se activó, la visibilidad DEBE terminar sola, también con el móvil
   bloqueado, salvo que se marcara «Voy de viaje», que hay que marcar cada vez. El punto de partida no sale del móvil y se
   borra al terminar.
 - **FR-017**: «Quitar» DEBE esconder a esa persona solo a quien la quita, durante 24 horas, con opción de deshacer, y sin
   que nada de lo que recibe la otra persona cambie.
-- **FR-018**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
+- **FR-018**: «Desaparecer de Cerca» DEBE ocultar a la persona y borrar todas sus coincidencias para los dos lados al
+  momento, tras confirmarlo. Ocultarse sin más DEBE explicar que las que ya hay duran sus 24 horas.
+- **FR-019**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
 
 ## Entidades
 
 - **Visibilidad**: de quién es y cuándo caduca. Como mucho una por persona.
 - **Posición**: temporal, solo mientras se está visible; se borra en minutos.
-- **Coincidencia**: dos personas y hasta cuándo se ven. Sin lugar ni hora mostrable.
+- **Coincidencia**: dos personas, hasta cuándo se ven y si alguna ha quitado a la otra. Sin lugar ni hora mostrable.
 - **Bloqueo**: quién bloqueó a quién. Nadie más lo sabe.
 - **Denuncia**: quién, a quién, motivo, texto opcional y cuándo. La revisa la moderación (007).
 
@@ -178,9 +189,11 @@ denunciar y comprobar que queda guardado con su motivo.
   dos antes de 2 minutos tras cumplir el rato.
 - **SC-004**: en esas pruebas, ninguna pareja que solo se cruza por la calle coincide.
 - **SC-005**: ninguna respuesta del servidor permite saber dónde está otra persona ni a qué distancia.
-- **SC-006**: 15 minutos después de ocultarse no queda ninguna posición de esa persona en el servidor.
+- **SC-006**: 5 segundos después de ocultarse con conexión, y 15 minutos después de la última posición en cualquier otro
+  caso, no queda ninguna posición de esa persona en el servidor.
 - **SC-007**: estar visible 1 hora gasta menos del 5 % de la batería en un móvil de gama media.
 - **SC-008**: en las pantallas nuevas no hay fallos de contraste ni objetivos táctiles de menos de 44 puntos.
+- **SC-009**: ninguna pareja con un bloqueo vuelve a aparecer en el «Cerca» de la otra, coincida las veces que coincida.
 
 ## Fuera de alcance
 
@@ -188,6 +201,8 @@ denunciar y comprobar que queda guardado con su motivo.
 - La segunda oportunidad (006) y el permiso de ubicación «siempre», que solo hace falta para ella.
 - Filtrar por nacionalidad (decisiones 5 y 13): espera a la revisión del asesor legal.
 - Revisar denuncias, suspender cuentas y verificar con documento o selfie (007).
+- Ver la lista de bloqueados y desbloquear: con la 007. Hasta entonces, la app avisa al bloquear de que no se puede
+  deshacer.
 - Mapas, listas de sitios, distancias y «última vez aquí»: no llegarán nunca (principio II).
 - Abrir el perfil completo de otra persona: hoy el perfil es foto, nombre y edad, y ya se ven en la tarjeta.
 
@@ -200,4 +215,5 @@ denunciar y comprobar que queda guardado con su motivo.
 - La edad se enseña en años; la fecha de nacimiento, nunca. Cómo se identifica cada uno y a quién busca no se enseñan.
 - La posición de las personas es un dato delicado: antes de abrir la app a nadie, el asesor legal revisa el aviso previo y
   la evaluación de impacto (009).
+- Motivos para denunciar: parece menor de edad, no es quien dice ser, acoso, foto inadecuada u otro.
 - La app sigue sin abrirse a nadie hasta tener la 007.
