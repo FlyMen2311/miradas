@@ -2,7 +2,7 @@
 
 **Rama**: `003-visibilidad-cercania` · **Fecha**: 2026-12-22
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-22.
 
 **Objetivo**: que una persona se haga visible un rato, cuando ella quiera, y vea en «Cerca» a quienes han estado en el
 mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004). Nunca dice dónde está nadie.
