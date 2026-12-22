@@ -1,0 +1,169 @@
+openapi: 3.1.0
+info:
+  title: Miradas, la propia cuenta
+  version: '2'
+  description: Todo exige sesión y solo trata de quien la tiene. Las rutas de entrar (/v1/auth/*) son de Better Auth.
+security:
+  - session: []
+paths:
+  /v1/me:
+    get:
+      operationId: getMe
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '401': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: deleteMe
+      responses:
+        '204': { description: Cuenta borrada. }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/me/birth-date:
+    put:
+      operationId: putBirthDate
+      requestBody: { $ref: '#/components/requestBodies/BirthDate' }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '400': { $ref: '#/components/responses/Error' }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/me/profile:
+    put:
+      operationId: putProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                name: { type: string, minLength: 1, maxLength: 30 }
+                gender: { $ref: '#/components/schemas/Gender' }
+                secondChance: { type: boolean }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/me/seeks:
+    put:
+      operationId: putSeeks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [seeks, consentVersion]
+              properties:
+                seeks:
+                  type: array
+                  minItems: 1
+                  uniqueItems: true
+                  items: { $ref: '#/components/schemas/Gender' }
+                consentVersion: { type: string }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '400': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: withdrawSeeks
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+  /v1/me/age-range:
+    put:
+      operationId: putAgeRange
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [min, max]
+              properties:
+                min: { type: integer, minimum: 18, maximum: 99 }
+                max: { type: integer, minimum: 18, maximum: 99 }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/me/photo:
+    get:
+      operationId: getPhoto
+      responses:
+        '200':
+          description: La foto.
+          content: { image/jpeg: { schema: { type: string, format: binary } } }
+        '404': { $ref: '#/components/responses/Error' }
+    put:
+      operationId: putPhoto
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [photo]
+              properties:
+                photo: { type: string, format: binary }
+      responses:
+        '200': { $ref: '#/components/responses/Me' }
+        '413': { $ref: '#/components/responses/Error' }
+        '415': { $ref: '#/components/responses/Error' }
+  /v1/me/apple-authorization:
+    put:
+      operationId: putAppleAuthorization
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [code]
+              properties:
+                code: { type: string }
+      responses:
+        '204': { description: Guardado para poder revocarlo al borrar la cuenta. }
+        '400': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
+  schemas:
+    Gender: { type: string, enum: [woman, man, non_binary] }
+    Me:
+      type: object
+      additionalProperties: false
+      required: [complete, secondChance, hasPhoto]
+      properties:
+        complete: { type: boolean }
+        name: { type: string }
+        birthDate: { type: string, format: date }
+        gender: { $ref: '#/components/schemas/Gender' }
+        seeks: { type: array, items: { $ref: '#/components/schemas/Gender' } }
+        ageMin: { type: integer }
+        ageMax: { type: integer }
+        secondChance: { type: boolean }
+        hasPhoto: { type: boolean }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code: { type: string, description: 'Estable; la app lo traduce. Nunca lleva datos personales.' }
+  requestBodies:
+    BirthDate:
+      required: true
+      content:
+        application/json:
+          schema:
+            type: object
+            additionalProperties: false
+            required: [birthDate]
+            properties:
+              birthDate: { type: string, format: date }
+  responses:
+    Me:
+      description: Cómo queda la propia cuenta.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Me' } } }
+    Error:
+      description: No se ha podido.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }

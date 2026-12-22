@@ -38,8 +38,8 @@
 
 1. Spec 001 fusionada en `main` el 2026-12-22 (PR #4, `83c0e8a`). En la CI de `main` falló `android` al descargar el
    plugin de Gradle `foojay-resolver-convention` (también pasó una vez en T042); se relanzó. Falta corregir la causa.
-2. Spec 002 (rama `002-identidad-perfil`, sin subir): `spec.md` escrita y aclarada. Falta que el propietario la apruebe y
-   quede escrito en su «Estado»; después `/speckit-plan`, `/speckit-tasks` y `/speckit-analyze`. `pnpm specs` falla
-   hasta que existan `plan.md` y `tasks.md`.
+2. Spec 002 (rama `002-identidad-perfil`, sin subir): spec aprobada el 2026-12-22; plan escrito, pendiente de que el
+   propietario lo apruebe (incluye decidir Apple en Android). Después `/speckit-tasks` y `/speckit-analyze`. `pnpm specs`
+   falla hasta que exista `tasks.md`.
 3. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
