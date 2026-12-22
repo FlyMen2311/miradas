@@ -84,7 +84,7 @@ vuelve a ver al otro; denunciar y comprobar que queda guardado.
 - [X] T042 [US4] Acciones de la tarjeta en `apps/app/src/features/nearby/person-actions.tsx`: quitar con deshacer, bloquear avisando de que no se puede deshacer, y «Desaparecer de Cerca» con confirmación, también ofrecido al ocultarse
 - [X] T043 [US4] Denunciar en `apps/app/src/features/nearby/report-screen.tsx`, con motivo y texto que no se pierden si falla la conexión, y su estado con test
 - [X] T044 [US4] Decir la excepción de FR-015 en la pantalla de borrar la cuenta (`apps/app/src/i18n/es.json`) y en la página web (`apps/api/src/modules/account/adapters/delete-page.ts`)
-- [ ] T045 [US4] Segunda persona por la API en `apps/app/.maestro/second-person.mjs` y flujos `nearby.yaml` y `block.yaml`: coincidir con 5 minutos reales y `adb emu geo fix`, ver la tarjeta, quitar, bloquear y denunciar
+- [X] T045 [US4] Segunda persona por la API en `apps/app/.maestro/second-person.mjs` y flujos `nearby.yaml` y `block.yaml`: coincidir con 5 minutos reales y `adb emu geo fix`, ver la tarjeta, quitar, bloquear y denunciar
 
 ## Fase 7: Cierre
 

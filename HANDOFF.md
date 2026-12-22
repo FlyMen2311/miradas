@@ -50,9 +50,9 @@
      (de usar y tirar: al acabar se cierra y se borra `test/003-location-probe`; si falla por el permiso, se para y se consulta
      al propietario).
    - `feat/003-coincidir`: T026–T030, sin subir.
-   - `feat/003-cerca`: T031–T044, sin subir. El flujo de T045 está escrito (`second-person.mjs`, `nearby.yaml`, `block.yaml`) y
-     aún no se ha ejecutado en el emulador. Hechas también T046–T049 y T051 (revisión de código, con ocho fallos corregidos, y de
-     seguridad, sin hallazgos). T050 es del propietario.
+   - `feat/003-cerca` (PR #19, en borrador): T031–T049 y T051, con la revisión de código (ocho fallos corregidos) y la de
+     seguridad (sin hallazgos). Pasa la CI entera, con «Cerca» y el bloqueo en el emulador (`39442f4`, ronda 51112561168).
+     T050 es del propietario.
    Comprobado el 2026-12-22 en `feat/003-cerca`: tipos, formato, arquitectura, 108 tests de la app y los de la API en verde.
    Al fusionar una con squash, la siguiente se pone sobre `main`.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
