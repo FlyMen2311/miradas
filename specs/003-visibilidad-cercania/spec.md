@@ -60,7 +60,6 @@ hacen si solo se cruzan, si una está oculta o si no encajan.
    coincidencia.
 5. **Dado** un móvil que envía posiciones imposibles (salta de ciudad en un minuto) o que el sistema marca como
    simuladas, **entonces** no produce coincidencias.
-
 6. **Dado** que estoy visible y bloqueo el móvil o cambio de app, **cuando** sigo en el sitio, **entonces** sigo visible
    hasta que acabe el tiempo, y veo fuera de la app un indicador de que lo estoy.
 

@@ -45,5 +45,7 @@
 4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
    T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
    los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
+5. Spec 003 en la rama `003-visibilidad-cercania`, sin subir: borrador con las tres preguntas abiertas respondidas. Sigue
+   `/speckit-clarify` y después la aprobación expresa del propietario. No se programa nada antes.
+6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
