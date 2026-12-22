@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, ActivityIndicator, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { useCSSVariable } from 'uniwind';
 import { Button } from '@/ui/button';
 import { GlassPanel } from '@/ui/glass-panel';
@@ -21,32 +20,6 @@ export function ServerNotice({ status, onRetry }: { status: ServerStatus; onRetr
     }
   }, [status, t]);
 
-  return (
-    <>
-      {/* The current state, for the end-to-end tests: out of the layout, invisible and silent. */}
-      <View
-        testID={`server-status-${status}`}
-        collapsable={false}
-        className="absolute h-px w-px opacity-0"
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-      />
-      <Notice status={status} onRetry={onRetry} accent={accent} />
-    </>
-  );
-}
-
-function Notice({
-  status,
-  onRetry,
-  accent,
-}: {
-  status: ServerStatus;
-  onRetry: () => void;
-  accent: string;
-}) {
-  const { t } = useTranslation();
-
   if (status === 'ready') return null;
 
   if (status === 'checking') {
@@ -58,16 +31,13 @@ function Notice({
     );
   }
 
+  // No entering fade: an error shows at once. On the CI emulator a fade-in mounted after the first render stayed at
+  // opacity 0, leaving an empty gap where the notice was.
   return (
-    <Animated.View
-      entering={FadeIn.duration(300).reduceMotion(ReduceMotion.System)}
-      exiting={FadeOut.duration(200).reduceMotion(ReduceMotion.System)}
-    >
-      <GlassPanel className="gap-3 p-5" accessibilityLiveRegion="assertive">
-        <Text className="font-medium">{t('serverStatus.down.title')}</Text>
-        <Text variant="muted">{t('serverStatus.down.body')}</Text>
-        <Button kind="secondary" label={t('serverStatus.down.retry')} onPress={onRetry} />
-      </GlassPanel>
-    </Animated.View>
+    <GlassPanel className="gap-3 p-5" accessibilityLiveRegion="assertive">
+      <Text className="font-medium">{t('serverStatus.down.title')}</Text>
+      <Text variant="muted">{t('serverStatus.down.body')}</Text>
+      <Button kind="secondary" label={t('serverStatus.down.retry')} onPress={onRetry} />
+    </GlassPanel>
   );
 }
