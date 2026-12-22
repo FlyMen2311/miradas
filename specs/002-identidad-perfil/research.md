@@ -9,7 +9,7 @@ Comprobado el 2026-12-22 en el registro de npm, GitHub, Docker Hub y la document
 ## D2. Google y Apple con el token nativo
 - **Decisión**: la app obtiene el token de identidad del sistema y la API lo verifica (`signIn.social` con `idToken`).
   Google: `react-native-nitro-google-signin` (MIT, usa Credential Manager). Apple en iPhone:
-  `expo-apple-authentication`. Apple en Android: flujo web de Better Auth.
+  `expo-apple-authentication`. Apple no se ofrece en Android: solo iría por web y exige un servidor público con HTTPS.
 - **Por qué no `@react-native-google-signin`**: la versión gratuita usa en Android el SDK antiguo, que Google da por
   obsoleto; la moderna es de pago.
 - **Riesgo**: la librería elegida es más joven. Queda detrás de un único archivo de la app para poder cambiarla.

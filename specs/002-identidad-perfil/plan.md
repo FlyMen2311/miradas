@@ -77,11 +77,9 @@ Quién puede leer un perfil se decide en un solo sitio (`profile/application`): 
 | --- | --- | --- |
 | Google en Android e iPhone | Proyecto de Google Cloud (gratis) con sus clientes OAuth | La fase 6 no se puede probar |
 | Apple en iPhone | Cuenta de Apple Developer (de pago, anual) | Igual |
-| Apple en Android, correo real, página de borrado pública | Dominio `miradas.app` y un servidor público con HTTPS | Ver abajo |
+| Correo real y página de borrado pública | Dominio `miradas.app` y un servidor público con HTTPS | En local todo funciona; publicarlo es de la 009 |
 
-**Decisión pendiente.** Apple en Android solo funciona por web, y Apple exige un dominio con HTTPS. Ese servidor es de
-la spec 009. El plan mantiene lo que dice la spec (las tres formas en los dos sistemas) y deja esa única tarea
-bloqueada hasta que haya servidor. La alternativa es enmendar la spec: Apple solo en iPhone en la 002.
+Apple se ofrece solo en iPhone (enmienda de la spec, 2026-12-22): en Android exigiría ese servidor.
 
 ## Complejidad justificada
 

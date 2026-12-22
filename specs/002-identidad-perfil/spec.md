@@ -2,7 +2,7 @@
 
 **Rama**: `002-identidad-perfil` · **Fecha**: 2026-12-22
 
-Estado: aprobada por el propietario el 2026-12-22.
+Estado: aprobada por el propietario el 2026-12-22; enmendada el mismo día (Apple solo en iPhone), con su visto bueno.
 
 **Objetivo**: que una persona adulta pueda abrir su cuenta en Miradas, decir a quién quiere conocer y tener un perfil con
 nombre y foto; y que pueda cerrar sesión o borrarlo todo cuando quiera. Sin esto no hay nadie a quien cruzarse (003).
@@ -20,6 +20,9 @@ nombre y foto; y que pueda cerrar sesión o borrarlo todo cuando quiera. Sin est
   antes; con entrar se conserva.
 - Q: ¿Se puede añadir desde el perfil una segunda forma de entrar en la 002? → A: No; cada cuenta usa las formas con las
   que se registró, más las que se unan por el mismo correo. Se puede añadir después con una enmienda.
+- Q: ¿«Iniciar sesión con Apple» también en Android? (allí solo va por web y exige un servidor público, que llega con la
+  009) → A: No; en la 002, solo en iPhone. Quien se registró con Apple entra en Android con el código a ese mismo correo
+  (el de reenvío, si lo ocultó).
 
 ## Historias de usuario
 
@@ -32,7 +35,7 @@ Quien instala Miradas entra con la cuenta que ya tiene (Google o Apple) o con su
 **Prueba independiente**: desde la bienvenida, crear una cuenta con cada una de las tres formas.
 
 1. **Dada** la bienvenida, **cuando** toco «Crear cuenta», **entonces** puedo elegir entre Google, Apple y correo
-   electrónico; en Android y en iPhone aparecen las tres.
+   electrónico; en iPhone aparecen las tres y en Android, Google y correo.
 2. **Dado** que elijo Google o Apple, **cuando** acepto en su pantalla, **entonces** vuelvo a Miradas con la cuenta
    creada y sigo con el registro.
 3. **Dado** que elijo correo, **cuando** escribo mi dirección, **entonces** recibo un código de un solo uso y, al
@@ -139,8 +142,8 @@ Requisito de las dos tiendas y del RGPD.
 
 ## Requisitos
 
-- **FR-001**: DEBE poder abrirse una cuenta con Google, con Apple y con un código de un solo uso enviado al correo, en
-  Android y en iOS.
+- **FR-001**: DEBE poder abrirse una cuenta con Google y con un código de un solo uso enviado al correo, en Android y en
+  iOS; y con Apple, en iOS.
 - **FR-002**: la edad DEBE comprobarse igual sea cual sea la forma de entrar; nadie menor de 18 años termina el registro
   ni conserva datos. De quien se para por la edad solo se guarda, durante 1 año, una huella cifrada de su forma de
   entrar que impide reintentarlo; no permite saber su correo ni quién es.
@@ -176,8 +179,8 @@ Requisito de las dos tiendas y del RGPD.
 ## Criterios de éxito
 
 - **SC-001**: una persona termina el registro completo en menos de 3 minutos.
-- **SC-002**: con cada una de las tres formas de entrar se crea la cuenta y se vuelve a entrar en ella, en Android y en
-  iPhone.
+- **SC-002**: con cada forma de entrar que ofrece el sistema (tres en iPhone, dos en Android) se crea la cuenta y se
+  vuelve a entrar en ella.
 - **SC-003**: ninguna fecha de nacimiento de menor de 18 años termina un registro, con ninguna forma de entrar.
 - **SC-004**: ninguna foto guardada conserva ubicación ni otros metadatos del móvil.
 - **SC-005**: una cuenta borrada no aparece en ningún sitio visible justo después, y tampoco en las copias pasados 30
@@ -198,6 +201,7 @@ Requisito de las dos tiendas y del RGPD.
   entran con una enmienda a esta spec, antes de la 003 si es posible.
 - Otros idiomas además del español.
 - Añadir desde el perfil otra forma de entrar (más allá de unir las del mismo correo).
+- «Iniciar sesión con Apple» en Android.
 
 ## Supuestos y dependencias
 
