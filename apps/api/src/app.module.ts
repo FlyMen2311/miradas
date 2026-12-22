@@ -2,6 +2,7 @@ import { type DynamicModule, Module } from '@nestjs/common';
 import { CONFIG, type Config } from './config/env';
 import { DatabaseModule } from './db/database.module';
 import { HealthModule } from './modules/health/health.module';
+import { IdentityModule } from './modules/identity/identity.module';
 
 @Module({})
 class ConfigModule {}
@@ -21,6 +22,7 @@ export function appModule(config: Config): DynamicModule {
         exports: [CONFIG],
       },
       DatabaseModule,
+      IdentityModule,
       HealthModule,
     ],
   };

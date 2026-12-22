@@ -1,0 +1,57 @@
+import { eq, sql } from 'drizzle-orm';
+import type { Clock } from '../../clock';
+import type { Database } from '../../db/database';
+import { rateLimit } from '../../db/schema';
+import { fingerprint } from './fingerprint';
+
+/** One code a minute and five an hour for each address, whoever asks (research D4, FR-013). */
+const WINDOWS = [
+  { name: 'mail-gap', milliseconds: 60_000, sends: 1 },
+  { name: 'mail-hour', milliseconds: 3_600_000, sends: 5 },
+] as const;
+
+/**
+ * Counts a send to the address and returns 0, or returns the seconds to wait without counting it. Only the address's
+ * fingerprint is stored.
+ */
+export async function takeMailSend(
+  db: Database,
+  key: string,
+  email: string,
+  clock: Clock,
+): Promise<number> {
+  const who = fingerprint(key, email);
+  return db.transaction(async (tx) => {
+    // Two requests for one address wait for each other instead of both passing.
+    await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${who}))`);
+    const now = clock().getTime();
+    const counters = [];
+    let wait = 0;
+    for (const window of WINDOWS) {
+      const id = `${window.name}:${who}`;
+      const [row] = await tx.select().from(rateLimit).where(eq(rateLimit.key, id));
+      // lastRequest is when the current window started.
+      const open = row !== undefined && now - row.lastRequest < window.milliseconds;
+      if (open && row.count >= window.sends) {
+        wait = Math.max(wait, Math.ceil((row.lastRequest + window.milliseconds - now) / 1000));
+      }
+      counters.push({
+        id,
+        key: id,
+        count: open ? row.count + 1 : 1,
+        lastRequest: open ? row.lastRequest : now,
+      });
+    }
+    if (wait > 0) return wait;
+    for (const counter of counters) {
+      await tx
+        .insert(rateLimit)
+        .values(counter)
+        .onConflictDoUpdate({
+          target: rateLimit.key,
+          set: { count: counter.count, lastRequest: counter.lastRequest },
+        });
+    }
+    return 0;
+  });
+}

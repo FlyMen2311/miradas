@@ -29,10 +29,10 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 **Objetivo**: crear una cuenta y volver a entrar con un código por correo.
 **Prueba independiente**: desde la bienvenida, crear la cuenta, cerrar la app, abrirla y seguir dentro.
 
-- [ ] T009 [US1] Test de integración en `apps/api/test/auth-email.integration.test.ts`: código por correo, código malo, caducado, quinto intento, mismo correo devuelve la misma cuenta, límite de envíos y ningún correo en los registros (FR-012, FR-013)
-- [ ] T010 [US1] Envío de correo por SMTP con textos en español en `apps/api/src/modules/identity/mailer.ts`
-- [ ] T011 [US1] Configurar Better Auth (emailOTP, sesión de 90 días que se alarga al usarse, límites en base de datos, `disableImplicitLinking`, plugin `expo`) en `apps/api/src/modules/identity/auth.ts` (research D3, D4)
-- [ ] T012 [US1] Montar `/v1/auth/*` en Fastify en `apps/api/src/app.ts` y el guardián de sesión en `apps/api/src/modules/identity/session.guard.ts`
+- [X] T009 [US1] Test de integración en `apps/api/test/auth-email.integration.test.ts`: código por correo, código malo, caducado, quinto intento, mismo correo devuelve la misma cuenta, límite de envíos y ningún correo en los registros (FR-012, FR-013)
+- [X] T010 [US1] Envío de correo por SMTP con textos en español en `apps/api/src/modules/identity/mailer.ts`
+- [X] T011 [US1] Configurar Better Auth (emailOTP, sesión de 90 días que se alarga al usarse, límites en base de datos, `disableImplicitLinking`, plugin `expo`) en `apps/api/src/modules/identity/auth.ts` (research D3, D4)
+- [X] T012 [US1] Montar `/v1/auth/*` en Fastify en `apps/api/src/app.ts` y el guardián de sesión en `apps/api/src/modules/identity/session.guard.ts`
 - [ ] T013 [US1] Cliente de cuentas con `expo-secure-store` en `apps/app/src/features/auth/auth-client.ts`, instalando antes con `expo install` better-auth, @better-auth/expo, expo-secure-store, expo-network y expo-web-browser; el cliente de `@miradas/api-client` manda la cookie de la sesión en cada petición
 - [ ] T014 [P] [US1] Test de la máquina de estados de entrar (correo, código, error, reintento sin perder lo escrito) en `apps/app/src/features/auth/sign-in-state.test.ts`
 - [ ] T015 [US1] Estados en `apps/app/src/features/auth/sign-in-state.ts` y pantallas de correo y código en `apps/app/src/app/entrar/`, con textos en `apps/app/src/i18n/es.json`; al llegar al límite de envíos, decir cuándo se puede volver a pedir el código

@@ -4,6 +4,8 @@ import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fa
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import { appModule } from './app.module';
 import type { Config } from './config/env';
+import { AUTH } from './modules/identity/auth';
+import { mountAuth } from './modules/identity/auth.route';
 
 /** Every route lives under /v1: installed apps are not updated with the server (principle VI). */
 export const API_PREFIX = 'v1';
@@ -17,6 +19,7 @@ export async function createApp(config: Config): Promise<NestFastifyApplication>
   );
   app.setGlobalPrefix(API_PREFIX);
   app.enableShutdownHooks();
+  mountAuth(app.getHttpAdapter().getInstance(), app.get(AUTH), config.AUTH_URL);
   return app;
 }
 
