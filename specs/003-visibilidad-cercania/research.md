@@ -10,12 +10,15 @@ solo con el permiso «mientras se usa la app». En Android, un servicio en prime
 ([permisos](https://developer.android.com/develop/sensors-and-location/location/permissions)). El código de
 `expo-location` 58.0.24 solo exige ese permiso en los dos sistemas.
 
-**Por comprobar**: la documentación de Expo dice que en iPhone hace falta «siempre», y su código dice que no. La de Apple no
-se pudo leer. Es la primera tarea de la app: en el simulador de la CI y, cuando haya cuenta de Apple Developer, en un iPhone.
-Si no funcionara, se para y se decide con el propietario: el permiso «siempre» está fuera de la spec.
+La documentación de Expo dice que en iPhone hace falta «siempre»; su código y la medida de abajo dicen que no.
 
 **Medido en Android** (emulador de la CI, 2026-12-22), solo con «mientras se usa la app» y sin el permiso de notificaciones: 4
 posiciones en 130 s con la pantalla apagada y ninguna tras cerrar la app a la fuerza. Falta en un móvil de verdad (T050).
+
+**Medido en iPhone** (simulador de la CI, iOS 26, 2026-12-22), solo con «mientras se usa la app»: 49 posiciones en los dos
+minutos con otra app delante y ninguna tras cerrarla. El simulador no se puede bloquear desde la CI: falta un iPhone de
+verdad con la pantalla apagada, antes de publicar (009). La CI comprueba en cada cambio que la app conserva el modo `location`
+y que no pide «siempre».
 
 **Descartado**: permiso «siempre» (pide más de lo que hace falta); Bluetooth entre móviles (más preciso en interiores, pero
 iPhone lo limita en segundo plano y pide otro permiso).
