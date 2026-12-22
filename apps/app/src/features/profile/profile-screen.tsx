@@ -4,6 +4,8 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { OwnPhoto } from '@/features/photo/own-photo';
+import { PhotoScreen } from '@/features/photo/photo-screen';
 import { longDate } from '@/features/register/birth-date-state';
 import { MeScreen } from '@/features/register/me-screen';
 import {
@@ -25,7 +27,7 @@ const QUESTIONS = {
   ageRange: AgeRangeQuestion,
   secondChance: SecondChanceQuestion,
 };
-type Editing = keyof typeof QUESTIONS | 'withdraw' | null;
+type Editing = keyof typeof QUESTIONS | 'withdraw' | 'photo' | null;
 
 export function ProfileScreen() {
   return <MeScreen>{(me, { replace }) => <Answers me={me} onSaved={replace} />}</MeScreen>;
@@ -35,11 +37,25 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const [editing, setEditing] = useState<Editing>(null);
+  // Counts the changes of the photo, so that the new one is read.
+  const [photoVersion, setPhotoVersion] = useState(0);
   const done = (saved: Me) => {
     onSaved(saved);
     setEditing(null);
   };
 
+  if (editing === 'photo') {
+    return (
+      <PhotoScreen
+        onSaved={(saved) => {
+          setPhotoVersion((version) => version + 1);
+          done(saved);
+        }}
+      >
+        <Button kind="secondary" label={t('profile.cancel')} onPress={() => setEditing(null)} />
+      </PhotoScreen>
+    );
+  }
   if (editing === 'withdraw') {
     return <Withdraw onDone={done} onCancel={() => setEditing(null)} />;
   }
@@ -63,6 +79,12 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
 
   return (
     <FormScreen title={t('profile.title')}>
+      {me.hasPhoto && <OwnPhoto version={photoVersion} />}
+      <Button
+        kind="secondary"
+        label={t('profile.change.photo')}
+        onPress={() => setEditing('photo')}
+      />
       {me.birthDate && (
         <View className="gap-1">
           <Text variant="muted">{t('profile.birthDate')}</Text>

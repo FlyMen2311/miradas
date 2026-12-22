@@ -50,9 +50,9 @@
   "register": {
     "loading": "Un momento",
     "loadingBody": "Estamos abriendo tu cuenta.",
-    "photo": {
-      "title": "Falta tu foto",
-      "body": "Ya has respondido todo. La foto es el último paso y llega enseguida."
+    "done": {
+      "title": "Tu cuenta está lista",
+      "body": "Ya está todo. Muy pronto podrás ver con quién te cruzas."
     }
   },
   "birthDate": {
@@ -144,13 +144,33 @@
       "gender": "Cambiar cómo me identifico",
       "seeks": "Cambiar a quién quiero conocer",
       "ageRange": "Cambiar las edades",
-      "secondChance": "Cambiar la segunda oportunidad"
+      "secondChance": "Cambiar la segunda oportunidad",
+      "photo": "Cambiar la foto"
     },
     "withdraw": {
       "action": "Retirar mi consentimiento",
       "title": "¿Retirar el consentimiento?",
       "body": "Borraremos a quién quieres conocer y dejarás de verte con nadie hasta que vuelvas a responder.",
       "confirm": "Sí, retirarlo"
+    }
+  },
+  "photo": {
+    "title": "Tu foto",
+    "body": "Tiene que verse tu cara, para que te reconozca quien se cruce contigo.",
+    "camera": "Hacer una foto",
+    "gallery": "Elegir de la galería",
+    "save": "Guardar la foto",
+    "saving": "Guardando…",
+    "another": "Elegir otra",
+    "preview": "Vista previa de tu foto",
+    "own": "Tu foto",
+    "settings": "Abrir los ajustes",
+    "error": {
+      "noCamera": "Sin permiso no podemos usar la cámara. Puedes darlo en los ajustes del móvil, o elegir una foto de la galería.",
+      "unreadable": "No hemos podido abrir esa foto. Prueba con otra.",
+      "notAPhoto": "Ese archivo no es una foto que podamos usar. Elige otra.",
+      "tooLarge": "Esa foto es demasiado grande. Elige otra.",
+      "offline": "No hemos podido conectar. Tu foto sigue aquí: inténtalo de nuevo."
     }
   }
 }

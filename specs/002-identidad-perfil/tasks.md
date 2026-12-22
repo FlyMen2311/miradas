@@ -71,8 +71,8 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 - [X] T031 [US4] Test de integración en `apps/api/test/photo.integration.test.ts`: sin metadatos, orientación aplicada, archivo que no es imagen (415), más de 10 MB (413), imagen gigante en píxeles, la anterior se borra y solo su dueño la ve (SC-004; data-model.md `photo.object_key`)
 - [X] T032 [US4] Tablas `photo` y `pending_object_deletion` y su migración; almacén S3 en `apps/api/src/modules/profile/adapters/s3-photo-store.ts`, que crea el contenedor de fotos si no existe
 - [X] T033 [US4] Limpieza con `sharp` y `PUT`/`GET /v1/me/photo` en `apps/api/src/modules/profile/`
-- [ ] T034 [US4] Instalar con `expo install` expo-image-picker y expo-image-manipulator; textos de permiso y solo el de cámara en `apps/app/app.json`, y actualizar la lista de permisos de `.github/workflows/ci.yml` (FR-011)
-- [ ] T035 [US4] Pantalla de foto (cámara o galería, recortar, ver, explicar cómo dar el permiso) en `apps/app/src/app/registro/foto.tsx` y cambiarla desde el perfil
+- [X] T034 [US4] Instalar con `expo install` expo-image-picker y expo-image-manipulator; textos de permiso y solo el de cámara en `apps/app/app.json`, y actualizar la lista de permisos de `.github/workflows/ci.yml` (FR-011)
+- [X] T035 [US4] Pantalla de foto (cámara o galería, recortar, ver, explicar cómo dar el permiso) en `apps/app/src/app/registro/foto.tsx` y cambiarla desde el perfil
 
 **Punto de control**: el registro completo dura menos de 3 minutos (SC-001).
 

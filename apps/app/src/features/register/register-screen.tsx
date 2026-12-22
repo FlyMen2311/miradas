@@ -1,6 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { PhotoScreen } from '@/features/photo/photo-screen';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { BirthDateScreen } from './birth-date-screen';
@@ -33,10 +34,21 @@ export function RegisterScreen() {
       {(me, { replace, reload }) => {
         const step = nextStep(me, secondChanceSeen);
         if (step === 'birthDate') return <BirthDateScreen onSaved={reload} />;
-        if (step === 'photo' || step === 'done') {
-          // Story 4 asks for the photo here.
+        if (step === 'photo') {
           return (
-            <FormScreen title={t('register.photo.title')} body={t('register.photo.body')}>
+            <PhotoScreen onSaved={replace}>
+              {/* The answers can be looked over and changed before the last step. */}
+              <Button
+                kind="secondary"
+                label={t('profile.open')}
+                onPress={() => router.push('/perfil')}
+              />
+            </PhotoScreen>
+          );
+        }
+        if (step === 'done') {
+          return (
+            <FormScreen title={t('register.done.title')} body={t('register.done.body')}>
               <Button label={t('profile.open')} onPress={() => router.push('/perfil')} />
             </FormScreen>
           );

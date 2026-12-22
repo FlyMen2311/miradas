@@ -76,7 +76,7 @@ appId: app.miradas
     element: "Continuar"
 - tapOn: "Continuar"
 - extendedWaitUntil:
-    visible: "Falta tu foto"
+    visible: "Tu foto"
     timeout: 15000
 # The answers are there after closing the app, and in the profile.
 - stopApp
@@ -87,6 +87,8 @@ appId: app.miradas
 - scrollUntilVisible:
     element: "Continuar"
 - tapOn: "Continuar"
+- scrollUntilVisible:
+    element: "Mi perfil"
 - tapOn: "Mi perfil"
 - extendedWaitUntil:
     visible: "Fecha de nacimiento"

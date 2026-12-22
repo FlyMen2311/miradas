@@ -39,7 +39,15 @@
       "expo-localization",
       "expo-splash-screen",
       ["expo-secure-store", { "faceIDPermission": false }],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Miradas usa la cámara solo cuando quieres hacerte la foto de tu perfil.",
+          "photosPermission": "Miradas solo ve la foto que elijas para tu perfil.",
+          "microphonePermission": false
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
