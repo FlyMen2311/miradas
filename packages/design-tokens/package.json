@@ -1,0 +1,12 @@
+{
+  "name": "@miradas/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Brisa design tokens, light and dark, the only place colours, type and shapes are defined.",
+  "exports": {
+    "./theme.css": "./theme.css"
+  },
+  "files": [
+    "theme.css"
+  ]
+}

@@ -27,5 +27,14 @@ No comprueba si el motivo es cierto ni si el código hace lo que dice la spec: e
 Los hooks (`lefthook`) comprueban formato y secretos al confirmar, el mensaje del commit, e impiden empujar a `main`.
 Antes de empujar también ejecutan `pnpm typecheck`, `pnpm arch` y `pnpm test`; tardan, y se pueden saltar con `--no-verify`
 si el CI va a hacer lo mismo (la PR no se fusiona sin el CI en verde).
-Se pueden saltar: GitHub no permite proteger ramas en repositorios privados del plan gratuito.
-Con GitHub Pro se activará la protección en el servidor.
+Los hooks se pueden saltar; lo que no se salta es la protección de `main` en GitHub (activada el 2026-12-22):
+
+- Solo entra por pull request, con todas las comprobaciones de la CI en verde: `changes`, `check`, `contract`, `stack`,
+  `android`, `ios`, `e2e`, `spec` y `title`. Un trabajo que no hace falta (por ejemplo `ios` en una PR solo de
+  documentación) queda como omitido y cuenta como pasado.
+- La rama tiene que estar al día con `main`, y las conversaciones de la revisión, resueltas.
+- Historia lineal (solo fusión con squash), sin `push --force` ni borrar `main`.
+- Vale también para los administradores: nadie se la salta sin cambiarla antes en Settings → Branches.
+
+Si se cambia el nombre de un trabajo de la CI, hay que cambiarlo también en la protección, o las PR se quedan esperando
+una comprobación que ya no existe.

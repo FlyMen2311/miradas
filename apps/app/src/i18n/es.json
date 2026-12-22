@@ -1,0 +1,18 @@
+{
+  "welcome": {
+    "name": "Miradas",
+    "tagline": "Esa mirada no tiene por qué quedarse en nada.",
+    "createAccount": "Crear cuenta",
+    "signIn": "Ya tengo cuenta",
+    "notAvailable": "Esta parte aún no está disponible. Muy pronto.",
+    "dismiss": "Entendido"
+  },
+  "serverStatus": {
+    "checking": "Comprobando la conexión",
+    "down": {
+      "title": "No llegamos al servidor",
+      "body": "Comprueba tu conexión e inténtalo de nuevo.",
+      "retry": "Reintentar"
+    }
+  }
+}

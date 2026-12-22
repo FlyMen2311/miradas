@@ -1,0 +1,34 @@
+import 'reflect-metadata';
+import { NestFactory } from '@nestjs/core';
+import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
+import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
+import { appModule } from './app.module';
+import type { Config } from './config/env';
+
+/** Every route lives under /v1: installed apps are not updated with the server (principle VI). */
+export const API_PREFIX = 'v1';
+
+export async function createApp(config: Config): Promise<NestFastifyApplication> {
+  // Fastify's request log is off: the API does not record addresses or headers (principle III).
+  const app = await NestFactory.create<NestFastifyApplication>(
+    appModule(config),
+    new FastifyAdapter({ logger: false }),
+    { logger: ['error', 'warn', 'log'] },
+  );
+  app.setGlobalPrefix(API_PREFIX);
+  app.enableShutdownHooks();
+  return app;
+}
+
+export function openApiDocument(app: NestFastifyApplication): OpenAPIObject {
+  const info = new DocumentBuilder()
+    .setTitle('Miradas API')
+    .setVersion('1.0.0')
+    .setOpenAPIVersion('3.1.0');
+  const document = SwaggerModule.createDocument(app, info.build());
+  // Bodies are closed: what is not in the contract is not sent, and the generated client can rely on it.
+  for (const schema of Object.values(document.components?.schemas ?? {})) {
+    if ('type' in schema && schema.type === 'object') schema.additionalProperties = false;
+  }
+  return document;
+}

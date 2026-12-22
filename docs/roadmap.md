@@ -36,11 +36,33 @@ La app no se abre a nadie sin la 007.
 8. Stack propio de Miradas (2026-12-21): Expo, NestJS, PostgreSQL y, desde la 003, Valkey para las posiciones.
    Constitución 1.1.0.
 9. Diseño: **Brisa**, menta y cristal, en claro y en oscuro según el móvil (2026-12-21). Detalle en `docs/diseno.md`.
+10. Formas de abrir cuenta (2026-12-21), para la 002: **Google**, **Apple** y **correo electrónico**. Apple exige
+    «Iniciar sesión con Apple» si se ofrece Google (norma 4.8); el correo sirve a quien no quiere usar ninguna de las
+    dos. Se entre como se entre, la edad mínima de 18 años se comprueba igual.
+
+## Requisitos de las tiendas
+
+Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en sus requisitos.
+
+| Spec | Requisito | Por qué |
+| --- | --- | --- |
+| 002 | Borrar la cuenta desde la app, y también desde una página web | Apple 5.1.1(v); Google Play lo pide en la ficha de seguridad de datos |
+| 002 | «Iniciar sesión con Apple» junto a Google | Apple 4.8 |
+| 002 | Mayores de 18 y clasificación de edad de adultos en las dos tiendas | Principio II; apps de citas |
+| 003 | Ubicación en segundo plano: aviso propio antes del permiso del sistema, explicando para qué, y solo para quien lo activa | Google Play exige declaración y vídeo; Apple 5.1.5 pide justificarlo |
+| 003 | Filtrar por nacionalidad, solo después de la revisión del asesor legal | Normas contra la discriminación de las dos tiendas; RGPD |
+| 007 | Denunciar, bloquear, filtrar contenido y un contacto para quejas | Apple 1.2 y Google Play: contenido de usuarios |
+| 009 | Política de privacidad, ficha de privacidad de Apple y de seguridad de datos de Google | Las dos tiendas |
+| 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
+| 009 | Pantalla de licencias con los avisos de las dependencias | Licencias MIT, Apache-2.0, ISC y OFL: todas permiten una app comercial |
 
 ## Pendiente de cuentas o terceros
 
 - Dominio: no se compra todavía (2026-12-21). Hará falta antes de la 002 (correos) y de la 009 (tiendas). Propuesta:
   `miradas.app`; libres el 2026-12-21, en `docs/nombre.md`.
+  El identificador de la app ya es `app.miradas` (elegido el 2026-12-21), así que el dominio tiene que ser `miradas.app`.
 - Marca: búsqueda de «Miradas» en OEPM y EUIPO, clases 9, 42 y 45.
 - Apple Developer y Google Play Console, para publicar. Firebase, para los avisos en Android.
+- Proyecto de Google Cloud con su cliente OAuth, para entrar con Google (002). «Iniciar sesión con Apple» necesita la
+  cuenta de Apple Developer.
 - Asesor legal: privacidad, términos y evaluación de impacto (ubicación y orientación).

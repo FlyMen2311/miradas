@@ -1,0 +1,29 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: biome
+      glob: "*.{js,cjs,mjs,ts,tsx,json,jsonc,css}"
+      run: pnpm exec biome check --no-errors-on-unmatched --files-ignore-unknown=true {staged_files}
+    - name: gitleaks
+      run: gitleaks git --staged --redact --no-banner
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+# docs/git.md: nothing is pushed to main, and what the CI would reject is caught before pushing.
+pre-push:
+  jobs:
+    - name: not-main
+      run: |
+        if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ]; then
+          echo "Do not push to main: open a pull request (docs/git.md)."
+          exit 1
+        fi
+    - name: typecheck
+      run: pnpm typecheck
+    - name: arch
+      run: pnpm arch
+    - name: test
+      run: pnpm test

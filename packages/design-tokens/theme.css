@@ -1,0 +1,69 @@
+/*
+ * Brisa design tokens (docs/diseno.md). Every colour, font and shape of the app comes from here.
+ * Colours have a light and a dark value; Uniwind's system theme picks one with the phone's mode and switches live
+ * (research D2). They are two blocks of this file and not light-dark(): Uniwind 1.14 cannot convert light-dark() with
+ * literal colours and paints them black.
+ */
+@theme {
+  /* Type: Plus Jakarta Sans. Body 16, nothing under 13, titles 800 with -0.035 em. */
+  --font-sans: "PlusJakartaSans_400Regular";
+  --font-medium: "PlusJakartaSans_600SemiBold";
+  --font-display: "PlusJakartaSans_800ExtraBold";
+  --text-caption: 13px;
+  --text-body: 16px;
+  --text-title: 34px;
+  --tracking-title: -0.035em;
+
+  /* Shapes */
+  --radius-button: 22px;
+  --radius-panel: 28px;
+  --radius-photo: 32px;
+  --spacing-touch: 44px;
+  --spacing-button: 56px;
+}
+
+@layer theme {
+  :root {
+    @variant light {
+      --color-background: #eef7f3;
+      --color-text: #0b2621;
+      --color-text-muted: #4a665f;
+      /* Rings, dots and switches. Never text in light mode: 3.3 on the background. */
+      --color-accent: #0a9a79;
+      --color-accent-text: #087a60;
+      --color-button: #0b2621;
+      --color-button-text: #ffffff;
+      --color-alert: #ff5c7a;
+      --color-blob-1: #7df0cf;
+      --color-blob-2: #9ccbff;
+      --color-blob-3: #c9f59e;
+      /* Glass: white at 55 %, inner border white at 85 %; over a photo, white at 84 %. */
+      --color-glass: rgb(255 255 255 / 0.55);
+      --color-glass-border: rgb(255 255 255 / 0.85);
+      --color-glass-photo: rgb(255 255 255 / 0.84);
+      /* Where the system does not blur: the glass laid over the background, opaque. */
+      --color-glass-solid: #f7fbfa;
+      --color-shadow: rgb(11 38 33 / 0.12);
+    }
+
+    @variant dark {
+      --color-background: #061513;
+      --color-text: #ecfff8;
+      --color-text-muted: #9dbfb6;
+      --color-accent: #5ee6c1;
+      --color-accent-text: #5ee6c1;
+      --color-button: #5ee6c1;
+      --color-button-text: #04211b;
+      --color-alert: #ff5c7a;
+      --color-blob-1: #0e7c66;
+      --color-blob-2: #1b4d8c;
+      --color-blob-3: #3a7d2c;
+      /* Glass: white at 7 %, inner border white at 12 %; over a photo, the background at 78 %. */
+      --color-glass: rgb(255 255 255 / 0.07);
+      --color-glass-border: rgb(255 255 255 / 0.12);
+      --color-glass-photo: rgb(6 21 19 / 0.78);
+      --color-glass-solid: #172524;
+      --color-shadow: rgb(0 0 0 / 0.45);
+    }
+  }
+}

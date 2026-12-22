@@ -1,0 +1,25 @@
+import { type DynamicModule, Module } from '@nestjs/common';
+import { CONFIG, type Config } from './config/env';
+import { HealthModule } from './modules/health/health.module';
+
+@Module({})
+class ConfigModule {}
+
+@Module({})
+export class AppModule {}
+
+/** The application with its validated configuration, available to every module. */
+export function appModule(config: Config): DynamicModule {
+  return {
+    module: AppModule,
+    imports: [
+      {
+        module: ConfigModule,
+        global: true,
+        providers: [{ provide: CONFIG, useValue: config }],
+        exports: [CONFIG],
+      },
+      HealthModule,
+    ],
+  };
+}
