@@ -36,13 +36,12 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas 47 de 51 (`tasks.md`). Faltan los botones
-   de Google y Apple en la app (T046, T047), confirmar T048 en el emulador y lo de T049 que se mira en un móvil
+1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas 48 de 51 (`tasks.md`). Faltan los botones
+   de Google y Apple en la app (T046, T047) y lo de T049 que se mira en un móvil
    (`checklists/manual.md`). Revisiones de código y de seguridad hechas y corregidas; `quickstart.md` recorrido contra
    Docker, menos Google, Apple y las pantallas. `pnpm check` en verde el 2026-12-22 (67 tests de la app, 115 de la API).
-2. En el emulador de la CI pasan la bienvenida, la entrada, las preguntas y la foto (ronda 51039605303, `1dc5fb7`).
-   `sign-out.yaml` esperaba una pantalla que una cuenta completa no enseña; corregido, igual que `delete-account.yaml`.
-   Esos dos y el orden final con `underage.yaml` están por confirmar en la ronda siguiente.
+2. La CI de la #14 está entera en verde en `af28ffc` (ronda 51045140326): Android, iOS y los ocho flujos del emulador, con
+   la foto, cerrar sesión y borrar la cuenta.
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
