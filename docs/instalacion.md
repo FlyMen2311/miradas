@@ -22,7 +22,7 @@ docker compose up --build --wait     # base de datos, fotos, buzón y API
 curl http://127.0.0.1:3100/v1/health # {"status":"ok","checks":{"database":"ok"}}
 ```
 
-Funciona con Cuidacola arrancada a la vez: Miradas usa los puertos 5442 (PostgreSQL), 3100 (API), 8091 (Metro),
+Funciona con Cuidacola arrancada a la vez: Miradas usa los puertos 5442 (PostgreSQL), 6389 (Valkey), 3100 (API), 8091 (Metro),
 9010 (fotos), 1035 y 8035 (buzón de pruebas).
 
 Ningún correo sale del ordenador: los códigos para entrar o borrar la cuenta se leen en <http://127.0.0.1:8035>.

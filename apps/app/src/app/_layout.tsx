@@ -11,6 +11,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useSignedIn } from '@/features/auth/use-signed-in';
+import { useVisibilityOf } from '@/features/visibility/use-visibility';
+import { VisibilityBar } from '@/features/visibility/visibility-bar';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -23,6 +25,7 @@ export default function RootLayout() {
   });
 
   const signedIn = useSignedIn();
+  useVisibilityOf(signedIn);
   const ready = (loaded || error) && signedIn !== undefined;
 
   useEffect(() => {
@@ -45,10 +48,12 @@ export default function RootLayout() {
           <Stack.Screen name="registro/index" />
           <Stack.Screen name="perfil/index" />
           <Stack.Screen name="perfil/borrar" />
+          <Stack.Screen name="visible/index" />
         </Stack.Protected>
         {/* Open to everyone: it is shown as the session of a refused account is being forgotten. */}
         <Stack.Screen name="registro/no-puedes" />
       </Stack>
+      {signedIn && <VisibilityBar />}
     </>
   );
 }

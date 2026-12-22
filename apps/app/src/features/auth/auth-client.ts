@@ -25,8 +25,9 @@ client.setConfig({ baseUrl: API_URL, credentials: 'omit' });
 client.interceptors.request.use(withSession(() => authClient.getCookie()));
 
 /** Closes this phone's session, on the server first. False if it could not be reached: the session goes on. */
-export const signOutHere = () =>
+export const signOutHere = (hide: () => Promise<boolean>) =>
   closeSession(
+    hide,
     async (signal) =>
       fetch(`${API_URL}/v1/auth/sign-out`, {
         method: 'POST',

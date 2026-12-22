@@ -54,7 +54,8 @@ Lo caducado deja de contar al momento en cada consulta y se borra cada hora.
 
 ## En el móvil
 Mientras se es visible, solo en memoria: sesión, fin, «Voy de viaje» y punto de partida. Se borran al terminar.
-Guardado: solo `visibility_id`, para saber al abrir la app si la visibilidad que dice el servidor es de este móvil.
+Guardado: solo `visibility_id`, para saber al abrir la app si la visibilidad que dice el servidor es de este móvil, su fin y
+por qué terminó, para explicarlo. Nunca una posición.
 
 ## Estados de la visibilidad
 Oculto → visible (a mano) → oculto (a mano, por tiempo, por alejarse, por cerrar sesión, por borrar la cuenta o por hacerse

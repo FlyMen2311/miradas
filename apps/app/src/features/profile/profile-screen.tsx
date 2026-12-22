@@ -17,6 +17,7 @@ import {
   SeeksQuestion,
 } from '@/features/register/questions';
 import { useSave } from '@/features/register/use-save';
+import { hideHere } from '@/features/visibility/visibility';
 import { Button } from '@/ui/button';
 import { CancelButton } from '@/ui/cancel-button';
 import { FormScreen } from '@/ui/form-screen';
@@ -130,7 +131,7 @@ function SignOut() {
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
   const signOut = async () => {
     setState('busy');
-    const closed = await signOutHere();
+    const closed = await signOutHere(hideHere);
     if (!closed) {
       AccessibilityInfo.announceForAccessibility(t('profile.signOut.failed'));
       setState('failed');

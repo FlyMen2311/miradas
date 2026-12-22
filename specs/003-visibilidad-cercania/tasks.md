@@ -39,13 +39,13 @@ ocultarse, y comprobar que caduca solo y al alejarse.
 - [X] T015 [US1] Rutas `/v1/visibility` y `/v1/visibility/position` en `apps/api/src/modules/encounters/adapters/visibility.controller.ts`, con un límite de una posición cada 10 s
 - [X] T016 [US1] Ocultar y borrar posiciones al borrar la cuenta por cualquier vía en `apps/api/src/modules/account/application/delete-account.ts` y sus limpiezas, y al retirar el consentimiento en `apps/api/src/modules/profile/application/update-me.ts`, con test
 - [X] T017 [US1] Generar el cliente en `packages/api-client/` y `apps/api/openapi.json`
-- [ ] T018 [P] [US1] Tests y reglas del móvil en `apps/app/src/features/visibility/leaving.ts`: dos posiciones fiables seguidas a más de 300 m, un salto suelto no cuenta, «Voy de viaje»
-- [ ] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha se oculta si la visibilidad es de este móvil y se enseña con «Ocultarme» si es de otro, 409 deja de enviar, sin conexión lo dice, fin de tiempo
-- [ ] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), ninguna posición guardada ni reenviada, parada si el sistema la reinicia sin la sesión en memoria, y parada al acabar, al alejarse o al cerrar la app a la fuerza
-- [ ] T021 [US1] Aviso previo y permisos en `apps/app/src/features/visibility/permission-screen.tsx`: para qué, que nadie ve dónde estás, cuándo se borra, no usarlo en casa; negado, aproximado o ubicación apagada, con botón a los ajustes; notificaciones en Android (research D3)
-- [ ] T022 [US1] Elegir duración y «Voy de viaje» en `apps/app/src/features/visibility/start-screen.tsx`, en 3 toques como máximo desde que se abre la app (SC-001), y el aviso de por qué se terminó
-- [ ] T023 [US1] Barra con la cuenta atrás y «Ocultarme» en todas las pantallas con sesión, en `apps/app/src/features/visibility/visibility-bar.tsx` y `apps/app/src/app/_layout.tsx`
-- [ ] T024 [US1] Ocultarse antes de cerrar sesión en `apps/app/src/features/auth/close-session.ts`, con test
+- [X] T018 [P] [US1] Tests y reglas del móvil en `apps/app/src/features/visibility/leaving.ts`: dos posiciones fiables seguidas a más de 300 m, un salto suelto no cuenta, «Voy de viaje»
+- [X] T019 [P] [US1] Tests y estado en `apps/app/src/features/visibility/visibility-state.ts`: al abrir la app sin tarea en marcha se oculta si la visibilidad es de este móvil y se enseña con «Ocultarme» si es de otro, 409 deja de enviar, sin conexión lo dice, fin de tiempo
+- [X] T020 [US1] Completar la tarea en `apps/app/src/features/visibility/location-task.ts`: cada 30 s, sesión en memoria (research D4), ninguna posición guardada ni reenviada, parada si el sistema la reinicia sin la sesión en memoria, y parada al acabar, al alejarse o al cerrar la app a la fuerza
+- [X] T021 [US1] Aviso previo y permisos en `apps/app/src/features/visibility/permission-screen.tsx`: para qué, que nadie ve dónde estás, cuándo se borra, no usarlo en casa; negado, aproximado o ubicación apagada, con botón a los ajustes; notificaciones en Android (research D3)
+- [X] T022 [US1] Elegir duración y «Voy de viaje» en `apps/app/src/features/visibility/start-screen.tsx`, en 3 toques como máximo desde que se abre la app (SC-001), y el aviso de por qué se terminó
+- [X] T023 [US1] Barra con la cuenta atrás y «Ocultarme» en todas las pantallas con sesión, en `apps/app/src/features/visibility/visibility-bar.tsx` y `apps/app/src/app/_layout.tsx`
+- [X] T024 [US1] Ocultarse antes de cerrar sesión en `apps/app/src/features/auth/close-session.ts`, con test
 - [ ] T025 [US1] Flujo `apps/app/.maestro/visibility.yaml`: hacerse visible, bloquear la pantalla, ocultarse y permiso negado
 
 ## Fase 4: Coincidir con alguien (historia 2, P1)
