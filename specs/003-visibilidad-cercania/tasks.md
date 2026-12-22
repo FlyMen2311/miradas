@@ -93,7 +93,7 @@ vuelve a ver al otro; denunciar y comprobar que queda guardado.
 - [X] T048 [P] Documentación en `docs/arquitectura.md` y `docs/instalacion.md`, y en `docs/roadmap.md` los requisitos de la 009: declaración del servicio de ubicación con vídeo, aviso legal y prueba en un iPhone real
 - [X] T049 Recorrer `quickstart.md`, y dejar en `specs/003-visibilidad-cercania/checklists/manual.md` lo que hace el propietario con dos móviles: SC-003, SC-004 y SC-007
 - [ ] T050 Pruebas del propietario con dos móviles según `checklists/manual.md`; ajustar los números de research D6 con el resultado. No para la fusión, pero la spec no se cierra sin ellas
-- [ ] T051 Revisión de código y revisión de seguridad; corregir lo que salga
+- [X] T051 Revisión de código y revisión de seguridad; corregir lo que salga
 
 ## Dependencias
 

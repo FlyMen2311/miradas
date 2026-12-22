@@ -51,7 +51,9 @@
      al propietario).
    - `feat/003-coincidir`: T026–T030, sin subir.
    - `feat/003-cerca`: T031–T044, sin subir. El flujo de T045 está escrito (`second-person.mjs`, `nearby.yaml`, `block.yaml`) y
-     aún no se ha ejecutado en el emulador. Después, T046–T051.
+     aún no se ha ejecutado en el emulador. Hechas también T046–T049 y T051 (revisión de código, con ocho fallos corregidos, y de
+     seguridad, sin hallazgos). T050 es del propietario.
+   Comprobado el 2026-12-22 en `feat/003-cerca`: tipos, formato, arquitectura, 108 tests de la app y los de la API en verde.
    Al fusionar una con squash, la siguiente se pone sobre `main`.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
