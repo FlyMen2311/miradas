@@ -12,10 +12,10 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 ## Fase 1: Preparación
 
-- [ ] T001 Instalar las dependencias de la API con versiones exactas en `apps/api/package.json`: better-auth, @better-auth/expo, drizzle-orm, drizzle-kit, sharp, @fastify/multipart, @aws-sdk/client-s3 y nodemailer (plan, Contexto técnico), y decidir sus `allowBuilds` en `pnpm-workspace.yaml`
-- [ ] T002 [P] Añadir RustFS 1.1.0 y Mailpit 1.35.1 a `compose.yaml`, en puertos de `127.0.0.1` que no choquen con Cuidacola, con comprobación de salud, y dar al servicio `api` las variables de sesión, huella, correo y almacén (valores de desarrollo), para que `docker compose up` y el trabajo `stack` de la CI sigan funcionando
-- [ ] T003 [P] Añadir a `.env.example` las variables de sesión, huella, correo y almacén, y validarlas en `apps/api/src/config/env.ts` sin mostrar nunca sus valores, con sus tests en `apps/api/src/config/env.test.ts`
-- [ ] T004 [P] Extender `.dependency-cruiser.cjs` si hace falta para los módulos `identity`, `profile` y `account`, y comprobarlo rompiendo una regla a propósito
+- [X] T001 Instalar las dependencias de la API con versiones exactas en `apps/api/package.json`: better-auth, @better-auth/expo, drizzle-orm, drizzle-kit, sharp, @fastify/multipart, @aws-sdk/client-s3 y nodemailer (plan, Contexto técnico), y decidir sus `allowBuilds` en `pnpm-workspace.yaml`
+- [X] T002 [P] Añadir RustFS 1.1.0 y Mailpit 1.35.1 a `compose.yaml`, en puertos de `127.0.0.1` que no choquen con Cuidacola, con comprobación de salud, y dar al servicio `api` las variables de sesión, huella, correo y almacén (valores de desarrollo), para que `docker compose up` y el trabajo `stack` de la CI sigan funcionando
+- [X] T003 [P] Añadir a `.env.example` las variables de sesión, huella, correo y almacén, y validarlas en `apps/api/src/config/env.ts` sin mostrar nunca sus valores, con sus tests en `apps/api/src/config/env.test.ts`
+- [X] T004 [P] Extender `.dependency-cruiser.cjs` si hace falta para los módulos `identity`, `profile` y `account`, y comprobarlo rompiendo una regla a propósito
 
 ## Fase 2: Base común
 

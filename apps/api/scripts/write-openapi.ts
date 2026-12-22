@@ -2,14 +2,11 @@
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { createApp, openApiDocument } from '../src/app';
+import { testConfig } from '../test/config';
 
 async function main() {
-  // The database is never reached: the pool connects on the first query, and documenting makes none.
-  const app = await createApp({
-    DATABASE_URL: 'postgres://unused@127.0.0.1:1/unused',
-    PORT: 3100,
-    HOST: '127.0.0.1',
-  });
+  // Nothing is reached: documenting makes no query, sends no mail and stores nothing.
+  const app = await createApp(testConfig());
   const document = openApiDocument(app);
   writeFileSync(resolve(__dirname, '../openapi.json'), `${JSON.stringify(document, null, 2)}\n`);
   await app.close();

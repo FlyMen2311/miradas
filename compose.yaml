@@ -20,6 +20,34 @@ services:
       timeout: 3s
       retries: 10
 
+  # The photo store (S3). Never leaves this machine.
+  rustfs:
+    image: rustfs/rustfs:1.1.0
+    environment:
+      RUSTFS_ACCESS_KEY: miradas
+      RUSTFS_SECRET_KEY: miradas-local-only
+    ports:
+      - "127.0.0.1:9010:9000"
+    volumes:
+      - photos:/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # The local mailbox: every mail the API sends ends here. Read it at http://127.0.0.1:8035.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:1035:1025"
+      - "127.0.0.1:8035:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   api:
     build:
       context: .
@@ -28,12 +56,27 @@ services:
       DATABASE_URL: postgres://miradas:miradas@postgres:5432/miradas
       PORT: 3100
       HOST: 0.0.0.0
+      # Development values only: a real server gets its own secrets (spec 009).
+      AUTH_URL: ${MIRADAS_AUTH_URL:-http://127.0.0.1:3100}
+      AUTH_SECRET: local-only-session-secret-change-me-0000
+      IDENTITY_HASH_KEY: local-only-fingerprint-key-change-me-000
+      SMTP_URL: smtp://mailpit:1025
+      MAIL_FROM: Miradas <hola@miradas.test>
+      S3_ENDPOINT: http://rustfs:9000
+      S3_ACCESS_KEY: miradas
+      S3_SECRET_KEY: miradas-local-only
+      S3_BUCKET: miradas-photos
     # Only this machine by default; MIRADAS_API_BIND=0.0.0.0 lets a phone on the same network reach it (research D7).
     ports:
       - "${MIRADAS_API_BIND:-127.0.0.1}:3100:3100"
     depends_on:
       postgres:
         condition: service_healthy
+      rustfs:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
 
 volumes:
   postgres:
+  photos:

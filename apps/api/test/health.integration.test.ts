@@ -2,6 +2,7 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { PostgreSqlContainer, type StartedPostgreSqlContainer } from '@testcontainers/postgresql';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../src/app';
+import { testConfig } from './config';
 import { fitsSchema } from './contract';
 import { POSTGRES_IMAGE } from './postgres';
 
@@ -11,11 +12,7 @@ describe('GET /v1/health against a real PostgreSQL', () => {
 
   beforeAll(async () => {
     database = await new PostgreSqlContainer(POSTGRES_IMAGE).start();
-    app = await createApp({
-      DATABASE_URL: database.getConnectionUri(),
-      PORT: 3100,
-      HOST: '127.0.0.1',
-    });
+    app = await createApp(testConfig({ DATABASE_URL: database.getConnectionUri() }));
     await app.init();
     await app.getHttpAdapter().getInstance().ready();
   });

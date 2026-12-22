@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp, openApiDocument } from '../src/app';
+import { testConfig } from './config';
 import { contract } from './contract';
 
 type Json = Record<string, unknown>;
@@ -52,11 +53,7 @@ describe('OpenAPI', () => {
   let app: NestFastifyApplication;
 
   beforeAll(async () => {
-    app = await createApp({
-      DATABASE_URL: 'postgres://unused@127.0.0.1:1/unused',
-      PORT: 3100,
-      HOST: '127.0.0.1',
-    });
+    app = await createApp(testConfig());
   });
 
   afterAll(async () => {
