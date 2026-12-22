@@ -9,6 +9,7 @@ import type { Clock } from '../../clock';
 import type { Config } from '../../config/env';
 import type { Database } from '../../db/database';
 import * as schema from '../../db/schema';
+import { isBlockedEmail } from './blocks';
 import { takeMailSend } from './mail-limit';
 import type { Mailer } from './mailer';
 
@@ -52,8 +53,17 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
     databaseHooks: {
       user: {
         create: {
-          // A request can send a name and a picture along with its code; the profile is where those live.
-          before: async (user) => ({ data: { ...user, name: '', image: null } }),
+          before: async (user) => {
+            // Whoever was refused for their age does not get a new account for a year (FR-002).
+            if (await isBlockedEmail(db, config.IDENTITY_HASH_KEY, user.email, clock())) {
+              throw new APIError('FORBIDDEN', {
+                code: 'UNDERAGE_BLOCKED',
+                message: 'Refused for age',
+              });
+            }
+            // A request can send a name and a picture along with its code; the profile is where those live.
+            return { data: { ...user, name: '', image: null } };
+          },
         },
       },
       session: {

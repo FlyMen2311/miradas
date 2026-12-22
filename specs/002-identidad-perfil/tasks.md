@@ -44,11 +44,11 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 **Prueba independiente**: una fecha de 17 años no pasa, y el mismo correo tampoco después.
 
-- [ ] T017 [US2] Test de dominio en `apps/api/src/modules/profile/domain/age.test.ts`: 18 cumplidos hoy, mañana, 29 de febrero y fecha UTC (research D5; data-model.md `profile.birth_date`)
-- [ ] T018 [US2] Regla en `apps/api/src/modules/profile/domain/age.ts`
-- [ ] T019 [US2] Test de integración en `apps/api/test/underage.integration.test.ts`: cuenta borrada, huella sin datos personales, reintento rechazado con el mismo correo, permitido pasado un año, fecha no modificable (data-model.md `blocked_identity.hash`, `blocked_identity.expires_at`)
-- [ ] T020 [US2] Tablas `profile` y `blocked_identity` en `apps/api/src/db/schema.ts` y su migración; `name`, `gender` y `birth_date` pueden estar vacíos hasta terminar el registro (data-model.md `profile.name`, `profile.gender`, `profile.birth_date`)
-- [ ] T021 [US2] Caso de uso de fecha de nacimiento y bloqueo con HMAC en `apps/api/src/modules/profile/application/set-birth-date.ts` y sus adaptadores, consultado antes de crear cuentas en `apps/api/src/modules/identity/auth.ts`; `PUT /v1/me/birth-date`
+- [X] T017 [US2] Test de dominio en `apps/api/src/modules/profile/domain/age.test.ts`: 18 cumplidos hoy, mañana, 29 de febrero y fecha UTC (research D5; data-model.md `profile.birth_date`)
+- [X] T018 [US2] Regla en `apps/api/src/modules/profile/domain/age.ts`
+- [X] T019 [US2] Test de integración en `apps/api/test/underage.integration.test.ts`: cuenta borrada, huella sin datos personales, reintento rechazado con el mismo correo, permitido pasado un año, fecha no modificable (data-model.md `blocked_identity.hash`, `blocked_identity.expires_at`)
+- [X] T020 [US2] Tablas `profile` y `blocked_identity` en `apps/api/src/db/schema.ts` y su migración; `name`, `gender` y `birth_date` pueden estar vacíos hasta terminar el registro (data-model.md `profile.name`, `profile.gender`, `profile.birth_date`)
+- [X] T021 [US2] Caso de uso de fecha de nacimiento y bloqueo con HMAC en `apps/api/src/modules/profile/application/set-birth-date.ts` y sus adaptadores, consultado antes de crear cuentas en `apps/api/src/modules/identity/auth.ts`; `PUT /v1/me/birth-date`
 - [ ] T022 [US2] Pantalla de fecha de nacimiento y la de «no puedes registrarte» en `apps/app/src/app/registro/`
 
 ## Fase 5: Historia 3, quién soy y a quién quiero conocer (P1)

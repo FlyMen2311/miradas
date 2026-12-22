@@ -13,6 +13,26 @@ export type Health = {
     checks: HealthChecks;
 };
 
+export type Me = {
+    complete: boolean;
+    name?: string;
+    birthDate?: string;
+    gender?: 'woman' | 'man' | 'non_binary';
+    seeks?: Array<'woman' | 'man' | 'non_binary'>;
+    ageMin?: number;
+    ageMax?: number;
+    secondChance: boolean;
+    hasPhoto: boolean;
+};
+
+export type Error = {
+    code: string;
+};
+
+export type BirthDate = {
+    birthDate: string;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -37,3 +57,43 @@ export type GetHealthResponses = {
 };
 
 export type GetHealthResponse = GetHealthResponses[keyof GetHealthResponses];
+
+export type GetMeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me';
+};
+
+export type GetMeErrors = {
+    401: Error;
+};
+
+export type GetMeError = GetMeErrors[keyof GetMeErrors];
+
+export type GetMeResponses = {
+    200: Me;
+};
+
+export type GetMeResponse = GetMeResponses[keyof GetMeResponses];
+
+export type PutBirthDateData = {
+    body: BirthDate;
+    path?: never;
+    query?: never;
+    url: '/v1/me/birth-date';
+};
+
+export type PutBirthDateErrors = {
+    400: Error;
+    403: Error;
+    409: Error;
+};
+
+export type PutBirthDateError = PutBirthDateErrors[keyof PutBirthDateErrors];
+
+export type PutBirthDateResponses = {
+    200: Me;
+};
+
+export type PutBirthDateResponse = PutBirthDateResponses[keyof PutBirthDateResponses];

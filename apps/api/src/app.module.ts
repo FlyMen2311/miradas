@@ -3,6 +3,7 @@ import { CONFIG, type Config } from './config/env';
 import { DatabaseModule } from './db/database.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
+import { ProfileModule } from './modules/profile/profile.module';
 
 @Module({})
 class ConfigModule {}
@@ -24,6 +25,7 @@ export function appModule(config: Config): DynamicModule {
       DatabaseModule,
       IdentityModule,
       HealthModule,
+      ProfileModule,
     ],
   };
 }

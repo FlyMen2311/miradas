@@ -1,7 +1,16 @@
 // The tables of spec 002 (data-model.md). The first five are Better Auth's: property names are its field names, which
 // its Drizzle adapter looks up; `better-auth/db` getAuthTables() lists them for our configuration.
 import { sql } from 'drizzle-orm';
-import { bigint, boolean, index, integer, pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import {
+  bigint,
+  boolean,
+  date,
+  index,
+  integer,
+  pgTable,
+  text,
+  timestamp,
+} from 'drizzle-orm/pg-core';
 
 const at = (name: string) => timestamp(name, { withTimezone: true, mode: 'date' });
 const createdAt = () => at('created_at').notNull().default(sql`now()`);
@@ -81,4 +90,19 @@ export const rateLimit = pgTable('rate_limit', {
   key: text('key').notNull().unique(),
   count: integer('count').notNull(),
   lastRequest: bigint('last_request', { mode: 'number' }).notNull(),
+});
+
+/** One per person. `name`, `gender` and `birthDate` stay empty until sign-up is finished. */
+export const profile = pgTable('profile', {
+  userId: userId().primaryKey(),
+  name: text('name'),
+  birthDate: date('birth_date', { mode: 'string' }),
+  gender: text('gender', { enum: ['woman', 'man', 'non_binary'] }),
+  secondChance: boolean('second_chance').notNull().default(false),
+});
+
+/** Keyed fingerprints of the ways in of those refused for their age; nothing here says who (research D5). */
+export const blockedIdentity = pgTable('blocked_identity', {
+  hash: text('hash').primaryKey(),
+  expiresAt: at('expires_at').notNull(),
 });

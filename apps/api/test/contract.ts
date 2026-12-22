@@ -3,13 +3,28 @@ import { resolve } from 'node:path';
 import { Ajv2020 } from 'ajv/dist/2020';
 import { parse } from 'yaml';
 
-/** The approved contract of spec 001; the API's answers must fit it. */
-export const CONTRACT_PATH = resolve(
-  __dirname,
-  '../../../specs/001-fundacion/contracts/health.openapi.yaml',
+/** The approved contracts, one per spec; the API's operations and answers must fit them. */
+const CONTRACTS = [
+  '001-fundacion/contracts/health.openapi.yaml',
+  '002-identidad-perfil/contracts/me.openapi.yaml',
+];
+
+const documents = CONTRACTS.map((path) =>
+  parse(readFileSync(resolve(__dirname, '../../../specs', path), 'utf8')),
 );
 
-export const contract = parse(readFileSync(CONTRACT_PATH, 'utf8'));
+const merged = (part: 'schemas' | 'responses' | 'requestBodies' | 'securitySchemes') =>
+  Object.assign({}, ...documents.map((document) => document.components?.[part]));
+
+export const contract = {
+  paths: Object.assign({}, ...documents.map((document) => document.paths)),
+  components: {
+    schemas: merged('schemas'),
+    responses: merged('responses'),
+    requestBodies: merged('requestBodies'),
+    securitySchemes: merged('securitySchemes'),
+  },
+};
 
 /** Validates a body against a schema of the contract, `$ref`s included. */
 export function fitsSchema(name: string, body: unknown): { ok: boolean; errors: string } {
