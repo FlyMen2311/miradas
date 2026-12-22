@@ -40,8 +40,9 @@
    correo, bloqueo de menores, preguntas y perfil. `pnpm check` en verde el 2026-12-22 (53 tests de la app, 54 de la API).
    Sigue la fase 6, historia 4 (la foto), desde T031.
 2. `sign-in.yaml` y `underage.yaml` pasaron en el emulador de la CI con las historias 1 y 2; las pantallas de la 3 corren por primera vez en `98224f5`.
-3. PR #13 (`chore/ci-diagnostico`): guarda el registro de Gradle. La CI de `main` pasó entera al tercer intento; la causa
-   del fallo al descargar `foojay-resolver-convention` sigue sin conocerse. Fusionar solo con permiso del propietario.
+3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
+   registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse. Antes de
+   fusionar la #14 hay que traer `main` a su rama.
 4. Fase 9 (Google y Apple) necesitará el proyecto de Google Cloud y la cuenta de Apple Developer del propietario.
 5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
