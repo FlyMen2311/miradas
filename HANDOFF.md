@@ -45,6 +45,8 @@
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
    T046 y T047 necesitan un proyecto de Google Cloud propio de Miradas (el de Cuidacola enseñaría su nombre al entrar;
-   los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple pasa a la 009, aprobado por el propietario.
+   los pasos están en `specs/002-identidad-perfil/google.md`). El botón de Apple pasa a la 009, aprobado por el
+   propietario el 2026-12-22: el cambio de la spec está en la rama `docs/002-apple-en-009` y va en su propia pull request,
+   sin código, como exige `check-specs.mjs`.
 5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

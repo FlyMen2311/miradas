@@ -69,14 +69,14 @@ Quién puede leer un perfil se decide en un solo sitio (`profile/application`): 
 3. Edad y preguntas del registro; la fecha de nacimiento se pide la primera, para parar a un menor antes de guardar más.
 4. Foto.
 5. Cerrar sesión y borrado (app, web y limpiezas diarias).
-6. Google, y Apple en el servidor. El botón de Apple entra con la 009 (enmienda, 2026-12-22).
+6. Google y Apple (necesitan las cuentas de abajo).
 
 ## Lo que hace falta del propietario
 
 | Para | Hace falta | Sin ello |
 | --- | --- | --- |
 | Google en Android e iPhone | Proyecto de Google Cloud (gratis) con sus clientes OAuth | La fase 6 no se puede probar |
-| Apple en iPhone | Cuenta de Apple Developer (de pago, anual) | No bloquea la 002: pasa a la 009 |
+| Apple en iPhone | Cuenta de Apple Developer (de pago, anual) | Igual |
 | Correo real y página de borrado pública | Dominio `miradas.app` y un servidor público con HTTPS | En local todo funciona; publicarlo es de la 009 |
 
 Apple se ofrece solo en iPhone (enmienda de la spec, 2026-12-22): en Android exigiría ese servidor.

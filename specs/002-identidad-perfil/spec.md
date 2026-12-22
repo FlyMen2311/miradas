@@ -2,8 +2,7 @@
 
 **Rama**: `002-identidad-perfil` · **Fecha**: 2026-12-22
 
-Estado: aprobada por el propietario el 2026-12-22; enmendada el mismo día dos veces, con su
-visto bueno: Apple solo en iPhone, y después el botón de Apple pasa a la 009.
+Estado: aprobada por el propietario el 2026-12-22; enmendada el mismo día (Apple solo en iPhone), con su visto bueno.
 
 **Objetivo**: que una persona adulta pueda abrir su cuenta en Miradas, decir a quién quiere conocer y tener un perfil con
 nombre y foto; y que pueda cerrar sesión o borrarlo todo cuando quiera. Sin esto no hay nadie a quien cruzarse (003).
@@ -24,22 +23,19 @@ nombre y foto; y que pueda cerrar sesión o borrarlo todo cuando quiera. Sin est
 - Q: ¿«Iniciar sesión con Apple» también en Android? (allí solo va por web y exige un servidor público, que llega con la
   009) → A: No; en la 002, solo en iPhone. Quien se registró con Apple entra en Android con el código a ese mismo correo
   (el de reenvío, si lo ocultó).
-- Q: ¿Se espera a la cuenta de Apple Developer (de pago) para cerrar la 002? → A: No; el botón de Apple entra con la 009,
-  antes de publicar en la App Store, que es cuando Apple lo exige. El servidor ya lo admite, apagado mientras no tenga
-  sus claves.
 
 ## Historias de usuario
 
 ### 1. Abrir una cuenta (P1)
 
-Quien instala Miradas entra con la cuenta que ya tiene (Google; Apple, desde la 009) o con su correo, sin inventar otra contraseña.
+Quien instala Miradas entra con la cuenta que ya tiene (Google o Apple) o con su correo, sin inventar otra contraseña.
 
 **Por qué primero**: todo lo demás necesita saber quién es quién.
 
 **Prueba independiente**: desde la bienvenida, crear una cuenta con cada forma de entrar que ofrece el móvil.
 
-1. **Dada** la bienvenida, **cuando** toco «Crear cuenta», **entonces** puedo elegir entre Google y correo
-   electrónico. Desde la 009, en iPhone también Apple.
+1. **Dada** la bienvenida, **cuando** toco «Crear cuenta», **entonces** puedo elegir entre Google, Apple y correo
+   electrónico; en iPhone aparecen las tres y en Android, Google y correo.
 2. **Dado** que elijo Google o Apple, **cuando** acepto en su pantalla, **entonces** vuelvo a Miradas con la cuenta
    creada y sigo con el registro.
 3. **Dado** que elijo correo, **cuando** escribo mi dirección, **entonces** recibo un código de un solo uso y, al
@@ -147,7 +143,7 @@ Requisito de las dos tiendas y del RGPD.
 ## Requisitos
 
 - **FR-001**: DEBE poder abrirse una cuenta con Google y con un código de un solo uso enviado al correo, en Android y en
-  iOS. Con Apple, en iOS, desde la 009.
+  iOS; y con Apple, en iOS.
 - **FR-002**: la edad DEBE comprobarse igual sea cual sea la forma de entrar; nadie menor de 18 años termina el registro
   ni conserva datos. De quien se para por la edad solo se guarda, durante 1 año, una huella cifrada de su forma de
   entrar que impide reintentarlo; no permite saber su correo ni quién es.
@@ -183,7 +179,7 @@ Requisito de las dos tiendas y del RGPD.
 ## Criterios de éxito
 
 - **SC-001**: una persona termina el registro completo en menos de 3 minutos.
-- **SC-002**: con cada forma de entrar que ofrece el sistema (Google y correo; Apple desde la 009) se crea la cuenta y se
+- **SC-002**: con cada forma de entrar que ofrece el sistema (tres en iPhone, dos en Android) se crea la cuenta y se
   vuelve a entrar en ella.
 - **SC-003**: ninguna fecha de nacimiento de menor de 18 años termina un registro, con ninguna forma de entrar.
 - **SC-004**: ninguna foto guardada conserva ubicación ni otros metadatos del móvil.
@@ -205,19 +201,18 @@ Requisito de las dos tiendas y del RGPD.
   entran con una enmienda a esta spec, antes de la 003 si es posible.
 - Otros idiomas además del español.
 - Añadir desde el perfil otra forma de entrar (más allá de unir las del mismo correo).
-- «Iniciar sesión con Apple»: el botón en iPhone entra con la 009; en Android no se ofrece.
+- «Iniciar sesión con Apple» en Android.
 
 ## Supuestos y dependencias
 
-- Formas de entrar: decisión 10 del roadmap. Apple exige «Iniciar sesión con Apple» si se ofrece Google (norma 4.8):
-  la app no se publica en la App Store sin él.
+- Formas de entrar: decisión 10 del roadmap. Apple exige «Iniciar sesión con Apple» si se ofrece Google (norma 4.8).
 - El correo entra con un código de un solo uso, sin contraseña: no hay contraseñas que olvidar ni que robar.
 - Si el correo de Google o Apple coincide con el de una cuenta de correo ya existente, se ofrece unir las dos tras
   comprobar el código enviado a ese correo; nunca se unen solas.
 - La página de borrado es una sola página web para cumplir con las tiendas; no es una versión web de la app (principio
   VIII).
 - Hace falta, antes de implementar: el dominio `miradas.app` (para enviar correos y la página de borrado), un proyecto
-  de Google Cloud con su cliente OAuth. La cuenta de Apple Developer, para la 009. Lista en el roadmap.
+  de Google Cloud con su cliente OAuth y la cuenta de Apple Developer («Iniciar sesión con Apple»). Lista en el roadmap.
 - Los textos de consentimiento, privacidad y borrado los revisa el asesor legal antes de abrir la app a nadie (009).
 - La clasificación de edad de adultos en las tiendas se hace al publicar (009).
 - Cómo se construye lo decide el plan, con el stack de la constitución.

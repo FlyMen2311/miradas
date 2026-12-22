@@ -3,7 +3,7 @@
 ## Preparar
 - Lo de `docs/instalacion.md`. `docker compose up --wait` arranca además el almacén de fotos y el buzón de pruebas.
 - Los códigos de correo se leen en el buzón de pruebas (Mailpit), en el navegador.
-- Google: con sus ID de cliente en `.env` y una compilación de desarrollo. Apple se comprueba en la 009.
+- Google y Apple: con sus cuentas y claves en `.env` y una compilación de desarrollo.
 
 ## Comprobaciones
 | Qué | Cómo | Se espera |

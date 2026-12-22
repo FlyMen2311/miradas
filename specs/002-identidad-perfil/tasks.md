@@ -93,13 +93,13 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 
 ## Fase 9: Google y Apple (historia 1)
 
-**Necesita** del propietario: proyecto de Google Cloud (`google.md`). El botón de Apple pasa a la 009 (enmienda, 2026-12-22).
+**Necesita** del propietario: proyecto de Google Cloud y cuenta de Apple Developer (plan).
 
 - [X] T043 [US1] Test de integración con un verificador de tokens de prueba en `apps/api/test/social.integration.test.ts`: cuenta nueva, mismo correo que no se une solo, unión tras el código, menor bloqueado y Apple sin correo la segunda vez
 - [X] T044 [US1] Proveedores Google y Apple en `apps/api/src/modules/identity/auth.ts`; añadir `/sign-in/social` a las rutas servidas de `identity/auth.route.ts`, con su test
 - [X] T045 [US1] Tabla `apple_token`, `PUT /v1/me/apple-authorization`, cifrado y revocación al borrar en `apps/api/src/modules/account/`, con test (research D6; data-model.md `apple_token.refresh_token`)
-- [ ] T046 [US1] Botón de Google en `apps/app/src/features/auth/social.ts`, cargados solo si el módulo nativo existe, y unión de cuentas con el código
-- [ ] T047 [US1] Configurar en `apps/app/app.json` el plugin de Google y documentar la compilación de desarrollo en `docs/instalacion.md`
+- [ ] T046 [US1] Botones de Google y de Apple (solo iPhone) en `apps/app/src/features/auth/social.ts`, cargados solo si el módulo nativo existe, unión de cuentas con el código, y envío del código de autorización de Apple a `PUT /v1/me/apple-authorization`
+- [ ] T047 [US1] Configurar en `apps/app/app.json` los plugins de Google y Apple y documentar la compilación de desarrollo en `docs/instalacion.md`
 
 ## Fase 10: Cierre
 
