@@ -67,10 +67,10 @@ lo que recibe cada lado.
 
 ## Fase 6: Cierre
 
-- [ ] T032 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo y movimiento reducido en lo nuevo (SC-007), con sus casos en `apps/app/src/ui/contrast.test.ts`
+- [X] T032 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo y movimiento reducido en lo nuevo (SC-007), con sus casos en `apps/app/src/ui/contrast.test.ts`
 - [X] T033 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`
-- [ ] T034 Recorrer `quickstart.md` con dos emuladores y dejar en `specs/004-miradas/checklists/manual.md` el repaso del propietario
-- [ ] T035 Revisión de código y revisión de seguridad; corregir lo que salga
+- [X] T034 Recorrer `quickstart.md` con dos emuladores y dejar en `specs/004-miradas/checklists/manual.md` el repaso del propietario
+- [X] T035 Revisión de código y revisión de seguridad; corregir lo que salga
 
 ## Dependencias
 

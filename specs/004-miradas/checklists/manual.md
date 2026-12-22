@@ -14,15 +14,18 @@ el repaso final, que se puede hacer con los emuladores.
 
 ## Emuladores
 
-- [ ] Mirar con «Ahora» en 2 toques, y que a la otra persona le salga en menos de 10 segundos.
-- [ ] Dejar pasar y deshacer: quien mira sigue leyendo «Enviada».
-- [ ] Aceptar: los dos ven «Os habéis mirado», y a quien miró se le abre sola.
-- [ ] Miradas cruzadas: «Os habéis mirado» sin aceptar.
-- [ ] La sexta mirada en 24 horas no sale y dice cuándo se podrá.
-- [ ] Sin conexión: lo dice, y al reintentar solo se gasta una.
-- [ ] Bloquear desde «Miradas»: desaparece para los dos.
-- [ ] «Desaparecer de Cerca»: se van las pendientes y sigue con quien ya te has mirado.
-- [ ] Letra del sistema al máximo: el menú y las pantallas nuevas se leen y se alcanzan.
+Recorrido el 2026-12-23 con dos Android virtuales. Las coincidencias se escribieron en la base de datos de prueba; coincidir es
+de la 003.
+
+- [x] Mirar con «Ahora» en 2 toques, y que a la otra persona le salga en menos de 10 segundos (2,7).
+- [x] Dejar pasar y deshacer: quien mira sigue leyendo «Enviada».
+- [x] Aceptar: los dos ven «Os habéis mirado», y a quien miró se le abre sola (7,5 segundos).
+- [x] Miradas cruzadas: «Os habéis mirado» sin aceptar.
+- [x] La sexta mirada en 24 horas no sale y dice cuándo se podrá.
+- [x] Sin conexión: lo dice, y al reintentar solo se gasta una.
+- [x] Bloquear desde «Miradas»: desaparece para los dos.
+- [x] «Desaparecer de Cerca»: se van las pendientes y sigue con quien ya te has mirado.
+- [x] Letra del sistema al máximo: el menú y las pantallas nuevas se leen y se alcanzan.
 
 ## Propietario
 
