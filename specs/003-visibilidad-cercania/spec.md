@@ -7,6 +7,16 @@ Estado: borrador, pendiente de aprobación del propietario.
 **Objetivo**: que una persona se haga visible un rato, cuando ella quiera, y vea en «Cerca» a quienes han estado en el
 mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004). Nunca dice dónde está nadie.
 
+## Clarifications
+
+### Session 2026-12-22
+
+- Q: ¿La visibilidad sigue con el móvil bloqueado? → A: Sí, hasta que acabe el tiempo elegido, con un indicador siempre a
+  la vista.
+- Q: ¿Cuándo aparece alguien en «Cerca» y cuánto sigue? → A: Al completar el rato juntos; sigue 24 horas.
+- Q: ¿Qué parte de bloquear y denunciar entra en la 003? → A: Bloquear completo, y denunciar con un motivo que queda
+  guardado; revisar denuncias y suspender cuentas, en la 007.
+
 ## Historias de usuario
 
 ### 1. Hacerme visible un rato (P1)
@@ -51,7 +61,8 @@ hacen si solo se cruzan, si una está oculta o si no encajan.
 5. **Dado** un móvil que envía posiciones imposibles (salta de ciudad en un minuto) o que el sistema marca como
    simuladas, **entonces** no produce coincidencias.
 
-[NEEDS CLARIFICATION: ¿la visibilidad sigue con el móvil bloqueado en el bolsillo, o solo mientras la app está abierta?]
+6. **Dado** que estoy visible y bloqueo el móvil o cambio de app, **cuando** sigo en el sitio, **entonces** sigo visible
+   hasta que acabe el tiempo, y veo fuera de la app un indicador de que lo estoy.
 
 ### 3. Ver quién está o ha estado cerca (P1)
 
@@ -65,8 +76,8 @@ Abro «Cerca» y veo, de una en una, a las personas con las que he coincidido.
    y nada más: ni distancia, ni sitio, ni hora, ni si está ahora mismo.
 2. **Dado** que no he coincidido con nadie, **cuando** abro «Cerca», **entonces** leo qué hace falta para coincidir y, si
    estoy oculto, puedo hacerme visible desde ahí.
-3. **Dada** una coincidencia, **cuando** pasa su plazo, **entonces** desaparece para los dos.
-   [NEEDS CLARIFICATION: ¿cuándo aparece alguien en «Cerca» y cuánto tiempo sigue ahí?]
+3. **Dada** una coincidencia, **cuando** se completa el rato juntos, **entonces** aparece en «Cerca» de los dos, sigue ahí
+   24 horas aunque nos separemos o nos ocultemos, y después desaparece para los dos.
 4. **Dado** que la otra persona borra su cuenta o cambia lo que busca y ya no encajamos, **cuando** abro «Cerca»,
    **entonces** ya no está, sin ninguna explicación.
 5. **Dado** el lector de pantalla o «reducir movimiento», **cuando** uso «Cerca», **entonces** paso de una persona a otra
@@ -79,12 +90,15 @@ Aparece mi jefa, mi expareja o alguien que me incomoda. No quiero verle ni que m
 **Por qué ahora**: el principio II exige bloquear y denunciar en cada pantalla donde aparezca otra persona, y «Cerca» es
 la primera.
 
-**Prueba independiente**: bloquear a alguien y comprobar que ninguno vuelve a ver al otro aunque coincidan de nuevo.
-
-[NEEDS CLARIFICATION: ¿qué parte de bloquear y denunciar entra ya en la 003 y qué queda para la 007?]
+**Prueba independiente**: bloquear a alguien y comprobar que ninguno vuelve a ver al otro aunque coincidan de nuevo;
+denunciar y comprobar que queda guardado con su motivo.
 
 1. **Dada** una persona en «Cerca», **cuando** la bloqueo, **entonces** desaparece al momento para los dos, no vuelve a
    aparecer nunca y no se le avisa.
+2. **Dada** una persona en «Cerca», **cuando** la denuncio, elijo un motivo y, si quiero, añado un texto, **entonces** la
+   denuncia queda guardada, la persona queda bloqueada, no se le avisa y leo que se ha recibido.
+3. **Dado** que no hay conexión, **cuando** bloqueo o denuncio, **entonces** leo que no se ha podido y puedo reintentarlo,
+   sin perder lo escrito.
 
 ## Casos límite
 
@@ -118,7 +132,10 @@ la primera.
 - **FR-010**: la foto de otra persona DEBE servirse solo a quien tiene con ella una coincidencia vigente.
 - **FR-011**: nadie DEBE saber que otro le ha descartado, no encaja con él o le ha bloqueado.
 - **FR-012**: estar visible DEBE notarse siempre: en la app, y fuera de ella si sigue activo con el móvil bloqueado.
-- **FR-013**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
+- **FR-013**: bloquear y denunciar DEBEN estar a un toque en cada pantalla donde aparezca otra persona. El bloqueo corta en
+  los dos sentidos, sin fecha de fin; una denuncia guarda quién, a quién, el motivo y cuándo, y bloquea.
+- **FR-014**: una coincidencia DEBE verse durante 24 horas desde la última vez que se completó, y después borrarse.
+- **FR-015**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
 
 ## Entidades
 
@@ -126,6 +143,7 @@ la primera.
 - **Posición**: temporal, solo mientras se está visible; se borra en minutos.
 - **Coincidencia**: dos personas y hasta cuándo se ven. Sin lugar ni hora mostrable.
 - **Bloqueo**: quién bloqueó a quién. Nadie más lo sabe.
+- **Denuncia**: quién, a quién, motivo, texto opcional y cuándo. La revisa la moderación (007).
 
 ## Criterios de éxito
 
@@ -144,7 +162,7 @@ la primera.
 - Enviar miradas y aceptarlas (004), hablar (005) y recibir avisos con la app cerrada (008).
 - La segunda oportunidad (006) y el permiso de ubicación «siempre», que solo hace falta para ella.
 - Filtrar por nacionalidad (decisiones 5 y 13): espera a la revisión del asesor legal.
-- Moderar, suspender cuentas y verificar con documento o selfie (007).
+- Revisar denuncias, suspender cuentas y verificar con documento o selfie (007).
 - Mapas, listas de sitios, distancias y «última vez aquí»: no llegarán nunca (principio II).
 - Abrir el perfil completo de otra persona: hoy el perfil es foto, nombre y edad, y ya se ven en la tarjeta.
 
