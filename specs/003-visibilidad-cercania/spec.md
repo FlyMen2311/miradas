@@ -18,6 +18,8 @@ mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004)
   guardado; revisar denuncias y suspender cuentas, en la 007.
 - Q: Si alguien bloqueado o denunciado borra su cuenta y vuelve con el mismo correo, ¿siguen valiendo el bloqueo y la
   denuncia? → A: Sí, 1 año desde que la borra; solo se guardan una huella cifrada, el bloqueo y la denuncia.
+- Q: Si me voy del sitio donde me hice visible, ¿sigo visible? → A: No: a unos 300 metros quedo oculto, salvo que al
+  activarlo marque «Voy de viaje». El punto de partida se guarda solo en el móvil.
 
 ## Historias de usuario
 
@@ -42,6 +44,9 @@ Estoy en un café y quiero que alguien que esté aquí pueda encontrarme. Lo act
 6. **Dado** que niego el permiso o el móvil tiene la ubicación apagada, **cuando** intento hacerme visible, **entonces**
    sigo oculto y leo cómo arreglarlo, con un botón a los ajustes.
 7. **Dado** el registro sin terminar, **cuando** entro, **entonces** no puedo hacerme visible.
+8. **Dado** que me hice visible sin marcar «Voy de viaje», **cuando** me alejo unos 300 metros, **entonces** quedo oculto
+   solo, y al abrir la app leo por qué y puedo volver a activarlo.
+9. **Dado** que marqué «Voy de viaje», **cuando** me muevo, **entonces** sigo visible hasta que acabe el tiempo.
 
 ### 2. Coincidir con alguien (P1)
 
@@ -114,7 +119,9 @@ denunciar y comprobar que queda guardado con su motivo.
 - Dos móviles con la misma cuenta: solo el último que se hace visible envía posición.
 - Reiniciar el móvil o cerrar la app a la fuerza: no vuelve a hacer visible a nadie por su cuenta.
 - Las mismas dos personas coinciden otra vez: es la misma coincidencia, con el plazo renovado; no salen repetidas.
-- Casa y trabajo: hacerse visible siempre es a mano, y el aviso previo recomienda no hacerlo en casa.
+- Casa y trabajo: hacerse visible siempre es a mano, el aviso previo recomienda no hacerlo en casa y, al irse del sitio,
+  termina solo. «Voy de viaje» avisa de que hay que ocultarse al llegar.
+- Un salto de la señal dentro de un edificio no oculta a nadie: hace falta más de una posición fiable lejos del inicio.
 - Cerrar sesión o borrar la cuenta estando visible: se oculta en ese momento y se borra su posición.
 
 ## Requisitos
@@ -141,7 +148,10 @@ denunciar y comprobar que queda guardado con su motivo.
 - **FR-015**: si una persona bloqueada o denunciada borra su cuenta, el bloqueo y la denuncia DEBEN seguir valiendo 1 año
   para quien vuelva con el mismo correo, y después borrarse solos. De esa persona solo se conserva una huella cifrada que
   no permite saber quién es. Es la única excepción al borrado completo de la 002, y la pantalla de borrar la cuenta lo dice.
-- **FR-016**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
+- **FR-016**: al alejarse unos 300 metros de donde se activó, la visibilidad DEBE terminar sola, también con el móvil
+  bloqueado, salvo que se marcara «Voy de viaje», que hay que marcar cada vez. El punto de partida no sale del móvil y se
+  borra al terminar.
+- **FR-017**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
 
 ## Entidades
 
