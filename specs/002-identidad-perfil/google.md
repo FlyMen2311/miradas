@@ -17,5 +17,10 @@ Lo hace el propietario una vez, gratis, en <https://console.cloud.google.com>. H
 4. Pasar al agente los tres **ID de cliente** (acaban en `.apps.googleusercontent.com`; no son secretos). El «secreto de
    cliente» del tipo web no se usa: no hay que copiarlo a ningún sitio.
 
+**Hecho el 2026-12-22**, los tres en el proyecto `262326777418`. Los de web e iOS están en
+`apps/app/src/features/auth/google.ts`, `compose.yaml` y `.env.example`; el de iOS, también en `app.json`. El de Android
+(`262326777418-r6378asmf01mabbmng5antds5rhevt00.apps.googleusercontent.com`) no va en el código: Google reconoce la app
+por su paquete y su huella.
+
 La huella es la de la firma de desarrollo que trae la plantilla de Expo, igual en todos los ordenadores. La app
 publicada irá con otra firma: al publicar (009) se crea otro cliente de Android con la huella que dé Google Play.

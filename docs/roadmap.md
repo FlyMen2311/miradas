@@ -62,6 +62,7 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | 009 | Las copias de seguridad caducan en 30 días o menos, para que una cuenta borrada desaparezca también de ellas | RGPD; spec 002, FR-007 |
 | 009 | Política de privacidad, ficha de privacidad de Apple y de seguridad de datos de Google | Las dos tiendas |
 | 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
+| 009 | Entrar con Google: pasar la app de «en pruebas» a publicada, botón con el logotipo que pide su guía de marca, y un cliente de Android con la firma de Google Play | Google |
 | 009 | Pantalla de licencias con los avisos de las dependencias | Licencias MIT, Apache-2.0, ISC y OFL: todas permiten una app comercial |
 
 ## Pendiente de cuentas o terceros

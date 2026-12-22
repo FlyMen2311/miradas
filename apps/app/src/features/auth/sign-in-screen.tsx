@@ -6,21 +6,45 @@ import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
 import { TextField } from '@/ui/text-field';
 import { authClient } from './auth-client';
+import { askGoogle, hasGoogle } from './google';
 import {
   initialSignIn,
+  type SignInEvent,
   type SignInState,
   signInReducer,
   toFailure,
   waitText,
 } from './sign-in-state';
+import { withGoogle } from './with-google';
 
 type ServerError = { status?: number; code?: string; retryAfter?: number } | null;
 
-function send({ step, busy, email, code }: SignInState): Promise<{ error: ServerError }> {
+async function send(state: SignInState): Promise<{ error: ServerError }> {
+  const { step, busy, email, code, join } = state;
   if (step === 'code' && busy === 'verifying') {
-    return authClient.signIn.emailOtp({ email, otp: code });
+    const answer = await authClient.signIn.emailOtp({ email, otp: code });
+    // The person is in already. If this fails, Google asks for the code again the next time.
+    if (!answer.error && join) {
+      void authClient.linkSocial({ provider: 'google', idToken: { token: join } }).catch(() => {});
+    }
+    return answer;
   }
   return authClient.emailOtp.sendVerificationOtp({ email, type: 'sign-in' });
+}
+
+async function enterWithGoogle(): Promise<SignInEvent> {
+  const result = await withGoogle({
+    ask: askGoogle,
+    signIn: (token) => authClient.signIn.social({ provider: 'google', idToken: { token } }),
+    sessionChanged: () => authClient.$store.notify('$sessionSignal'),
+  });
+  return typeof result === 'string' ? { type: result } : { type: 'failed', failure: result };
+}
+
+async function request(state: SignInState): Promise<SignInEvent> {
+  if (state.busy === 'google') return enterWithGoogle();
+  const { error } = await send(state);
+  return error ? { type: 'failed', failure: toFailure(error) } : { type: 'done' };
 }
 
 export function SignInScreen() {
@@ -31,10 +55,9 @@ export function SignInScreen() {
   useEffect(() => {
     if (!state.busy) return;
     let current = true;
-    send(state).then(
-      ({ error }) => {
-        if (!current) return;
-        dispatch(error ? { type: 'failed', failure: toFailure(error) } : { type: 'done' });
+    request(state).then(
+      (event) => {
+        if (current) dispatch(event);
       },
       () => {
         if (current) dispatch({ type: 'failed', failure: { kind: 'offline' } });
@@ -76,7 +99,7 @@ export function SignInScreen() {
           returnKeyType="send"
         />
         <Button
-          label={t(state.busy ? 'signIn.email.sending' : 'signIn.email.send')}
+          label={t(state.busy === 'sending' ? 'signIn.email.sending' : 'signIn.email.send')}
           disabled={state.busy !== null}
           onPress={submit}
         />
@@ -85,6 +108,14 @@ export function SignInScreen() {
             kind="secondary"
             label={t('signIn.email.haveCode')}
             onPress={() => dispatch({ type: 'haveCode' })}
+          />
+        )}
+        {hasGoogle && (
+          <Button
+            kind="secondary"
+            label={t(state.busy === 'google' ? 'signIn.google.opening' : 'signIn.google.enter')}
+            disabled={state.busy !== null}
+            onPress={() => dispatch({ type: 'google' })}
           />
         )}
       </FormScreen>
