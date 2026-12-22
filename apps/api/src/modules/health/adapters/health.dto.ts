@@ -13,4 +13,7 @@ export class HealthDto {
 
   @ApiProperty({ type: HealthChecksDto })
   checks!: HealthChecksDto;
+
+  @ApiProperty({ required: false })
+  version?: string;
 }
