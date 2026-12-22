@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The CI's end-to-end run on the emulator (stories 1 and 2), from the repository root, with the compose stack up.
+# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, spec 002), from the repository root, with the compose stack up.
 # Maestro's screenshots and view hierarchy, and the phone's log, are kept in e2e-output/ to find the cause of a failure.
 set -euo pipefail
 
@@ -34,3 +34,10 @@ api_must_be_down
 flow server-down
 docker compose up --wait api
 flow server-back
+flow sign-in
+flow photo
+flow sign-out
+# The same address asks for a second code, which it may do only once a minute.
+docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "delete from rate_limit"'
+flow delete-account
+flow underage

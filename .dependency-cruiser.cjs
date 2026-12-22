@@ -45,7 +45,8 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
-    exclude: { path: '(^|/)(dist|\\.expo|android|ios)/' },
+    // Only our own build output: most packages live in their own dist/, and excluding it hid those imports.
+    exclude: { path: '^(apps|packages)/[^/]+/(dist|\\.expo|android|ios)/' },
     tsPreCompilationDeps: true,
     enhancedResolveOptions: { extensions: ['.ts', '.tsx', '.js', '.mjs', '.cjs', '.json'] },
   },

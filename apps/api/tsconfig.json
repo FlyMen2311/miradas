@@ -11,5 +11,5 @@
     "useDefineForClassFields": false,
     "exactOptionalPropertyTypes": false
   },
-  "include": ["src", "test", "scripts", "vitest.config.mts"]
+  "include": ["src", "test", "scripts", "vitest.config.mts", "drizzle.config.ts"]
 }

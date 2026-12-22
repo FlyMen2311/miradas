@@ -10,6 +10,7 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { useSignedIn } from '@/features/auth/use-signed-in';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -21,17 +22,33 @@ export default function RootLayout() {
     PlusJakartaSans_800ExtraBold,
   });
 
+  const signedIn = useSignedIn();
+  const ready = (loaded || error) && signedIn !== undefined;
+
   useEffect(() => {
     // Without the fonts the app still opens, in the system font: better than staying on the splash screen.
-    if (loaded || error) SplashScreen.hideAsync();
-  }, [loaded, error]);
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
 
-  if (!loaded && !error) return null;
+  if (!ready) return null;
 
   return (
     <>
       <StatusBar style="auto" />
-      <Stack screenOptions={{ headerShown: false }} />
+      <Stack screenOptions={{ headerShown: false }}>
+        {/* Where to land is said here: left to itself, the router goes to the open screen with the shortest name. */}
+        <Stack.Protected guard={!signedIn} redirectTo="registro/index">
+          <Stack.Screen name="index" />
+          <Stack.Screen name="entrar/index" />
+        </Stack.Protected>
+        <Stack.Protected guard={signedIn === true} redirectTo="index">
+          <Stack.Screen name="registro/index" />
+          <Stack.Screen name="perfil/index" />
+          <Stack.Screen name="perfil/borrar" />
+        </Stack.Protected>
+        {/* Open to everyone: it is shown as the session of a refused account is being forgotten. */}
+        <Stack.Screen name="registro/no-puedes" />
+      </Stack>
     </>
   );
 }

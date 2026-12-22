@@ -13,6 +13,46 @@ export type Health = {
     checks: HealthChecks;
 };
 
+export type Me = {
+    complete: boolean;
+    name?: string;
+    birthDate?: string;
+    gender?: 'woman' | 'man' | 'non_binary';
+    seeks?: Array<'woman' | 'man' | 'non_binary'>;
+    ageMin?: number;
+    ageMax?: number;
+    secondChance: boolean;
+    hasPhoto: boolean;
+};
+
+export type ErrorDto = {
+    code: string;
+};
+
+export type Error = {
+    birthDate: string;
+};
+
+export type ProfilePatch = {
+    name?: string;
+    gender?: 'woman' | 'man' | 'non_binary';
+    secondChance?: boolean;
+};
+
+export type Seeks = {
+    seeks: Array<'woman' | 'man' | 'non_binary'>;
+    consentVersion: string;
+};
+
+export type AgeRange = {
+    min: number;
+    max: number;
+};
+
+export type AppleAuthorizationDto = {
+    code: string;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -37,3 +77,199 @@ export type GetHealthResponses = {
 };
 
 export type GetHealthResponse = GetHealthResponses[keyof GetHealthResponses];
+
+export type DeleteMeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me';
+};
+
+export type DeleteMeErrors = {
+    401: ErrorDto;
+};
+
+export type DeleteMeError = DeleteMeErrors[keyof DeleteMeErrors];
+
+export type DeleteMeResponses = {
+    /**
+     * The account is gone.
+     */
+    204: void;
+};
+
+export type DeleteMeResponse = DeleteMeResponses[keyof DeleteMeResponses];
+
+export type GetMeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me';
+};
+
+export type GetMeErrors = {
+    401: ErrorDto;
+};
+
+export type GetMeError = GetMeErrors[keyof GetMeErrors];
+
+export type GetMeResponses = {
+    200: Me;
+};
+
+export type GetMeResponse = GetMeResponses[keyof GetMeResponses];
+
+export type PutBirthDateData = {
+    body: Error;
+    path?: never;
+    query?: never;
+    url: '/v1/me/birth-date';
+};
+
+export type PutBirthDateErrors = {
+    400: ErrorDto;
+    403: ErrorDto;
+    409: ErrorDto;
+};
+
+export type PutBirthDateError = PutBirthDateErrors[keyof PutBirthDateErrors];
+
+export type PutBirthDateResponses = {
+    200: Me;
+};
+
+export type PutBirthDateResponse = PutBirthDateResponses[keyof PutBirthDateResponses];
+
+export type PutProfileData = {
+    body: ProfilePatch;
+    path?: never;
+    query?: never;
+    url: '/v1/me/profile';
+};
+
+export type PutProfileErrors = {
+    400: ErrorDto;
+};
+
+export type PutProfileError = PutProfileErrors[keyof PutProfileErrors];
+
+export type PutProfileResponses = {
+    200: Me;
+};
+
+export type PutProfileResponse = PutProfileResponses[keyof PutProfileResponses];
+
+export type WithdrawSeeksData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/seeks';
+};
+
+export type WithdrawSeeksResponses = {
+    200: Me;
+};
+
+export type WithdrawSeeksResponse = WithdrawSeeksResponses[keyof WithdrawSeeksResponses];
+
+export type PutSeeksData = {
+    body: Seeks;
+    path?: never;
+    query?: never;
+    url: '/v1/me/seeks';
+};
+
+export type PutSeeksErrors = {
+    400: ErrorDto;
+};
+
+export type PutSeeksError = PutSeeksErrors[keyof PutSeeksErrors];
+
+export type PutSeeksResponses = {
+    200: Me;
+};
+
+export type PutSeeksResponse = PutSeeksResponses[keyof PutSeeksResponses];
+
+export type PutAgeRangeData = {
+    body: AgeRange;
+    path?: never;
+    query?: never;
+    url: '/v1/me/age-range';
+};
+
+export type PutAgeRangeErrors = {
+    400: ErrorDto;
+};
+
+export type PutAgeRangeError = PutAgeRangeErrors[keyof PutAgeRangeErrors];
+
+export type PutAgeRangeResponses = {
+    200: Me;
+};
+
+export type PutAgeRangeResponse = PutAgeRangeResponses[keyof PutAgeRangeResponses];
+
+export type GetPhotoData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/photo';
+};
+
+export type GetPhotoErrors = {
+    404: ErrorDto;
+};
+
+export type GetPhotoError = GetPhotoErrors[keyof GetPhotoErrors];
+
+export type GetPhotoResponses = {
+    200: Blob | File;
+};
+
+export type GetPhotoResponse = GetPhotoResponses[keyof GetPhotoResponses];
+
+export type PutPhotoData = {
+    body: {
+        photo: Blob | File;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/me/photo';
+};
+
+export type PutPhotoErrors = {
+    409: ErrorDto;
+    413: ErrorDto;
+    415: ErrorDto;
+};
+
+export type PutPhotoError = PutPhotoErrors[keyof PutPhotoErrors];
+
+export type PutPhotoResponses = {
+    200: Me;
+};
+
+export type PutPhotoResponse = PutPhotoResponses[keyof PutPhotoResponses];
+
+export type PutAppleAuthorizationData = {
+    body: AppleAuthorizationDto;
+    path?: never;
+    query?: never;
+    url: '/v1/me/apple-authorization';
+};
+
+export type PutAppleAuthorizationErrors = {
+    400: ErrorDto;
+};
+
+export type PutAppleAuthorizationError = PutAppleAuthorizationErrors[keyof PutAppleAuthorizationErrors];
+
+export type PutAppleAuthorizationResponses = {
+    /**
+     * Kept until the account is deleted.
+     */
+    204: void;
+};
+
+export type PutAppleAuthorizationResponse = PutAppleAuthorizationResponses[keyof PutAppleAuthorizationResponses];

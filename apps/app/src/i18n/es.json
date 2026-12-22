@@ -3,9 +3,7 @@
     "name": "Miradas",
     "tagline": "Esa mirada no tiene por qué quedarse en nada.",
     "createAccount": "Crear cuenta",
-    "signIn": "Ya tengo cuenta",
-    "notAvailable": "Esta parte aún no está disponible. Muy pronto.",
-    "dismiss": "Entendido"
+    "signIn": "Ya tengo cuenta"
   },
   "serverStatus": {
     "checking": "Comprobando la conexión",
@@ -14,5 +12,180 @@
       "body": "Comprueba tu conexión e inténtalo de nuevo.",
       "retry": "Reintentar"
     }
+  },
+  "signIn": {
+    "email": {
+      "title": "¿Cuál es tu correo?",
+      "body": "Te enviaremos un código para entrar. No necesitas contraseña.",
+      "label": "Correo electrónico",
+      "send": "Enviarme el código",
+      "sending": "Enviando…",
+      "haveCode": "Ya tengo un código"
+    },
+    "code": {
+      "title": "Escribe el código",
+      "body": "Lo hemos enviado a {{email}}. Sirve durante 10 minutos.",
+      "label": "Código de 6 cifras",
+      "enter": "Entrar",
+      "checking": "Comprobando…",
+      "resend": "Enviar otro código",
+      "resent": "Te hemos enviado otro código.",
+      "changeEmail": "Cambiar de correo"
+    },
+    "error": {
+      "invalidEmail": "Escribe un correo válido, como nombre@ejemplo.com.",
+      "incompleteCode": "El código tiene 6 cifras.",
+      "wrongCode": "Ese código no es correcto. Revísalo.",
+      "expiredCode": "Ese código ha caducado. Pide otro.",
+      "tooManyAttempts": "Demasiados intentos con ese código. Pide otro.",
+      "tooMany": "Has pedido demasiados códigos. Espera un poco.",
+      "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.",
+      "wait": {
+        "seconds": "Podrás pedir otro código en {{count}} s.",
+        "minutes": "Podrás pedir otro código en {{count}} min."
+      },
+      "blocked": "Con este correo no puedes registrarte: Miradas es solo para mayores de 18 años."
+    }
+  },
+  "register": {
+    "loading": "Un momento",
+    "loadingBody": "Estamos abriendo tu cuenta.",
+    "done": {
+      "title": "Tu cuenta está lista",
+      "body": "Ya está todo. Muy pronto podrás ver con quién te cruzas."
+    }
+  },
+  "birthDate": {
+    "title": "¿Cuándo naciste?",
+    "body": "Miradas es solo para mayores de 18 años. Tu fecha no la ve nadie.",
+    "day": "Día",
+    "month": "Mes",
+    "year": "Año",
+    "continue": "Continuar",
+    "confirm": {
+      "title": "¿Es correcta?",
+      "body": "Naciste el {{date}}. Después no podrás cambiarlo.",
+      "yes": "Sí, es correcta",
+      "no": "Corregir",
+      "saving": "Guardando…"
+    },
+    "error": {
+      "invalid": "Esa fecha no es válida. Revisa el día, el mes y el año.",
+      "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo."
+    }
+  },
+  "underage": {
+    "title": "Todavía no puedes registrarte",
+    "body": "Miradas es solo para personas de 18 años o más. Hemos borrado la cuenta que acababas de crear y no hemos guardado tus datos. Solo una huella cifrada, que no dice quién eres, para no admitirte durante un año.",
+    "back": "Volver al inicio"
+  },
+  "question": {
+    "continue": "Continuar",
+    "name": {
+      "title": "¿Cómo te llamas?",
+      "body": "Es el nombre que verán los demás.",
+      "label": "Nombre",
+      "invalid": "Escribe un nombre de 1 a 30 caracteres."
+    },
+    "gender": {
+      "title": "¿Cómo te identificas?",
+      "woman": "Mujer",
+      "man": "Hombre",
+      "non_binary": "Persona no binaria",
+      "missing": "Elige una de las tres."
+    },
+    "seeks": {
+      "title": "¿A quién quieres conocer?",
+      "sensitive": "Esta respuesta revela tu orientación sexual, un dato especialmente protegido. Solo la usamos para enseñarte a quien corresponde, nadie más la ve y puedes retirarla cuando quieras.",
+      "woman": "Mujeres",
+      "man": "Hombres",
+      "non_binary": "Personas no binarias",
+      "consent": "Acepto que Miradas trate mi orientación para esto",
+      "missing": {
+        "choice": "Marca al menos una opción.",
+        "consent": "Sin tu consentimiento no puedes terminar el registro: sin esta respuesta Miradas no puede mostrarte a nadie."
+      }
+    },
+    "ageRange": {
+      "title": "¿Entre qué edades?",
+      "body": "De 18 a 99 años.",
+      "min": "Desde",
+      "max": "Hasta",
+      "invalid": "Escribe dos edades de 18 a 99, la menor primero."
+    },
+    "secondChance": {
+      "title": "Segunda oportunidad",
+      "body": "Si marcas a alguien con quien ya coincidiste y esa persona te marca a ti, os avisaremos cuando volváis a cruzaros. Si no es mutuo, nadie lo sabe. Llegará más adelante y puedes cambiarlo cuando quieras.",
+      "activate": "Activar la segunda oportunidad"
+    },
+    "error": {
+      "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.",
+      "invalid": "No se ha podido guardar. Revisa la respuesta."
+    }
+  },
+  "profile": {
+    "open": "Mi perfil",
+    "title": "Mi perfil",
+    "birthDate": "Fecha de nacimiento",
+    "name": "Nombre",
+    "gender": "Me identifico como",
+    "seeks": "Quiero conocer",
+    "ageRange": "Edades",
+    "secondChance": "Segunda oportunidad",
+    "none": "Sin respuesta",
+    "ages": "De {{min}} a {{max}} años",
+    "on": "Activada",
+    "off": "Desactivada",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Volver",
+    "change": {
+      "name": "Cambiar el nombre",
+      "gender": "Cambiar cómo me identifico",
+      "seeks": "Cambiar a quién quiero conocer",
+      "ageRange": "Cambiar las edades",
+      "secondChance": "Cambiar la segunda oportunidad",
+      "photo": "Cambiar la foto"
+    },
+    "withdraw": {
+      "action": "Retirar mi consentimiento",
+      "title": "¿Retirar el consentimiento?",
+      "body": "Borraremos a quién quieres conocer y dejarás de verte con nadie hasta que vuelvas a responder.",
+      "confirm": "Sí, retirarlo"
+    },
+    "signOut": {
+      "action": "Cerrar sesión",
+      "failed": "No hemos podido conectar. Tu sesión sigue abierta: inténtalo de nuevo."
+    },
+    "delete": "Borrar mi cuenta"
+  },
+  "photo": {
+    "title": "Tu foto",
+    "body": "Tiene que verse tu cara, para que te reconozca quien se cruce contigo.",
+    "camera": "Hacer una foto",
+    "gallery": "Elegir de la galería",
+    "save": "Guardar la foto",
+    "saving": "Guardando…",
+    "another": "Elegir otra",
+    "preview": "Vista previa de tu foto",
+    "own": "Tu foto",
+    "settings": "Abrir los ajustes",
+    "error": {
+      "noCamera": "Sin permiso no podemos usar la cámara. Puedes darlo en los ajustes del móvil, o elegir una foto de la galería.",
+      "unseen": "Tu foto está guardada, pero ahora no podemos mostrarla.",
+      "unreadable": "No hemos podido abrir esa foto. Prueba con otra.",
+      "notAPhoto": "Ese archivo no es una foto que podamos usar. Elige otra.",
+      "tooLarge": "Esa foto es demasiado grande. Elige otra.",
+      "offline": "No hemos podido conectar. Tu foto sigue aquí: inténtalo de nuevo."
+    }
+  },
+  "deleteAccount": {
+    "title": "¿Borrar tu cuenta?",
+    "body": "Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer.",
+    "confirm": "Sí, borrar mi cuenta",
+    "busy": "Borrando…",
+    "keep": "No, conservarla",
+    "done": "Tu cuenta está borrada.",
+    "failed": "No sabemos si se ha borrado, porque el servidor no contesta. Inténtalo de nuevo."
   }
 }

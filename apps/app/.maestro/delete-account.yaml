@@ -1,0 +1,50 @@
+# Spec 002, story 6: comes back to the account of sign-in.yaml after sign-out.yaml, with its answers, and deletes it.
+appId: app.miradas
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Ya tengo cuenta"
+    timeout: 15000
+- tapOn: "Ya tengo cuenta"
+- extendedWaitUntil:
+    visible: "¿Cuál es tu correo?"
+    timeout: 15000
+- inputText: "e2e@example.com"
+- tapOn: "Enviarme el código"
+- extendedWaitUntil:
+    visible: "Escribe el código"
+    timeout: 15000
+- runScript:
+    file: read-code.js
+    env:
+      EMAIL: e2e@example.com
+- inputText: ${output.code}
+- tapOn: "Entrar"
+# Not the birth date: it is the same account.
+- extendedWaitUntil:
+    visible: "Tu cuenta está lista"
+    timeout: 15000
+- tapOn: "Mi perfil"
+- extendedWaitUntil:
+    visible: "Cambiar la foto"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Borrar mi cuenta"
+- tapOn: "Borrar mi cuenta"
+- extendedWaitUntil:
+    visible: "¿Borrar tu cuenta?"
+    timeout: 15000
+- tapOn: "No, conservarla"
+- scrollUntilVisible:
+    element: "Borrar mi cuenta"
+- tapOn: "Borrar mi cuenta"
+- tapOn: "Sí, borrar mi cuenta"
+- extendedWaitUntil:
+    visible: "Crear cuenta"
+    timeout: 30000
+# Nothing is left on the phone either.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Crear cuenta"
+    timeout: 15000

@@ -27,7 +27,7 @@
     @variant light {
       --color-background: #eef7f3;
       --color-text: #0b2621;
-      --color-text-muted: #4a665f;
+      --color-text-muted: #425d56;
       /* Rings, dots and switches. Never text in light mode: 3.3 on the background. */
       --color-accent: #0a9a79;
       --color-accent-text: #087a60;
@@ -49,15 +49,15 @@
     @variant dark {
       --color-background: #061513;
       --color-text: #ecfff8;
-      --color-text-muted: #9dbfb6;
+      --color-text-muted: #bcd8d0;
       --color-accent: #5ee6c1;
       --color-accent-text: #5ee6c1;
       --color-button: #5ee6c1;
       --color-button-text: #04211b;
       --color-alert: #ff5c7a;
-      --color-blob-1: #0e7c66;
-      --color-blob-2: #1b4d8c;
-      --color-blob-3: #3a7d2c;
+      --color-blob-1: #095344;
+      --color-blob-2: #1a4985;
+      --color-blob-3: #26521d;
       /* Glass: white at 7 %, inner border white at 12 %; over a photo, the background at 78 %. */
       --color-glass: rgb(255 255 255 / 0.07);
       --color-glass-border: rgb(255 255 255 / 0.12);

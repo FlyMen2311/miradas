@@ -1,22 +1,33 @@
 import 'reflect-metadata';
-import { NestFactory } from '@nestjs/core';
+import multipart from '@fastify/multipart';
+import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import { appModule } from './app.module';
 import type { Config } from './config/env';
+import { AUTH } from './modules/identity/auth';
+import { mountAuth } from './modules/identity/auth.route';
+import { UnexpectedErrorFilter } from './unexpected-error';
 
-/** Every route lives under /v1: installed apps are not updated with the server (principle VI). */
+/** Installed apps are not updated with the server, so all they use lives under /v1 (principle VI). */
 export const API_PREFIX = 'v1';
 
 export async function createApp(config: Config): Promise<NestFastifyApplication> {
   // Fastify's request log is off: the API does not record addresses or headers (principle III).
   const app = await NestFactory.create<NestFastifyApplication>(
     appModule(config),
-    new FastifyAdapter({ logger: false }),
+    new FastifyAdapter({ logger: false, trustProxy: config.TRUSTED_PROXIES ?? false }),
     { logger: ['error', 'warn', 'log'] },
   );
-  app.setGlobalPrefix(API_PREFIX);
+  app.useGlobalFilters(new UnexpectedErrorFilter(app.get(HttpAdapterHost).httpAdapter));
+  // One file of at most 10 MB: the photo.
+  await app.register(multipart, {
+    limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0, parts: 1 },
+  });
+  // The page to delete an account is for people, not for the app: its address has no version.
+  app.setGlobalPrefix(API_PREFIX, { exclude: ['borrar-cuenta', 'borrar-cuenta/*path'] });
   app.enableShutdownHooks();
+  mountAuth(app.getHttpAdapter().getInstance(), app.get(AUTH), config.AUTH_URL);
   return app;
 }
 

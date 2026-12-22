@@ -1,0 +1,39 @@
+# Spec 002, story 2: someone under 18 is told why, and that address cannot try again.
+appId: app.miradas
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Crear cuenta"
+    timeout: 15000
+- tapOn: "Crear cuenta"
+- inputText: "e2e-menor@example.com"
+- tapOn: "Enviarme el código"
+- extendedWaitUntil:
+    visible: "Escribe el código"
+    timeout: 15000
+- runScript:
+    file: read-code.js
+    env:
+      EMAIL: e2e-menor@example.com
+- inputText: ${output.code}
+- tapOn: "Entrar"
+- extendedWaitUntil:
+    visible: "¿Cuándo naciste?"
+    timeout: 15000
+- inputText: "3"
+- tapOn:
+    id: "birth-month"
+- inputText: "5"
+- tapOn:
+    id: "birth-year"
+- inputText: "2015"
+- hideKeyboard
+- tapOn: "Continuar"
+- tapOn: "Sí, es correcta"
+- extendedWaitUntil:
+    visible: "Todavía no puedes registrarte"
+    timeout: 15000
+# The screen stays once the session is forgotten, and leads back to the welcome.
+- tapOn: "Volver al inicio"
+- assertVisible: "Crear cuenta"

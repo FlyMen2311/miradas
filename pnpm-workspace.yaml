@@ -9,6 +9,8 @@ allowBuilds:
   # Optional or self-checking install scripts: the packages work without them.
   '@swc/core': false
   cpu-features: false
+  # drizzle-kit's bundler: its platform binary comes as an optional package, the script only checks it.
+  esbuild: false
   protobufjs: false
   ssh2: false
 

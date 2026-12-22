@@ -15,16 +15,17 @@ primero.
 | -------------- | ----------------------------- | ----------------------------- | -------------------------------------------------- |
 | `fondo`        | `#EEF7F3`                     | `#061513`                     | Fondo de la pantalla                               |
 | `texto`        | `#0B2621`                     | `#ECFFF8`                     | Texto principal                                    |
-| `texto-suave`  | `#4A665F`                     | `#9DBFB6`                     | Texto secundario e iconos del menú sin marcar      |
+| `texto-suave`  | `#425D56`                     | `#BCD8D0`                     | Texto secundario e iconos del menú sin marcar      |
 | `acento`       | `#0A9A79`                     | `#5EE6C1`                     | Aros, puntos, interruptores. Nunca texto en claro  |
 | `acento-texto` | `#087A60`                     | `#5EE6C1`                     | Enlaces y texto en color de acento                 |
 | `boton`        | `#0B2621`                     | `#5EE6C1`                     | Botón principal                                    |
 | `boton-texto`  | `#FFFFFF`                     | `#04211B`                     | Texto del botón principal                          |
 | `aviso`        | `#FF5C7A`                     | `#FF5C7A`                     | Contador de miradas nuevas                         |
-| `mancha-1/2/3` | `#7DF0CF` `#9CCBFF` `#C9F59E` | `#0E7C66` `#1B4D8C` `#3A7D2C` | Manchas del fondo                                  |
+| `mancha-1/2/3` | `#7DF0CF` `#9CCBFF` `#C9F59E` | `#095344` `#1A4985` `#26521D` | Manchas del fondo                                  |
 
-Contraste comprobado (WCAG 2.2 AA), claro y oscuro: texto 14,6 y 18,0; texto suave 5,7 y 9,4; acento como texto 4,9 y
+Contraste comprobado (WCAG 2.2 AA), claro y oscuro: texto 14,6 y 18,0; texto suave 6,6 y 12,3; acento como texto 4,9 y
 12,1; botón 16,0 y 11,0. El acento claro `#0A9A79` da 3,3 sobre el fondo: solo para elementos que no son texto.
+El texto y el texto suave dan 4,5 o más también sobre el centro de las manchas; lo mide `contrast.test.ts`.
 
 **Cristal**: fondo blanco al 55 % (oscuro: al 7 %), desenfoque de 22 y saturación 1,6, borde interior de 1 punto blanco
 al 85 % (oscuro: al 12 %) y sombra suave. Sobre una foto, el panel sube al 84 % (oscuro: `#061513` al 78 %) para que el

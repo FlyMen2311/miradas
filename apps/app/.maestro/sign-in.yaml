@@ -1,0 +1,110 @@
+# Spec 002, story 1: an account by mail, with the code read from the local mailbox, that is still open after closing
+# the app.
+appId: app.miradas
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Crear cuenta"
+    timeout: 15000
+- tapOn: "Crear cuenta"
+- assertVisible: "¿Cuál es tu correo?"
+# The field is focused when the screen opens.
+- inputText: "e2e@example.com"
+- tapOn: "Enviarme el código"
+- extendedWaitUntil:
+    visible: "Escribe el código"
+    timeout: 15000
+- runScript:
+    file: read-code.js
+    env:
+      EMAIL: e2e@example.com
+- inputText: ${output.code}
+- tapOn: "Entrar"
+- extendedWaitUntil:
+    visible: "¿Cuándo naciste?"
+    timeout: 15000
+# The day field is focused; the other two are tapped by their id, as their label is also a text.
+- inputText: "3"
+- tapOn:
+    id: "birth-month"
+- inputText: "5"
+- tapOn:
+    id: "birth-year"
+- inputText: "1990"
+- hideKeyboard
+- tapOn: "Continuar"
+- assertVisible: "Naciste el 3 de mayo de 1990. Después no podrás cambiarlo."
+- tapOn: "Sí, es correcta"
+# Story 3: one question at a time.
+- extendedWaitUntil:
+    visible: "¿Cómo te llamas?"
+    timeout: 15000
+- inputText: "Prueba"
+- hideKeyboard
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "¿Cómo te identificas?"
+    timeout: 15000
+- tapOn: "Persona no binaria"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "¿A quién quieres conocer?"
+    timeout: 15000
+- tapOn: "Mujeres"
+- scrollUntilVisible:
+    element: "Acepto que Miradas trate mi orientación para esto"
+- tapOn: "Acepto que Miradas trate mi orientación para esto"
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "¿Entre qué edades?"
+    timeout: 15000
+- tapOn:
+    id: "age-min"
+- inputText: "25"
+- tapOn:
+    id: "age-max"
+- inputText: "40"
+- hideKeyboard
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Segunda oportunidad"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Tu foto"
+    timeout: 15000
+# The answers are there after closing the app, and in the profile.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Segunda oportunidad"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Continuar"
+- tapOn: "Continuar"
+- scrollUntilVisible:
+    element: "Mi perfil"
+- tapOn: "Mi perfil"
+- extendedWaitUntil:
+    visible: "Fecha de nacimiento"
+    timeout: 15000
+- assertVisible: "3 de mayo de 1990"
+- scrollUntilVisible:
+    element: "Retirar mi consentimiento"
+- tapOn: "Retirar mi consentimiento"
+- tapOn: "Sí, retirarlo"
+- scrollUntilVisible:
+    element: "Sin respuesta"
+    direction: UP
+# Back on the registration, the question whose answer was withdrawn is asked again.
+- scrollUntilVisible:
+    element: "Volver"
+- tapOn: "Volver"
+- extendedWaitUntil:
+    visible: "¿A quién quieres conocer?"
+    timeout: 15000

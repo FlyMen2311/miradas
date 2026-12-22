@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, ScrollView, View } from 'react-native';
+import { ScrollView } from 'react-native';
 import { SafeAreaView as NativeSafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 import { ServerNotice } from '@/features/server-status/server-notice';
@@ -15,13 +15,10 @@ const SafeAreaView = withUniwind(NativeSafeAreaView);
 
 export function WelcomeScreen() {
   const { t } = useTranslation();
-  const [notice, setNotice] = useState(false);
   const server = useServerStatus();
-
-  const showNotAvailable = () => {
-    setNotice(true);
-    AccessibilityInfo.announceForAccessibility(t('welcome.notAvailable'));
-  };
+  const router = useRouter();
+  // One code by mail both creates the account and opens it again.
+  const signIn = () => router.push('/entrar');
 
   return (
     <GlassScreen>
@@ -39,22 +36,8 @@ export function WelcomeScreen() {
 
           <Rise order={1}>
             <GlassPanel className="gap-3 p-5">
-              {notice && (
-                <View accessibilityLiveRegion="polite" className="gap-3 pb-2">
-                  <Text>{t('welcome.notAvailable')}</Text>
-                  <Button
-                    kind="secondary"
-                    label={t('welcome.dismiss')}
-                    onPress={() => setNotice(false)}
-                  />
-                </View>
-              )}
-              {!notice && (
-                <>
-                  <Button label={t('welcome.createAccount')} onPress={showNotAvailable} />
-                  <Button kind="secondary" label={t('welcome.signIn')} onPress={showNotAvailable} />
-                </>
-              )}
+              <Button label={t('welcome.createAccount')} onPress={signIn} />
+              <Button kind="secondary" label={t('welcome.signIn')} onPress={signIn} />
             </GlassPanel>
           </Rise>
         </ScrollView>

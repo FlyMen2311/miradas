@@ -1,0 +1,65 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const css = readFileSync(
+  resolve(__dirname, '../../../../packages/design-tokens/theme.css'),
+  'utf8',
+);
+
+/** The strongest the blobs are painted, at their centre (blob-background.tsx). */
+const BLOB_OPACITY = 0.85;
+
+type Colour = [number, number, number];
+
+function theme(mode: 'light' | 'dark') {
+  const block = css.split(`@variant ${mode} {`)[1]?.split('}')[0] ?? '';
+  const value = (name: string) => block.match(new RegExp(`--color-${name}: ([^;]+);`))?.[1] ?? '';
+  return {
+    solid: (name: string): Colour => {
+      const hex = value(name);
+      return [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)) as Colour;
+    },
+    glass: () => {
+      const [r = 0, g = 0, b = 0, alpha = 0] = (value('glass').match(/[\d.]+/g) ?? []).map(Number);
+      return { colour: [r, g, b] as Colour, alpha };
+    },
+  };
+}
+
+const over = (top: Colour, alpha: number, under: Colour) =>
+  top.map((channel, i) => channel * alpha + (under[i] ?? 0) * (1 - alpha)) as Colour;
+
+function luminance(colour: Colour) {
+  const [r = 0, g = 0, b = 0] = colour.map((channel) => {
+    const share = channel / 255;
+    return share <= 0.04045 ? share / 12.92 : ((share + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a: Colour, b: Colour) {
+  const [dark = 0, light = 0] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+describe.each(['light', 'dark'] as const)('text in %s mode (WCAG 2.2 AA, 4.5)', (mode) => {
+  const { solid, glass } = theme(mode);
+  const { colour, alpha } = glass();
+  const background = solid('background');
+  // Content scrolls and the blobs drift: any text can end up over the centre of any of them.
+  const grounds = [
+    background,
+    ...['blob-1', 'blob-2', 'blob-3'].map((blob) => over(solid(blob), BLOB_OPACITY, background)),
+  ].flatMap((ground) => {
+    const panel = over(colour, alpha, ground);
+    // Bare, on a panel, and on a button or field inside a panel.
+    return [ground, panel, over(colour, alpha, panel)];
+  });
+
+  it.each(['text', 'text-muted'])('%s is readable wherever it falls', (name) => {
+    for (const ground of grounds) {
+      expect(contrast(solid(name), ground)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});

@@ -13,6 +13,7 @@
       "!.specify",
       "!packages/api-client/src/generated",
       "!apps/api/openapi.json",
+      "!apps/api/drizzle/meta",
       "!**/uniwind-types.d.ts"
     ]
   },
