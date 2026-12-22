@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { logUnexpected } from '../../unexpected-error';
 import { AUTH_PATH, type Auth, CLIENT_IP_HEADER } from './auth';
 
 /**
@@ -34,13 +35,16 @@ export function mountAuth(server: FastifyInstance, auth: Auth, baseUrl: string):
       const url = new URL(request.url, baseUrl);
       // Checked on the address as Better Auth will read it, after «..» and the like are resolved.
       if (!SERVED.has(url.pathname)) return reply.status(404).send({ code: 'NOT_FOUND' });
-      const response = await auth.handler(
-        new Request(url, {
-          method: request.method,
-          headers,
-          ...(request.body ? { body: JSON.stringify(request.body) } : {}),
-        }),
-      );
+      const response = await auth
+        .handler(
+          new Request(url, {
+            method: request.method,
+            headers,
+            ...(request.body ? { body: JSON.stringify(request.body) } : {}),
+          }),
+        )
+        .catch(logUnexpected);
+      if (!response) return reply.status(500).send({ code: 'INTERNAL' });
       reply.status(response.status);
       for (const [name, value] of response.headers) {
         if (name !== 'set-cookie') reply.header(name, value);

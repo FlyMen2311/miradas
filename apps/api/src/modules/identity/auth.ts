@@ -9,8 +9,9 @@ import type { Clock } from '../../clock';
 import type { Config } from '../../config/env';
 import type { Database } from '../../db/database';
 import * as schema from '../../db/schema';
+import { logUnexpected } from '../../unexpected-error';
 import { isBlockedAccount, isBlockedEmail } from './blocks';
-import { takeMailSend } from './mail-limit';
+import { giveBackMailSend, takeMailSend } from './mail-limit';
 import type { Mailer } from './mailer';
 
 export const AUTH = Symbol('Auth');
@@ -58,6 +59,8 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
       .where(and(eq(schema.account.providerId, provider), eq(schema.account.accountId, id)));
     return owner;
   };
+  /** Addresses whose code could not be sent: the library hides it, and the request has to say so. */
+  const unsent = new Set<string>();
   return betterAuth({
     baseURL: config.AUTH_URL,
     basePath: AUTH_PATH,
@@ -95,6 +98,8 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
           }
         : {}),
     },
+    // Thrown to auth.route.ts: the library would print the error whole, with the values of the query.
+    onAPIError: { throw: true },
     rateLimit: { enabled: true, storage: 'database' },
     advanced: { ipAddress: { ipAddressHeaders: [CLIENT_IP_HEADER] } },
     databaseHooks: {
@@ -164,6 +169,16 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
           );
         }
       }),
+      after: createAuthMiddleware(async (context) => {
+        if (context.path !== '/email-otp/send-verification-otp') return;
+        const email = String(context.body?.email).toLowerCase();
+        if (!unsent.delete(email)) return;
+        await giveBackMailSend(db, config.IDENTITY_HASH_KEY, email);
+        throw new APIError('SERVICE_UNAVAILABLE', {
+          code: 'MAIL_NOT_SENT',
+          message: 'The code could not be sent',
+        });
+      }),
     },
     plugins: [
       expo(),
@@ -175,7 +190,10 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
         // By address of the connection; the limit by mail address is above.
         rateLimit: { window: 60, max: 20 },
         sendVerificationOTP: async ({ email, otp }) => {
-          await mailer.sendCode(email, otp);
+          await mailer.sendCode(email, otp).catch((error: unknown) => {
+            logUnexpected(error);
+            unsent.add(email.toLowerCase());
+          });
         },
       }),
     ],

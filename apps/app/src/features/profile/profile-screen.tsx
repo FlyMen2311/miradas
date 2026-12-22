@@ -18,6 +18,7 @@ import {
 } from '@/features/register/questions';
 import { useSave } from '@/features/register/use-save';
 import { Button } from '@/ui/button';
+import { CancelButton } from '@/ui/cancel-button';
 import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
 
@@ -52,9 +53,8 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
           setPhotoVersion((version) => version + 1);
           done(saved);
         }}
-      >
-        <Button kind="secondary" label={t('profile.cancel')} onPress={() => setEditing(null)} />
-      </PhotoScreen>
+        onCancel={() => setEditing(null)}
+      />
     );
   }
   if (editing === 'withdraw') {
@@ -63,9 +63,12 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
   if (editing) {
     const Question = QUESTIONS[editing];
     return (
-      <Question me={me} submitLabel={t('profile.save')} onSaved={done}>
-        <Button kind="secondary" label={t('profile.cancel')} onPress={() => setEditing(null)} />
-      </Question>
+      <Question
+        me={me}
+        submitLabel={t('profile.save')}
+        onSaved={done}
+        onCancel={() => setEditing(null)}
+      />
     );
   }
 
@@ -161,7 +164,7 @@ function Withdraw({ onDone, onCancel }: { onDone: (me: Me) => void; onCancel: ()
         disabled={busy}
         onPress={() => save((signal) => withdrawSeeks({ signal }))}
       />
-      <Button kind="secondary" label={t('profile.cancel')} onPress={onCancel} />
+      <CancelButton disabled={busy} onPress={onCancel} />
     </FormScreen>
   );
 }

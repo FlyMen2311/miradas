@@ -23,8 +23,15 @@ const Env = z
     AUTH_URL: z.url({ protocol: /^https?$/ }),
     /** Signs sessions. */
     AUTH_SECRET: z.string().min(32),
-    /** Keys the fingerprints of those refused for their age: not the session secret, so it can be rotated apart. */
+    /**
+     * Keys the fingerprints of those refused for their age and encrypts Apple's tokens: not the session secret, so that one can be rotated apart.
+     */
     IDENTITY_HASH_KEY: z.string().min(32),
+    /**
+     * The addresses or ranges of the proxies in front of the API, separated by commas: only they are believed when they
+     * say who is calling, which the limits by connection count by. Without them, whoever connects is who calls.
+     */
+    TRUSTED_PROXIES: list.optional(),
     SMTP_URL: z.url({ protocol: /^smtps?$/ }),
     MAIL_FROM: z.string().min(3),
     S3_ENDPOINT: z.url({ protocol: /^https?$/ }),

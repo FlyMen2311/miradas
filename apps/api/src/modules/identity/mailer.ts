@@ -7,7 +7,13 @@ const day = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'Eur
 
 /** Sends the server's mails. Their texts are for people, so they are in Spanish. */
 export function createMailer(config: Config) {
-  const transport = createTransport(config.SMTP_URL);
+  // The library waits two minutes by itself; the app gives up much sooner.
+  const transport = createTransport({
+    url: config.SMTP_URL,
+    connectionTimeout: 5_000,
+    greetingTimeout: 5_000,
+    socketTimeout: 8_000,
+  });
   return {
     async sendCode(to: string, code: string): Promise<void> {
       await transport.sendMail({

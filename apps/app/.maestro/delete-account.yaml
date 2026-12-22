@@ -22,12 +22,6 @@ appId: app.miradas
 - tapOn: "Entrar"
 # Not the birth date: it is the same account.
 - extendedWaitUntil:
-    visible: "Segunda oportunidad"
-    timeout: 15000
-- scrollUntilVisible:
-    element: "Continuar"
-- tapOn: "Continuar"
-- extendedWaitUntil:
     visible: "Tu cuenta está lista"
     timeout: 15000
 - tapOn: "Mi perfil"

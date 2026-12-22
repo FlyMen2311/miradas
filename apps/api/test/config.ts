@@ -16,6 +16,7 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     S3_SECRET_KEY: 'test-only-password',
     S3_BUCKET: 'miradas-photos',
     S3_REGION: 'us-east-1',
+    TRUSTED_PROXIES: undefined,
     APPLE_BUNDLE_ID: undefined,
     APPLE_TEAM_ID: undefined,
     APPLE_KEY_ID: undefined,

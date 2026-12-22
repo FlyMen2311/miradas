@@ -63,7 +63,10 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
   PostgreSQL para que solo la haga una copia de la API.
 - Todo cuelga de `user` y se borra con él. Un disparador de `photo` anota en `pending_object_deletion` cada imagen que
   deja de usarse; si el almacén no contesta, la limpieza diaria la borra después.
-- Las migraciones están en `apps/api/drizzle/` y se aplican al arrancar la API.
+- De un error inesperado solo se imprime el tipo, el código y el sitio (`unexpected-error.ts`): el mensaje de una consulta
+  fallida lleva los datos de la persona.
+- Detrás de un proxy hay que dar su dirección en `TRUSTED_PROXIES`; si no, los límites por conexión cuentan a todos juntos.
+- Las migraciones están en `apps/api/drizzle/` y se aplican al arrancar la API, por turnos si arrancan varias copias.
 
 ## Puertos locales
 

@@ -66,7 +66,7 @@ export class DrizzleAccountStore implements AccountStore {
     return fingerprint(this.config.IDENTITY_HASH_KEY, `delete:${email}:${code}`);
   }
 
-  async remove(userId: string): Promise<{ objectKey: string | null }> {
+  async remove(userId: string): Promise<{ objectKey: string | null; revocation: string | null }> {
     return this.db.transaction(async (tx) => {
       // Locked, so that a photo being changed at this moment is the one before or the one after, never missed.
       const [owner] = await tx
@@ -78,6 +78,10 @@ export class DrizzleAccountStore implements AccountStore {
         .select({ key: photo.objectKey })
         .from(photo)
         .where(eq(photo.userId, userId));
+      const [permission] = await tx
+        .select({ queued: appleToken.refreshToken })
+        .from(appleToken)
+        .where(eq(appleToken.userId, userId));
       // The codes sent to an address carry it, and are not tied to the account.
       if (owner) {
         await tx
@@ -90,28 +94,32 @@ export class DrizzleAccountStore implements AccountStore {
           );
       }
       await tx.delete(user).where(eq(user.id, userId));
-      return { objectKey: own?.key ?? null };
+      return { objectKey: own?.key ?? null, revocation: permission?.queued ?? null };
     });
   }
 
   async saveAppleToken(userId: string, token: string): Promise<void> {
-    const refreshToken = encrypt(this.config.AUTH_SECRET, token);
+    // Not the session secret: changing that one must not leave these unreadable.
+    const refreshToken = encrypt(this.config.IDENTITY_HASH_KEY, token);
     await this.db
       .insert(appleToken)
       .values({ userId, refreshToken })
       .onConflictDoUpdate({ target: appleToken.userId, set: { refreshToken } });
   }
 
-  async queuedRevocations(): Promise<{ id: string; refreshToken: string }[]> {
+  async queuedRevocations(): Promise<string[]> {
     const rows = await this.db.select().from(pendingAppleRevocation);
-    return rows.map((row) => ({
-      id: row.refreshToken,
-      refreshToken: decrypt(this.config.AUTH_SECRET, row.refreshToken),
-    }));
+    return rows.map((row) => row.refreshToken);
   }
 
-  async unqueueRevocation(id: string): Promise<void> {
-    await this.db.delete(pendingAppleRevocation).where(eq(pendingAppleRevocation.refreshToken, id));
+  readRevocation(queued: string): string {
+    return decrypt(this.config.IDENTITY_HASH_KEY, queued);
+  }
+
+  async unqueueRevocation(queued: string): Promise<void> {
+    await this.db
+      .delete(pendingAppleRevocation)
+      .where(eq(pendingAppleRevocation.refreshToken, queued));
   }
 
   async removeUnfinished(startedBefore: Date): Promise<void> {

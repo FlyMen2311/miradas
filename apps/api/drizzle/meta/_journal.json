@@ -50,6 +50,13 @@
       "when": 1797937125170,
       "tag": "0006_apple-token-trigger",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797937734624,
+      "tag": "0007_apple-token-only-deleted",
+      "breakpoints": true
     }
   ]
 }

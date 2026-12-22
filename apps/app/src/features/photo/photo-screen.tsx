@@ -8,6 +8,7 @@ import { AccessibilityInfo, Image, Linking, View } from 'react-native';
 import { answered } from '@/features/api/answered';
 import { authClient } from '@/features/auth/auth-client';
 import { Button } from '@/ui/button';
+import { CancelButton } from '@/ui/cancel-button';
 import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
 import { initialPhoto, photoReducer, photoResult, smallerSide } from './photo-state';
@@ -33,9 +34,11 @@ async function prepare({ uri, width, height }: ImagePicker.ImagePickerAsset): Pr
 
 export function PhotoScreen({
   onSaved,
+  onCancel,
   children,
 }: {
   onSaved: (me: Me) => void;
+  onCancel?: () => void;
   children?: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -136,6 +139,7 @@ export function PhotoScreen({
           <Button kind="secondary" label={t('photo.gallery')} onPress={() => pick('gallery')} />
         </View>
       )}
+      {onCancel && <CancelButton disabled={state.busy} onPress={onCancel} />}
       {children}
     </FormScreen>
   );

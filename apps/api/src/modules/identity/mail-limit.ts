@@ -1,4 +1,4 @@
-import { eq, sql } from 'drizzle-orm';
+import { eq, inArray, sql } from 'drizzle-orm';
 import type { Clock } from '../../clock';
 import type { Database } from '../../db/database';
 import { rateLimit } from '../../db/schema';
@@ -14,6 +14,16 @@ type Window = { name: string; milliseconds: number; sends: number };
 
 export const takeMailSend = (db: Database, key: string, email: string, clock: Clock) =>
   take(db, key, email, MAIL_WINDOWS, clock);
+
+/** Takes back the last one counted, because the mail could not be sent. */
+export async function giveBackMailSend(db: Database, key: string, email: string): Promise<void> {
+  const who = fingerprint(key, email);
+  const ids = MAIL_WINDOWS.map(({ name }) => `${name}:${who}`);
+  await db
+    .update(rateLimit)
+    .set({ count: sql`greatest(${rateLimit.count} - 1, 0)` })
+    .where(inArray(rateLimit.key, ids));
+}
 
 /**
  * Counts one more for `whom` and returns 0, or returns the seconds to wait without counting it. Only a fingerprint of

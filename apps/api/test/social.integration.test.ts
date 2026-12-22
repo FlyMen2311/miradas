@@ -284,6 +284,38 @@ describe('signing in with Google and Apple', () => {
       expect(await queued()).toBe(0);
     });
 
+    it('is not given back while the account exists, though a second phone brings another', async () => {
+      const { cookie } = await signUp();
+      await authorize(cookie, 'good');
+      await authorize(cookie, 'good');
+      await app.get(Cleanup).run(new Date());
+      expect(await queued()).toBe(0);
+      expect(apple.map(({ path }) => path)).toEqual(['/auth/token', '/auth/token']);
+    });
+
+    it('is given back though another one cannot be read', async () => {
+      await db.query("insert into pending_apple_revocation values ('damaged')");
+      const { cookie } = await signUp();
+      await authorize(cookie, 'good');
+      appleAnswers = false;
+      await remove(cookie);
+      appleAnswers = true;
+      expect(await app.get(Cleanup).run(new Date())).toEqual(['revocations']);
+      expect(apple.at(-1)?.path).toBe('/auth/revoke');
+      expect(await queued()).toBe(1);
+    });
+
+    it('does not make others wait: deleting an account only gives back its own', async () => {
+      const first = await signUp();
+      await authorize(first.cookie, 'good');
+      appleAnswers = false;
+      await remove(first.cookie);
+      apple = [];
+      const other = await enter('google', google('g1', 'otra@example.com'));
+      expect((await remove(other.cookie)).statusCode).toBe(204);
+      expect(apple).toEqual([]);
+    });
+
     it('refuses a code that Apple refuses, and asks for a session', async () => {
       const { cookie } = await signUp();
       const wrong = await authorize(cookie, 'bad');

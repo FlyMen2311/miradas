@@ -14,17 +14,20 @@ export class ApplePermission {
     return true;
   }
 
-  /** Gives back those of accounts already gone. Fails at the end if any could not be: it stays queued. */
-  async giveBack(): Promise<void> {
+  /** Gives back that of an account already gone. If it fails, it stays queued. */
+  async giveBack(queued: string): Promise<void> {
+    if (!this.apple) throw new Error('No keys for Apple');
+    await this.apple.revoke(this.accounts.readRevocation(queued));
+    await this.accounts.unqueueRevocation(queued);
+  }
+
+  /** Gives back all that are queued. Fails at the end if any could not be: one does not leave out the rest. */
+  async giveBackAll(): Promise<void> {
     let failures = 0;
-    for (const { id, refreshToken } of await this.accounts.queuedRevocations()) {
-      try {
-        if (!this.apple) throw new Error('No keys for Apple');
-        await this.apple.revoke(refreshToken);
-        await this.accounts.unqueueRevocation(id);
-      } catch {
+    for (const queued of await this.accounts.queuedRevocations()) {
+      await this.giveBack(queued).catch(() => {
         failures += 1;
-      }
+      });
     }
     if (failures > 0) throw new Error(`${failures} permissions not given back`);
   }

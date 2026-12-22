@@ -23,7 +23,7 @@ export class Cleanup {
       ['blocks', () => accounts.forgetBlocks(now)],
       ['codes', () => accounts.forgetCodes(now)],
       ['counters', () => accounts.forgetCounters(limit.countersBefore)],
-      ['revocations', () => this.apple.giveBack()],
+      ['revocations', () => this.apple.giveBackAll()],
       ['objects', () => this.removeObjects(limit.objectsNotedBefore)],
     ];
     const failed: string[] = [];
