@@ -4,8 +4,8 @@
 | --- | ---------------------- | ------------------------------------------------------------------------------------------- | --------- |
 | 001 | Fundación              | Monorepo, API, app Android e iOS con el diseño Brisa, contenedores, CI                      | Hecha     |
 | 002 | Identidad y perfil     | Cuenta con Google o correo, registro con sus preguntas, foto, borrado                       | En curso  |
-| 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | En spec   |
-| 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | Pendiente |
+| 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | En curso  |
+| 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | En spec   |
 | 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | Pendiente |
 | 006 | Segunda oportunidad    | Marcar a quien viste; si es mutuo y os volvéis a cruzar, aviso a los dos                    | Pendiente |
 | 007 | Seguridad              | Bloquear, denunciar, moderar y suspender                                                    | Pendiente |

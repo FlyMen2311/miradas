@@ -42,12 +42,20 @@
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. Los ID de cliente de Google están creados (`specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Spec 003 (`specs/003-visibilidad-cercania/`): 50 de 51, en tres pull requests que se fusionan en este orden:
-   `feat/003-visibilidad` (PR #18, T001–T025), `feat/003-coincidir` (T026–T030) y `feat/003-cerca` (PR #19, T031–T049 y T051).
+5. Spec 003 (`specs/003-visibilidad-cercania/`): 50 de 51 y todo su código en `main` (PR #18, #21 y #19, `40b012f`).
    - La ubicación sigue en segundo plano solo con «mientras se usa», medido en Android y en iPhone (`research.md`, D1).
    - Revisión de código con ocho fallos corregidos y de seguridad sin hallazgos. «Cerca» y el bloqueo pasan en el emulador
-     (`39442f4`, ronda 51112561168).
-   - Falta T050, la prueba del propietario con dos móviles (`checklists/manual.md`): no frena las fusiones, pero la spec no se
-     cierra sin ella.
-6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
+     (`95daec0`, ronda 51162017170).
+   - Falta T050, la prueba del propietario con dos móviles (`checklists/manual.md`): sin ella la spec no se cierra. Los dos
+     móviles tienen que llegar a la misma API, que hoy solo corre en local.
+   - La versión de pruebas de la CI apaga GWP-ASan por un fallo de Hermes en x86_64 (meta/hermes#2225): quitarlo cuando se
+     corrija.
+   - El 2026-12-22, con dos emuladores en Windows contra el servidor de prueba (`docs/prueba-moviles.md`, rama
+     `chore/field-test`): registro, visible, coincidir a los 6 minutos, quitar, deshacer, ocultarse y denunciar, bien. Del
+     bloqueo directo solo se abrió el aviso. La posición era puesta a mano: no sustituye a T050.
+   - Texto por mejorar: al quitar a la única persona, «Cerca» dice «Todavía no hay nadie».
+6. Spec 004 (`specs/004-miradas/`): spec, plan y 35 tareas aprobados y revisados con `/speckit-analyze`. Se programa en dos pull
+   requests: el servidor (`feat/004-servidor`, fases 1 a 3) y la app (`feat/004-app`, fases 4 a 6). Permiso del propietario para
+   fusionar los documentos y las dos cuando estén en verde (2026-12-23).
+7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
