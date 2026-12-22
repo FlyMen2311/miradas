@@ -87,12 +87,13 @@ describe('signing in with a code sent by mail', () => {
     });
     expect(session.json().user.email).toBe('ana@example.com');
     const { rows } = await db.query(
-      'select ip_address, user_agent, expires_at - created_at as life from session',
+      // Rounded: the two instants are taken a few milliseconds apart.
+      'select ip_address, user_agent, round(extract(epoch from expires_at - created_at) / 86400)::int as days from session',
     );
     // Neither the address nor the browser is kept, and it lasts 90 days.
     expect(rows[0]?.ip_address ?? '').toBe('');
     expect(rows[0]?.user_agent ?? '').toBe('');
-    expect(rows[0]?.life.days).toBe(90);
+    expect(rows[0]?.days).toBe(90);
   });
 
   it('signs the same address into the same account', async () => {
