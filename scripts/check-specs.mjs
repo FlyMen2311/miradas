@@ -81,3 +81,5 @@ function main([mode, base = 'HEAD^1', head = 'HEAD']) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) main(process.argv.slice(2));
+
+export const   sabotage = {a:1}
