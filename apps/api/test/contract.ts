@@ -10,18 +10,6 @@ const CONTRACTS = [
   '003-visibilidad-cercania/contracts/nearby.openapi.yaml',
 ];
 
-/**
- * Approved but still to be built: spec 003 comes in three pull requests (its tasks.md). The test that compares the API
- * with the contracts fails if one of them is served while it is still here.
- */
-const TO_BE_BUILT = new Set([
-  '/v1/nearby',
-  '/v1/nearby/{id}/photo',
-  '/v1/nearby/{id}/dismissal',
-  '/v1/blocks',
-  '/v1/reports',
-]);
-
 const documents = CONTRACTS.map((path) =>
   parse(readFileSync(resolve(__dirname, '../../../specs', path), 'utf8')),
 );
@@ -31,11 +19,7 @@ const merged = (
 ) => Object.assign({}, ...documents.map((document) => document.components?.[part]));
 
 export const contract = {
-  paths: Object.fromEntries(
-    documents
-      .flatMap((document) => Object.entries(document.paths))
-      .filter(([path]) => !TO_BE_BUILT.has(path)),
-  ),
+  paths: Object.assign({}, ...documents.map((document) => document.paths)),
   components: {
     schemas: merged('schemas'),
     responses: merged('responses'),

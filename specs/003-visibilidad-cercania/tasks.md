@@ -64,36 +64,36 @@ prueba, coinciden si toca y no coinciden si solo se cruzan, si una está oculta 
 **Objetivo**: ver a las personas con las que se ha coincidido. **Prueba independiente**: con coincidencias de prueba, ver las
 tarjetas; sin ellas, el estado vacío. No entra en `main` sin la fase 6.
 
-- [ ] T031 [US3] Test de integración en `apps/api/test/nearby.integration.test.ts`: solo los campos del contrato, orden que no delata la hora, tandas de 20, fin a las 24 horas, dejar de encajar, cuenta borrada, y foto de alguien sin coincidencia (404 idéntico en todos los casos)
-- [ ] T032 [US3] Caso de uso y rutas `GET /v1/nearby` y `GET /v1/nearby/{id}/photo` en `apps/api/src/modules/encounters/application/see-nearby.ts` y `apps/api/src/modules/encounters/adapters/nearby.controller.ts`, con `canMeet`
-- [ ] T033 [US3] Borrado cada hora de lo caducado en `apps/api/src/modules/encounters/adapters/cleanup-timer.ts`, con test
-- [ ] T034 [P] [US3] Tests y estado de la lista en `apps/app/src/features/nearby/nearby-state.ts`: cargando, vacío oculto, vacío visible, error, tandas y actualización cada 30 s
-- [ ] T035 [US3] Pantalla en `apps/app/src/app/cerca/index.tsx` y carrusel en `apps/app/src/features/nearby/carousel.tsx` según `docs/diseno.md`, con botones además del gesto, lector de pantalla y sin movimiento si se pide
-- [ ] T036 [US3] Entrar en «Cerca» al abrir la app con la cuenta completa, y abrir el perfil desde ella, en `apps/app/src/app/_layout.tsx`; ajustar los flujos de Maestro que esperaban el perfil
+- [X] T031 [US3] Test de integración en `apps/api/test/nearby.integration.test.ts`: solo los campos del contrato, orden que no delata la hora, tandas de 20, fin a las 24 horas, dejar de encajar, cuenta borrada, y foto de alguien sin coincidencia (404 idéntico en todos los casos)
+- [X] T032 [US3] Caso de uso y rutas `GET /v1/nearby` y `GET /v1/nearby/{id}/photo` en `apps/api/src/modules/encounters/application/see-nearby.ts` y `apps/api/src/modules/encounters/adapters/nearby.controller.ts`, con `canMeet`
+- [X] T033 [US3] Borrado cada hora de lo caducado en `apps/api/src/modules/encounters/adapters/cleanup-timer.ts`, con test
+- [X] T034 [P] [US3] Tests y estado de la lista en `apps/app/src/features/nearby/nearby-state.ts`: cargando, vacío oculto, vacío visible, error, tandas y actualización cada 30 s
+- [X] T035 [US3] Pantalla en `apps/app/src/app/cerca/index.tsx` y carrusel en `apps/app/src/features/nearby/carousel.tsx` según `docs/diseno.md`, con botones además del gesto, lector de pantalla y sin movimiento si se pide
+- [X] T036 [US3] Entrar en «Cerca» al abrir la app con la cuenta completa, y abrir el perfil desde ella, en `apps/app/src/app/_layout.tsx`; ajustar los flujos de Maestro que esperaban el perfil
 
 ## Fase 6: Dejar de ver a alguien (historia 4, P1)
 
 **Objetivo**: quitar, bloquear, denunciar y desaparecer. **Prueba independiente**: bloquear a alguien y comprobar que ninguno
 vuelve a ver al otro; denunciar y comprobar que queda guardado.
 
-- [ ] T037 [P] [US4] Tests y vale cifrado en `apps/api/src/modules/safety/domain/ticket.ts` y `apps/api/src/modules/safety/adapters/ticket-cipher.ts`: caducado, manipulado o de otra persona no sirve (research D9)
-- [ ] T038 [US4] Test de integración en `apps/api/test/safety.integration.test.ts`: bloqueo en los dos sentidos (SC-009), denuncia y bloqueo en una sola transacción, denunciar tras desaparecer el otro, volver con el mismo correo antes y después de 1 año, y que nada de lo que recibe la otra persona lo delate
-- [ ] T039 [US4] Bloqueos y denuncias en `apps/api/src/modules/safety/application/` y `apps/api/src/modules/safety/adapters/`, con las rutas `/v1/blocks` y `/v1/reports`; dos denuncias a la misma persona se guardan las dos y el bloqueo no se repite
-- [ ] T040 [US4] Recuperar bloqueos y denuncias por la huella al hacerse visible, antes de poder coincidir (research D10), vaciando `block.expires_at` y `report.expires_at` (data-model.md), con test, en `apps/api/src/modules/safety/application/recover.ts`
-- [ ] T041 [US4] «Quitar», deshacer y «Desaparecer de Cerca» en `apps/api/src/modules/encounters/application/`, con test de las 24 horas de `dismissal.until` (data-model.md) y de que el otro no nota nada
-- [ ] T042 [US4] Acciones de la tarjeta en `apps/app/src/features/nearby/person-actions.tsx`: quitar con deshacer, bloquear avisando de que no se puede deshacer, y «Desaparecer de Cerca» con confirmación, también ofrecido al ocultarse
-- [ ] T043 [US4] Denunciar en `apps/app/src/features/nearby/report-screen.tsx`, con motivo y texto que no se pierden si falla la conexión, y su estado con test
-- [ ] T044 [US4] Decir la excepción de FR-015 en la pantalla de borrar la cuenta (`apps/app/src/i18n/es.json`) y en la página web (`apps/api/src/modules/account/adapters/delete-page.ts`)
-- [ ] T045 [US4] Segunda persona por la API en `apps/app/.maestro/second-person.mjs` y flujos `nearby.yaml` y `block.yaml`: coincidir con 5 minutos reales y `adb emu geo fix`, ver la tarjeta, quitar, bloquear y denunciar
+- [X] T037 [P] [US4] Tests y vale cifrado en `apps/api/src/modules/safety/domain/ticket.ts` y `apps/api/src/modules/safety/adapters/ticket-cipher.ts`: caducado, manipulado o de otra persona no sirve (research D9)
+- [X] T038 [US4] Test de integración en `apps/api/test/safety.integration.test.ts`: bloqueo en los dos sentidos (SC-009), denuncia y bloqueo en una sola transacción, denunciar tras desaparecer el otro, volver con el mismo correo antes y después de 1 año, y que nada de lo que recibe la otra persona lo delate
+- [X] T039 [US4] Bloqueos y denuncias en `apps/api/src/modules/safety/application/` y `apps/api/src/modules/safety/adapters/`, con las rutas `/v1/blocks` y `/v1/reports`; dos denuncias a la misma persona se guardan las dos y el bloqueo no se repite
+- [X] T040 [US4] Recuperar bloqueos y denuncias por la huella al hacerse visible, antes de poder coincidir (research D10), vaciando `block.expires_at` y `report.expires_at` (data-model.md), con test, en `apps/api/src/modules/safety/application/recover.ts`
+- [X] T041 [US4] «Quitar», deshacer y «Desaparecer de Cerca» en `apps/api/src/modules/encounters/application/`, con test de las 24 horas de `dismissal.until` (data-model.md) y de que el otro no nota nada
+- [X] T042 [US4] Acciones de la tarjeta en `apps/app/src/features/nearby/person-actions.tsx`: quitar con deshacer, bloquear avisando de que no se puede deshacer, y «Desaparecer de Cerca» con confirmación, también ofrecido al ocultarse
+- [X] T043 [US4] Denunciar en `apps/app/src/features/nearby/report-screen.tsx`, con motivo y texto que no se pierden si falla la conexión, y su estado con test
+- [X] T044 [US4] Decir la excepción de FR-015 en la pantalla de borrar la cuenta (`apps/app/src/i18n/es.json`) y en la página web (`apps/api/src/modules/account/adapters/delete-page.ts`)
+- [X] T045 [US4] Segunda persona por la API en `apps/app/.maestro/second-person.mjs` y flujos `nearby.yaml` y `block.yaml`: coincidir con 5 minutos reales y `adb emu geo fix`, ver la tarjeta, quitar, bloquear y denunciar
 
 ## Fase 7: Cierre
 
-- [ ] T046 [P] Prueba de carga en `apps/api/test/load.mjs`: 1.000 personas visibles y 200 en un sitio, 95 % por debajo de 200 ms, en un minuto
-- [ ] T047 [P] Contraste, objetivos de 44 puntos, lector de pantalla y movimiento reducido en las pantallas nuevas (SC-008), con sus casos en `apps/app/src/ui/contrast.test.ts`
-- [ ] T048 [P] Documentación en `docs/arquitectura.md` y `docs/instalacion.md`, y en `docs/roadmap.md` los requisitos de la 009: declaración del servicio de ubicación con vídeo, aviso legal y prueba en un iPhone real
-- [ ] T049 Recorrer `quickstart.md`, y dejar en `specs/003-visibilidad-cercania/checklists/manual.md` lo que hace el propietario con dos móviles: SC-003, SC-004 y SC-007
+- [X] T046 [P] Prueba de carga en `apps/api/test/load.mjs`: 1.000 personas visibles y 200 en un sitio, 95 % por debajo de 200 ms, en un minuto
+- [X] T047 [P] Contraste, objetivos de 44 puntos, lector de pantalla y movimiento reducido en las pantallas nuevas (SC-008), con sus casos en `apps/app/src/ui/contrast.test.ts`
+- [X] T048 [P] Documentación en `docs/arquitectura.md` y `docs/instalacion.md`, y en `docs/roadmap.md` los requisitos de la 009: declaración del servicio de ubicación con vídeo, aviso legal y prueba en un iPhone real
+- [X] T049 Recorrer `quickstart.md`, y dejar en `specs/003-visibilidad-cercania/checklists/manual.md` lo que hace el propietario con dos móviles: SC-003, SC-004 y SC-007
 - [ ] T050 Pruebas del propietario con dos móviles según `checklists/manual.md`; ajustar los números de research D6 con el resultado. No para la fusión, pero la spec no se cierra sin ellas
-- [ ] T051 Revisión de código y revisión de seguridad; corregir lo que salga
+- [X] T051 Revisión de código y revisión de seguridad; corregir lo que salga
 
 ## Dependencias
 

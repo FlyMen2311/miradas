@@ -12,6 +12,14 @@ flow() {
   maestro test --debug-output "$out/$1" "apps/app/.maestro/$1.yaml"
 }
 
+# Starts from an app without data. Android closes the task of the erased app up to a second later and kills whatever process
+# the app has by then, so an app opened at once, as Maestro's clearState does, could die on a white screen.
+fresh_flow() {
+  adb shell pm clear app.miradas
+  sleep 3
+  flow "$1"
+}
+
 # The API must be unreachable for server-down.yaml to mean anything: from this machine and from the emulator, which
 # reaches this machine's 127.0.0.1 at 10.0.2.2.
 api_must_be_down() {
@@ -29,13 +37,13 @@ api_must_be_down() {
 
 adb logcat -c
 adb install app-release.apk
-flow welcome
+fresh_flow welcome
 docker compose stop api
 api_must_be_down
-flow server-down
+fresh_flow server-down
 docker compose up --wait api
 flow server-back
-flow sign-in
+fresh_flow sign-in
 flow photo
 
 # Spec 003, story 1. The emulator's own GPS, moving a few metres: positions from another app would count as made up.
@@ -53,6 +61,9 @@ adb shell cmd location set-location-enabled true
 ) &
 gps=$!
 flow visibility
+# Stories 2 to 4: two other people come to the same place, while the phone is locked and after.
+node apps/app/.maestro/second-person.mjs Ana:woman:non_binary Bea:woman:non_binary &
+others=$!
 adb shell input keyevent 223
 sleep 100
 locked_at=$(($(date +%s) - 60))
@@ -65,6 +76,9 @@ if [ -z "$last" ] || [ "$((${last%%.*} / 1000))" -lt "$locked_at" ]; then
 fi
 adb shell input keyevent 224
 adb shell wm dismiss-keyguard
+wait "$others"
+flow nearby
+flow block
 flow visibility-hide
 kill "$gps"
 gps=
@@ -73,8 +87,17 @@ if [ "$(valkey dbsize)" != 0 ]; then
   exit 1
 fi
 
+sql() {
+  docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
+}
+kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report)")
+if [ "$kept" != "0|2|1" ]; then
+  echo "Expected no coincidence, two blocks and a report, and there are: $kept" >&2
+  exit 1
+fi
+
 flow sign-out
 # The same address asks for a second code, which it may do only once a minute.
-docker compose exec -T postgres sh -c 'psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "delete from rate_limit"'
+sql "delete from rate_limit"
 flow delete-account
-flow underage
+fresh_flow underage

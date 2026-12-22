@@ -73,13 +73,16 @@ PostgreSQL no sale nunca de `127.0.0.1`.
 3. **Una orden**: los pasos de «Arrancar».
 4. **CI**: abre una pull request y mira que todas las comprobaciones salen en verde.
 
-Las de la 002 están en `specs/002-identidad-perfil/quickstart.md`.
+Las de la 002 están en `specs/002-identidad-perfil/quickstart.md` y las de la 003, en
+`specs/003-visibilidad-cercania/quickstart.md`. La ubicación en segundo plano no funciona en Expo Go: hace falta una
+compilación propia.
 
 ## Órdenes útiles
 
 | Orden | Qué hace |
 | --- | --- |
 | `pnpm check` | Lo mismo que la CI: formato, specs, tipos, arquitectura, pruebas y compilación |
+| `node apps/api/test/load.mjs` | Prueba de carga contra la pila local, un minuto y medio; crea personas `load-…` y las borra |
 | `pnpm format` | Formatea y ordena los imports |
 | `pnpm api:generate` | Regenera `apps/api/openapi.json` y el cliente de `packages/api-client` tras cambiar la API |
 | `docker compose down` | Para todo; con `--volumes` borra también los datos |

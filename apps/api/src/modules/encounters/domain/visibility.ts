@@ -17,6 +17,9 @@ export type Position = {
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
+export const isUuid = (value: unknown): value is string =>
+  typeof value === 'string' && UUID.test(value);
+
 export function parseStart(body: unknown): Minutes | null {
   const fields = only(body, ['minutes']);
   return DURATIONS.find((minutes) => minutes === fields?.minutes) ?? null;
@@ -26,7 +29,7 @@ export function parsePosition(body: unknown): Position | null {
   const fields = only(body, ['visibilityId', 'latitude', 'longitude', 'accuracy', 'simulated']);
   if (!fields) return null;
   const { visibilityId, latitude, longitude, accuracy, simulated } = fields;
-  if (typeof visibilityId !== 'string' || !UUID.test(visibilityId)) return null;
+  if (!isUuid(visibilityId)) return null;
   if (!within(latitude, -90, 90) || !within(longitude, -180, 180)) return null;
   if (!within(accuracy, 0, Number.MAX_VALUE) || typeof simulated !== 'boolean') return null;
   return { visibilityId, latitude, longitude, accuracy, simulated };

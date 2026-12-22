@@ -180,7 +180,7 @@ components:
       additionalProperties: false
       required: [id, ticket, name, age]
       properties:
-        id: { type: string, format: uuid, description: De la coincidencia, no de la persona. }
+        id: { type: string, format: uuid, description: 'De la coincidencia, no de la persona.' }
         ticket: { type: string, description: Vale para bloquear o denunciar. }
         name: { type: string }
         age: { type: integer, minimum: 18 }

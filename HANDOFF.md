@@ -15,7 +15,7 @@
 - Maestro de la historia 2 en dos archivos (`server-down.yaml` y `server-back.yaml`): la CI enciende la API entre los
   dos con la app abierta.
 - Pruebas de extremo a extremo con un APK release (lleva el JavaScript dentro). Solo con `MIRADAS_E2E=1` puede llamar
-  por HTTP a la API local (`apps/app/plugins/with-e2e-cleartext.js`).
+  por HTTP a la API local (`apps/app/plugins/with-e2e-build.js`).
 - `app.json` bloquea los permisos que añaden las librerías (almacenamiento, superposición, vibración), y la CI falla si
   el APK pide algo más que `INTERNET` (FR-009).
 - Identificador de la app: `app.miradas` (Android e iOS), elegido por el propietario el 2026-12-21. Va con el dominio
@@ -42,9 +42,12 @@
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. Los ID de cliente de Google están creados (`specs/002-identidad-perfil/google.md`). El botón de Apple entra con la 009.
-5. Spec 003 (`specs/003-visibilidad-cercania/`), en tres pull requests. La primera, `feat/003-visibilidad` (PR #18), tiene T001–T025
-   (hacerse visible) completas: la ubicación sigue en segundo plano solo con «mientras se usa», medido en Android y en iPhone
-   (`research.md`, D1). Siguen `feat/003-coincidir` (T026–T030) y `feat/003-cerca` (PR #19).
-   `test/contract.ts` lista en `TO_BE_BUILT` las rutas aprobadas que aún no existen: se quitan según se hacen.
+5. Spec 003 (`specs/003-visibilidad-cercania/`): 50 de 51, en tres pull requests que se fusionan en este orden:
+   `feat/003-visibilidad` (PR #18, T001–T025), `feat/003-coincidir` (T026–T030) y `feat/003-cerca` (PR #19, T031–T049 y T051).
+   - La ubicación sigue en segundo plano solo con «mientras se usa», medido en Android y en iPhone (`research.md`, D1).
+   - Revisión de código con ocho fallos corregidos y de seguridad sin hallazgos. «Cerca» y el bloqueo pasan en el emulador
+     (`39442f4`, ronda 51112561168).
+   - Falta T050, la prueba del propietario con dos móviles (`checklists/manual.md`): no frena las fusiones, pero la spec no se
+     cierra sin ella.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

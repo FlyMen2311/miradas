@@ -1,0 +1,85 @@
+import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { Pool } from 'pg';
+import { createApp } from '../src/app';
+import { migrateDatabase } from '../src/db/database';
+import { completeAccount } from './complete-account';
+import { testConfig } from './config';
+import { startMailbox, startPhotoStore, startPostgres, startValkey } from './services';
+import { signInByMail } from './sign-in';
+
+export type Account = { cookie: string; userId: string };
+export type Card = { id: string; ticket: string; name: string; age: number };
+
+/** The API with all its services, and people who can already meet. */
+export async function startMeetingApp() {
+  const [postgres, mailbox, photos, valkey] = await Promise.all([
+    startPostgres(),
+    startMailbox(),
+    startPhotoStore(),
+    startValkey(),
+  ]);
+  await migrateDatabase(postgres.url);
+  const app: NestFastifyApplication = await createApp(
+    testConfig({
+      DATABASE_URL: postgres.url,
+      SMTP_URL: mailbox.smtpUrl,
+      S3_ENDPOINT: photos.endpoint,
+      VALKEY_URL: valkey.url,
+    }),
+  );
+  await app.init();
+  await app.getHttpAdapter().getInstance().ready();
+  const db = new Pool({ connectionString: postgres.url });
+
+  const send = (
+    { cookie }: { cookie: string },
+    method: 'GET' | 'POST' | 'PUT' | 'DELETE',
+    path: string,
+    body?: object,
+  ) =>
+    app.inject({
+      method,
+      url: `/v1${path}`,
+      headers: { cookie },
+      ...(body ? { payload: body } : {}),
+    });
+
+  return {
+    app,
+    db,
+    valkeyUrl: valkey.url,
+    send,
+    async person(email: string, name = 'Julia'): Promise<Account> {
+      await db.query('delete from rate_limit');
+      const account = await signInByMail(app, mailbox, email);
+      await completeAccount(db, account.userId);
+      await db.query(`update profile set name = $2, gender = 'non_binary' where user_id = $1`, [
+        account.userId,
+        name,
+      ]);
+      await db.query(`update preference set seeks = '{non_binary}' where user_id = $1`, [
+        account.userId,
+      ]);
+      return account;
+    },
+    /** As if they had just spent a while together, or that many hours ago. */
+    async meet(a: { userId: string }, b: { userId: string }, hoursAgo = 0): Promise<string> {
+      const pair = [a.userId, b.userId].sort((x, y) => (x < y ? -1 : 1));
+      const { rows } = await db.query(
+        `insert into coincidence (person_a, person_b, expires_at)
+         values ($1, $2, now() + interval '24 hours' - $3 * interval '1 hour')
+         on conflict (person_a, person_b) do update set expires_at = excluded.expires_at returning id`,
+        [...pair, hoursAgo],
+      );
+      return rows[0].id;
+    },
+    async cards(account: Account): Promise<Card[]> {
+      return (await send(account, 'GET', '/nearby')).json().people;
+    },
+    async stop() {
+      await db.end();
+      await app.close();
+      await Promise.all([valkey.stop(), photos.stop(), mailbox.stop(), postgres.stop()]);
+    },
+  };
+}

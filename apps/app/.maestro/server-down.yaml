@@ -2,8 +2,8 @@
 # The CI stops the API before this flow and starts it again before server-back.yaml.
 appId: app.miradas
 ---
-- launchApp:
-    clearState: true
+# run-e2e.sh has just erased the app's data.
+- launchApp
 - extendedWaitUntil:
     visible: "No llegamos al servidor"
     timeout: 20000

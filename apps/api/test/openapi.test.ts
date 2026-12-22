@@ -36,15 +36,23 @@ function withoutDescriptions(value: unknown): unknown {
   );
 }
 
-/** What a client relies on: paths, methods, operation ids, status codes and the resolved body schemas. */
+/** What a client relies on: paths, methods, operation ids, parameters, status codes and the resolved body schemas. */
 function surface(document: Json) {
   const paths = dereference(document.paths, document) as Record<string, Record<string, Json>>;
   return Object.fromEntries(
-    Object.entries(paths).flatMap(([path, methods]) =>
+    Object.entries(paths).flatMap(([path, { parameters: shared, ...methods }]) =>
       Object.entries(methods).map(([method, operation]) => [
         `${method.toUpperCase()} ${path}`,
         {
           operationId: operation.operationId,
+          parameters: [shared, operation.parameters].flatMap((list) =>
+            ((list ?? []) as unknown as Json[]).map(({ name, in: place, required, schema }) => ({
+              name,
+              in: place,
+              required: required ?? false,
+              schema,
+            })),
+          ),
           responses: Object.fromEntries(
             Object.entries(operation.responses as Record<string, Json>).map(
               ([status, response]) => [

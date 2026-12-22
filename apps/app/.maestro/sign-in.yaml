@@ -2,8 +2,8 @@
 # the app.
 appId: app.miradas
 ---
-- launchApp:
-    clearState: true
+# run-e2e.sh has just erased the app's data.
+- launchApp
 - extendedWaitUntil:
     visible: "Crear cuenta"
     timeout: 15000

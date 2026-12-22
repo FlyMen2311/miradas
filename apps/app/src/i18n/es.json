@@ -55,11 +55,7 @@
   },
   "register": {
     "loading": "Un momento",
-    "loadingBody": "Estamos abriendo tu cuenta.",
-    "done": {
-      "title": "Tu cuenta está lista",
-      "body": "Hazte visible un rato donde estés. Tú decides cuándo empieza, y termina solo."
-    }
+    "loadingBody": "Estamos abriendo tu cuenta."
   },
   "birthDate": {
     "title": "¿Cuándo naciste?",
@@ -187,7 +183,7 @@
   },
   "deleteAccount": {
     "title": "¿Borrar tu cuenta?",
-    "body": "Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer.",
+    "body": "Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer. Solo hay una excepción: si alguien te ha bloqueado o denunciado, eso vale 1 año más por si vuelves con el mismo correo. Guardamos una huella cifrada, sin tu nombre ni tu correo, y lo que diga la denuncia.",
     "confirm": "Sí, borrar mi cuenta",
     "busy": "Borrando…",
     "keep": "No, conservarla",
@@ -251,6 +247,63 @@
         "body": "Enciende la ubicación del móvil y vuelve aquí.",
         "action": "Abrir los ajustes"
       }
+    },
+    "hidden": "Ya no eres visible. Quien ya te tenía en «Cerca» te seguirá viendo hasta que pasen las 24 horas."
+  },
+  "nearby": {
+    "title": "Cerca",
+    "loading": "Mirando con quién has coincidido…",
+    "error": "No llegamos al servidor, así que no sabemos con quién has coincidido.",
+    "empty": {
+      "title": "Todavía no hay nadie",
+      "hidden": "Hazte visible un rato donde estés. Si alguien que encaja contigo pasa unos 5 minutos en el mismo sitio, aparecerá aquí durante 24 horas.",
+      "visible": "Ya eres visible. Si alguien que encaja contigo pasa unos 5 minutos en el mismo sitio, aparecerá aquí durante 24 horas."
+    },
+    "person": "{{name}}, {{age}}",
+    "photo": "Foto de {{name}}",
+    "unseen": "Ahora no podemos mostrar su foto.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "remove": "Quitar",
+    "removed": "Has quitado a {{name}} de tu «Cerca». No lo sabrá.",
+    "undo": "Deshacer",
+    "failed": "No se ha podido. Comprueba tu conexión e inténtalo de nuevo.",
+    "gone": "Ha pasado demasiado tiempo desde que viste a esta persona. Vuelve a «Cerca».",
+    "sending": "Enviando…",
+    "cancel": "Cancelar",
+    "block": {
+      "action": "Bloquear",
+      "title": "¿Bloquear a {{name}}?",
+      "body": "No volveréis a veros en Miradas, aunque coincidáis. No le avisamos. De momento no se puede deshacer.",
+      "confirm": "Sí, bloquear",
+      "done": "Bloqueo hecho. No volveréis a veros."
+    },
+    "report": {
+      "action": "Denunciar",
+      "title": "Denunciar a {{name}}",
+      "body": "Dinos qué pasa. También quedará bloqueada esta persona, y no le avisamos.",
+      "reason": {
+        "underage": "Parece menor de edad",
+        "impersonation": "No es quien dice ser",
+        "harassment": "Acoso",
+        "photo": "Foto inadecuada",
+        "other": "Otro motivo"
+      },
+      "text": "Cuéntanos más, si quieres",
+      "confirm": "Enviar la denuncia",
+      "done": {
+        "title": "Hemos recibido tu denuncia",
+        "body": "No volveréis a veros en Miradas. Si estás en peligro, llama al 112.",
+        "action": "Volver a «Cerca»"
+      }
+    },
+    "disappear": {
+      "action": "Desaparecer de Cerca",
+      "title": "¿Desaparecer de «Cerca»?",
+      "body": "Dejas de ser visible y se borran todas tus coincidencias, para ti y para los demás. No avisamos a nadie. No se puede deshacer.",
+      "confirm": "Sí, desaparecer",
+      "done": "Ya no estás en el «Cerca» de nadie.",
+      "failed": "No llegamos al servidor, así que puede que aún te vean. Inténtalo de nuevo."
     }
   }
 }

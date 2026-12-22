@@ -41,6 +41,8 @@ export class ReceivePosition {
       .filter((other) => canMeet(self, other, blocked.has(other.id), now))
       .map(({ id }) => id);
     if (met.length === 0) return;
-    await this.coincidences.renew(userId, met, new Date(now.getTime() + LASTS_MS));
+    await this.coincidences.renew(userId, met, new Date(now.getTime() + LASTS_MS), (ids) =>
+      this.store.visibleAmong(ids),
+    );
   }
 }

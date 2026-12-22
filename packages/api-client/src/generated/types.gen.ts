@@ -67,8 +67,30 @@ export type Position = {
     simulated: boolean;
 };
 
+export type Person = {
+    id: string;
+    ticket: string;
+    name: string;
+    age: number;
+};
+
+export type Nearby = {
+    people: Array<Person>;
+    next?: string;
+};
+
 export type AppleAuthorizationDto = {
     code: string;
+};
+
+export type Block = {
+    ticket: string;
+};
+
+export type Report = {
+    ticket: string;
+    reason: 'underage' | 'impersonation' | 'harassment' | 'photo' | 'other';
+    text?: string;
 };
 
 export type GetHealthData = {
@@ -355,6 +377,114 @@ export type PutPositionResponses = {
 
 export type PutPositionResponse = PutPositionResponses[keyof PutPositionResponses];
 
+export type DisappearData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/nearby';
+};
+
+export type DisappearErrors = {
+    401: ErrorDto;
+    503: ErrorDto;
+};
+
+export type DisappearError = DisappearErrors[keyof DisappearErrors];
+
+export type DisappearResponses = {
+    204: void;
+};
+
+export type DisappearResponse = DisappearResponses[keyof DisappearResponses];
+
+export type GetNearbyData = {
+    body?: never;
+    path?: never;
+    query?: {
+        after?: string;
+    };
+    url: '/v1/nearby';
+};
+
+export type GetNearbyErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type GetNearbyError = GetNearbyErrors[keyof GetNearbyErrors];
+
+export type GetNearbyResponses = {
+    200: Nearby;
+};
+
+export type GetNearbyResponse = GetNearbyResponses[keyof GetNearbyResponses];
+
+export type GetNearbyPhotoData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/nearby/{id}/photo';
+};
+
+export type GetNearbyPhotoErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type GetNearbyPhotoError = GetNearbyPhotoErrors[keyof GetNearbyPhotoErrors];
+
+export type GetNearbyPhotoResponses = {
+    200: Blob | File;
+};
+
+export type GetNearbyPhotoResponse = GetNearbyPhotoResponses[keyof GetNearbyPhotoResponses];
+
+export type UndoDismissalData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/nearby/{id}/dismissal';
+};
+
+export type UndoDismissalErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type UndoDismissalError = UndoDismissalErrors[keyof UndoDismissalErrors];
+
+export type UndoDismissalResponses = {
+    204: void;
+};
+
+export type UndoDismissalResponse = UndoDismissalResponses[keyof UndoDismissalResponses];
+
+export type DismissData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/nearby/{id}/dismissal';
+};
+
+export type DismissErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type DismissError = DismissErrors[keyof DismissErrors];
+
+export type DismissResponses = {
+    204: void;
+};
+
+export type DismissResponse = DismissResponses[keyof DismissResponses];
+
 export type PutAppleAuthorizationData = {
     body: AppleAuthorizationDto;
     path?: never;
@@ -376,3 +506,45 @@ export type PutAppleAuthorizationResponses = {
 };
 
 export type PutAppleAuthorizationResponse = PutAppleAuthorizationResponses[keyof PutAppleAuthorizationResponses];
+
+export type BlockData = {
+    body: Block;
+    path?: never;
+    query?: never;
+    url: '/v1/blocks';
+};
+
+export type BlockErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type BlockError = BlockErrors[keyof BlockErrors];
+
+export type BlockResponses = {
+    204: void;
+};
+
+export type BlockResponse = BlockResponses[keyof BlockResponses];
+
+export type ReportData = {
+    body: Report;
+    path?: never;
+    query?: never;
+    url: '/v1/reports';
+};
+
+export type ReportErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type ReportError = ReportErrors[keyof ReportErrors];
+
+export type ReportResponses = {
+    204: void;
+};
+
+export type ReportResponse = ReportResponses[keyof ReportResponses];

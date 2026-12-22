@@ -1,0 +1,80 @@
+import { dismiss, type Person, undoDismissal } from '@miradas/api-client';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AccessibilityInfo } from 'react-native';
+import { Button } from '@/ui/button';
+import { Text } from '@/ui/text';
+import { nearby } from './nearby';
+import { useSend } from './use-send';
+
+/** «Quitar», which can be undone, and one tap away from blocking and reporting (FR-013, FR-017). */
+export function PersonActions({
+  person,
+  onBlock,
+  onReport,
+}: {
+  person: Person | undefined;
+  onBlock: (person: Person) => void;
+  onReport: (person: Person) => void;
+}) {
+  const { t } = useTranslation();
+  const [removed, setRemoved] = useState<Person>();
+  // Gone by itself is as good as taken out.
+  const { busy, message, send } = useSend({ gone: '', failed: t('nearby.failed') });
+
+  const remove = async ({ id }: Person) => {
+    const result = await send((signal) => dismiss({ path: { id }, signal }));
+    if (result !== 'done' && result !== 'gone') return;
+    nearby.drop(id);
+    if (result === 'gone') return;
+    setRemoved(person);
+    AccessibilityInfo.announceForAccessibility(t('nearby.removed', { name: person?.name }));
+  };
+  const undo = async ({ id }: Person) => {
+    const result = await send((signal) => undoDismissal({ path: { id }, signal }));
+    if (result !== 'done' && result !== 'gone') return;
+    setRemoved(undefined);
+    await nearby.refresh();
+  };
+
+  return (
+    <>
+      {message ? (
+        <Text accessibilityLiveRegion="polite" className="font-medium">
+          {message}
+        </Text>
+      ) : null}
+      {removed && (
+        <>
+          <Text>{t('nearby.removed', { name: removed.name })}</Text>
+          <Button
+            kind="secondary"
+            label={t('nearby.undo')}
+            disabled={busy}
+            onPress={() => undo(removed)}
+          />
+        </>
+      )}
+      {person && (
+        <>
+          <Button
+            kind="secondary"
+            label={t('nearby.remove')}
+            disabled={busy}
+            onPress={() => remove(person)}
+          />
+          <Button
+            kind="secondary"
+            label={t('nearby.block.action')}
+            onPress={() => onBlock(person)}
+          />
+          <Button
+            kind="secondary"
+            label={t('nearby.report.action')}
+            onPress={() => onReport(person)}
+          />
+        </>
+      )}
+    </>
+  );
+}

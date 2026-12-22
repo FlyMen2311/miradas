@@ -5,8 +5,10 @@ appId: app.miradas
     permissions:
       location: deny
 - extendedWaitUntil:
-    visible: "Hacerme visible"
+    visible: "Todavía no hay nadie"
     timeout: 15000
+- scrollUntilVisible:
+    element: "Hacerme visible"
 - tapOn: "Hacerme visible"
 - extendedWaitUntil:
     visible: "Para saber quién está cerca"
@@ -42,6 +44,8 @@ appId: app.miradas
     visible: "Visible. Quedan 30 minutos"
     timeout: 20000
 # One tap away on every screen.
+- scrollUntilVisible:
+    element: "Mi perfil"
 - tapOn: "Mi perfil"
 - extendedWaitUntil:
     visible: "Ocultarme"

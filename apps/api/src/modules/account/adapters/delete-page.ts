@@ -49,6 +49,7 @@ const askPage = (error?: string, email = '') =>
   page(
     'Borrar tu cuenta de Miradas',
     `<p>Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer.</p>
+<p>Solo hay una excepción: si alguien te ha bloqueado o denunciado, eso vale 1 año más por si vuelves con el mismo correo. Guardamos una huella cifrada, sin tu nombre ni tu correo, y lo que diga la denuncia.</p>
 <p>Escribe el correo de tu cuenta y te enviaremos un código para confirmar que es tuya.</p>
 <form method="post" action="${PATH}/codigo">
 <label for="email">Correo</label>
@@ -76,7 +77,7 @@ const confirmPage = (email: string, error?: string) =>
 
 const donePage = page(
   'Tu cuenta está borrada',
-  '<p>Ya no queda nada de ella en Miradas. Las copias de seguridad que la tengan se borran en 30 días como máximo.</p>',
+  '<p>Se ha borrado todo salvo, durante 1 año, los bloqueos y las denuncias que hubiera. Las copias de seguridad que la tengan se borran en 30 días como máximo.</p>',
 );
 
 const WAIT = 'Has hecho demasiados intentos. Espera un poco y vuelve a probar.';

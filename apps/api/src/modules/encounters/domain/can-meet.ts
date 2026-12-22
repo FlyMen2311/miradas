@@ -4,6 +4,7 @@ export type Person = {
   id: string;
   /** Every question answered and a photo. */
   complete: boolean;
+  name?: string;
   gender?: Gender;
   birthDate?: string;
   seeks?: Gender[];
