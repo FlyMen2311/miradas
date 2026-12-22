@@ -6,6 +6,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  actions: read
 # A new push to a pull request cancels its previous run. On main every commit keeps its own: a merge that only touches
 # documentation must not cancel the builds of the code merged just before it.
 concurrency:
@@ -152,12 +153,30 @@ jobs:
         run: >-
           xcodebuild -workspace Miradas.xcworkspace -scheme Miradas -configuration Release
           -sdk iphonesimulator -destination 'generic/platform=iOS Simulator'
-          -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+          -derivedDataPath build ARCHS=x86_64 CODE_SIGNING_ALLOWED=NO build
+      - run: tar -cf probe-app.tar -C apps/app/ios/build/Build/Products/Release-iphonesimulator Miradas.app
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: probe-app, path: probe-app.tar }
+
+  # Apart from the build, so that it can be repeated without compiling again.
+  probe:
+    needs: ios
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - run: |
+          gh run download ${{ github.run_id }} -n probe-app
+          tar -xf probe-app.tar
       - run: bash scripts/probe-ios.sh
-        timeout-minutes: 25
+        timeout-minutes: 45
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: ios-probe, path: in-background.png, if-no-files-found: ignore }
+        with: { name: ios-probe, path: 'probe-out/', if-no-files-found: ignore }
 
   # Stories 1 and 2 end to end, on an Android 14 emulator against the real server environment.
   e2e:
