@@ -1,0 +1,18 @@
+# T042: a fake key, made up for this test, so that gitleaks must stop it.
+```
+-----BEGIN RSA PRIVATE KEY-----
+zWlDbMwkFObIKMraMW5piYe9m/8jLv2nL41GXTfY2Mg8G3ca4wcPUjZOR4M5i3y8
+bLn8/F6Y+kdvPc1C+1nzFmDt2K5J3BktUSI2AJrJ/0UcOH5Qrow26KSI/4ptHfw6
+Ohnn2vEp5CFqb8ssSGMC8j1qj4+cMK3DzIa+ybrAhrZggW2aqZq3df/C2ngTKXf7
+9Pr8GkK8PSR6c4RiTh0ro+JHJG2VD/eOmG8GFKE71JtwvHeEaF2kpOYIVyjtiBcI
+k6pcln3Xsao+n1agkeXVyMl6dbp5B09NY6Lfxn0IV5eKIs8W4RqgsmFEYjUO/fls
+Yd2y4d1UJSoXzVPy4MQZ8gwg+7YYRo3bQPxfCHwFzcGx8dfPaKqFoGt8UoZTJmdM
+HmUMl6M6I2ALgScWKWleaufhvBywUVlkyogevy7IJexzw8wwum8THUpXgFPoWxdg
+JoyNJd3qfglMU+JOyGudfyyPfSHZJucNtX9qp/KqS2bPBT26rC+3hssyoh1nKUBd
+TY9Hg8gDoOV/LnVKN9nO7IWEWKHXPxtepEzlkszjqxx8o0vU6OEqsHq6nCmOkDFi
+2lAt25EEtyOZpczHlAuhWvuY5ELqYlGPku+/idO39xaMm+3nL57KS9lCSGliQwFh
+TTtJFGw0sw8ZdFiYIVRe0w05pp5N+3BobzOI+T7IeZFCvslNz4AlHiV2hqWSRWGn
+qqD0tMTHVN7rXRqiMd8FWZStaVTpYl/B+YHnpCLm8+i6e0QWOOkfLU8lqAE6oBQ2
+xgKAGbZH1IFIYoQxrRccvVZYId35qDXa
+-----END RSA PRIVATE KEY-----
+```
