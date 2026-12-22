@@ -67,7 +67,7 @@ un cambio de preferencias se nota al momento.
 ## D9. Denunciar a quien desaparece
 Quien acosa podría tocar «Desaparecer de Cerca» justo antes de que le denuncien. Cada tarjeta lleva un vale cifrado
 (AES-256-GCM, 25 horas) que solo sirve a quien lo recibió para bloquear o denunciar a esa persona, aunque la coincidencia ya no
-exista. No guarda nada nuevo en el servidor.
+exista. No guarda nada nuevo en el servidor. Lleva también, cifrada, la huella del correo, para que tampoco sirva borrar la cuenta.
 
 ## D10. Bloqueos y denuncias tras borrar la cuenta
 Se guarda desde el principio la huella del correo del bloqueado o denunciado, con la clave que ya usa la 002. Al borrarse su

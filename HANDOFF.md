@@ -50,6 +50,5 @@
    Faltan de esta parte: T003 y T004, que la ubicación siga con el móvil bloqueado solo con el permiso «mientras se usa»
    (lo mide la PR #17, de usar y tirar: al acabar se cierra y se borra `test/003-location-probe`; si falla por el permiso, se para y
    se consulta al propietario), y T025, el flujo `visibility.yaml` en el emulador. Después, T026 en otra rama.
-   `test/contract.ts` lista en `TO_BE_BUILT` las rutas aprobadas que aún no existen: se quitan según se hacen.
 6. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

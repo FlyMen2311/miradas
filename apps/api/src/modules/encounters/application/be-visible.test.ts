@@ -16,12 +16,16 @@ function setUp(complete = true) {
   const people = {
     read: async () => [{ id: 'u', complete }],
     blockedWith: async () => new Set<string>(),
+    photoKey: async () => null,
   };
+  const recover = { execute: vi.fn(async () => {}) };
   return {
     store,
+    recover,
     visible: new BeVisible(
       store,
       people,
+      recover,
       () => NOW,
       () => 'id',
     ),
@@ -29,6 +33,13 @@ function setUp(complete = true) {
 }
 
 describe('becoming visible', () => {
+  it('first recovers the blocks of who came back, and does not go on without them', async () => {
+    const { store, recover, visible } = setUp();
+    recover.execute.mockRejectedValue(new Error('down'));
+    await expect(visible.start('u', { minutes: 30 })).rejects.toThrow();
+    expect(store.start).not.toHaveBeenCalled();
+  });
+
   it('ends by itself after the chosen time', async () => {
     const { store, visible } = setUp();
     const started = { id: 'id', until: new Date('2026-12-22T12:30:00Z') };

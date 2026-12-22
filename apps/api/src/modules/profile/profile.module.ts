@@ -6,7 +6,6 @@ import { EncountersModule } from '../encounters/encounters.module';
 import { DrizzleProfileStore } from './adapters/drizzle-profile-store';
 import { MeController } from './adapters/me.controller';
 import { PhotoController } from './adapters/photo.controller';
-import { S3PhotoStore } from './adapters/s3-photo-store';
 import { SharpPhotoCleaner } from './adapters/sharp-photo-cleaner';
 import {
   PHOTO_CLEANER,
@@ -18,9 +17,10 @@ import { PROFILE_STORE, type ProfileStore } from './application/profile-store';
 import { SetBirthDate } from './application/set-birth-date';
 import { SetPhoto } from './application/set-photo';
 import { UpdateMe } from './application/update-me';
+import { PhotoStoreModule } from './photo-store.module';
 
 @Module({
-  imports: [EncountersModule],
+  imports: [EncountersModule, PhotoStoreModule],
   controllers: [MeController, PhotoController],
   providers: [
     { provide: PROFILE_STORE, useClass: DrizzleProfileStore },
@@ -35,7 +35,6 @@ import { UpdateMe } from './application/update-me';
         new UpdateMe(store, visible, clock),
       inject: [PROFILE_STORE, BeVisible, CLOCK],
     },
-    { provide: PHOTO_STORE, useClass: S3PhotoStore },
     { provide: PHOTO_CLEANER, useClass: SharpPhotoCleaner },
     {
       provide: SetPhoto,
@@ -49,6 +48,6 @@ import { UpdateMe } from './application/update-me';
     },
   ],
   // The account's removal takes its photo too.
-  exports: [PHOTO_STORE],
+  exports: [PhotoStoreModule],
 })
 export class ProfileModule {}

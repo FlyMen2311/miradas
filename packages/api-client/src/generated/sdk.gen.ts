@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
+import type { BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, ReportData, ReportErrors, ReportResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -99,8 +99,36 @@ export const putPosition = <ThrowOnError extends boolean = false>(options: Optio
     }
 });
 
+export const disappear = <ThrowOnError extends boolean = false>(options?: Options<DisappearData, ThrowOnError>): RequestResult<DisappearResponses, DisappearErrors, ThrowOnError> => (options?.client ?? client).delete<DisappearResponses, DisappearErrors, ThrowOnError>({ url: '/v1/nearby', ...options });
+
+export const getNearby = <ThrowOnError extends boolean = false>(options?: Options<GetNearbyData, ThrowOnError>): RequestResult<GetNearbyResponses, GetNearbyErrors, ThrowOnError> => (options?.client ?? client).get<GetNearbyResponses, GetNearbyErrors, ThrowOnError>({ url: '/v1/nearby', ...options });
+
+export const getNearbyPhoto = <ThrowOnError extends boolean = false>(options: Options<GetNearbyPhotoData, ThrowOnError>): RequestResult<GetNearbyPhotoResponses, GetNearbyPhotoErrors, ThrowOnError> => (options.client ?? client).get<GetNearbyPhotoResponses, GetNearbyPhotoErrors, ThrowOnError>({ url: '/v1/nearby/{id}/photo', ...options });
+
+export const undoDismissal = <ThrowOnError extends boolean = false>(options: Options<UndoDismissalData, ThrowOnError>): RequestResult<UndoDismissalResponses, UndoDismissalErrors, ThrowOnError> => (options.client ?? client).delete<UndoDismissalResponses, UndoDismissalErrors, ThrowOnError>({ url: '/v1/nearby/{id}/dismissal', ...options });
+
+export const dismiss = <ThrowOnError extends boolean = false>(options: Options<DismissData, ThrowOnError>): RequestResult<DismissResponses, DismissErrors, ThrowOnError> => (options.client ?? client).put<DismissResponses, DismissErrors, ThrowOnError>({ url: '/v1/nearby/{id}/dismissal', ...options });
+
 export const putAppleAuthorization = <ThrowOnError extends boolean = false>(options: Options<PutAppleAuthorizationData, ThrowOnError>): RequestResult<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError> => (options.client ?? client).put<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError>({
     url: '/v1/me/apple-authorization',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const block = <ThrowOnError extends boolean = false>(options: Options<BlockData, ThrowOnError>): RequestResult<BlockResponses, BlockErrors, ThrowOnError> => (options.client ?? client).post<BlockResponses, BlockErrors, ThrowOnError>({
+    url: '/v1/blocks',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const report = <ThrowOnError extends boolean = false>(options: Options<ReportData, ThrowOnError>): RequestResult<ReportResponses, ReportErrors, ThrowOnError> => (options.client ?? client).post<ReportResponses, ReportErrors, ThrowOnError>({
+    url: '/v1/reports',
     ...options,
     headers: {
         'Content-Type': 'application/json',

@@ -14,9 +14,9 @@ import {
   user,
   verification,
 } from '../../../db/schema';
+import { decrypt, encrypt } from '../../../encryption';
 import { fingerprint } from '../../identity/fingerprint';
 import type { AccountStore } from '../application/ports';
-import { decrypt, encrypt } from './encryption';
 
 const ATTEMPTS = 5;
 const deletionCode = (email: string) => `delete-account-otp-${email}`;
@@ -100,7 +100,7 @@ export class DrizzleAccountStore implements AccountStore {
 
   async saveAppleToken(userId: string, token: string): Promise<void> {
     // Not the session secret: changing that one must not leave these unreadable.
-    const refreshToken = encrypt(this.config.IDENTITY_HASH_KEY, token);
+    const refreshToken = encrypt(this.config.IDENTITY_HASH_KEY, 'apple-token', token);
     await this.db
       .insert(appleToken)
       .values({ userId, refreshToken })
@@ -113,7 +113,7 @@ export class DrizzleAccountStore implements AccountStore {
   }
 
   readRevocation(queued: string): string {
-    return decrypt(this.config.IDENTITY_HASH_KEY, queued);
+    return decrypt(this.config.IDENTITY_HASH_KEY, 'apple-token', queued);
   }
 
   async unqueueRevocation(queued: string): Promise<void> {

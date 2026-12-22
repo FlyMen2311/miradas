@@ -39,11 +39,24 @@ export interface People {
   read(ids: string[]): Promise<Person[]>;
   /** Which of the others have a block with that person, whoever made it. */
   blockedWith(userId: string, others: string[]): Promise<Set<string>>;
+  photoKey(id: string): Promise<string | null>;
 }
 
 export const COINCIDENCE_STORE = Symbol('CoincidenceStore');
 
+/** A coincidence as one of the two sees it: its own identifier, which is random, and who the other is. */
+export type Met = { id: string; person: string; dismissed: boolean };
+
 export interface CoincidenceStore {
   /** One for each pair, however many times they meet and whoever is named first. */
   renew(userId: string, others: string[], expiresAt: Date): Promise<void>;
+  /** In force and not dismissed, by identifier, so that the order says nothing of when. */
+  list(userId: string, now: Date, limit: number, after?: string): Promise<Met[]>;
+  /** In force, dismissed or not. */
+  find(userId: string, id: string, now: Date): Promise<Met | null>;
+  dismiss(userId: string, person: string, until: Date): Promise<void>;
+  undoDismissal(userId: string, person: string): Promise<void>;
+  /** All of that person's, for both sides. */
+  forget(userId: string): Promise<void>;
+  forgetExpired(now: Date): Promise<void>;
 }

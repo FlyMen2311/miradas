@@ -29,10 +29,18 @@ export class DrizzlePeople implements People {
         secondChance: row.profile.secondChance,
         hasPhoto: row.photo !== null,
       };
-      const { birthDate, gender, seeks, ageMin, ageMax } = answers;
+      const { name, birthDate, gender, seeks, ageMin, ageMax } = answers;
       const complete = isComplete(answers);
-      return { id: row.profile.userId, complete, birthDate, gender, seeks, ageMin, ageMax };
+      return { id: row.profile.userId, complete, name, birthDate, gender, seeks, ageMin, ageMax };
     });
+  }
+
+  async photoKey(id: string): Promise<string | null> {
+    const [row] = await this.db
+      .select({ key: photo.objectKey })
+      .from(photo)
+      .where(eq(photo.userId, id));
+    return row?.key ?? null;
   }
 
   async blockedWith(userId: string, others: string[]): Promise<Set<string>> {
