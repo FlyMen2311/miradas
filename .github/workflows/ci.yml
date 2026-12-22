@@ -149,6 +149,11 @@ jobs:
       - uses: ./.github/actions/setup
       - working-directory: apps/app
         run: pnpm exec expo prebuild --platform ios
+      # Spec 003, D1: the location goes on in the background, and only with the «while using the app» permission.
+      - working-directory: apps/app/ios/Miradas
+        run: |
+          plutil -extract UIBackgroundModes json -o - Info.plist | grep '"location"'
+          if grep NSLocationAlways Info.plist; then exit 1; fi
       - working-directory: apps/app/ios
         run: >-
           xcodebuild -workspace Miradas.xcworkspace -scheme Miradas -configuration Release
