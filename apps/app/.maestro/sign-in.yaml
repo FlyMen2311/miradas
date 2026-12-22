@@ -15,9 +15,27 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Escribe el código"
     timeout: 15000
-- runScript: read-code.js
+- runScript:
+    file: read-code.js
+    env:
+      EMAIL: e2e@example.com
 - inputText: ${output.code}
 - tapOn: "Entrar"
+- extendedWaitUntil:
+    visible: "¿Cuándo naciste?"
+    timeout: 15000
+# The day field is focused; the other two are tapped by their id, as their label is also a text.
+- inputText: "3"
+- tapOn:
+    id: "birth-month"
+- inputText: "5"
+- tapOn:
+    id: "birth-year"
+- inputText: "1990"
+- hideKeyboard
+- tapOn: "Continuar"
+- assertVisible: "Naciste el 3 de mayo de 1990. Después no podrás cambiarlo."
+- tapOn: "Sí, es correcta"
 - extendedWaitUntil:
     visible: "Ya estás dentro"
     timeout: 15000

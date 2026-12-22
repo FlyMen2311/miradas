@@ -110,6 +110,8 @@ describe('the answers of the server', () => {
       retryAfter: 58,
     });
     expect(toFailure({ status: 429 })).toEqual({ kind: 'tooMany' });
+    // Refused for their age less than a year ago.
+    expect(toFailure({ status: 403, code: 'UNDERAGE_BLOCKED' })).toEqual({ kind: 'blocked' });
     for (const status of [0, 500, undefined])
       expect(toFailure({ status })).toEqual({ kind: 'offline' });
   });

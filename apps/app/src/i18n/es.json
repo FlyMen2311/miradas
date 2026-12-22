@@ -43,11 +43,40 @@
       "wait": {
         "seconds": "Podrás pedir otro código en {{count}} s.",
         "minutes": "Podrás pedir otro código en {{count}} min."
-      }
+      },
+      "blocked": "Con este correo no puedes registrarte: Miradas es solo para mayores de 18 años."
     }
   },
   "signedIn": {
     "title": "Ya estás dentro",
     "body": "Las preguntas para completar tu cuenta llegan enseguida."
+  },
+  "register": {
+    "loading": "Un momento",
+    "loadingBody": "Estamos abriendo tu cuenta."
+  },
+  "birthDate": {
+    "title": "¿Cuándo naciste?",
+    "body": "Miradas es solo para mayores de 18 años. Tu fecha no la ve nadie.",
+    "day": "Día",
+    "month": "Mes",
+    "year": "Año",
+    "continue": "Continuar",
+    "confirm": {
+      "title": "¿Es correcta?",
+      "body": "Naciste el {{date}}. Después no podrás cambiarlo.",
+      "yes": "Sí, es correcta",
+      "no": "Corregir",
+      "saving": "Guardando…"
+    },
+    "error": {
+      "invalid": "Esa fecha no es válida. Revisa el día, el mes y el año.",
+      "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo."
+    }
+  },
+  "underage": {
+    "title": "Todavía no puedes registrarte",
+    "body": "Miradas es solo para personas de 18 años o más. Hemos borrado la cuenta que acababas de crear y no hemos guardado tus datos. Solo una huella cifrada, que no dice quién eres, para no admitirte durante un año.",
+    "back": "Volver al inicio"
   }
 }
