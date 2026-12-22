@@ -1,11 +1,12 @@
 import { type Fix, follow, NOWHERE } from './leaving';
 
 export type Minutes = 30 | 60 | 120;
-/** `pending`: hidden in this phone, and the server still has to be told. */
+/** `pending`: hidden by hand in this phone, and the server does not know yet. */
 export type Ended = 'time' | 'left' | 'interrupted' | 'pending';
 export type State =
   | { status: 'unknown' }
-  | { status: 'hidden'; ended?: Ended }
+  /** `untold`: the server still has to be asked to hide, whether or not there is something to read. */
+  | { status: 'hidden'; ended?: Ended; untold?: true }
   | { status: 'visible'; until: number };
 
 export type ServerVisibility = { id: string; until: number } | null;
@@ -30,6 +31,9 @@ export interface Ports {
   now(): number;
 }
 
+/** For the turn of a request whose answer never came: the server may have started it. */
+const UNKNOWN_ID = '';
+
 /** iPhones give a position every second. A little under 30 s, so that one that comes slightly early is not skipped. */
 const BETWEEN_MS = 28_000;
 
@@ -50,6 +54,10 @@ export class Visibility {
   private version = 0;
   /** The system's own dialogs send the app away and back while it starts: that must not undo it. */
   private starting = false;
+  /** What the server has that did not start here. */
+  private elsewhere: Kept | null = null;
+  /** The last request to hide: a new turn waits for it, so that it cannot be the one that is hidden. */
+  private telling: Promise<unknown> = Promise.resolve();
 
   constructor(private readonly ports: Ports) {}
 
@@ -76,10 +84,16 @@ export class Visibility {
     const { server, locations, memory, now } = this.ports;
     this.version += 1;
     await this.stopSending();
+    await this.telling;
     const answer = await server.start(minutes);
-    if (typeof answer === 'string') return answer;
     // By this phone's clock, which may not be the server's: what matters is how long is left.
     const until = now() + minutes * 60_000;
+    if (answer === 'offline') {
+      await this.undoStart(until);
+      return answer;
+    }
+    if (answer === 'incomplete') return answer;
+    this.elsewhere = null;
     const turn: Turn = { id: answer.id, until, travelling, place: NOWHERE, sentAt: 0 };
     this.turn = turn;
     await memory.write({ id: turn.id, until });
@@ -91,6 +105,17 @@ export class Visibility {
     }
     this.show({ status: 'visible', until });
     return 'started' as const;
+  }
+
+  /** The screen says that it did not start; if the server did start it, it is hidden as soon as it answers. */
+  private async undoStart(until: number): Promise<void> {
+    const { version } = this;
+    this.elsewhere = null;
+    this.show({ status: 'hidden', untold: true });
+    await this.ports.memory.write({ id: UNKNOWN_ID, until, ended: 'pending' });
+    void this.tell().then((told) => {
+      if (told && version === this.version) this.close(null);
+    });
   }
 
   /** Stops sending at once, with or without a connection, and says whether the server knows. */
@@ -113,17 +138,18 @@ export class Visibility {
     const answer = await server.read();
     if (version !== this.version || this.starting) return;
     if (!answer) {
-      if (kept && !kept.ended && now() < kept.until)
-        this.show({ status: 'hidden', ended: 'pending' });
+      if (kept && !kept.ended && now() < kept.until) this.pending();
       return;
     }
     const { current } = answer;
-    if (current && current.id !== kept?.id) {
+    const own = current?.id === kept?.id || kept?.id === UNKNOWN_ID;
+    if (current && !own) {
+      this.elsewhere = current;
       this.show({ status: 'visible', until: current.until });
       return;
     }
-    if (current && !(await server.hide())) {
-      if (version === this.version) this.show({ status: 'hidden', ended: 'pending' });
+    if (current && !(await this.tell())) {
+      if (version === this.version && !isUntold(this.state)) this.pending();
       return;
     }
     if (version !== this.version) return;
@@ -133,14 +159,18 @@ export class Visibility {
     this.close(kept.ended ?? (now() >= kept.until ? 'time' : 'interrupted'), kept);
   }
 
-  /** The reason has been read. */
-  dismiss(): void {
-    this.close(null);
+  /** The reason has been read. If the server does not know yet, it is still told later. */
+  async dismiss(): Promise<void> {
+    if (!isUntold(this.state)) return this.close(null);
+    this.show({ status: 'hidden', untold: true });
+    const kept = await this.ports.memory.read();
+    if (kept && isUntold(this.state)) await this.ports.memory.write({ ...kept, ended: 'pending' });
   }
 
   /** The session is over: the server has been told by who closed it. */
   async forget(): Promise<void> {
     this.version += 1;
+    this.elsewhere = null;
     await this.stopSending();
     await this.ports.memory.write(null);
     this.show({ status: 'unknown' });
@@ -163,17 +193,29 @@ export class Visibility {
   private async end(reason?: Ended): Promise<boolean> {
     this.version += 1;
     const { version } = this;
-    const own = this.turn;
-    const kept = own ? { id: own.id, until: own.until } : await this.ports.memory.read();
+    const own = this.turn ?? this.elsewhere;
+    this.elsewhere = null;
     this.show({ status: 'hidden', ...(reason ? { ended: reason } : {}) });
     await this.stopSending();
+    const kept = own ? { id: own.id, until: own.until } : await this.ports.memory.read();
     // Written before asking: without an answer, the app closed or not, the server is told later.
     if (kept) await this.ports.memory.write({ ...kept, ended: reason ?? 'pending' });
-    const told = await this.ports.server.hide();
+    const told = await this.tell();
     if (version !== this.version) return told;
-    if (!told && !reason) this.show({ status: 'hidden', ended: 'pending' });
+    if (!told && !reason) this.pending();
+    if (!told && reason) this.show({ status: 'hidden', ended: reason, untold: true });
     if (told && !reason) this.close(null);
     return told;
+  }
+
+  private tell(): Promise<boolean> {
+    const told = this.ports.server.hide();
+    this.telling = told;
+    return told;
+  }
+
+  private pending(): void {
+    this.show({ status: 'hidden', ended: 'pending', untold: true });
   }
 
   private close(ended: Ended | null, kept?: Kept): void {
@@ -191,6 +233,9 @@ export class Visibility {
     for (const listener of this.listeners) listener();
   }
 }
+
+export const isUntold = (state: State): boolean =>
+  state.status === 'hidden' && state.untold === true;
 
 export const minutesLeft = (until: number, now: number): number =>
   Math.max(0, Math.ceil((until - now) / 60_000));

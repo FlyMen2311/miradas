@@ -52,6 +52,8 @@ Los números están en un solo archivo del dominio y se ajustan con pruebas real
 
 **Límite conocido**: un móvil manipulado que diga siempre el mismo sitio falso no se detecta. Tiene que pasar allí 5 minutos
 visible y solo ve a quien encaja. Comprobar que la app es la auténtica (Play Integrity, App Attest) se valora en la 007.
+Tampoco se detecta si se oculta y se hace visible otra vez antes de cada salto: al ocultarse se borra su última posición, como
+pide la spec, y no queda con qué comparar. En cada sitio tiene que pasar igualmente los 5 minutos. Las dos cosas, en la 007.
 
 ## D7. Quién puede ver a quién, en un solo sitio
 Una función del dominio, `canMeet`: las dos cuentas completas, cada una busca lo que es la otra, las edades caben y no hay
@@ -72,7 +74,8 @@ exista. No guarda nada nuevo en el servidor. Lleva también, cifrada, la huella 
 ## D10. Bloqueos y denuncias tras borrar la cuenta
 Se guarda desde el principio la huella del correo del bloqueado o denunciado, con la clave que ya usa la 002. Al borrarse su
 cuenta por cualquier vía, un disparador de la base de datos pone el plazo de 1 año. Al hacerse visible, una cuenta nueva con la
-misma huella recupera sus bloqueos y denuncias antes de poder coincidir con nadie. La huella no cambia, porque en la 002 el
+misma huella recupera sus bloqueos y denuncias antes de poder coincidir con nadie. Además, los bloqueos se miran también por
+la huella, por si se bloquea con una tarjeta antigua a quien ya ha vuelto. La huella no cambia, porque en la 002 el
 correo tampoco.
 
 ## D11. Irse del sitio

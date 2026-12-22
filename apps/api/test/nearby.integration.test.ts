@@ -2,6 +2,10 @@ import { randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { CleanupTimer } from '../src/modules/encounters/adapters/cleanup-timer';
+import {
+  COINCIDENCE_STORE,
+  type CoincidenceStore,
+} from '../src/modules/encounters/application/ports';
 import { PHOTO_STORE, type PhotoStore } from '../src/modules/profile/application/photo-ports';
 import { openValkey } from '../src/valkey/valkey.module';
 import { fitsSchema } from './contract';
@@ -155,6 +159,24 @@ describe('«Cerca»', () => {
     const valkey = openValkey(api.valkeyUrl);
     expect(await valkey.keys('*')).toEqual([]);
     valkey.disconnect();
+  });
+
+  it('does not bring back who disappears just as the while is being completed', async () => {
+    const [ana, bea] = await pair('race');
+    const store = api.app.get<CoincidenceStore>(COINCIDENCE_STORE, { strict: false });
+    const tomorrow = new Date(Date.now() + 24 * 60 * 60_000);
+    let forgotten: Promise<void> | undefined;
+    // Asked and answered before the other hides, and written after.
+    await store.renew(bea.userId, [ana.userId], tomorrow, async (ids) => {
+      forgotten = store.forget(ana.userId);
+      await new Promise((resolve) => setTimeout(resolve, 200));
+      return new Set(ids);
+    });
+    await forgotten;
+    expect(await api.cards(bea)).toEqual([]);
+    // And if the other had hidden already.
+    await store.renew(bea.userId, [ana.userId], tomorrow, async () => new Set([bea.userId]));
+    expect(await api.cards(bea)).toEqual([]);
   });
 
   it('erases what has ended, and only that', async () => {

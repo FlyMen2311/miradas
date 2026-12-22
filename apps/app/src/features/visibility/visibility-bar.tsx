@@ -64,7 +64,7 @@ export function VisibilityBar() {
             label={t('visibility.understood')}
             onPress={() => {
               setByHand(false);
-              visibility.dismiss();
+              void visibility.dismiss();
             }}
           />
         ) : (

@@ -34,10 +34,10 @@ function People() {
   const { index, go } = useCurrent(people);
   const person = people[index];
 
-  // A few before the end, so that nobody waits.
+  // A few before the end, so that nobody waits. Looked at again with each refresh, in case it could not be read.
   useEffect(() => {
-    if (index >= people.length - 3) void nearby.more();
-  }, [index, people.length]);
+    if (state.status === 'ready' && index >= state.people.length - 3) void nearby.more();
+  }, [index, state]);
 
   if (acting?.what === 'block') {
     return (

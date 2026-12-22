@@ -155,6 +155,11 @@ export class ValkeyVisibilityStore implements VisibilityStore {
     return met as string[];
   }
 
+  async visibleAmong(ids: string[]): Promise<Set<string>> {
+    const turns = await reached(this.valkey.mget(ids.map((id) => `visible:${id}`)));
+    return new Set(ids.filter((_, at) => turns[at] !== null));
+  }
+
   async forgetSilent(before: Date): Promise<void> {
     await this.run(FORGET_SILENT, before.getTime());
   }

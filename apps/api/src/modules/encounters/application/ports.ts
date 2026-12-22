@@ -29,6 +29,7 @@ export interface VisibilityStore {
    */
   place(userId: string, position: Position, verdict: Verdict, now: Date): Promise<string[]>;
   /** Forgets the positions of those who have not sent one since then. */
+  visibleAmong(ids: string[]): Promise<Set<string>>;
   forgetSilent(before: Date): Promise<void>;
 }
 
@@ -49,7 +50,13 @@ export type Met = { id: string; person: string; dismissed: boolean };
 
 export interface CoincidenceStore {
   /** One for each pair, however many times they meet and whoever is named first. */
-  renew(userId: string, others: string[], expiresAt: Date): Promise<void>;
+  /** Only of those `stillVisible`, asked while nobody of them can be forgotten: one who disappears stays out. */
+  renew(
+    userId: string,
+    others: string[],
+    expiresAt: Date,
+    stillVisible: (ids: string[]) => Promise<Set<string>>,
+  ): Promise<void>;
   /** In force and not dismissed, by identifier, so that the order says nothing of when. */
   list(userId: string, now: Date, limit: number, after?: string): Promise<Met[]>;
   /** In force, dismissed or not. */

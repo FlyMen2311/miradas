@@ -9,13 +9,44 @@ import type { CoincidenceStore, Met } from '../application/ports';
 export class DrizzleCoincidenceStore implements CoincidenceStore {
   constructor(@Inject(DATABASE) private readonly db: Database) {}
 
-  async renew(userId: string, others: string[], expiresAt: Date): Promise<void> {
+  async renew(
+    userId: string,
+    others: string[],
+    expiresAt: Date,
+    stillVisible: (ids: string[]) => Promise<Set<string>>,
+  ): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      const everyone = [userId, ...others];
+      // Shared by those who meet, and waited for by `forget`. In order, so that none waits for another in a circle.
+      await tx.execute(sql`
+        select pg_advisory_xact_lock_shared(key) from (
+          select distinct hashtextextended(id, 0) as key
+          from jsonb_array_elements_text(${JSON.stringify(everyone)}::jsonb) id order by key
+        ) keys`);
+      const visible = await stillVisible(everyone);
+      if (!visible.has(userId)) return;
+      await this.save(
+        tx,
+        userId,
+        others.filter((id) => visible.has(id)),
+        expiresAt,
+      );
+    });
+  }
+
+  private async save(
+    db: Pick<Database, 'insert'>,
+    userId: string,
+    others: string[],
+    expiresAt: Date,
+  ): Promise<void> {
+    if (others.length === 0) return;
     const pairs = others
       .map((other) => (userId < other ? [userId, other] : [other, userId]) as [string, string])
       // Always in the same order: two requests that renew the same pairs at once must not wait for each other.
       .sort(([a, b], [c, d]) => (a === c ? (b < d ? -1 : 1) : a < c ? -1 : 1))
       .map(([personA, personB]) => ({ personA, personB, expiresAt }));
-    await this.db
+    await db
       .insert(coincidence)
       .values(pairs)
       .onConflictDoUpdate({
@@ -54,7 +85,11 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
   }
 
   async forget(userId: string): Promise<void> {
-    await this.db.delete(coincidence).where(ofOne(userId));
+    await this.db.transaction(async (tx) => {
+      // Waits for whoever is being noted as having met them right now, and then erases that too.
+      await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${userId}, 0))`);
+      await tx.delete(coincidence).where(ofOne(userId));
+    });
   }
 
   async forgetExpired(now: Date): Promise<void> {

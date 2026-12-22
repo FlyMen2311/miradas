@@ -120,6 +120,17 @@ describe('keeping away from someone', () => {
     ).toEqual([{ reported: back.userId, expires_at: null }]);
   });
 
+  it('works with an old card on who has already come back and is visible', async () => {
+    const { ana, bea, ticket } = await met('quick');
+    await api.send(bea, 'DELETE', '/me');
+    const back = await api.person('quick-b@x.test', 'Bea');
+    await api.send(back, 'POST', '/visibility', again);
+    await api.meet(ana, back);
+    expect(await api.cards(ana)).toHaveLength(1);
+    expect((await api.send(ana, 'POST', '/blocks', { ticket })).statusCode).toBe(204);
+    expect([await api.cards(ana), await api.cards(back)]).toEqual([[], []]);
+  });
+
   it('does not find who comes back after the year', async () => {
     const { ana, bea, ticket } = await met('late');
     await api.send(ana, 'POST', '/blocks', { ticket });
