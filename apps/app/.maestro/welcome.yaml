@@ -1,4 +1,4 @@
-# Story 1: the welcome shows the name, the tagline and both buttons; a button says it is not available yet.
+# Story 1: the welcome shows the name, the tagline and both buttons; both buttons open the sign-in.
 appId: app.miradas
 ---
 - launchApp:
@@ -10,8 +10,10 @@ appId: app.miradas
 - assertVisible: "Crear cuenta"
 - assertVisible: "Ya tengo cuenta"
 - tapOn: "Crear cuenta"
-- assertVisible: "Esta parte aún no está disponible. Muy pronto."
-- tapOn: "Entendido"
+- assertVisible: "¿Cuál es tu correo?"
+# The keyboard is open: the first «back» only closes it.
+- hideKeyboard
+- back
 - assertVisible: "Ya tengo cuenta"
 - tapOn: "Ya tengo cuenta"
-- assertVisible: "Esta parte aún no está disponible. Muy pronto."
+- assertVisible: "¿Cuál es tu correo?"

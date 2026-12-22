@@ -1,0 +1,28 @@
+# Spec 002, story 1: an account by mail, with the code read from the local mailbox, that is still open after closing
+# the app.
+appId: app.miradas
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Crear cuenta"
+    timeout: 15000
+- tapOn: "Crear cuenta"
+- assertVisible: "¿Cuál es tu correo?"
+# The field is focused when the screen opens.
+- inputText: "e2e@example.com"
+- tapOn: "Enviarme el código"
+- extendedWaitUntil:
+    visible: "Escribe el código"
+    timeout: 15000
+- runScript: read-code.js
+- inputText: ${output.code}
+- tapOn: "Entrar"
+- extendedWaitUntil:
+    visible: "Ya estás dentro"
+    timeout: 15000
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Ya estás dentro"
+    timeout: 15000

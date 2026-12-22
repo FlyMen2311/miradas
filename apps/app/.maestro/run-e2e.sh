@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The CI's end-to-end run on the emulator (stories 1 and 2), from the repository root, with the compose stack up.
+# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, story 1 of spec 002), from the repository root, with the compose stack up.
 # Maestro's screenshots and view hierarchy, and the phone's log, are kept in e2e-output/ to find the cause of a failure.
 set -euo pipefail
 
@@ -34,3 +34,4 @@ api_must_be_down
 flow server-down
 docker compose up --wait api
 flow server-back
+flow sign-in

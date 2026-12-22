@@ -3,9 +3,7 @@
     "name": "Miradas",
     "tagline": "Esa mirada no tiene por qué quedarse en nada.",
     "createAccount": "Crear cuenta",
-    "signIn": "Ya tengo cuenta",
-    "notAvailable": "Esta parte aún no está disponible. Muy pronto.",
-    "dismiss": "Entendido"
+    "signIn": "Ya tengo cuenta"
   },
   "serverStatus": {
     "checking": "Comprobando la conexión",
@@ -14,5 +12,42 @@
       "body": "Comprueba tu conexión e inténtalo de nuevo.",
       "retry": "Reintentar"
     }
+  },
+  "signIn": {
+    "email": {
+      "title": "¿Cuál es tu correo?",
+      "body": "Te enviaremos un código para entrar. No necesitas contraseña.",
+      "label": "Correo electrónico",
+      "send": "Enviarme el código",
+      "sending": "Enviando…",
+      "haveCode": "Ya tengo un código"
+    },
+    "code": {
+      "title": "Escribe el código",
+      "body": "Lo hemos enviado a {{email}}. Sirve durante 10 minutos.",
+      "label": "Código de 6 cifras",
+      "enter": "Entrar",
+      "checking": "Comprobando…",
+      "resend": "Enviar otro código",
+      "resent": "Te hemos enviado otro código.",
+      "changeEmail": "Cambiar de correo"
+    },
+    "error": {
+      "invalidEmail": "Escribe un correo válido, como nombre@ejemplo.com.",
+      "incompleteCode": "El código tiene 6 cifras.",
+      "wrongCode": "Ese código no es correcto. Revísalo.",
+      "expiredCode": "Ese código ha caducado. Pide otro.",
+      "tooManyAttempts": "Demasiados intentos con ese código. Pide otro.",
+      "tooMany": "Has pedido demasiados códigos. Espera un poco.",
+      "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.",
+      "wait": {
+        "seconds": "Podrás pedir otro código en {{count}} s.",
+        "minutes": "Podrás pedir otro código en {{count}} min."
+      }
+    }
+  },
+  "signedIn": {
+    "title": "Ya estás dentro",
+    "body": "Las preguntas para completar tu cuenta llegan enseguida."
   }
 }

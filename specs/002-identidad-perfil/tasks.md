@@ -33,10 +33,10 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 - [X] T010 [US1] Envío de correo por SMTP con textos en español en `apps/api/src/modules/identity/mailer.ts`
 - [X] T011 [US1] Configurar Better Auth (emailOTP, sesión de 90 días que se alarga al usarse, límites en base de datos, `disableImplicitLinking`, plugin `expo`) en `apps/api/src/modules/identity/auth.ts` (research D3, D4)
 - [X] T012 [US1] Montar `/v1/auth/*` en Fastify en `apps/api/src/app.ts` y el guardián de sesión en `apps/api/src/modules/identity/session.guard.ts`
-- [ ] T013 [US1] Cliente de cuentas con `expo-secure-store` en `apps/app/src/features/auth/auth-client.ts`, instalando antes con `expo install` better-auth, @better-auth/expo, expo-secure-store, expo-network y expo-web-browser; el cliente de `@miradas/api-client` manda la cookie de la sesión en cada petición
-- [ ] T014 [P] [US1] Test de la máquina de estados de entrar (correo, código, error, reintento sin perder lo escrito) en `apps/app/src/features/auth/sign-in-state.test.ts`
-- [ ] T015 [US1] Estados en `apps/app/src/features/auth/sign-in-state.ts` y pantallas de correo y código en `apps/app/src/app/entrar/`, con textos en `apps/app/src/i18n/es.json`; al llegar al límite de envíos, decir cuándo se puede volver a pedir el código
-- [ ] T016 [US1] Enlazar «Crear cuenta» y «Ya tengo cuenta» desde `apps/app/src/features/welcome/welcome-screen.tsx` y decidir la primera pantalla según la sesión en `apps/app/src/app/_layout.tsx`
+- [X] T013 [US1] Cliente de cuentas con `expo-secure-store` en `apps/app/src/features/auth/auth-client.ts`, instalando antes con `expo install` better-auth, @better-auth/expo, expo-secure-store, expo-network y expo-web-browser; el cliente de `@miradas/api-client` manda la cookie de la sesión en cada petición
+- [X] T014 [P] [US1] Test de la máquina de estados de entrar (correo, código, error, reintento sin perder lo escrito) en `apps/app/src/features/auth/sign-in-state.test.ts`
+- [X] T015 [US1] Estados en `apps/app/src/features/auth/sign-in-state.ts` y pantallas de correo y código en `apps/app/src/app/entrar/`, con textos en `apps/app/src/i18n/es.json`; al llegar al límite de envíos, decir cuándo se puede volver a pedir el código
+- [X] T016 [US1] Enlazar «Crear cuenta» y «Ya tengo cuenta» desde `apps/app/src/features/welcome/welcome-screen.tsx` y decidir la primera pantalla según la sesión en `apps/app/src/app/_layout.tsx`
 
 **Punto de control**: se crea una cuenta y se vuelve a entrar, en la API y en la app.
 
@@ -96,7 +96,7 @@ borrar. Orden: 1 (correo), 2, 3, 4, 6, 5 y al final Google y Apple (US1), que ne
 **Necesita** del propietario: proyecto de Google Cloud y cuenta de Apple Developer (plan).
 
 - [ ] T043 [US1] Test de integración con un verificador de tokens de prueba en `apps/api/test/social.integration.test.ts`: cuenta nueva, mismo correo que no se une solo, unión tras el código, menor bloqueado y Apple sin correo la segunda vez
-- [ ] T044 [US1] Proveedores Google y Apple en `apps/api/src/modules/identity/auth.ts`
+- [ ] T044 [US1] Proveedores Google y Apple en `apps/api/src/modules/identity/auth.ts`; añadir `/sign-in/social` a las rutas servidas de `identity/auth.route.ts`, con su test
 - [ ] T045 [US1] Tabla `apple_token`, `PUT /v1/me/apple-authorization`, cifrado y revocación al borrar en `apps/api/src/modules/account/`, con test (research D6; data-model.md `apple_token.refresh_token`)
 - [ ] T046 [US1] Botones de Google y de Apple (solo iPhone) en `apps/app/src/features/auth/social.ts`, cargados solo si el módulo nativo existe, unión de cuentas con el código, y envío del código de autorización de Apple a `PUT /v1/me/apple-authorization`
 - [ ] T047 [US1] Configurar en `apps/app/app.json` los plugins de Google y Apple y documentar la compilación de desarrollo en `docs/instalacion.md`
