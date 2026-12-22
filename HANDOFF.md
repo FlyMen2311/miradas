@@ -36,12 +36,11 @@
 
 ## Siguiente tarea
 
-1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas 48 de 51 (`tasks.md`). Falta el botón
-   de Google en la app (T046, T047) y lo de T049 que se mira en un móvil
-   (`checklists/manual.md`). Revisiones de código y de seguridad hechas y corregidas; `quickstart.md` recorrido contra
-   Docker, menos Google, Apple y las pantallas. `pnpm check` en verde el 2026-12-22 (67 tests de la app, 115 de la API).
-2. La CI de la #14 está entera en verde en `af28ffc` (ronda 51045140326): Android, iOS y los ocho flujos del emulador, con
-   la foto, cerrar sesión y borrar la cuenta.
+1. Spec 002, sin el botón de Google: pull request #14, que el propietario pidió fusionar con la CI en verde (2026-12-22).
+   Hechas 48 de 51 (`tasks.md`). Faltan T046 y T047 (Google), en una rama y una pull request nuevas, y lo de T049 que se
+   mira en un móvil (`checklists/manual.md`). Revisiones de código y de seguridad hechas y corregidas; `quickstart.md`
+   recorrido contra Docker, menos Google y las pantallas. `pnpm check` en verde (67 tests de la app, 115 de la API).
+2. En el emulador pasan los ocho flujos, con la foto, cerrar sesión y borrar la cuenta (`af28ffc`, ronda 51045140326).
 3. PR #13 fusionada en `main` (`84dcb6b`): una fusión ya no cancela la CI de la anterior y, si falla Android, queda el
    registro de Gradle. La causa del fallo al descargar `foojay-resolver-convention` sigue sin conocerse.
 4. `react-native-nitro-google-signin` no compila sin el ID de cliente de iOS: se instala cuando estén los tres ID.
