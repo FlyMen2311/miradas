@@ -13,20 +13,20 @@ dependencias pendientes). Historias: US1 hacerse visible, US2 coincidir, US3 «C
 
 Si T003 o T004 fallan, se para y se consulta al propietario antes de seguir (plan, Riesgos).
 
-- [ ] T001 Instalar `expo-location` y `expo-task-manager` 58 en `apps/app/package.json` y configurarlos en `apps/app/app.json`: solo «mientras se usa la app», modo `location` en iPhone, servicio en primer plano en Android, textos de permiso en español y `ACCESS_BACKGROUND_LOCATION` y `RECEIVE_BOOT_COMPLETED` bloqueados
-- [ ] T002 Actualizar en `.github/workflows/ci.yml` la lista de permisos del APK con los nuevos del plan y ninguno más
+- [X] T001 Instalar `expo-location` y `expo-task-manager` 58 en `apps/app/package.json` y configurarlos en `apps/app/app.json`: solo «mientras se usa la app», modo `location` en iPhone, servicio en primer plano en Android, textos de permiso en español y `ACCESS_BACKGROUND_LOCATION` y `RECEIVE_BOOT_COMPLETED` bloqueados
+- [X] T002 Actualizar en `.github/workflows/ci.yml` la lista de permisos del APK con los nuevos del plan y ninguno más
 - [ ] T003 Tarea de ubicación mínima en `apps/app/src/features/visibility/location-task.ts` y comprobación en el emulador de que siguen llegando posiciones con la pantalla apagada y solo ese permiso (`apps/app/.maestro/run-e2e.sh`)
 - [ ] T004 Comprobar en el simulador de iPhone, con la app en segundo plano, que siguen llegando posiciones con solo ese permiso, en el trabajo `ios` de `.github/workflows/ci.yml`; anotar el resultado en `research.md` D1 y dejar el móvil bloqueado para el iPhone real (009)
 
 ## Fase 2: Base común
 
-- [ ] T005 [P] Añadir Valkey 9.2.2 sin disco ni volumen a `compose.yaml`, con comprobación de salud y `VALKEY_URL` para `api`; la misma variable en `.env.example` y en `apps/api/src/config/env.ts`, con su test
-- [ ] T006 Instalar `iovalkey` 0.4.0 en `apps/api/package.json` y la conexión en `apps/api/src/valkey/valkey.module.ts`; si no responde, las rutas que la usan dan 503 y el resto de la API sigue
-- [ ] T007 [P] Valkey real en `apps/api/test/services.ts` (Testcontainers)
-- [ ] T008 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `coincidence.id`, `coincidence.person_a`, `coincidence.person_b`, `coincidence.expires_at`, `dismissal.viewer`, `dismissal.person`, `dismissal.until`, `block.id`, `block.blocker`, `block.blocked`, `block.blocked_hash`, `block.expires_at`, `report.id`, `report.created_at`, `report.reporter`, `report.reported`, `report.reported_hash`, `report.reason`, `report.text` y `report.expires_at`
-- [ ] T009 Disparador que pone `block.expires_at` y `report.expires_at` (data-model.md) al borrarse la cuenta por cualquier vía, en una migración de `apps/api/drizzle/`, con test de integración en `apps/api/test/database.integration.test.ts`
-- [ ] T010 [P] Añadir el contrato de la 003 a `apps/api/test/contract.ts`, con sus parámetros
-- [ ] T011 [P] Módulos `encounters` y `safety` en `.dependency-cruiser.cjs`, comprobado en `scripts/arch-rules.test.mjs`
+- [X] T005 [P] Añadir Valkey 9.2.2 sin disco ni volumen a `compose.yaml`, con comprobación de salud y `VALKEY_URL` para `api`; la misma variable en `.env.example` y en `apps/api/src/config/env.ts`, con su test
+- [X] T006 Instalar `iovalkey` 0.4.0 en `apps/api/package.json` y la conexión en `apps/api/src/valkey/valkey.module.ts`; si no responde, las rutas que la usan dan 503 y el resto de la API sigue
+- [X] T007 [P] Valkey real en `apps/api/test/services.ts` (Testcontainers)
+- [X] T008 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `coincidence.id`, `coincidence.person_a`, `coincidence.person_b`, `coincidence.expires_at`, `dismissal.viewer`, `dismissal.person`, `dismissal.until`, `block.id`, `block.blocker`, `block.blocked`, `block.blocked_hash`, `block.expires_at`, `report.id`, `report.created_at`, `report.reporter`, `report.reported`, `report.reported_hash`, `report.reason`, `report.text` y `report.expires_at`
+- [X] T009 Disparador que pone `block.expires_at` y `report.expires_at` (data-model.md) al borrarse la cuenta por cualquier vía, en una migración de `apps/api/drizzle/`, con test de integración en `apps/api/test/database.integration.test.ts`
+- [X] T010 [P] Añadir el contrato de la 003 a `apps/api/test/contract.ts`, con sus parámetros
+- [X] T011 [P] Módulos `encounters` y `safety` en `.dependency-cruiser.cjs`, comprobado en `scripts/arch-rules.test.mjs`
 
 ## Fase 3: Hacerse visible un rato (historia 1, P1)
 

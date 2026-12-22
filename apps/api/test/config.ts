@@ -9,6 +9,7 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     AUTH_URL: 'http://127.0.0.1:3100',
     AUTH_SECRET: 'test-only-session-secret-0123456789',
     IDENTITY_HASH_KEY: 'test-only-fingerprint-key-0123456789',
+    VALKEY_URL: 'redis://127.0.0.1:1',
     SMTP_URL: 'smtp://127.0.0.1:1',
     MAIL_FROM: 'Miradas <hola@miradas.test>',
     S3_ENDPOINT: 'http://127.0.0.1:1',

@@ -32,6 +32,8 @@ const Env = z
      * say who is calling, which the limits by connection count by. Without them, whoever connects is who calls.
      */
     TRUSTED_PROXIES: list.optional(),
+    /** Positions, for minutes and only in memory (spec 003). */
+    VALKEY_URL: z.url({ protocol: /^rediss?$/ }),
     SMTP_URL: z.url({ protocol: /^smtps?$/ }),
     MAIL_FROM: z.string().min(3),
     S3_ENDPOINT: z.url({ protocol: /^https?$/ }),

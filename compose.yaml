@@ -36,6 +36,19 @@ services:
       timeout: 3s
       retries: 10
 
+  # Where people are, for minutes and only in memory: no volume and nothing written to disk (spec 003, research D5).
+  valkey:
+    image: valkey/valkey:9.2.2-alpine3.25
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+    read_only: true
+    ports:
+      - "127.0.0.1:6389:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   # The local mailbox: every mail the API sends ends here. Read it at http://127.0.0.1:8035.
   mailpit:
     image: axllent/mailpit:v1.35.1
@@ -60,6 +73,7 @@ services:
       AUTH_URL: ${MIRADAS_AUTH_URL:-http://127.0.0.1:3100}
       AUTH_SECRET: local-only-session-secret-change-me-0000
       IDENTITY_HASH_KEY: local-only-fingerprint-key-change-me-000
+      VALKEY_URL: redis://valkey:6379
       SMTP_URL: smtp://mailpit:1025
       MAIL_FROM: Miradas <hola@miradas.test>
       S3_ENDPOINT: http://rustfs:9000
@@ -81,6 +95,8 @@ services:
       rustfs:
         condition: service_healthy
       mailpit:
+        condition: service_healthy
+      valkey:
         condition: service_healthy
 
 volumes:

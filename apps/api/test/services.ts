@@ -9,6 +9,18 @@ export async function startPostgres() {
   return { url: container.getConnectionUri(), stop: () => container.stop() };
 }
 
+export async function startValkey() {
+  const container = await new GenericContainer('valkey/valkey:9.2.2-alpine3.25')
+    .withCommand(['valkey-server', '--save', '', '--appendonly', 'no'])
+    .withExposedPorts(6379)
+    .withWaitStrategy(Wait.forLogMessage('Ready to accept connections'))
+    .start();
+  return {
+    url: `redis://${container.getHost()}:${container.getMappedPort(6379)}`,
+    stop: () => container.stop(),
+  };
+}
+
 export async function startPhotoStore() {
   const container = await new GenericContainer('rustfs/rustfs:1.1.0')
     .withEnvironment({ RUSTFS_ACCESS_KEY: 'test', RUSTFS_SECRET_KEY: 'test-only-password' })
