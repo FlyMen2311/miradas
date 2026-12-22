@@ -16,6 +16,8 @@ mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004)
 - Q: ¿Cuándo aparece alguien en «Cerca» y cuánto sigue? → A: Al completar el rato juntos; sigue 24 horas.
 - Q: ¿Qué parte de bloquear y denunciar entra en la 003? → A: Bloquear completo, y denunciar con un motivo que queda
   guardado; revisar denuncias y suspender cuentas, en la 007.
+- Q: Si alguien bloqueado o denunciado borra su cuenta y vuelve con el mismo correo, ¿siguen valiendo el bloqueo y la
+  denuncia? → A: Sí, 1 año desde que la borra; solo se guardan una huella cifrada, el bloqueo y la denuncia.
 
 ## Historias de usuario
 
@@ -98,6 +100,8 @@ denunciar y comprobar que queda guardado con su motivo.
    denuncia queda guardada, la persona queda bloqueada, no se le avisa y leo que se ha recibido.
 3. **Dado** que no hay conexión, **cuando** bloqueo o denuncio, **entonces** leo que no se ha podido y puedo reintentarlo,
    sin perder lo escrito.
+4. **Dado** que alguien a quien bloqueé borra su cuenta y se registra otra vez con el mismo correo antes de 1 año,
+   **cuando** volvemos a coincidir, **entonces** ninguno ve al otro.
 
 ## Casos límite
 
@@ -134,7 +138,10 @@ denunciar y comprobar que queda guardado con su motivo.
 - **FR-013**: bloquear y denunciar DEBEN estar a un toque en cada pantalla donde aparezca otra persona. El bloqueo corta en
   los dos sentidos, sin fecha de fin; una denuncia guarda quién, a quién, el motivo y cuándo, y bloquea.
 - **FR-014**: una coincidencia DEBE verse durante 24 horas desde la última vez que se completó, y después borrarse.
-- **FR-015**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
+- **FR-015**: si una persona bloqueada o denunciada borra su cuenta, el bloqueo y la denuncia DEBEN seguir valiendo 1 año
+  para quien vuelva con el mismo correo, y después borrarse solos. De esa persona solo se conserva una huella cifrada que
+  no permite saber quién es. Es la única excepción al borrado completo de la 002, y la pantalla de borrar la cuenta lo dice.
+- **FR-016**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
 
 ## Entidades
 
