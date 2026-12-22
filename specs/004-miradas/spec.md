@@ -2,7 +2,7 @@
 
 **Rama**: `004-miradas` · **Fecha**: 2026-12-22
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-22.
 
 **Objetivo**: que una persona pueda decirle a alguien con quien ha coincidido que le interesa, con un gesto y sin
 abordarle, y que las dos lo sepan solo si las dos quieren. Es el paso entre «Cerca» (003) y hablar (005).
