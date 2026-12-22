@@ -36,10 +36,12 @@
 
 ## Siguiente tarea
 
-1. Spec 001 fusionada en `main` el 2026-12-22 (PR #4, `83c0e8a`). En la CI de `main` falló `android` al descargar el
-   plugin de Gradle `foojay-resolver-convention` (también pasó una vez en T042); se relanzó. Falta corregir la causa.
-2. Spec 002 (rama `002-identidad-perfil`, sin subir): spec y plan aprobados el 2026-12-22, 51 tareas, analizadas y
-   corregidas. Falta llevar estos documentos a `main` en su propia pull request; después, `/speckit-implement` desde T001
-   en otra rama.
-3. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
+1. Spec 002 en `feat/002-identidad-perfil`, pull request #14 en borrador. Hechas T001–T022 (`tasks.md`): cuentas por
+   correo con código y bloqueo de menores de 18. `pnpm check` en verde el 2026-12-22 (48 tests de la app, 38 de la API).
+   Sigue la fase 5, historia 3 (preguntas), desde T023.
+2. Sin comprobar todavía en un móvil: los flujos `sign-in.yaml` y `underage.yaml` corren por primera vez en la CI de la #14.
+3. PR #13 (`chore/ci-diagnostico`): guarda el registro de Gradle. La CI de `main` pasó entera al tercer intento; la causa
+   del fallo al descargar `foojay-resolver-convention` sigue sin conocerse. Fusionar solo con permiso del propietario.
+4. Fase 9 (Google y Apple) necesitará el proyecto de Google Cloud y la cuenta de Apple Developer del propietario.
+5. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
