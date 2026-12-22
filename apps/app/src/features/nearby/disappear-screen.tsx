@@ -2,6 +2,7 @@ import { disappear } from '@miradas/api-client';
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo } from 'react-native';
+import { looks, refreshLists } from '@/features/looks/looks';
 import { visibility } from '@/features/visibility/visibility';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
@@ -24,6 +25,8 @@ export function DisappearScreen() {
     await visibility.hide();
     if ((await send((signal) => disappear({ signal }))) !== 'done') return;
     nearby.clear();
+    // The pending looks went too; who one has already looked at stays.
+    void Promise.all([looks.refresh(), refreshLists()]);
     AccessibilityInfo.announceForAccessibility(t('nearby.disappear.done'));
     leave();
   };

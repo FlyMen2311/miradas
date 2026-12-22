@@ -41,13 +41,14 @@ export const mutual = new NearbyList<MutualPerson>(mutualPage);
 /** «Os habéis mirado» shows this one. Those already opened are not opened again if the server could not be told. */
 export const meeting: { person?: MutualPerson; opened: Set<string> } = { opened: new Set() };
 
-/** Someone who has looked back and has not been opened yet, wherever they are in the list. */
-export async function newMutual(): Promise<MutualPerson | undefined> {
-  let page = await mutualPage();
-  for (;;) {
-    const found = page?.people.find((person) => person.new && !meeting.opened.has(person.id));
-    if (found || !page?.next) return found;
-    page = await mutualPage(page.next);
+/** Someone who has looked back and has not been opened yet, wherever they are in the list; null if it could not be read. */
+export async function newMutual(): Promise<MutualPerson | undefined | null> {
+  for (let after: string | undefined; ; ) {
+    const page = await mutualPage(after);
+    if (!page) return null;
+    const found = page.people.find((person) => person.new && !meeting.opened.has(person.id));
+    if (found || !page.next) return found;
+    after = page.next;
   }
 }
 

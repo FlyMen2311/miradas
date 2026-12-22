@@ -34,8 +34,14 @@ function Both({ person }: { person: MutualPerson }) {
     );
   }, [id]);
 
+  // Once blocked, or reported and read: back to where it opened.
+  const leave = gone && !acting.screen;
+  useEffect(() => {
+    if (leave) router.back();
+  }, [leave, router]);
+
   if (acting.screen) return acting.screen;
-  if (gone) return <Redirect href="/miradas" />;
+  if (gone) return null;
   const photo = 'aspect-square w-full rounded-photo';
   return (
     <FormScreen title={t('looks.mutual.title')} body={t('looks.mutual.body', { name })}>

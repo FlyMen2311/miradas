@@ -323,8 +323,8 @@
     "lookAt": "Mirar a {{name}}",
     "looked": "Ya le has mirado.",
     "explain": "Una mirada no lleva texto. Si también quiere, os lo decimos a los dos.",
-    "left_one": "Te queda {{count}} mirada para hoy.",
-    "left_other": "Te quedan {{count}} miradas para hoy.",
+    "left_one": "Te queda {{count}} mirada.",
+    "left_other": "Te quedan {{count}} miradas.",
     "now": {
       "label": "Ahora",
       "explain": "Le llega en este momento."

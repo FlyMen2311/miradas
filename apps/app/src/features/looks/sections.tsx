@@ -7,6 +7,7 @@ import { totalNew } from './looks-state';
 
 const SECTIONS = ['nearby', 'looks', 'profile'] as const;
 type Section = (typeof SECTIONS)[number];
+const RETRY_MS = 5_000;
 
 /**
  * The menu, with how many looks are new (FR-014). Where it is shown, «Os habéis mirado» also opens by itself: not over
@@ -23,13 +24,19 @@ export function Sections({ current }: { current: Section }) {
   useEffect(() => {
     if (!focused || mutual === 0) return;
     let left = false;
-    void newMutual().then((person) => {
-      if (left || !person) return;
+    let again: ReturnType<typeof setTimeout> | undefined;
+    const open = async () => {
+      const person = await newMutual();
+      if (left) return;
+      if (person === null) again = setTimeout(open, RETRY_MS);
+      if (!person) return;
       meeting.person = person;
       router.push('/miradas/nueva');
-    });
+    };
+    void open();
     return () => {
       left = true;
+      clearTimeout(again);
     };
   }, [focused, mutual, router]);
 
