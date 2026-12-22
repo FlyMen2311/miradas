@@ -53,11 +53,11 @@ ocultarse, y comprobar que caduca solo y al alejarse.
 **Objetivo**: reconocer que dos personas que encajan han pasado un rato juntas. **Prueba independiente**: con posiciones de
 prueba, coinciden si toca y no coinciden si solo se cruzan, si una está oculta o si no encajan.
 
-- [ ] T026 [P] [US2] Tests y `canMeet` en `apps/api/src/modules/encounters/domain/can-meet.ts`: cuentas completas, lo que busca cada una, edades en sus límites y bloqueo en cualquiera de los dos sentidos
-- [ ] T027 [P] [US2] Tests y reglas de las posiciones en `apps/api/src/modules/encounters/domain/position.ts`: precisión, dos saltos imposibles seguidos, simulada a la primera; todos los números de research D6 en este archivo
-- [ ] T028 [US2] Test de integración en `apps/api/test/encounters.integration.test.ts`: 5 minutos juntos, cruzarse, separarse 3 minutos, ocultarse antes, no encajar, posición simulada o imposible, renovación sin duplicados y dos avisos a la vez
-- [ ] T029 [US2] Script atómico de búsqueda y rato juntos en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` (research D6)
-- [ ] T030 [US2] Caso de uso en `apps/api/src/modules/encounters/application/receive-position.ts` y `coincidence` en `apps/api/src/modules/encounters/adapters/drizzle-coincidence-store.ts`
+- [X] T026 [P] [US2] Tests y `canMeet` en `apps/api/src/modules/encounters/domain/can-meet.ts`: cuentas completas, lo que busca cada una, edades en sus límites y bloqueo en cualquiera de los dos sentidos
+- [X] T027 [P] [US2] Tests y reglas de las posiciones en `apps/api/src/modules/encounters/domain/position.ts`: precisión, dos saltos imposibles seguidos, simulada a la primera; todos los números de research D6 en este archivo
+- [X] T028 [US2] Test de integración en `apps/api/test/encounters.integration.test.ts`: 5 minutos juntos, cruzarse, separarse 3 minutos, ocultarse antes, no encajar, posición simulada o imposible, renovación sin duplicados y dos avisos a la vez
+- [X] T029 [US2] Script atómico de búsqueda y rato juntos en `apps/api/src/modules/encounters/adapters/valkey-visibility-store.ts` (research D6)
+- [X] T030 [US2] Caso de uso en `apps/api/src/modules/encounters/application/receive-position.ts` y `coincidence` en `apps/api/src/modules/encounters/adapters/drizzle-coincidence-store.ts`
 
 ## Fase 5: «Cerca» (historia 3, P1)
 

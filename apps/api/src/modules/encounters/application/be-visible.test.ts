@@ -9,10 +9,14 @@ function setUp(complete = true) {
     start: vi.fn(async () => {}),
     read: vi.fn(async () => null),
     hide: vi.fn(async () => {}),
-    place: vi.fn(async () => 'placed' as const),
+    arrive: vi.fn(async () => 'ended' as const),
+    place: vi.fn(async () => []),
     forgetSilent: vi.fn(async () => {}),
   } satisfies VisibilityStore;
-  const people = { isComplete: async () => complete };
+  const people = {
+    read: async () => [{ id: 'u', complete }],
+    blockedWith: async () => new Set<string>(),
+  };
   return {
     store,
     visible: new BeVisible(
