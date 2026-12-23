@@ -4,6 +4,8 @@ export type Person = {
   id: string;
   /** Every question answered and a photo. */
   complete: boolean;
+  /** Out of sight or suspended (spec 007): nobody comes across them, nor they across anyone. */
+  restricted?: boolean;
   name?: string;
   gender?: Gender;
   birthDate?: string;
@@ -21,7 +23,8 @@ export const NOTHING_BETWEEN: Between = { blocked: false, apart: false };
  * other. It is the same in both directions.
  */
 export function canMeet(a: Person, b: Person, { blocked, apart }: Between, now: Date): boolean {
-  return a.id !== b.id && !blocked && !apart && wants(a, b, now) && wants(b, a, now);
+  if (a.id === b.id || a.restricted || b.restricted || blocked || apart) return false;
+  return wants(a, b, now) && wants(b, a, now);
 }
 
 /**

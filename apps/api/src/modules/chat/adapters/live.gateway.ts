@@ -2,8 +2,11 @@ import type { IncomingMessage } from 'node:http';
 import { Inject, Logger, type OnApplicationBootstrap, type OnModuleDestroy } from '@nestjs/common';
 import { type OnGatewayConnection, WebSocketGateway } from '@nestjs/websockets';
 import type { WebSocket } from 'ws';
+import type { Database } from '../../../db/database';
+import { DATABASE } from '../../../db/database.module';
 import { AUTH, type Auth } from '../../identity/auth';
 import { signedIn } from '../../identity/session.guard';
+import { restricted } from '../../identity/standing';
 import type { Notices } from '../application/ports';
 
 const EVERY = 60_000;
@@ -28,7 +31,10 @@ export class LiveGateway
   private readonly phones = new Map<string, Set<Phone>>();
   private timer?: NodeJS.Timeout;
 
-  constructor(@Inject(AUTH) private readonly auth: Auth) {}
+  constructor(
+    @Inject(AUTH) private readonly auth: Auth,
+    @Inject(DATABASE) private readonly db: Database,
+  ) {}
 
   onApplicationBootstrap() {
     this.timer = setInterval(() => void this.check(), EVERY);
@@ -92,7 +98,10 @@ export class LiveGateway
   /** Null without a valid session, undefined if it could not be known. */
   private async whose(cookie: string | undefined): Promise<string | null | undefined> {
     try {
-      return await signedIn(this.auth, cookie);
+      const userId = await signedIn(this.auth, cookie);
+      if (!userId) return null;
+      // Suspended: nothing here is for them any more (spec 007).
+      return (await restricted(this.db, [userId])).get(userId) === 'suspended' ? null : userId;
     } catch {
       // Not why: an error's own text can carry someone's data.
       this.log.error('A session could not be checked');

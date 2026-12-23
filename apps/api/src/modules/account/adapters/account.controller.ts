@@ -10,6 +10,7 @@ import {
 import { ApiOperation, ApiProperty, ApiResponse } from '@nestjs/swagger';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
+import { EvenIfSuspended } from '../../identity/standing';
 import { ApplePermission } from '../application/apple-permission';
 import { DeleteAccount } from '../application/delete-account';
 
@@ -27,6 +28,7 @@ export class AccountController {
   ) {}
 
   /** Removes the person's own account at once, with everything it holds and its sessions. */
+  @EvenIfSuspended()
   @Delete()
   @HttpCode(204)
   @ApiOperation({ operationId: 'deleteMe' })
