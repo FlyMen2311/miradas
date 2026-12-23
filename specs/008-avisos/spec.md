@@ -7,6 +7,13 @@ Estado: borrador, pendiente de aprobación del propietario.
 **Objetivo**: guardar el móvil y enterarse de lo que importa. Hoy una mirada, un mensaje o una coincidencia solo se ven al abrir
 la app, y muchas caducan sin que nadie las lea.
 
+## Clarifications
+
+### Session 2026-12-23
+
+- Q: ¿Qué se lee en la pantalla bloqueada? → A: Solo que hay algo nuevo, sin nombre ni texto.
+- Q: ¿Cuándo se avisa de una coincidencia? → A: Cuando ya se han separado, unos 15 minutos después.
+
 ## Historias de usuario
 
 ### 1. Enterarme de que me miran o me escriben (P1)
@@ -27,8 +34,8 @@ prueba, y tocar cada aviso.
    hemos separado, igual que dentro de la app (006).
 6. **Dada** una mirada para «Cuando nos separemos», **entonces** el aviso llega cuando llega la mirada, nunca antes.
 7. **Dado** que tengo la app abierta, **entonces** no aparece el aviso del móvil: ya lo veo dentro.
-8. **Dado** cualquier aviso, **entonces** en la pantalla bloqueada leo
-   [NEEDS CLARIFICATION: ¿el aviso dice el nombre de la persona y el texto del mensaje, o solo que hay algo nuevo?].
+8. **Dado** cualquier aviso, **entonces** leo solo que hay algo nuevo, como «Alguien te ha mirado» o «Tienes un mensaje nuevo»,
+   sin nombre, foto ni texto, también con el móvil desbloqueado.
 
 ### 2. Saber que he coincidido con alguien (P1)
 
@@ -40,11 +47,12 @@ Voy con el móvil en el bolsillo y soy visible. Quiero enterarme de que ha apare
 dicen.
 
 1. **Dado** que he coincidido con alguien, **entonces** recibo «Has coincidido con alguien», sin nombre, foto, edad ni lugar.
-2. **Dado** que la otra persona sigue a mi lado, **entonces**
-   [NEEDS CLARIFICATION: ¿el aviso espera a que nos hayamos separado, o llega a los pocos minutos aunque sigamos juntos?].
+2. **Dado** que la otra persona sigue a mi lado, **entonces** el aviso espera: llega entre 15 y 19 minutos después de
+   separarnos, como en la segunda oportunidad (006).
 3. **Dado** que coincido con varias personas en un rato, **entonces** recibo un solo aviso, no uno por persona.
 4. **Dado** que ya he visto a esa persona en «Cerca», o que ya no está ahí, **entonces** no me avisa de ella.
 5. **Dado** que toco el aviso, **entonces** se abre «Cerca».
+6. **Dado** que dejo de ser visible o cierro la app sin que se sepa si nos hemos separado, **entonces** cuenta como separarnos.
 
 ### 3. Decidir qué me avisa (P1)
 
@@ -93,9 +101,10 @@ Me han suspendido, han contestado a mi reclamación o me piden demostrar mi edad
 - **FR-001**: DEBE avisar, con la app cerrada o en segundo plano, de: mirada recibida, mirada mutua, mensaje, segunda
   oportunidad, coincidencia y novedades de la propia cuenta.
 - **FR-002**: un aviso NUNCA DEBE decir ni permitir deducir la posición, la distancia, la dirección ni el lugar de nadie.
-- **FR-003**: el aviso de coincidencia DEBE omitir quién es y cuántas personas son, y agrupar las de un mismo rato en uno.
-- **FR-004**: el contenido que pasa por los servicios de Google y Apple DEBE ser el mínimo: ni la orientación, ni la foto, ni
-  el correo, ni el motivo de una medida.
+- **FR-003**: el aviso de coincidencia DEBE esperar a que las dos personas se hayan separado, omitir quién es y cuántas personas
+  son, y agrupar las de un mismo rato en uno.
+- **FR-004**: ningún aviso DEBE llevar nombre, foto, texto de un mensaje, correo, orientación ni motivo de una medida, ni a la vista
+  ni en lo que pasa por los servicios de Google y Apple.
 - **FR-005**: un aviso NO DEBE adelantar nada que la app todavía no enseñe, como una mirada que espera a la separación.
 - **FR-006**: NO DEBE haber avisos de miradas caducadas o rechazadas, marcas, bloqueos, denuncias ni contactos deshechos.
 - **FR-007**: antes de enviar cada aviso, el servidor DEBE volver a comprobar que quien lo recibe puede ver eso.
