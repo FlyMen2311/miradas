@@ -4,9 +4,10 @@ appId: app.miradas
 - launchApp:
     stopApp: false
 - extendedWaitUntil:
-    visible: "(Ana|Bea), 3[0-9]"
+    visible: "Foto de (Ana|Bea)"
     timeout: 45000
-- assertVisible: "Foto de (Ana|Bea)"
+- scrollUntilVisible:
+    element: "(Ana|Bea), 3[0-9]"
 - assertNotVisible: "Ahora no podemos mostrar su foto."
 - scrollUntilVisible:
     element: "Siguiente"

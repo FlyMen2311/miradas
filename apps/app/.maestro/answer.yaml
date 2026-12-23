@@ -8,9 +8,11 @@ appId: app.miradas
     timeout: 20000
 - tapOn: "Miradas, 1 nueva"
 - extendedWaitUntil:
-    visible: "Cleo, 3[0-9]"
+    visible: "Foto de Cleo"
     timeout: 15000
-- assertVisible: "Foto de Cleo"
+# On a short screen the name is under the fold.
+- scrollUntilVisible:
+    element: "Cleo, 3[0-9]"
 - scrollUntilVisible:
     element: "Dejar pasar"
 - tapOn: "Dejar pasar"
