@@ -57,6 +57,8 @@ export async function startLocations(
 export async function lookEvery(ms: number): Promise<void> {
   if (!following) return;
   await VisibilityService?.setOptions(TASK, optionsOf(following.notice, ms)).catch(() => {});
+  // With the app open, that draws the notification again without its button.
+  if (following) VisibilityService?.addButton(TASK, following.notice.hide);
 }
 
 /** The button of the notification, and the time, which comes even if no position does. */

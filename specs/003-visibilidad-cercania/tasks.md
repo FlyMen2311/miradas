@@ -105,8 +105,8 @@ La medida (T052) hizo innecesario guardar nada más en el móvil: la memoria de 
 - [X] T055 Si el sistema mata la app y levanta su servicio, se retira al nacer el proceso, en `VisibilityServicePackage.kt`
 - [X] T056 Intervalo de 60 segundos tras 5 minutos quieto y vuelta a 30 al moverse, con sus pruebas, en `apps/app/src/features/visibility/interval.ts`
 - [X] T057 Textos de la notificación, con la hora de fin, y de qué pasa al cerrar la app en cada sistema, en `es.json` y `start-screen.tsx`
-- [ ] T058 De extremo a extremo en `apps/app/.maestro/`: cerrar la app y seguir enviando, caída del proceso y «Ocultarme» desde la notificación
-- [ ] T059 `docs/arquitectura.md`, `checklists/manual.md` (marcas que cierran apps y batería) y revisión de código y de seguridad
+- [X] T058 De extremo a extremo en `apps/app/.maestro/`: cerrar la app y seguir enviando, caída del proceso y «Ocultarme» desde la notificación
+- [X] T059 `docs/arquitectura.md`, `checklists/manual.md` (marcas que cierran apps y batería) y revisión de código y de seguridad
 
 ## Dependencias
 
