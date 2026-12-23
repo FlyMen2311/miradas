@@ -8,10 +8,17 @@ import { Appealing } from '../application/appeals';
 import { Enter } from '../application/enter';
 import { KeepEvidence } from '../application/keep-evidence';
 import { Review } from '../application/review';
+import { ReviewPhotos } from '../application/review-photos';
 import { ModeratorGuard, ModeratorId, noSuchPage, readSession } from './moderation-session';
-import { agePage, appealPage, casePage, decidedPage, listPage } from './review-views';
+import { agePage, appealPage, casePage, decidedPage, listPage, photoPage } from './review-views';
 
 const DECIDED_BEFORE = 'Otra persona ha decidido antes. Vale su decisión, no la tuya.';
+
+const PHOTO_GONE =
+  'Otra persona ha decidido antes, o quien la envió ha elegido otra. Vuelve a la lista.';
+const NOT_CONFIRMED = 'Marca la casilla para confirmar lo que has visto. No se ha hecho nada.';
+const KEPT =
+  'La cuenta está suspendida y la prueba, guardada. Comunícalo ahora a las autoridades y anota la referencia en la lista.';
 
 const REFUSED = {
   INCOMPLETE:
@@ -29,18 +36,20 @@ export class ModerationPage {
     private readonly appealing: Appealing,
     private readonly ages: AgeChecking,
     private readonly evidence: KeepEvidence,
+    private readonly photos: ReviewPhotos,
     @Inject(CLOCK) private readonly clock: Clock,
   ) {}
 
   @Get()
   async list(@ModeratorId() moderator: string, @Res() reply: FastifyReply): Promise<void> {
-    const [cases, appeals, ages, proofs] = await Promise.all([
+    const [cases, appeals, ages, photos, proofs] = await Promise.all([
       this.review.list(moderator),
       this.appealing.waiting(moderator),
       this.ages.waiting(moderator),
+      this.photos.waiting(moderator),
       this.evidence.pending(),
     ]);
-    await send(reply, 200, listPage(cases, appeals, ages, proofs, this.clock()));
+    await send(reply, 200, listPage(cases, appeals, ages, photos, proofs, this.clock()));
   }
 
   @Get('denuncias/:id')
@@ -134,8 +143,7 @@ export class ModerationPage {
     @Res() reply: FastifyReply,
   ): Promise<void> {
     if (field(body, 'sure') !== 'yes') {
-      const text = 'Marca la casilla para confirmar lo que has visto. No se ha hecho nada.';
-      return send(reply, 400, decidedPage('Falta confirmar', text));
+      return send(reply, 400, decidedPage('Falta confirmar', NOT_CONFIRMED));
     }
     const result = await this.evidence.keep(moderator, id, field(body, 'reports'));
     if (result !== 'done') {
@@ -143,9 +151,7 @@ export class ModerationPage {
         'La denuncia ha cambiado o ya estaba decidida. Vuelve a abrirla. No se ha hecho nada.';
       return send(reply, 409, decidedPage('No se ha conservado', text));
     }
-    const text =
-      'La cuenta está suspendida y la prueba, guardada. Comunícalo ahora a las autoridades y anota la referencia en la lista.';
-    return send(reply, 200, decidedPage('Prueba conservada', text));
+    return send(reply, 200, decidedPage('Prueba conservada', KEPT));
   }
 
   @Post('pruebas/:id')
@@ -205,6 +211,61 @@ export class ModerationPage {
     const text =
       'Otra persona ha decidido antes, o se han enviado otras imágenes. Vuelve a la lista.';
     return send(reply, 409, decidedPage('No se ha decidido', text));
+  }
+
+  @Get('fotos/:id')
+  async readPhoto(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const found = await this.photos.read(moderator, id);
+    if (!found) throw noSuchPage(request);
+    await send(reply, 200, photoPage(found));
+  }
+
+  @Get('fotos/:id/imagen')
+  async waitingImage(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const jpeg = await this.photos.image(moderator, id);
+    if (!jpeg) throw noSuchPage(request);
+    await sendImage(reply, jpeg);
+  }
+
+  @Post('fotos/:id')
+  async decidePhoto(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const result = await this.photos.decide(moderator, id, field(body, 'verdict'));
+    if (result === 'done') {
+      return send(reply, 200, decidedPage('Decidido', 'La decisión ya tiene efecto.'));
+    }
+    const found = result === 'INCOMPLETE' ? await this.photos.read(moderator, id) : null;
+    if (found) return send(reply, 400, photoPage(found, 'Elige qué has visto.'));
+    return send(reply, 409, decidedPage('Ya no espera', PHOTO_GONE));
+  }
+
+  @Post('fotos/:id/conservar')
+  async keepPhoto(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    if (field(body, 'sure') !== 'yes') {
+      return send(reply, 400, decidedPage('Falta confirmar', NOT_CONFIRMED));
+    }
+    const result = await this.photos.keep(moderator, id);
+    if (result === 'done') return send(reply, 200, decidedPage('Prueba conservada', KEPT));
+    return send(reply, 409, decidedPage('No se ha conservado', PHOTO_GONE));
   }
 
   @Post('salir')

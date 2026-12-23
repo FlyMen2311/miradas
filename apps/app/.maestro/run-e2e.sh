@@ -51,6 +51,11 @@ sql() {
   docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
 }
 
+# The photo that was just sent has to pass the filter, all of it on this machine, before anyone can be visible (SC-005).
+published() { [ "$(sql "select count(*) from photo where created_at > now() - interval '10 minutes'")" != 0 ]; }
+for _ in $(seq 1 60); do published && break; sleep 1; done
+published || { echo "The photo was not published in a minute" >&2; docker compose logs --tail 20 api >&2; exit 1; }
+
 valkey() {
   docker compose exec -T valkey valkey-cli "$@"
 }

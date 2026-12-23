@@ -28,6 +28,9 @@ export class MessageDto {
 
   @ApiProperty({ type: String, format: 'date-time' })
   sentAt!: Date;
+
+  @ApiProperty({ required: false })
+  covered?: boolean;
 }
 
 @ApiSchema({ name: 'Messages' })

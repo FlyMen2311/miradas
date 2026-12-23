@@ -1,4 +1,5 @@
 import type { MeasureKind, Restriction, Rule } from '../domain/measures';
+import type { PhotoProblem, PhotoScores, PhotoVerdict } from '../domain/photo-verdict';
 import type { Case, OpenReport } from '../domain/reports';
 
 export type KeptMessage = { reported: boolean; text: string; sentAt: string };
@@ -205,4 +206,36 @@ export interface Leftovers {
   /** What was sent and nobody looked at in time is erased, and asked for again: it is not the person's fault. */
   askAgain(now: Date, expiresAt: Date): Promise<void>;
   forget(now: Date): Promise<void>;
+}
+
+export const PHOTO_CHECKER = Symbol('PhotoChecker');
+
+/** Looks at a photo without sending it anywhere (FR-013). Throws if it cannot: the photo waits. */
+export interface PhotoChecker {
+  check(jpeg: Buffer): Promise<PhotoScores>;
+}
+
+export const CANDIDATE_PHOTOS = Symbol('CandidatePhotos');
+
+export type AskResult = 'done' | 'NOT_REJECTED' | 'ALREADY_REVIEWED';
+export type WaitingPhoto = { id: string; key: string; reason: PhotoProblem; reviewAt: Date };
+
+/** Photos only their owner sees. By `id`, new with each photo: what is decided on one never falls on the next. */
+export interface CandidatePhotos {
+  /** The oldest first. */
+  unchecked(): Promise<{ id: string; key: string }[]>;
+  /** The key of the photo it takes the place of, if it was published. */
+  settle(id: string, verdict: PhotoVerdict, now: Date): Promise<string | null>;
+  ask(userId: string, now: Date): Promise<AskResult>;
+  /** Not one's own, nor that of someone one has reported. */
+  waiting(moderator: string): Promise<WaitingPhoto[]>;
+  read(moderator: string, id: string): Promise<WaitingPhoto | null>;
+  decide(moderator: string, id: string, verdict: PhotoVerdict, now: Date): Promise<boolean>;
+  /** Suspends for good, removes both photos and keeps what `sealed` makes of the person, all at once. */
+  keep(
+    moderator: string,
+    id: string,
+    sealed: (person: Record<string, unknown>) => string,
+    now: Date,
+  ): Promise<boolean>;
 }

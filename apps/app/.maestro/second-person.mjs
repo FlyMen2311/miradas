@@ -58,7 +58,14 @@ async function signUp(name, gender, seeks) {
   const file = await readFile(new URL('photo.jpg', import.meta.url));
   photo.set('photo', new Blob([file], { type: 'image/jpeg' }), 'photo.jpg');
   await put('/photo', photo);
-  return cookie;
+  // Nobody can be visible before the filter has published it.
+  for (let tries = 0; tries < 60; tries += 1) {
+    const { newPhoto } = await (await call('/me', { cookie })).json();
+    if (!newPhoto) return cookie;
+    if (newPhoto.state !== 'checking') throw new Error(`${name}'s photo: ${newPhoto.state}`);
+    await wait(1_000);
+  }
+  throw new Error(`${name}'s photo was not checked in a minute`);
 }
 
 async function lookAt(name, cookie, { id }) {

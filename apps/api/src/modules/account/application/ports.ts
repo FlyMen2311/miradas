@@ -8,7 +8,7 @@ export interface AccountStore {
   /** Whether the code is the right one. A right one stops being valid, and so does any after five wrong ones. */
   useCode(email: string, code: string, now: Date): Promise<boolean>;
   /** Removes the account with all its rows; what its photo was called stays queued for removal. */
-  remove(userId: string): Promise<{ objectKey: string | null; revocation: string | null }>;
+  remove(userId: string): Promise<{ objectKeys: string[]; revocation: string | null }>;
 
   /** Replaces what was kept for that person. */
   saveAppleToken(userId: string, refreshToken: string): Promise<void>;

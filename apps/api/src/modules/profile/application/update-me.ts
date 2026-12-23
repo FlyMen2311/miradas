@@ -1,11 +1,19 @@
 import type { Hides } from '../../encounters/application/hides';
+import { isNameAllowed } from '../../moderation/domain/words';
 import type { Me } from '../domain/me';
 import { CONSENT_VERSION, parseAgeRange, parseProfile, parseSeeks } from '../domain/preference';
 import type { ProfileStore } from './profile-store';
 
 export type UpdateMeResult =
   | { saved: Me }
-  | { refused: 'BIRTH_DATE_REQUIRED' | 'INVALID_PROFILE' | 'INVALID_SEEKS' | 'INVALID_AGE_RANGE' };
+  | {
+      refused:
+        | 'BIRTH_DATE_REQUIRED'
+        | 'INVALID_PROFILE'
+        | 'NAME_NOT_ALLOWED'
+        | 'INVALID_SEEKS'
+        | 'INVALID_AGE_RANGE';
+    };
 
 /** The answers after the birth date (FR-003), at sign-up and later from the profile. */
 export class UpdateMe {
@@ -18,6 +26,7 @@ export class UpdateMe {
   async profile(userId: string, body: unknown): Promise<UpdateMeResult> {
     const patch = parseProfile(body);
     if (!patch) return { refused: 'INVALID_PROFILE' };
+    if (patch.name && !isNameAllowed(patch.name)) return { refused: 'NAME_NOT_ALLOWED' };
     return this.save(userId, () => this.store.saveProfile(userId, patch));
   }
 

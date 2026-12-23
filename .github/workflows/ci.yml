@@ -50,6 +50,12 @@ jobs:
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: ./.github/actions/setup
         with: { tools: node pnpm gitleaks }
+      # What checks the photos, 190 MB: kept from one run to the next, and downloaded again if the versions change.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: apps/api/models
+          key: models-${{ hashFiles('apps/api/scripts/fetch-models.mts') }}
+      - run: pnpm --filter @miradas/api models
       - run: pnpm check
       # Only the history of the commit under test: by default gitleaks reads every branch the checkout fetched, so one
       # branch with a secret would fail every pull request (found by T042).

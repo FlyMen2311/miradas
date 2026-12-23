@@ -93,7 +93,7 @@ describe('the photo', () => {
   const count = async (table: string) =>
     (await db.query(`select count(*)::int as n from ${table}`)).rows[0].n;
   const keyOf = async (userId: string) =>
-    (await db.query('select object_key from photo where user_id = $1', [userId])).rows[0]
+    (await db.query('select object_key from photo_candidate where person = $1', [userId])).rows[0]
       ?.object_key as string;
 
   it('is kept upright and without anything the phone wrote in it (SC-004)', async () => {

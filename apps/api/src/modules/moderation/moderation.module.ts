@@ -18,6 +18,7 @@ import { AgeCheckController } from './adapters/age-check.controller';
 import { CleanUpTimer } from './adapters/clean-up-timer';
 import { DrizzleAgeChecks } from './adapters/drizzle-age-checks';
 import { DrizzleAppeals } from './adapters/drizzle-appeals';
+import { DrizzleCandidatePhotos } from './adapters/drizzle-candidate-photos';
 import { DrizzleCases } from './adapters/drizzle-cases';
 import { DrizzleEvidence } from './adapters/drizzle-evidence';
 import { DrizzleLeftovers } from './adapters/drizzle-leftovers';
@@ -29,12 +30,15 @@ import { EnforceTimer } from './adapters/enforce-timer';
 import { EnterPage } from './adapters/enter-page';
 import { ModerationPage } from './adapters/moderation-page';
 import { NoticeTimer } from './adapters/notice-timer';
+import { OnnxPhotoChecker } from './adapters/onnx-photo-checker';
+import { PhotoTimer } from './adapters/photo-timer';
 import { RulesPages } from './adapters/rules-pages';
 import { StandingController } from './adapters/standing.controller';
 import { checkTotp } from './adapters/totp';
 import { ValkeyEntryCodes } from './adapters/valkey-entry-codes';
 import { AgeChecking } from './application/age-check';
 import { Appealing } from './application/appeals';
+import { CheckPhotos } from './application/check-photos';
 import { CleanUp } from './application/clean-up';
 import { Enforce } from './application/enforce';
 import { Enter } from './application/enter';
@@ -44,7 +48,9 @@ import {
   type AgeChecks,
   APPEALS,
   type Appeals,
+  CANDIDATE_PHOTOS,
   CASES,
+  type CandidatePhotos,
   type Cases,
   ENTRY_CODES,
   type EntryCodes,
@@ -54,6 +60,8 @@ import {
   type Leftovers,
   MODERATORS,
   type Moderators,
+  PHOTO_CHECKER,
+  type PhotoChecker,
   RESTRICTED,
   REVIEW_NOTICES,
   type Restricted,
@@ -61,6 +69,7 @@ import {
   type StandingStore,
 } from './application/ports';
 import { Review } from './application/review';
+import { ReviewPhotos } from './application/review-photos';
 import { SeeStanding } from './application/standing';
 
 const random = {
@@ -136,6 +145,32 @@ const random = {
       ) => {
         const seal = aesSeal(config.IDENTITY_HASH_KEY, 'evidence');
         return new KeepEvidence(evidence, cases, photos, seal, clock);
+      },
+    },
+    { provide: PHOTO_CHECKER, useClass: OnnxPhotoChecker },
+    { provide: CANDIDATE_PHOTOS, useClass: DrizzleCandidatePhotos },
+    {
+      provide: CheckPhotos,
+      inject: [CANDIDATE_PHOTOS, PHOTO_CHECKER, PHOTO_STORE, CLOCK],
+      useFactory: (
+        candidates: CandidatePhotos,
+        checker: PhotoChecker,
+        photos: PhotoStore,
+        clock: Clock,
+      ) => new CheckPhotos(candidates, checker, photos, clock),
+    },
+    PhotoTimer,
+    {
+      provide: ReviewPhotos,
+      inject: [CANDIDATE_PHOTOS, PHOTO_STORE, CONFIG, CLOCK],
+      useFactory: (
+        candidates: CandidatePhotos,
+        photos: PhotoStore,
+        config: Config,
+        clock: Clock,
+      ) => {
+        const seal = aesSeal(config.IDENTITY_HASH_KEY, 'evidence');
+        return new ReviewPhotos(candidates, photos, seal, clock);
       },
     },
     { provide: LEFTOVERS, useClass: DrizzleLeftovers },

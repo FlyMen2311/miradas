@@ -18,6 +18,7 @@ function setUp(savedDate?: string) {
     saveAgeRange: vi.fn(async () => {}),
     markCompleted: vi.fn(async () => {}),
     photoKey: vi.fn(async () => null),
+    newPhotoKey: vi.fn(async () => null),
     queueObject: vi.fn(async () => {}),
     savePhoto: vi.fn(async () => {}),
     unqueueObject: vi.fn(async () => {}),

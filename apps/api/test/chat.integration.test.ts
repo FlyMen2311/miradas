@@ -45,6 +45,26 @@ describe('chats', () => {
     expect(theirs.messages.map(({ mine }: { mine: boolean }) => mine)).toEqual([false, true]);
   });
 
+  it('arrives covered if it is grave, only to who receives it, and nothing is kept (spec 007)', async () => {
+    const { ana, bea, chat } = await pair('covered');
+    const sent = await write(ana, chat, 'te voy a matar');
+    expect(sent.json()).not.toHaveProperty('covered');
+    await write(ana, chat, 'Hola');
+    const [hers, theirs] = [await messages(ana, chat), await messages(bea, chat)];
+    expect(fitsSchema('Messages', theirs)).toEqual({ ok: true, errors: 'No errors' });
+    const covered = (page: { messages: { covered?: boolean }[] }) =>
+      page.messages.map((one) => one.covered);
+    expect(covered(theirs)).toEqual([true, undefined]);
+    expect(covered(hers)).toEqual([undefined, undefined]);
+    // Its text still arrives: who receives it decides whether to see it.
+    expect(texts(theirs)).toEqual(['te voy a matar', 'Hola']);
+    const { rows } = await api.db.query('select * from message where mutual = $1', [chat]);
+    expect(JSON.stringify(rows)).not.toContain('covered');
+    await write(ana, chat, 'eres una puta');
+    const [card] = await list(bea);
+    expect(card.last).toMatchObject({ text: 'eres una puta', covered: true });
+  });
+
   it('is for nobody else, and cannot be told from one that does not exist', async () => {
     const { ana, chat } = await pair('third');
     const eva = await api.person('third-c@x.test', 'Eva');

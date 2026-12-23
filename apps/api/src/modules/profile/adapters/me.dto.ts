@@ -1,7 +1,17 @@
 import { ApiProperty, ApiSchema } from '@nestjs/swagger';
+import type { PhotoProblem } from '../../moderation/domain/photo-verdict';
 import { GENDERS, type Gender, type Me } from '../domain/me';
 
 const gender = { type: 'string', enum: [...GENDERS] as string[] };
+
+@ApiSchema({ name: 'PhotoStatus' })
+export class PhotoStatusDto {
+  @ApiProperty({ enum: ['checking', 'review', 'rejected'] })
+  state!: 'checking' | 'review' | 'rejected';
+
+  @ApiProperty({ enum: ['nudity', 'violence', 'no_face'], required: false })
+  reason?: PhotoProblem;
+}
 
 @ApiSchema({ name: 'Me' })
 export class MeDto implements Me {
@@ -31,6 +41,9 @@ export class MeDto implements Me {
 
   @ApiProperty()
   hasPhoto!: boolean;
+
+  @ApiProperty({ type: PhotoStatusDto, required: false })
+  newPhoto?: PhotoStatusDto;
 }
 
 @ApiSchema({ name: 'Error' })

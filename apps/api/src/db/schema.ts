@@ -533,6 +533,44 @@ export const ageCheck = pgTable(
   ],
 );
 
+export const PHOTO_PROBLEMS = ['nudity', 'violence', 'no_face'] as const;
+
+/**
+ * A photo nobody else sees yet (FR-012). Apart from `photo`, so that nothing that reads that one can show by mistake
+ * what has not been checked. A trigger queues its image for removal, unless it became the person's photo.
+ */
+export const photoCandidate = pgTable(
+  'photo_candidate',
+  {
+    person: person('person').primaryKey(),
+    /** For the page of moderation: it says nothing about whose it is. */
+    id: uuid('id').notNull().unique().defaultRandom(),
+    objectKey: text('object_key').notNull(),
+    width: integer('width').notNull(),
+    height: integer('height').notNull(),
+    bytes: integer('bytes').notNull(),
+    state: text('state', { enum: ['checking', 'review', 'rejected'] })
+      .notNull()
+      .default('checking'),
+    reason: text('reason', { enum: PHOTO_PROBLEMS }),
+    /** Rejected by a person: it is not looked at again. */
+    final: boolean('final').notNull().default(false),
+    createdAt: createdAt(),
+    /** When it began to wait for a person. */
+    reviewAt: at('review_at'),
+    notified: notified(),
+  },
+  (table) => [
+    index('photo_candidate_state').on(table.state, table.createdAt),
+    check('photo_candidate_state', sql`${table.state} in ('checking', 'review', 'rejected')`),
+    check('photo_candidate_reason', sql`${table.reason} in ('nudity', 'violence', 'no_face')`),
+    check(
+      'photo_candidate_why',
+      sql`(${table.state} = 'checking') = (${table.reason} is null) and (${table.state} = 'review') = (${table.reviewAt} is not null)`,
+    ),
+  ],
+);
+
 /** Who may read the reports. Only a command on the server writes here (spec 007, research D3). */
 export const moderator = pgTable('moderator', {
   person: person('person').primaryKey(),
@@ -564,6 +602,8 @@ export const moderationLog = pgTable(
     did: text('did', { enum: ['opened', 'decided', 'answered', 'age_seen', 'kept'] }).notNull(),
     report: uuid('report'),
     measure: uuid('measure'),
+    /** The `id` of a photo that was waiting for a person. */
+    photo: uuid('photo'),
     createdAt: createdAt(),
   },
   (table) => [index('moderation_log_created').on(table.createdAt)],
@@ -572,7 +612,8 @@ export const moderationLog = pgTable(
 /** What must be handed to the authorities. A trigger refuses to delete it before (spec 007, research D9). */
 export const keptEvidence = pgTable('kept_evidence', {
   id: uuid('id').primaryKey().defaultRandom(),
-  report: uuid('report').notNull(),
+  /** Null if it was a photo waiting to be published. */
+  report: uuid('report'),
   moderator: text('moderator').notNull(),
   /** Encrypted: the photo and the messages. */
   content: text('content').notNull(),

@@ -13,3 +13,6 @@ test-results/
 coverage/
 .turbo/
 e2e-output/
+
+# The models that check the photos: node scripts/fetch-models.mts
+/apps/api/models/

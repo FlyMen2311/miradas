@@ -60,15 +60,15 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 
 **Objetivo**: nada inadecuado se publica solo. **Prueba independiente**: imágenes y textos de prueba, por la API.
 
-- [ ] T027 [US3] Esquema y migración de `photo_candidate.state` y `photo_candidate.reason`, que pasa las fotos que ya existen a comprobarse (FR-012; data-model.md), con test en `apps/api/test/database.integration.test.ts`
-- [ ] T028 [P] [US3] Tests y reglas en `moderation/domain/photo-verdict.ts` y `moderation/domain/words.ts`: publicada, rechazada o dudosa; nombres con insultos, teléfonos o webs; sin tildes ni letras cambiadas (research D2, D6)
-- [ ] T029 [P] [US3] Descarga de los tres modelos con versión y huella fijas en `apps/api/scripts/fetch-models.ts` y en `apps/api/Dockerfile`, y las frases de violencia ya convertidas, con el modo de repetirlo
-- [ ] T030 [US3] Los modelos en `moderation/adapters/onnx-photo-checker.ts`, sin red (FR-013), con test: retrato, silueta sin cara y un arma
-- [ ] T031 [US3] Foto en espera en `apps/api/src/modules/profile/application/set-photo.ts` y comprobación en segundo plano en `moderation/application/check-photos.ts`, con test: nadie más la ve, la anterior sigue, se retoma tras reiniciar, y si el filtro falla espera (FR-012)
-- [ ] T032 [US3] Pedir revisión y las fotos dudosas en la página de moderación, con test
-- [ ] T033 [US3] Nombre rechazado en `apps/api/src/modules/profile/application/update-me.ts` y `covered` solo para quien recibe el mensaje, sin guardarlo ni avisar, en `apps/api/src/modules/chat/`, con test (FR-014)
-- [ ] T034 [P] [US3] Comando para medir el acierto con una carpeta de imágenes, en `apps/api/scripts/measure-filter.ts`, que solo escribe porcentajes (SC-006)
-- [ ] T035 Retrato dibujado para las pruebas en `apps/app/.maestro/photo.jpg`, que el filtro publica; contrato y cliente; segunda pull request con la CI en verde (SC-005)
+- [X] T027 [US3] Esquema y migración de `photo_candidate.state` y `photo_candidate.reason`, que pasa las fotos que ya existen a comprobarse (FR-012; data-model.md), con test en `apps/api/test/database.integration.test.ts`
+- [X] T028 [P] [US3] Tests y reglas en `moderation/domain/photo-verdict.ts` y `moderation/domain/words.ts`: publicada, rechazada o dudosa; nombres con insultos, teléfonos o webs; sin tildes ni letras cambiadas (research D2, D6)
+- [X] T029 [P] [US3] Descarga de los tres modelos con versión y huella fijas en `apps/api/scripts/fetch-models.mts` y en `apps/api/Dockerfile`, y las frases de violencia ya convertidas, con el modo de repetirlo
+- [X] T030 [US3] Los modelos en `moderation/adapters/onnx-photo-checker.ts`, sin red (FR-013), con test: retrato, silueta sin cara y un arma
+- [X] T031 [US3] Foto en espera en `apps/api/src/modules/profile/application/set-photo.ts` y comprobación en segundo plano en `moderation/application/check-photos.ts`, con test: nadie más la ve, la anterior sigue, se retoma tras reiniciar, y si el filtro falla espera (FR-012)
+- [X] T032 [US3] Pedir revisión y las fotos dudosas en la página de moderación, con test
+- [X] T033 [US3] Nombre rechazado en `apps/api/src/modules/profile/application/update-me.ts` y `covered` solo para quien recibe el mensaje, sin guardarlo ni avisar, en `apps/api/src/modules/chat/`, con test (FR-014)
+- [X] T034 [P] [US3] Comando para medir el acierto con una carpeta de imágenes, en `apps/api/scripts/measure-filter.ts`, que solo escribe porcentajes (SC-006)
+- [X] T035 Retrato dibujado para las pruebas en `apps/app/.maestro/photo.jpg`, que el filtro publica; contrato y cliente; segunda pull request con la CI en verde (SC-005)
 
 ## Fase 6: App
 

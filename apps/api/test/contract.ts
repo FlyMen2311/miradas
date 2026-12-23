@@ -15,7 +15,7 @@ const CONTRACTS = [
 ];
 
 /** Approved and still to be written; empty when spec 007 is finished. */
-const NOT_YET = ['/v1/me/photo/review'];
+const NOT_YET: string[] = [];
 
 const documents = CONTRACTS.map((path) =>
   parse(readFileSync(resolve(__dirname, '../../../specs', path), 'utf8')),
@@ -24,6 +24,11 @@ const documents = CONTRACTS.map((path) =>
 const merged = (
   part: 'schemas' | 'responses' | 'requestBodies' | 'securitySchemes' | 'parameters',
 ) => Object.assign({}, ...documents.map((document) => document.components?.[part]));
+
+const schemas = merged('schemas');
+// What the contract of spec 007 adds to those of 002 and 005.
+schemas.Me.properties.newPhoto = { $ref: '#/components/schemas/PhotoStatus' };
+schemas.Message.properties.covered = schemas.ChatMessage.properties.covered;
 
 export const contract = {
   // A later spec may change one operation of a path and leave the others as they were.
@@ -35,7 +40,7 @@ export const contract = {
     return all;
   }, {}),
   components: {
-    schemas: merged('schemas'),
+    schemas,
     responses: merged('responses'),
     requestBodies: merged('requestBodies'),
     securitySchemes: merged('securitySchemes'),

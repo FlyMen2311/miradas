@@ -1,4 +1,12 @@
-export type Message = { id: string; number: number; mine: boolean; text: string; sentAt: Date };
+export type Message = {
+  id: string;
+  number: number;
+  mine: boolean;
+  text: string;
+  sentAt: Date;
+  /** Only in what one receives: worked out when it is delivered and kept nowhere (spec 007, FR-014). */
+  covered?: true;
+};
 
 const LONGEST = 1000;
 const MINUTE = 60_000;

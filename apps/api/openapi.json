@@ -2190,6 +2190,41 @@
         ]
       }
     },
+    "/v1/me/photo/review": {
+      "post": {
+        "operationId": "askPhotoReview",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
     "/v1/me/rules": {
       "put": {
         "operationId": "acceptRules",
@@ -2563,6 +2598,31 @@
         ],
         "additionalProperties": false
       },
+      "PhotoStatus": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "checking",
+              "review",
+              "rejected"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "nudity",
+              "violence",
+              "no_face"
+            ]
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "additionalProperties": false
+      },
       "Me": {
         "type": "object",
         "properties": {
@@ -2606,6 +2666,9 @@
           },
           "hasPhoto": {
             "type": "boolean"
+          },
+          "newPhoto": {
+            "$ref": "#/components/schemas/PhotoStatus"
           }
         },
         "required": [
@@ -3042,6 +3105,9 @@
           "sentAt": {
             "type": "string",
             "format": "date-time"
+          },
+          "covered": {
+            "type": "boolean"
           }
         },
         "required": [

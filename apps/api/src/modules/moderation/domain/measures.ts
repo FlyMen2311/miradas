@@ -84,3 +84,8 @@ export function measureExpires(kind: MeasureKind, accountExists: boolean, now: D
 /** With the account gone there is no photo, name or person left to act on: only the way back. */
 export const isPossible = (kind: MeasureKind, accountExists: boolean, provedAge: boolean) =>
   accountExists ? !(kind === 'age_check' && provedAge) : kind === 'forever';
+
+/**
+ * What is told to whoever is reported to the authorities. Says no more: warning them could spoil the investigation.
+ */
+export const NO_REASON = 'Has incumplido las normas de Miradas.';

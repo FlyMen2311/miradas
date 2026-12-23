@@ -18,6 +18,7 @@ import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
 import { apart, endedChat, look, message, mutual, report, user } from '../../../db/schema';
 import { fingerprint } from '../../identity/fingerprint';
+import { shouldBeCovered } from '../../moderation/domain/words';
 import type { Chat, ChatStore, Ended, Sent, Which } from '../application/ports';
 import { type Place, placeOf } from '../domain/chat-place';
 import { type Message, mustWaitForAnswer, PER_MINUTE, secondsToWait } from '../domain/message';
@@ -35,6 +36,7 @@ const seenBy = (userId: string, { id, number, sender, body, sentAt }: Row): Mess
   mine: sender === userId,
   text: body,
   sentAt,
+  ...(sender !== userId && shouldBeCovered(body) ? { covered: true as const } : {}),
 });
 
 @Injectable()

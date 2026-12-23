@@ -13,6 +13,11 @@ export type Health = {
     checks: HealthChecks;
 };
 
+export type PhotoStatus = {
+    state: 'checking' | 'review' | 'rejected';
+    reason?: 'nudity' | 'violence' | 'no_face';
+};
+
 export type Me = {
     complete: boolean;
     name?: string;
@@ -23,6 +28,7 @@ export type Me = {
     ageMax?: number;
     secondChance: boolean;
     hasPhoto: boolean;
+    newPhoto?: PhotoStatus;
 };
 
 export type ErrorDto = {
@@ -136,6 +142,7 @@ export type Message = {
     mine: boolean;
     text: string;
     sentAt: string;
+    covered?: boolean;
 };
 
 export type Chat = {
@@ -1200,6 +1207,26 @@ export type AppealMeasureResponses = {
 };
 
 export type AppealMeasureResponse = AppealMeasureResponses[keyof AppealMeasureResponses];
+
+export type AskPhotoReviewData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/photo/review';
+};
+
+export type AskPhotoReviewErrors = {
+    401: ErrorDto;
+    409: ErrorDto;
+};
+
+export type AskPhotoReviewError = AskPhotoReviewErrors[keyof AskPhotoReviewErrors];
+
+export type AskPhotoReviewResponses = {
+    204: void;
+};
+
+export type AskPhotoReviewResponse = AskPhotoReviewResponses[keyof AskPhotoReviewResponses];
 
 export type AcceptRulesData = {
     body: AcceptRules;

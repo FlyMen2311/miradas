@@ -1,3 +1,5 @@
+import type { PhotoProblem } from '../../moderation/domain/photo-verdict';
+
 export const GENDERS = ['woman', 'man', 'non_binary'] as const;
 export type Gender = (typeof GENDERS)[number];
 
@@ -11,5 +13,8 @@ export type Me = {
   ageMin?: number;
   ageMax?: number;
   secondChance: boolean;
+  /** Published, or sent and not rejected. */
   hasPhoto: boolean;
+  /** One nobody else sees yet, and why not if it was not published. */
+  newPhoto?: { state: 'checking' | 'review' | 'rejected'; reason?: PhotoProblem };
 };
