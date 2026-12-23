@@ -52,6 +52,6 @@ appId: app.miradas
     element: "Volver"
 - tapOn: "Volver"
 - extendedWaitUntil:
-    visible: "(Ana|Bea), 3[0-9]"
+    visible: "Foto de (Ana|Bea)"
     timeout: 15000
 - assertNotVisible: "Siguiente"
