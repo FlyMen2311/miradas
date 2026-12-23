@@ -73,7 +73,7 @@ export function VisibilityBar() {
           </View>
         ) : (
           // One line, or two with large text: the button never leaves the screen.
-          <View className="flex-row flex-wrap items-center justify-between gap-x-3">
+          <View className="flex-row flex-wrap items-center justify-between gap-x-3 gap-y-2">
             <View className="shrink flex-row items-center gap-2.5">
               <LiveDot />
               <Text variant="small" className="shrink">
