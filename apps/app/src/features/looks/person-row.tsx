@@ -25,7 +25,7 @@ export function PersonRow({
   return (
     // Glass without the blur of a panel: there can be many, and each would blur by itself.
     <View className="flex-row flex-wrap items-center gap-3 rounded-panel border border-glass-border bg-glass p-3">
-      <View className="h-16 w-16 overflow-hidden rounded-full border-2 border-accent bg-glass">
+      <View className="h-16 w-16 overflow-hidden rounded-full border-2 border-glass-border bg-glass">
         <PrivatePhoto
           path={`/${from}/${id}/photo`}
           label={t('nearby.photo', { name })}

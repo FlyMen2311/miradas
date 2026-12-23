@@ -47,11 +47,14 @@ export function VisibilityBar() {
     <SafeAreaView edges={['bottom', 'left', 'right']} className="bg-glass-solid">
       <View className="gap-3 border-t border-glass-border px-5 py-2">
         {until === null ? (
-          <>
-            <Text>{reason}</Text>
+          // The reason and its buttons beside it, or under it when they do not fit.
+          <View className="flex-row flex-wrap items-center justify-end gap-3">
+            <Text variant="small" className="min-w-48 flex-1">
+              {reason}
+            </Text>
             {explain && (
               <Button
-                kind="secondary"
+                kind="small"
                 label={t('nearby.disappear.action')}
                 onPress={() => {
                   setByHand(false);
@@ -60,14 +63,14 @@ export function VisibilityBar() {
               />
             )}
             <Button
-              kind="secondary"
+              kind="small"
               label={t('visibility.understood')}
               onPress={() => {
                 setByHand(false);
                 void visibility.dismiss();
               }}
             />
-          </>
+          </View>
         ) : (
           // One line, or two with large text: the button never leaves the screen.
           <View className="flex-row flex-wrap items-center justify-between gap-x-3">

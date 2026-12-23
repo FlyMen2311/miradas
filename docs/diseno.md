@@ -71,7 +71,7 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
   solo con palabras (`quiet`). El menú y la barra de «visible» no compiten con él.
 - **Persona**: la foto, vertical (4:5) y a todo el ancho. El nombre y la edad van en blanco directamente sobre ella, a 28
   puntos, con el pie de la foto oscurecido (`velo`); las flechas y «1 de 4», arriba y también sobre la foto. En una lista,
-  foto redonda.
+  foto redonda, con aro de color solo si hay algo nuevo.
 - **Visible**: una línea bajo la pantalla, con un punto que late, los minutos que quedan y «Ocultarme» al lado.
 - **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Marcar, Bloquear y Denunciar, siempre a
   la vista en botones redondos con su nombre debajo; en una lista, sin el nombre, que lo dice el lector de pantalla.
