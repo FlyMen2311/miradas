@@ -2,7 +2,7 @@
 
 **Rama**: `008-avisos` · **Fecha**: 2026-12-23
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-23.
 
 **Objetivo**: guardar el móvil y enterarse de lo que importa. Hoy una mirada, un mensaje o una coincidencia solo se ven al abrir
 la app, y muchas caducan sin que nadie las lea.
