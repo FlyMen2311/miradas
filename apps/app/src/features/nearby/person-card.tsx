@@ -9,16 +9,19 @@ export type From = 'nearby' | 'looks/received' | 'looks/sent' | 'looks/mutual';
 /** What the title, the menu and the «Ocultarme» bar take: the name stays in sight above them on a short phone. */
 const AROUND = 375;
 const SHORTEST = 240;
+const MARGINS = 48;
 
 /** A photo, a name and an age, and nothing else of them (FR-006). `near`: only then is the photo asked for. `from`: the list they are in. */
 export function PersonCard({ person, near, from }: { person: Person; near: boolean; from: From }) {
   const { t } = useTranslation();
   const { id, name, age } = person;
-  const { height } = useWindowDimensions();
+  const { width, height } = useWindowDimensions();
+  const tallest = Math.max(SHORTEST, height - AROUND);
   return (
     <View
-      style={{ maxHeight: Math.max(SHORTEST, height - AROUND) }}
-      className="aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-photo border border-glass-border bg-glass"
+      // 4:5, or wider. Not a maximum height, which would make it narrower than the screen.
+      style={{ aspectRatio: Math.max(4 / 5, (width - MARGINS) / tallest) }}
+      className="w-full items-center justify-center overflow-hidden rounded-photo border border-glass-border bg-glass"
     >
       {near && (
         <PrivatePhoto
