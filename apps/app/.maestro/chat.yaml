@@ -22,6 +22,8 @@ appId: app.miradas
     id: "chat-text"
 - inputText: "Hola Dora"
 - tapOn: "Enviar"
+# Her answers push it up: with the keyboard open it would leave the screen.
+- hideKeyboard
 - extendedWaitUntil:
     visible: "Tú, [0-9:]+: Hola Dora"
     timeout: 15000

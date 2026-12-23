@@ -46,16 +46,19 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "¿Cómo te llamas?"
     timeout: 15000
-# Refused with its reason, and what was typed can be changed (spec 007, story 3).
+# Refused with its reason, and not kept (spec 007, story 3).
 - inputText: "Prueba 612345678"
 - hideKeyboard
 - tapOn: "Continuar"
 - extendedWaitUntil:
     visible: "Ese nombre no se puede usar.*"
     timeout: 15000
-- tapOn:
-    id: "name"
-- eraseText: 20
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "¿Cómo te llamas?"
+    timeout: 15000
+- assertNotVisible: "Prueba.*"
 - inputText: "Prueba"
 - hideKeyboard
 - tapOn: "Continuar"
