@@ -45,7 +45,7 @@ export function VisibilityBar() {
   };
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} className="bg-glass-solid">
-      <View className="gap-3 border-t border-glass-border px-6 py-2">
+      <View className="gap-3 border-t border-glass-border px-5 py-2">
         {until === null ? (
           <>
             <Text>{reason}</Text>
@@ -71,9 +71,9 @@ export function VisibilityBar() {
         ) : (
           // One line, or two with large text: the button never leaves the screen.
           <View className="flex-row flex-wrap items-center justify-between gap-x-3">
-            <View className="shrink flex-row items-center gap-3">
+            <View className="shrink flex-row items-center gap-2.5">
               <LiveDot />
-              <Text variant="strong" className="shrink">
+              <Text variant="small" className="shrink">
                 {t('visibility.bar.left', { count: minutesLeft(until, now) })}
               </Text>
             </View>

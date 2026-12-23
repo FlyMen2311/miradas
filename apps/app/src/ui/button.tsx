@@ -18,7 +18,7 @@ const KINDS = {
     icon: '--color-text',
   },
   quiet: { box: 'min-h-touch px-4', label: 'text-text-muted', icon: '--color-text-muted' },
-  small: { box: 'min-h-touch px-5 bg-marked', label: 'text-text', icon: '--color-text' },
+  small: { box: 'min-h-touch px-4 bg-marked', label: 'text-text', icon: '--color-text' },
 } as const;
 
 /**

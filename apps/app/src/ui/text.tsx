@@ -1,7 +1,16 @@
 import { Text as NativeText, type TextProps } from 'react-native';
 
 type Variant =
-  'name' | 'note' | 'display' | 'title' | 'heading' | 'body' | 'strong' | 'muted' | 'caption';
+  | 'name'
+  | 'note'
+  | 'display'
+  | 'title'
+  | 'heading'
+  | 'body'
+  | 'strong'
+  | 'small'
+  | 'muted'
+  | 'caption';
 
 const VARIANTS: Record<Variant, string> = {
   display: 'font-display text-display tracking-title text-text',
@@ -13,6 +22,7 @@ const VARIANTS: Record<Variant, string> = {
   body: 'font-sans text-body text-text',
   // A variant and not a class on top of another: of two fonts, the one that stays depends on the stylesheet's order.
   strong: 'font-medium text-body text-text',
+  small: 'font-medium text-caption text-text',
   muted: 'font-sans text-body text-text-muted',
   caption: 'font-sans text-caption text-text-muted',
 };
