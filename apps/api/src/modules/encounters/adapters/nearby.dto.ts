@@ -19,6 +19,9 @@ export class PersonDto {
 export class NearbyPersonDto extends PersonDto {
   @ApiProperty()
   looked!: boolean;
+
+  @ApiProperty()
+  marked!: boolean;
 }
 
 @ApiSchema({ name: 'Nearby' })

@@ -57,17 +57,22 @@ export type Met = {
   dismissed: boolean;
   /** Whoever asks has looked at them in the last 30 days. */
   looked: boolean;
+  /** Whoever asks has marked them. Of the other's marks, nothing. */
+  marked: boolean;
   /** They have looked at each other: they are in «Miradas», no longer here. */
   mutual: boolean;
 };
 
 export interface CoincidenceStore {
-  /** One for each pair, however many times they meet and whoever is named first. */
+  /**
+   * One for each pair, however many times they meet and whoever is named first. If they had marked each other and had been
+   * apart, it is also noted that they have to be told (spec 006).
+   */
   /** Only of those `stillVisible`, asked while nobody of them can be forgotten: one who disappears stays out. */
   renew(
     userId: string,
     others: string[],
-    expiresAt: Date,
+    now: Date,
     stillVisible: (ids: string[]) => Promise<Set<string>>,
   ): Promise<void>;
   /** In force, not dismissed and not mutual, by identifier, so that the order says nothing of when. */
@@ -85,7 +90,8 @@ export const LOOK_STORE = Symbol('LookStore');
 
 /** A look, or two who have looked at each other: a random identifier, and who the other one is. */
 export type Seen = { id: string; person: string };
-export type Mutual = Seen & { new: boolean };
+/** `again`: they had marked each other and met again. */
+export type Mutual = Seen & { new: boolean; again: boolean };
 export type Waiting = { id: string; sender: string; recipient: string; sentAt: Date };
 
 /**
@@ -130,5 +136,28 @@ export interface LookStore {
   /** Pairs whose two looks have arrived. */
   crossed(now: Date): Promise<[string, string][]>;
   meet(pair: [string, string], now: Date): Promise<void>;
+  forgetExpired(now: Date): Promise<void>;
+}
+
+export const MARK_STORE = Symbol('MarkStore');
+
+export type Mark = Seen & { expiresAt: Date };
+export type Reunion = { pair: [string, string]; latestAt: Date };
+
+/** Secret marks, and those who have met again and are still to be told (specs/006-segunda-oportunidad/data-model.md). */
+export interface MarkStore {
+  /** `off` if that person has not turned the second chance on. The same if they were already marked. */
+  mark(userId: string, person: string, now: Date): Promise<'marked' | 'off' | 'too many'>;
+  unmark(userId: string, person: string): Promise<void>;
+  /** The one that ends first, first. */
+  list(userId: string, now: Date): Promise<Mark[]>;
+  remove(userId: string, id: string): Promise<void>;
+  /** Of those not told yet, the ones that can still wait longer. */
+  waiting(now: Date): Promise<Reunion[]>;
+  hold(reunions: { pair: [string, string]; until: Date }[], now: Date): Promise<void>;
+  due(now: Date): Promise<[string, string][]>;
+  /** Both at once: from here on they are like two who have looked at each other. */
+  tell(pair: [string, string], now: Date): Promise<void>;
+  drop(pair: [string, string]): Promise<void>;
   forgetExpired(now: Date): Promise<void>;
 }

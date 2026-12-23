@@ -1,10 +1,12 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
   title: Miradas API, spec 006
   version: 1.0.0
   description: |
     Lo que se añade a /v1. Todas las rutas piden sesión. Ninguna respuesta dice que otra persona haya marcado, ni que tenga
     apagada la segunda oportunidad.
+security:
+  - session: []
 paths:
   /v1/nearby/{id}/mark:
     parameters:
@@ -16,11 +18,8 @@ paths:
         '204': { description: Marcada. La respuesta es la misma tenga lo que tenga la otra persona. }
         '401': { $ref: '#/components/responses/Error' }
         '404': { $ref: '#/components/responses/Error' }
-        '409':
-          description: SECOND_CHANCE_OFF si quien marca la tiene apagada; TOO_MANY_MARKS si ya tiene 20.
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/Error' }
+        # SECOND_CHANCE_OFF si quien marca la tiene apagada; TOO_MANY_MARKS si ya tiene 20.
+        '409': { $ref: '#/components/responses/Error' }
     delete:
       operationId: unmarkPerson
       responses:
@@ -47,6 +46,8 @@ paths:
         '204': { description: Quitada, la hubiera o no. }
         '401': { $ref: '#/components/responses/Error' }
 components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
   parameters:
     Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
   responses:
@@ -58,23 +59,37 @@ components:
   schemas:
     Error:
       type: object
+      additionalProperties: false
       required: [code]
       properties:
         code: { type: string }
     NearbyPerson:
-      description: Se añade a lo que ya devuelve la 004.
+      description: El de la 004, con `marked`.
       type: object
-      required: [marked]
+      additionalProperties: false
+      required: [id, ticket, name, age, looked, marked]
       properties:
-        marked: { type: boolean, description: Si quien pregunta ha marcado a esta persona. }
+        id: { type: string, format: uuid }
+        ticket: { type: string }
+        name: { type: string }
+        age: { type: integer, minimum: 18 }
+        looked: { type: boolean }
+        marked: { type: boolean, description: Si quien pregunta le ha marcado. }
     MutualPerson:
-      description: Se añade a lo que ya devuelven la 004 y la 005.
+      description: El de la 004, con `again`.
       type: object
-      required: [again]
+      additionalProperties: false
+      required: [id, ticket, name, age, new, again]
       properties:
+        id: { type: string, format: uuid }
+        ticket: { type: string }
+        name: { type: string }
+        age: { type: integer, minimum: 18 }
+        new: { type: boolean }
         again: { type: boolean, description: Viene de una segunda oportunidad. }
     Marks:
       type: object
+      additionalProperties: false
       required: [marks]
       properties:
         marks:
@@ -83,9 +98,10 @@ components:
           items: { $ref: '#/components/schemas/Mark' }
     Mark:
       type: object
+      additionalProperties: false
       required: [id, ticket, name, expiresAt]
       properties:
         id: { type: string, format: uuid }
-        ticket: { type: string, description: Para bloquear o denunciar, como en las demás listas. }
+        ticket: { type: string, description: 'Para bloquear o denunciar, como en las demás listas.' }
         name: { type: string }
         expiresAt: { type: string, format: date-time }

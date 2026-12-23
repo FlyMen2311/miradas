@@ -1451,6 +1451,171 @@
         ]
       }
     },
+    "/v1/nearby/{id}/mark": {
+      "put": {
+        "operationId": "markPerson",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Marks"
+        ]
+      },
+      "delete": {
+        "operationId": "unmarkPerson",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Marks"
+        ]
+      }
+    },
+    "/v1/marks": {
+      "get": {
+        "operationId": "getMarks",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Marks"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Marks"
+        ]
+      }
+    },
+    "/v1/marks/{id}": {
+      "delete": {
+        "operationId": "removeMark",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Marks"
+        ]
+      }
+    },
     "/v1/chats": {
       "get": {
         "operationId": "getChats",
@@ -2298,6 +2463,9 @@
           },
           "looked": {
             "type": "boolean"
+          },
+          "marked": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -2305,7 +2473,8 @@
           "ticket",
           "name",
           "age",
-          "looked"
+          "looked",
+          "marked"
         ],
         "additionalProperties": false
       },
@@ -2443,6 +2612,9 @@
           },
           "new": {
             "type": "boolean"
+          },
+          "again": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -2450,7 +2622,8 @@
           "ticket",
           "name",
           "age",
-          "new"
+          "new",
+          "again"
         ],
         "additionalProperties": false
       },
@@ -2471,6 +2644,48 @@
         },
         "required": [
           "people"
+        ],
+        "additionalProperties": false
+      },
+      "Mark": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ticket": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "ticket",
+          "name",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "Marks": {
+        "type": "object",
+        "properties": {
+          "marks": {
+            "maxItems": 20,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Mark"
+            }
+          }
+        },
+        "required": [
+          "marks"
         ],
         "additionalProperties": false
       },

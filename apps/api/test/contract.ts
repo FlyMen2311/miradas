@@ -10,6 +10,7 @@ const CONTRACTS = [
   '003-visibilidad-cercania/contracts/nearby.openapi.yaml',
   '004-miradas/contracts/looks.openapi.yaml',
   '005-chat-contactos/contracts/chat.openapi.yaml',
+  '006-segunda-oportunidad/contracts/marks.openapi.yaml',
 ];
 
 const documents = CONTRACTS.map((path) =>

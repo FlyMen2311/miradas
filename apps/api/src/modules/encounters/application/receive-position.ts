@@ -5,8 +5,6 @@ import type { CoincidenceStore, People, VisibilityStore } from './ports';
 
 export type PositionResult = 'received' | 'INVALID_POSITION' | 'NOT_VISIBLE' | 'TOO_SOON';
 
-const LASTS_MS = 24 * 60 * 60_000;
-
 /** Takes where a phone is and notes with whom its owner has spent a while (FR-004, FR-005, FR-009). */
 export class ReceivePosition {
   constructor(
@@ -44,8 +42,6 @@ export class ReceivePosition {
       )
       .map(({ id }) => id);
     if (met.length === 0) return;
-    await this.coincidences.renew(userId, met, new Date(now.getTime() + LASTS_MS), (ids) =>
-      this.store.visibleAmong(ids),
-    );
+    await this.coincidences.renew(userId, met, now, (ids) => this.store.visibleAmong(ids));
   }
 }

@@ -33,6 +33,7 @@ describe('migrations on a real PostgreSQL', () => {
       'ended_chat',
       'look',
       'look_spent',
+      'mark',
       'message',
       'mutual',
       'pending_apple_revocation',
@@ -42,6 +43,7 @@ describe('migrations on a real PostgreSQL', () => {
       'profile',
       'rate_limit',
       'report',
+      'reunion',
       'session',
       'user',
       'verification',
@@ -156,6 +158,48 @@ describe('migrations on a real PostgreSQL', () => {
     await pool.query(`delete from "user" where id = 'e'`);
     const { rows } = await pool.query('select count(*)::int as copies from ended_chat');
     expect(rows).toEqual([{ copies: 0 }]);
+    await pool.end();
+  });
+
+  it('erase the marks by any path that ends them, and with them what was about to be told', async () => {
+    await migrateDatabase(postgres.url);
+    const pool = new Pool({ connectionString: postgres.url });
+    const left = async () =>
+      (
+        await pool.query(
+          `select coalesce((select string_agg(marker || person, ' ' order by marker collate "C") from mark), '') as marks,
+             (select count(*) from reunion)::int as reunions`,
+        )
+      ).rows[0];
+    const ends: [string, string][] = [
+      [`update profile set second_chance = false where user_id = 'g'`, 'Hg'],
+      [`insert into dismissal values ('g', 'H', now())`, 'Hg'],
+      [`update dismissal set until = now() where viewer = 'H'`, 'gH'],
+      [`insert into block (blocker, blocked, blocked_hash) values ('g', 'H', 'h')`, ''],
+      [`insert into mutual (person_a, person_b) values ('H', 'g')`, ''],
+      [`delete from mark where marker = 'g'`, 'Hg'],
+      [`delete from "user" where id = 'g'`, ''],
+      // Nothing that ends a mark.
+      [`update profile set second_chance = true, name = 'Gael' where user_id = 'g'`, 'Hg gH'],
+    ];
+    for (const [end, marks] of ends) {
+      await pool.query(
+        `insert into "user" (id, name, email) values ('g', '', 'g@x.test'), ('H', '', 'h@x.test')`,
+      );
+      await pool.query(
+        `insert into profile (user_id, birth_date, second_chance) values ('g', '1990-01-01', true), ('H', '1990-01-01', true)`,
+      );
+      await pool.query(`insert into dismissal values ('H', 'g', now())`);
+      await pool.query(
+        `insert into mark (marker, person, expires_at) values ('g', 'H', now()), ('H', 'g', now())`,
+      );
+      await pool.query(`insert into reunion values ('H', 'g', now(), now())`);
+
+      await pool.query(end);
+
+      expect([end, await left()]).toEqual([end, { marks, reunions: marks === 'Hg gH' ? 1 : 0 }]);
+      await pool.query(`delete from "user" where id in ('g', 'H')`);
+    }
     await pool.end();
   });
 });

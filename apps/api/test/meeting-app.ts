@@ -10,7 +10,7 @@ import { signInByMail } from './sign-in';
 
 export type Account = { cookie: string; userId: string };
 export type Card = { id: string; ticket: string; name: string; age: number };
-export type Who = Card & { looked?: boolean; new?: boolean };
+export type Who = Card & { looked?: boolean; new?: boolean; marked?: boolean; again?: boolean };
 
 /** The API with all its services, and people who can already meet. */
 export async function startMeetingApp() {
@@ -75,6 +75,11 @@ export async function startMeetingApp() {
         [...pair, hoursAgo],
       );
       return rows[0].id;
+    },
+    /** With the second chance on, or off again, as from the profile. */
+    async secondChance(who: Account, on = true): Promise<void> {
+      const { statusCode } = await send(who, 'PUT', '/me/profile', { secondChance: on });
+      if (statusCode !== 200) throw new Error(`The second chance was not saved: ${statusCode}`);
     },
     /** Listening, for what goes through a real connection. */
     async listen(): Promise<string> {

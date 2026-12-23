@@ -10,7 +10,7 @@ export type Looks = {
   left: number;
   nextAt?: Date;
 };
-export type MutualCard = Card & { new: boolean };
+export type MutualCard = Card & { new: boolean; again: boolean };
 
 /** More than this many are not counted: the menu only says that there are. */
 const COUNTED = 100;
@@ -72,7 +72,7 @@ export class SeeLooks {
       userId,
       (limit, from) => this.looks.mutual(userId, limit, from),
       keepInTouch,
-      (pair) => isNew(pair),
+      pairState,
       after,
     );
   }
@@ -103,4 +103,4 @@ export class SeeLooks {
 }
 
 const nothingElse = () => ({});
-export const isNew = (pair: Mutual) => ({ new: pair.new });
+export const pairState = (pair: Mutual) => ({ new: pair.new, again: pair.again });

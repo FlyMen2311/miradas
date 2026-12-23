@@ -2,9 +2,11 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, gt, lte, or, type SQL, sql } from 'drizzle-orm';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { coincidence, dismissal, look, mutual } from '../../../db/schema';
+import { coincidence, dismissal, look, mark, mutual, reunion } from '../../../db/schema';
 import type { CoincidenceStore, Met } from '../application/ports';
 import { LOOK } from '../domain/look';
+import { heldApart, lastTogetherBefore, MARK } from '../domain/mark';
+import { ordered, type Queries } from './between';
 
 @Injectable()
 export class DrizzleCoincidenceStore implements CoincidenceStore {
@@ -13,7 +15,7 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
   async renew(
     userId: string,
     others: string[],
-    expiresAt: Date,
+    now: Date,
     stillVisible: (ids: string[]) => Promise<Set<string>>,
   ): Promise<void> {
     await this.db.transaction(async (tx) => {
@@ -30,23 +32,21 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
         tx,
         userId,
         others.filter((id) => visible.has(id)),
-        expiresAt,
+        now,
       );
     });
   }
 
-  private async save(
-    db: Pick<Database, 'insert'>,
-    userId: string,
-    others: string[],
-    expiresAt: Date,
-  ): Promise<void> {
+  private async save(db: Queries, userId: string, others: string[], now: Date): Promise<void> {
     if (others.length === 0) return;
+    const expiresAt = lasts(now);
     const pairs = others
-      .map((other) => (userId < other ? [userId, other] : [other, userId]) as [string, string])
+      .map((other) => ordered(userId, other))
       // Always in the same order: two requests that renew the same pairs at once must not wait for each other.
       .sort(([a, b], [c, d]) => (a === c ? (b < d ? -1 : 1) : a < c ? -1 : 1))
       .map(([personA, personB]) => ({ personA, personB, expiresAt }));
+    // Before the coincidence says that they were together now.
+    await this.noteReunions(db, pairs, now);
     await db
       .insert(coincidence)
       .values(pairs)
@@ -54,6 +54,27 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
         target: [coincidence.personA, coincidence.personB],
         set: { expiresAt: sql`greatest(${coincidence.expiresAt}, excluded.expires_at)` },
       });
+  }
+
+  /** Of those who had marked each other, the ones who had been apart and have met again (spec 006, FR-004 and FR-005). */
+  private async noteReunions(
+    db: Queries,
+    pairs: { personA: string; personB: string }[],
+    now: Date,
+  ): Promise<void> {
+    const latestAt = new Date(now.getTime() + MARK.toldByMs);
+    const both = JSON.stringify(pairs.map(({ personA, personB }) => ({ a: personA, b: personB })));
+    await db.execute(sql`
+      insert into ${reunion} (person_a, person_b, arrives_at, latest_at)
+      select a, b, ${heldApart(latestAt, now).toISOString()}::timestamptz, ${latestAt.toISOString()}::timestamptz
+      from jsonb_to_recordset(${both}::jsonb) as pair (a text, b text)
+      where exists (select 1 from ${mark} where marker = a and person = b and expires_at > ${now.toISOString()})
+        and exists (select 1 from ${mark} where marker = b and person = a and expires_at > ${now.toISOString()})
+        and not exists (
+          select 1 from ${coincidence}
+          where person_a = a and person_b = b and expires_at > ${lasts(lastTogetherBefore(now)).toISOString()}
+        )
+      on conflict do nothing`);
   }
 
   async list(userId: string, now: Date, limit: number, after?: string): Promise<Met[]> {
@@ -114,6 +135,7 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
         person,
         dismissed: sql<boolean>`${DISMISSED}`,
         looked: sql<boolean>`${look.id} is not null`,
+        marked: sql<boolean>`${mark.id} is not null`,
         mutual: sql<boolean>`${mutual.id} is not null`,
       })
       .from(coincidence)
@@ -127,6 +149,10 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
         ),
       )
       .leftJoin(
+        mark,
+        and(eq(mark.marker, userId), eq(mark.person, person), gt(mark.expiresAt, now)),
+      )
+      .leftJoin(
         mutual,
         and(eq(mutual.personA, coincidence.personA), eq(mutual.personB, coincidence.personB)),
       )
@@ -134,6 +160,9 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
       .$dynamic();
   }
 }
+
+/** 24 hours after the last time they completed a while together. */
+const lasts = (togetherAt: Date) => new Date(togetherAt.getTime() + 24 * 60 * 60_000);
 
 const ofOne = (userId: string) =>
   or(eq(coincidence.personA, userId), eq(coincidence.personB, userId));

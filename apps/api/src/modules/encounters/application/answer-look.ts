@@ -1,7 +1,7 @@
 import { canMeet, keepInTouch } from '../domain/can-meet';
 import type { Cards } from './cards';
 import type { LookStore, Seen } from './ports';
-import { isNew, type MutualCard } from './see-looks';
+import { type MutualCard, pairState } from './see-looks';
 
 const DAY_MS = 24 * 60 * 60_000;
 
@@ -19,7 +19,7 @@ export class AnswerLook {
     // One that is no longer pending may have been accepted already: the store knows, and it is still checked below.
     if (pending && !(await this.cards.isAllowed(userId, pending.person, canMeet))) return null;
     const pair = await this.looks.accept(userId, id, now);
-    return pair && this.cards.card(userId, pair, keepInTouch, isNew);
+    return pair && this.cards.card(userId, pair, keepInTouch, pairState);
   }
 
   /** Nobody is told. It also takes the person out of «Cerca», as «Quitar». */

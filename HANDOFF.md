@@ -63,5 +63,9 @@
    (`checklists/manual.md`).
    Cambio de la 003 (seguir visible al cerrar la app en Android): programado en `feat/003-seguir-visible`, T052 a T059. Falta la
    CI, el permiso del propietario para fusionarlo y su prueba en móviles reales (marcas que cierran apps y batería).
+   - Spec 005 (chat) en `main` (PR #28 a #31). El cambio de la 003, seguir visible en Android al cerrar la app, en la PR #32.
+   - **Spec 006** (`specs/006-segunda-oportunidad/`), segunda oportunidad: spec y plan aprobados el 2026-12-23. El
+     servidor está hecho en `feat/006-servidor` (T001 a T015; `pnpm check` en verde el 2026-12-23: 333 tests de la API y
+     155 de la app). **Sigue**: su pull request, cuando los documentos (PR #33) estén en `main`, y la app (T017 a T026).
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
