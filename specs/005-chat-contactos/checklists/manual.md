@@ -19,7 +19,7 @@
 - [x] Sin conexión: el texto se queda, se reintenta y llega una vez.
 - [x] 11 mensajes seguidos sin respuesta: el último no sale y dice por qué.
 - [x] Enlace, emojis, árabe, una palabra muy larga y 1.001 caracteres.
-- [ ] Deshacer el contacto desde los dos lados, y denunciar desde «Conversaciones terminadas».
+- [x] Deshacer el contacto desde los dos lados, y denunciar desde «Conversaciones terminadas».
 - [x] Letra del sistema al máximo, pantalla corta con teclado y modo oscuro.
 
 ## Propietario

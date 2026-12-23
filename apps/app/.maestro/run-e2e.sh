@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, specs 002 to 004), from the repository root, with the compose stack up.
+# The CI's end-to-end run on the emulator (stories 1 and 2 of spec 001, specs 002 to 005), from the repository root, with the compose stack up.
 # Maestro's screenshots and view hierarchy, and the phone's log, are kept in e2e-output/ to find the cause of a failure.
 set -euo pipefail
 

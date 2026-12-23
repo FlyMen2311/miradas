@@ -28,7 +28,9 @@ appId: app.miradas
     element: "Sí, deshacer contacto"
 - tapOn: "Sí, deshacer contacto"
 - extendedWaitUntil:
-    visible: "Aquí verás con quién os habéis mirado."
+    visible: "Por responder"
     timeout: 15000
+- scrollUntilVisible:
+    element: "Aquí verás con quién os habéis mirado."
 - assertNotVisible: "Abrir la conversación con Cleo.*"
 - tapOn: "Cerca"

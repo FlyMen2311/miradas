@@ -61,14 +61,14 @@ quien se queda en los cuatro finales.
 - [X] T028 [US3] Decir antes de denunciar que se mandan los últimos 50 mensajes y que se guardan 1 año, solo si los hay, en la pantalla de denuncia de la 003
 - [X] T029 [US3] «Conversaciones terminadas» en `apps/app/src/features/chat/ended-chats.tsx`, con denunciar
 - [X] T030 [US3] Decir los 7 días al borrar la cuenta en `apps/app/src/features/profile/delete-account-screen.tsx` y en `apps/api/src/modules/account/adapters/delete-page.ts` (FR-011); textos en `apps/app/src/i18n/es.json`
-- [ ] T031 [US3] La segunda persona escribe y termina en `apps/app/.maestro/second-person.mjs`, y flujos `chat.yaml` y `chat-end.yaml` en `apps/app/.maestro/`: las tres historias P1 en el emulador
+- [X] T031 [US3] La segunda persona escribe y termina en `apps/app/.maestro/second-person.mjs`, y flujos `chat.yaml` y `chat-end.yaml` en `apps/app/.maestro/`: las tres historias P1 en el emulador
 
 ## Fase 6: Cierre
 
-- [ ] T032 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo, pantalla corta con teclado y movimiento reducido (SC-007), con sus casos en `apps/app/src/ui/contrast.test.ts`
+- [X] T032 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo, pantalla corta con teclado y movimiento reducido (SC-007), con sus casos en `apps/app/src/ui/contrast.test.ts`
 - [X] T033 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`: WebSocket, datos en la UE y que no es cifrado de extremo a extremo (FR-015), para la 009
-- [ ] T034 Recorrer `quickstart.md` con dos emuladores y dejar en `specs/005-chat-contactos/checklists/manual.md` el repaso del propietario
-- [ ] T035 Revisión de código y revisión de seguridad; corregir lo que salga
+- [X] T034 Recorrer `quickstart.md` con dos emuladores y dejar en `specs/005-chat-contactos/checklists/manual.md` el repaso del propietario
+- [X] T035 Revisión de código y revisión de seguridad; corregir lo que salga
 
 ## Dependencias
 
