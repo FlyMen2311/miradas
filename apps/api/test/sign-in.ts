@@ -1,4 +1,5 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
+import { RULES_VERSION } from '../src/modules/moderation/domain/rules-version';
 import type { startMailbox } from './services';
 
 /** Signs in as the app does, with the code that reaches the test mailbox. Throws with the server's error code. */
@@ -20,8 +21,13 @@ export async function signInByMail(
   if (!otp) throw new Error('No code received');
   const response = await post('/sign-in/email-otp', { email, otp });
   if (response.statusCode !== 200) throw new Error(response.json().code);
-  return {
-    cookie: String(response.headers['set-cookie']).split(';')[0] ?? '',
-    userId: response.json().user.id,
-  };
+  const cookie = String(response.headers['set-cookie']).split(';')[0] ?? '';
+  // What the app asks first of all.
+  await app.inject({
+    method: 'PUT',
+    url: '/v1/me/rules',
+    headers: { cookie },
+    payload: { version: RULES_VERSION },
+  });
+  return { cookie, userId: response.json().user.id };
 }

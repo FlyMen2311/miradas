@@ -16,7 +16,7 @@ import {
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
-import { InGoodStanding } from '../../identity/standing';
+import { InGoodStanding, WithRules } from '../../identity/standing';
 import { BeVisible } from '../application/be-visible';
 import { ReceivePosition } from '../application/receive-position';
 import type { Visibility } from '../domain/visibility';
@@ -44,6 +44,7 @@ export class VisibilityController {
 
   @InGoodStanding()
   @Post()
+  @WithRules()
   @ApiOperation({ operationId: 'becomeVisible' })
   @ApiBody({ type: StartVisibilityDto })
   @ApiResponse({ status: 201, type: VisibilityDto })

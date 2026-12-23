@@ -11,7 +11,7 @@ import {
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
-import { InGoodStanding } from '../../identity/standing';
+import { InGoodStanding, WithRules } from '../../identity/standing';
 import { Marks } from '../application/marks';
 import { isUuid } from '../domain/visibility';
 import { Id, notFound } from './card.http';
@@ -27,6 +27,7 @@ export class MarksController {
   @InGoodStanding()
   @Put('nearby/:id/mark')
   @HttpCode(204)
+  @WithRules()
   @ApiOperation({ operationId: 'markPerson' })
   @Id()
   @ApiResponse({ status: 204 })

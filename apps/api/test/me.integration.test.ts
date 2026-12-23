@@ -139,7 +139,7 @@ describe('the answers of sign-up', () => {
       expect(response.json()).toEqual({ code: 'BIRTH_DATE_REQUIRED' });
     }
     const { rows } = await db.query(
-      'select (select count(*) from profile where user_id = $1)::int + (select count(*) from preference where user_id = $1)::int as n',
+      'select (select count(*) from profile where user_id = $1 and num_nonnulls(name, gender, birth_date) > 0)::int + (select count(*) from preference where user_id = $1)::int as n',
       [userId],
     );
     expect(rows[0].n).toBe(0);
