@@ -2,6 +2,7 @@ import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Pool } from 'pg';
 import { createApp } from '../src/app';
 import { migrateDatabase } from '../src/db/database';
+import { PHOTO_STORE, type PhotoStore } from '../src/modules/profile/application/photo-ports';
 import { completeAccount } from './complete-account';
 import { testConfig } from './config';
 import { startMailbox, startPhotoStore, startPostgres, startValkey } from './services';
@@ -9,6 +10,7 @@ import { signInByMail } from './sign-in';
 
 export type Account = { cookie: string; userId: string };
 export type Card = { id: string; ticket: string; name: string; age: number };
+export type Who = Card & { looked?: boolean; new?: boolean };
 
 /** The API with all its services, and people who can already meet. */
 export async function startMeetingApp() {
@@ -31,6 +33,7 @@ export async function startMeetingApp() {
   await app.getHttpAdapter().getInstance().ready();
   const db = new Pool({ connectionString: postgres.url });
 
+  const pictures = new Map<string, Buffer>();
   const send = (
     { cookie }: { cookie: string },
     method: 'GET' | 'POST' | 'PUT' | 'DELETE',
@@ -75,6 +78,16 @@ export async function startMeetingApp() {
     },
     async cards(account: Account): Promise<Card[]> {
       return (await send(account, 'GET', '/nearby')).json().people;
+    },
+    /** A photo in memory: the real store refuses requests from another time, and these tests travel days. */
+    photo({ userId }: Account): void {
+      pictures.set(`test-${userId}`, Buffer.from(userId));
+      app.get<PhotoStore>(PHOTO_STORE, { strict: false }).get = async (key) =>
+        pictures.get(key) ?? null;
+    },
+    /** «Miradas»: the people of one of its three lists. */
+    async looks(account: Account, list: 'received' | 'sent' | 'mutual'): Promise<Who[]> {
+      return (await send(account, 'GET', `/looks/${list}`)).json().people;
     },
     async stop() {
       await db.end();

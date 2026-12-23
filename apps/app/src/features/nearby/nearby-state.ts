@@ -1,6 +1,6 @@
-import type { Nearby, Person } from '@miradas/api-client';
+import type { Person } from '@miradas/api-client';
 
-export type Page = Nearby;
+export type Page = { people: Person[]; next?: string };
 export type NearbyState =
   | { status: 'loading' }
   | { status: 'error' }

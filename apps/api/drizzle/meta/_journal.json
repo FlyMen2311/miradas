@@ -71,6 +71,20 @@
       "when": 1797946732820,
       "tag": "0009_safety-expiry",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797980970742,
+      "tag": "0010_looks",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797980971600,
+      "tag": "0011_look-block",
+      "breakpoints": true
     }
   ]
 }

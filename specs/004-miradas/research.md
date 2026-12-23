@@ -27,6 +27,9 @@ separarse, igual que quedarse sin conexión.
 - Ninguna respuesta a quien mira lleva estado, fechas ni si ha llegado.
 - Las listas van en orden de identificador aleatorio, como «Cerca», y sin horas.
 - Dejada pasar, caducada, bloqueada, incompatible o inexistente dan a quien recibe el mismo 404.
+- Dos miradas cruzadas acaban siempre en «Os habéis mirado», también si una caducó sin respuesta. Si no, quien ve «Enviada» y
+  recibe una mirada de la misma persona sabría que la suya no tuvo respuesta.
+- Quien deja pasar una mirada tampoco hace llegar la suya si estaba de camino: por lo mismo.
 - Lo único que dice el servidor de los plazos es cuándo se recupera una mirada propia, que depende solo de quien mira.
 
 ## D5. Quién ve a quién

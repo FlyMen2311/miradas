@@ -67,6 +67,30 @@ export type Position = {
     simulated: boolean;
 };
 
+export type NearbyPerson = {
+    id: string;
+    ticket: string;
+    name: string;
+    age: number;
+    looked: boolean;
+};
+
+export type Nearby = {
+    people: Array<NearbyPerson>;
+    next?: string;
+};
+
+export type SendLook = {
+    when: 'now' | 'apart';
+};
+
+export type Looks = {
+    received: number;
+    mutual: number;
+    left: number;
+    nextAt?: string;
+};
+
 export type Person = {
     id: string;
     ticket: string;
@@ -74,8 +98,21 @@ export type Person = {
     age: number;
 };
 
-export type Nearby = {
+export type People = {
     people: Array<Person>;
+    next?: string;
+};
+
+export type MutualPerson = {
+    id: string;
+    ticket: string;
+    name: string;
+    age: number;
+    new: boolean;
+};
+
+export type MutualPeople = {
+    people: Array<MutualPerson>;
     next?: string;
 };
 
@@ -484,6 +521,269 @@ export type DismissResponses = {
 };
 
 export type DismissResponse = DismissResponses[keyof DismissResponses];
+
+export type LookData = {
+    body: SendLook;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/nearby/{id}/look';
+};
+
+export type LookErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+    429: ErrorDto;
+};
+
+export type LookError = LookErrors[keyof LookErrors];
+
+export type LookResponses = {
+    204: void;
+};
+
+export type LookResponse = LookResponses[keyof LookResponses];
+
+export type GetLooksData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/looks';
+};
+
+export type GetLooksErrors = {
+    401: ErrorDto;
+};
+
+export type GetLooksError = GetLooksErrors[keyof GetLooksErrors];
+
+export type GetLooksResponses = {
+    200: Looks;
+};
+
+export type GetLooksResponse = GetLooksResponses[keyof GetLooksResponses];
+
+export type GetReceivedLooksData = {
+    body?: never;
+    path?: never;
+    query?: {
+        after?: string;
+    };
+    url: '/v1/looks/received';
+};
+
+export type GetReceivedLooksErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type GetReceivedLooksError = GetReceivedLooksErrors[keyof GetReceivedLooksErrors];
+
+export type GetReceivedLooksResponses = {
+    200: People;
+};
+
+export type GetReceivedLooksResponse = GetReceivedLooksResponses[keyof GetReceivedLooksResponses];
+
+export type GetReceivedLookPhotoData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/received/{id}/photo';
+};
+
+export type GetReceivedLookPhotoErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type GetReceivedLookPhotoError = GetReceivedLookPhotoErrors[keyof GetReceivedLookPhotoErrors];
+
+export type GetReceivedLookPhotoResponses = {
+    200: Blob | File;
+};
+
+export type GetReceivedLookPhotoResponse = GetReceivedLookPhotoResponses[keyof GetReceivedLookPhotoResponses];
+
+export type AcceptLookData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/received/{id}/acceptance';
+};
+
+export type AcceptLookErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type AcceptLookError = AcceptLookErrors[keyof AcceptLookErrors];
+
+export type AcceptLookResponses = {
+    200: MutualPerson;
+};
+
+export type AcceptLookResponse = AcceptLookResponses[keyof AcceptLookResponses];
+
+export type UndoPassLookData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/received/{id}/pass';
+};
+
+export type UndoPassLookErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type UndoPassLookError = UndoPassLookErrors[keyof UndoPassLookErrors];
+
+export type UndoPassLookResponses = {
+    204: void;
+};
+
+export type UndoPassLookResponse = UndoPassLookResponses[keyof UndoPassLookResponses];
+
+export type PassLookData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/received/{id}/pass';
+};
+
+export type PassLookErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type PassLookError = PassLookErrors[keyof PassLookErrors];
+
+export type PassLookResponses = {
+    204: void;
+};
+
+export type PassLookResponse = PassLookResponses[keyof PassLookResponses];
+
+export type GetSentLooksData = {
+    body?: never;
+    path?: never;
+    query?: {
+        after?: string;
+    };
+    url: '/v1/looks/sent';
+};
+
+export type GetSentLooksErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type GetSentLooksError = GetSentLooksErrors[keyof GetSentLooksErrors];
+
+export type GetSentLooksResponses = {
+    200: People;
+};
+
+export type GetSentLooksResponse = GetSentLooksResponses[keyof GetSentLooksResponses];
+
+export type GetSentLookPhotoData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/sent/{id}/photo';
+};
+
+export type GetSentLookPhotoErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type GetSentLookPhotoError = GetSentLookPhotoErrors[keyof GetSentLookPhotoErrors];
+
+export type GetSentLookPhotoResponses = {
+    200: Blob | File;
+};
+
+export type GetSentLookPhotoResponse = GetSentLookPhotoResponses[keyof GetSentLookPhotoResponses];
+
+export type GetMutualLooksData = {
+    body?: never;
+    path?: never;
+    query?: {
+        after?: string;
+    };
+    url: '/v1/looks/mutual';
+};
+
+export type GetMutualLooksErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type GetMutualLooksError = GetMutualLooksErrors[keyof GetMutualLooksErrors];
+
+export type GetMutualLooksResponses = {
+    200: MutualPeople;
+};
+
+export type GetMutualLooksResponse = GetMutualLooksResponses[keyof GetMutualLooksResponses];
+
+export type GetMutualLookPhotoData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/mutual/{id}/photo';
+};
+
+export type GetMutualLookPhotoErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type GetMutualLookPhotoError = GetMutualLookPhotoErrors[keyof GetMutualLookPhotoErrors];
+
+export type GetMutualLookPhotoResponses = {
+    200: Blob | File;
+};
+
+export type GetMutualLookPhotoResponse = GetMutualLookPhotoResponses[keyof GetMutualLookPhotoResponses];
+
+export type SeeMutualLookData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/looks/mutual/{id}/seen';
+};
+
+export type SeeMutualLookErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type SeeMutualLookError = SeeMutualLookErrors[keyof SeeMutualLookErrors];
+
+export type SeeMutualLookResponses = {
+    204: void;
+};
+
+export type SeeMutualLookResponse = SeeMutualLookResponses[keyof SeeMutualLookResponses];
 
 export type PutAppleAuthorizationData = {
     body: AppleAuthorizationDto;

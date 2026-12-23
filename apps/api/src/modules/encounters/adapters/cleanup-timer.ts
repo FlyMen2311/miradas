@@ -7,7 +7,12 @@ import {
 } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../../clock';
 import { SAFETY_STORE, type SafetyStore } from '../../safety/application/ports';
-import { COINCIDENCE_STORE, type CoincidenceStore } from '../application/ports';
+import {
+  COINCIDENCE_STORE,
+  type CoincidenceStore,
+  LOOK_STORE,
+  type LookStore,
+} from '../application/ports';
 
 const HOURLY = 60 * 60_000;
 
@@ -19,6 +24,7 @@ export class CleanupTimer implements OnApplicationBootstrap, OnApplicationShutdo
 
   constructor(
     @Inject(COINCIDENCE_STORE) private readonly coincidences: CoincidenceStore,
+    @Inject(LOOK_STORE) private readonly looks: LookStore,
     @Inject(SAFETY_STORE) private readonly safety: SafetyStore,
     @Inject(CLOCK) private readonly clock: Clock,
   ) {}
@@ -34,7 +40,9 @@ export class CleanupTimer implements OnApplicationBootstrap, OnApplicationShutdo
 
   async run(): Promise<void> {
     const now = this.clock();
-    const steps = [this.coincidences.forgetExpired(now), this.safety.forgetExpired(now)];
+    const steps = [this.coincidences, this.looks, this.safety].map((store) =>
+      store.forgetExpired(now),
+    );
     const failed = (await Promise.allSettled(steps)).some(({ status }) => status === 'rejected');
     // Not why: an error's own text can carry someone's data.
     if (failed)

@@ -8,31 +8,42 @@ import { Tickets } from '../safety/application/tickets';
 import { SafetyModule } from '../safety/safety.module';
 import { CleanupTimer } from './adapters/cleanup-timer';
 import { DrizzleCoincidenceStore } from './adapters/drizzle-coincidence-store';
+import { DrizzleLookStore } from './adapters/drizzle-look-store';
 import { DrizzlePeople } from './adapters/drizzle-people';
 import { ForgetTimer } from './adapters/forget-timer';
+import { LooksController } from './adapters/looks.controller';
+import { LooksTimer } from './adapters/looks-timer';
 import { NearbyController } from './adapters/nearby.controller';
 import { ValkeyVisibilityStore } from './adapters/valkey-visibility-store';
 import { VisibilityController } from './adapters/visibility.controller';
+import { AnswerLook } from './application/answer-look';
 import { BeVisible } from './application/be-visible';
+import { Cards } from './application/cards';
+import { MoveLooks } from './application/move-looks';
 import {
   COINCIDENCE_STORE,
   type CoincidenceStore,
+  LOOK_STORE,
+  type LookStore,
   PEOPLE,
   type People,
   VISIBILITY_STORE,
   type VisibilityStore,
 } from './application/ports';
 import { ReceivePosition } from './application/receive-position';
+import { SeeLooks } from './application/see-looks';
 import { SeeNearby } from './application/see-nearby';
+import { SendLook } from './application/send-look';
 
-/** Being visible and meeting others (spec 003). */
+/** Being visible, meeting others (spec 003) and looking at them (spec 004). */
 @Module({
   imports: [SafetyModule, PhotoStoreModule],
-  controllers: [VisibilityController, NearbyController],
+  controllers: [VisibilityController, NearbyController, LooksController],
   providers: [
     { provide: VISIBILITY_STORE, useClass: ValkeyVisibilityStore },
     { provide: PEOPLE, useClass: DrizzlePeople },
     { provide: COINCIDENCE_STORE, useClass: DrizzleCoincidenceStore },
+    { provide: LOOK_STORE, useClass: DrizzleLookStore },
     {
       provide: BeVisible,
       useFactory: (store: VisibilityStore, people: People, recover: Recover, clock: Clock) =>
@@ -50,18 +61,48 @@ import { SeeNearby } from './application/see-nearby';
       inject: [VISIBILITY_STORE, PEOPLE, COINCIDENCE_STORE, CLOCK],
     },
     {
+      provide: Cards,
+      useFactory: (people: People, photos: PhotoStore, tickets: Tickets, clock: Clock) =>
+        new Cards(people, photos, tickets, clock),
+      inject: [PEOPLE, PHOTO_STORE, Tickets, CLOCK],
+    },
+    {
       provide: SeeNearby,
       useFactory: (
         coincidences: CoincidenceStore,
-        people: People,
-        photos: PhotoStore,
-        tickets: Tickets,
+        looks: LookStore,
+        cards: Cards,
         store: VisibilityStore,
         clock: Clock,
-      ) => new SeeNearby(coincidences, people, photos, tickets, store, clock),
-      inject: [COINCIDENCE_STORE, PEOPLE, PHOTO_STORE, Tickets, VISIBILITY_STORE, CLOCK],
+      ) => new SeeNearby(coincidences, looks, cards, store, clock),
+      inject: [COINCIDENCE_STORE, LOOK_STORE, Cards, VISIBILITY_STORE, CLOCK],
+    },
+    {
+      provide: SendLook,
+      useFactory: (coincidences: CoincidenceStore, looks: LookStore, cards: Cards, clock: Clock) =>
+        new SendLook(coincidences, looks, cards, clock),
+      inject: [COINCIDENCE_STORE, LOOK_STORE, Cards, CLOCK],
+    },
+    {
+      provide: AnswerLook,
+      useFactory: (looks: LookStore, cards: Cards, clock: Clock) =>
+        new AnswerLook(looks, cards, clock),
+      inject: [LOOK_STORE, Cards, CLOCK],
+    },
+    {
+      provide: SeeLooks,
+      useFactory: (looks: LookStore, cards: Cards, clock: Clock) =>
+        new SeeLooks(looks, cards, clock),
+      inject: [LOOK_STORE, Cards, CLOCK],
+    },
+    {
+      provide: MoveLooks,
+      useFactory: (looks: LookStore, store: VisibilityStore, cards: Cards, clock: Clock) =>
+        new MoveLooks(looks, store, cards, clock),
+      inject: [LOOK_STORE, VISIBILITY_STORE, Cards, CLOCK],
     },
     ForgetTimer,
+    LooksTimer,
     CleanupTimer,
   ],
   // An account that is deleted or withdraws its consent is hidden too.

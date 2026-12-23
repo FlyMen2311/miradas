@@ -2,8 +2,9 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, gt, lte, or, type SQL, sql } from 'drizzle-orm';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { coincidence, dismissal } from '../../../db/schema';
+import { coincidence, dismissal, look, mutual } from '../../../db/schema';
 import type { CoincidenceStore, Met } from '../application/ports';
+import { LOOK } from '../domain/look';
 
 @Injectable()
 export class DrizzleCoincidenceStore implements CoincidenceStore {
@@ -59,7 +60,11 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
     const rows = await this.met(
       userId,
       now,
-      and(sql`not ${DISMISSED}`, after ? gt(coincidence.id, after) : undefined),
+      and(
+        sql`not ${DISMISSED}`,
+        sql`${mutual.id} is null`,
+        after ? gt(coincidence.id, after) : undefined,
+      ),
     )
       .orderBy(coincidence.id)
       .limit(limit);
@@ -104,9 +109,27 @@ export class DrizzleCoincidenceStore implements CoincidenceStore {
     const person = sql<string>`case when ${coincidence.personA} = ${userId}
       then ${coincidence.personB} else ${coincidence.personA} end`;
     return this.db
-      .select({ id: coincidence.id, person, dismissed: sql<boolean>`${DISMISSED}` })
+      .select({
+        id: coincidence.id,
+        person,
+        dismissed: sql<boolean>`${DISMISSED}`,
+        looked: sql<boolean>`${look.id} is not null`,
+        mutual: sql<boolean>`${mutual.id} is not null`,
+      })
       .from(coincidence)
       .leftJoin(dismissal, and(eq(dismissal.viewer, userId), eq(dismissal.person, person)))
+      .leftJoin(
+        look,
+        and(
+          eq(look.sender, userId),
+          eq(look.recipient, person),
+          gt(look.sentAt, new Date(now.getTime() - LOOK.againMs)),
+        ),
+      )
+      .leftJoin(
+        mutual,
+        and(eq(mutual.personA, coincidence.personA), eq(mutual.personB, coincidence.personB)),
+      )
       .where(and(ofOne(userId), gt(coincidence.expiresAt, now), more))
       .$dynamic();
   }
@@ -116,4 +139,4 @@ const ofOne = (userId: string) =>
   or(eq(coincidence.personA, userId), eq(coincidence.personB, userId));
 
 /** They were together for the last time (24 hours before its end) before the dismissal ended (data-model.md). */
-const DISMISSED = sql`coalesce(${coincidence.expiresAt} - interval '24 hours' <= ${dismissal.until}, false)`;
+export const DISMISSED = sql`coalesce(${coincidence.expiresAt} - interval '24 hours' <= ${dismissal.until}, false)`;
