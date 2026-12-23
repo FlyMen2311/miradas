@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, Platform } from 'react-native';
 import { Button } from '@/ui/button';
 import { Choice } from '@/ui/choice';
 import { FormScreen } from '@/ui/form-screen';
@@ -12,6 +12,9 @@ import { visibility } from './visibility';
 import type { Minutes } from './visibility-state';
 
 const DURATIONS: Minutes[] = [30, 60, 120];
+/** What closing the app does is different in each system (research D15). */
+const CLOSING =
+  Platform.OS === 'ios' ? 'visibility.start.closing.ios' : 'visibility.start.closing.android';
 
 /** Each duration starts at once: three taps from opening the app, «Voy de viaje» included (SC-001). */
 export function StartScreen() {
@@ -48,6 +51,7 @@ export function StartScreen() {
         onPress={() => setTravelling(!travelling)}
       />
       <Text variant="muted">{t('visibility.start.travellingBody')}</Text>
+      <Text variant="muted">{t(CLOSING)}</Text>
       {DURATIONS.map((minutes) => (
         <Button
           key={minutes}

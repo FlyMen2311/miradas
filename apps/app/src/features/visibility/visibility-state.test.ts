@@ -16,9 +16,10 @@ let sendAnswer: 'sent' | 'ended' | 'lost';
 let sent: number;
 
 const locations = {
-  start: vi.fn(async (onFix: (fix: Fix, simulated: boolean) => void) => {
+  start: vi.fn(async (onFix: (fix: Fix, simulated: boolean) => void, _until: number) => {
     fix = onFix;
   }),
+  every: vi.fn(async (_ms: number) => {}),
   stop: vi.fn(async () => {
     fix = null;
   }),
@@ -92,6 +93,47 @@ describe('from this phone', () => {
     for (let second = 0; second < 25; second += 1) await position(here, 1_000);
     expect(sent).toBe(1);
     await position(here, 5_000);
+    expect(sent).toBe(2);
+  });
+
+  it('tells the system until when, so that it ends without the app open', async () => {
+    const mine = phone();
+    await mine.start(30, false);
+    expect(locations.start.mock.calls[0]?.[1]).toBe(START + 30 * MINUTE);
+    // The system's warning, without any position.
+    now += 30 * MINUTE;
+    await mine.refresh();
+    expect(mine.state).toEqual({ status: 'hidden', ended: 'time' });
+    expect(server?.visibility).toBeNull();
+  });
+
+  it('looks less often when still, and as before when it moves', async () => {
+    await phone().start(60, false);
+    for (let minute = 0; minute < 8; minute += 1) await position(here, MINUTE);
+    expect(locations.every.mock.calls).toEqual([[60_000]]);
+    await position({ ...here, latitude: here.latitude + 0.001 }, MINUTE);
+    expect(locations.every.mock.calls).toEqual([[60_000], [30_000]]);
+    expect(sent).toBe(9);
+  });
+
+  it('sends less often when still, also a phone that gives a position every second', async () => {
+    await phone().start(60, false);
+    for (let second = 0; second < 5 * 60; second += 1) await position(here, 1_000);
+    sent = 0;
+    for (let second = 0; second < 4 * 60; second += 1) await position(here, 1_000);
+    expect(sent).toBeLessThanOrEqual(5);
+    expect(sent).toBeGreaterThanOrEqual(4);
+  });
+
+  it('starts each turn looking as often as always', async () => {
+    const mine = phone();
+    await mine.start(60, false);
+    for (let minute = 0; minute < 8; minute += 1) await position(here, MINUTE);
+    await mine.hide();
+    await mine.start(60, false);
+    sent = 0;
+    await position(here);
+    await position(here);
     expect(sent).toBe(2);
   });
 

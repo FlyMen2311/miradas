@@ -22,6 +22,9 @@ Revisión del código del 2026-12-22 (T046, T047 y T049). «Código» es lo comp
 - [ ] Cruzarse por la calle sin pararse, 10 veces: nadie aparece (SC-004).
 - [ ] Alejarse más de 300 metros: la app se oculta sola y lo explica. Con «Voy de viaje», no.
 - [ ] 1 hora visible con el móvil bloqueado en uno de gama media: menos del 5 % de batería (SC-007).
+- [ ] Android, cerrar la app desde las recientes: 1 hora visible sin cortes, y «Ocultarme» en la notificación. Probarlo en
+  marcas que cierran apps, como Xiaomi, Samsung o Huawei (SC-010).
+- [ ] En el mismo móvil y quieto, gasta menos batería que antes del cambio (SC-010).
 - [ ] TalkBack: hacerse visible, ver «Cerca», quitar, bloquear y denunciar sin mirar la pantalla.
 - [ ] Letra del sistema al máximo: ningún texto cortado ni botón fuera de alcance.
 - [ ] El carrusel con el movimiento activado: va fluido y las tarjetas de los lados se ven inclinadas.
