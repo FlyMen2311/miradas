@@ -4,6 +4,9 @@
 
 Estado: aprobada por el propietario el 2026-12-22.
 
+Cambio aprobado por el propietario el 2026-12-23: seguir visible en Android al cerrar la app, y gastar menos
+batería al estar quieto (historia 1, puntos 10 a 13; FR-020 y FR-021; SC-010).
+
 **Objetivo**: que una persona se haga visible un rato, cuando ella quiera, y vea en «Cerca» a quienes han estado en el
 mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004). Nunca dice dónde está nadie.
 
@@ -24,6 +27,11 @@ mismo sitio que ella y encajan con lo que busca. Es la base de las miradas (004)
   puede volver a salir si coincidimos otra vez pasadas 24 horas.
 - Q: Al ocultarme, ¿desaparezco del «Cerca» de quien ya me tiene? → A: No, sigo hasta que pasen las 24 horas y la app lo
   dice. Un botón aparte, «Desaparecer de Cerca», borra todas mis coincidencias al momento, para mí y para los demás.
+
+### Session 2026-12-23
+
+- Q: ¿Sigo visible si cierro la app? → A: En Android, sí, hasta que acabe el tiempo elegido, con la notificación siempre a la
+  vista y un botón para ocultarse en ella. En iPhone no se puede: la app lo explica.
 
 ## Historias de usuario
 
@@ -51,6 +59,13 @@ Estoy en un café y quiero que alguien que esté aquí pueda encontrarme. Lo act
 8. **Dado** que me hice visible sin marcar «Voy de viaje», **cuando** me alejo unos 300 metros, **entonces** quedo oculto
    solo, y al abrir la app leo por qué y puedo volver a activarlo.
 9. **Dado** que marqué «Voy de viaje», **cuando** me muevo, **entonces** sigo visible hasta que acabe el tiempo.
+10. **Dado** un Android y que estoy visible, **cuando** quito Miradas de las apps recientes, **entonces** sigo visible hasta
+    que acabe el tiempo, y la notificación sigue a la vista y dice hasta qué hora.
+11. **Dado** un Android y que estoy visible, **cuando** toco «Ocultarme» en la notificación, **entonces** quedo oculto sin
+    abrir la app, también si la había cerrado.
+12. **Dado** un iPhone, **cuando** me hago visible, **entonces** leo que, si cierro la app del todo, dejo de estarlo.
+13. **Dado** que llevo un rato quieto, **entonces** el móvil mira dónde está con menos frecuencia, y vuelve a la normal
+    cuando me muevo, sin que yo haga nada.
 
 ### 2. Coincidir con alguien (P1)
 
@@ -130,7 +145,14 @@ denunciar y comprobar que queda guardado con su motivo.
   tiempo sigue corriendo. Ocultarse sin conexión deja de enviar al momento en el móvil, y la app dice que el servidor lo
   aplicará al volver la conexión o al acabar el tiempo.
 - Dos móviles con la misma cuenta: solo el último que se hace visible envía posición.
-- Reiniciar el móvil o cerrar la app a la fuerza: no vuelve a hacer visible a nadie por su cuenta.
+- Reiniciar el móvil o forzar la detención desde los ajustes: deja de ser visible, y nada vuelve a hacerle visible por su
+  cuenta. En iPhone, cerrar la app del todo también.
+- Algunas marcas de Android cierran las apps para ahorrar batería: la persona deja de ser visible, y al abrir la app lee que
+  terminó antes de tiempo.
+- Cerré la app y me alejo 300 metros, se acaba el tiempo, cierro la sesión en otro móvil o borro la cuenta: el móvil deja de
+  mirar dónde está y quita la notificación, igual que con la app abierta.
+- Quito el permiso de notificaciones: antes de hacerme visible leo que no veré el aviso ni su botón, y que en Android
+  también puedo ocultarme abriendo la app.
 - Las mismas dos personas coinciden otra vez: es la misma coincidencia, con el plazo renovado; no salen repetidas.
 - Permiso de ubicación solo aproximada: no basta para coincidir. No se hace visible a la persona; se le explica y se le
   lleva a los ajustes.
@@ -172,6 +194,10 @@ denunciar y comprobar que queda guardado con su motivo.
 - **FR-018**: «Desaparecer de Cerca» DEBE ocultar a la persona y borrar todas sus coincidencias para los dos lados al
   momento, tras confirmarlo. Ocultarse sin más DEBE explicar que las que ya hay duran sus 24 horas.
 - **FR-019**: cada pantalla nueva DEBE tener sus estados de cargando, vacío, error y éxito, en español y accesibles.
+- **FR-020**: en Android, la visibilidad DEBE seguir al quitar la app de las recientes, sin pedir el permiso «siempre» y sin
+  pasar nunca del tiempo elegido. Mientras el móvil mire dónde está, DEBE haber una notificación fija con «Ocultarme».
+- **FR-021**: estando quieto, el móvil DEBE mirar dónde está con menos frecuencia, sin incumplir FR-004, SC-003, SC-004 ni
+  los 300 metros. Las posiciones se siguen borrando según FR-007.
 
 ## Entidades
 
@@ -194,6 +220,8 @@ denunciar y comprobar que queda guardado con su motivo.
 - **SC-007**: estar visible 1 hora gasta menos del 5 % de la batería en un móvil de gama media.
 - **SC-008**: en las pantallas nuevas no hay fallos de contraste ni objetivos táctiles de menos de 44 puntos.
 - **SC-009**: ninguna pareja con un bloqueo vuelve a aparecer en el «Cerca» de la otra, coincida las veces que coincida.
+- **SC-010**: en un Android real, 1 hora visible con la app cerrada no se corta antes de tiempo, y quieto gasta menos batería
+  que antes de este cambio, medido en el mismo móvil.
 
 ## Fuera de alcance
 
