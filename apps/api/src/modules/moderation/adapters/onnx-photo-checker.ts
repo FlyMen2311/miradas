@@ -15,6 +15,16 @@ const FILE = join(
   extname(__filename) === '.ts' ? 'photo-worker.mts' : 'photo-worker.mjs',
 );
 
+function listenUntil(
+  worker: Worker,
+  event: string,
+  then: (value: unknown) => void,
+  signal: AbortSignal,
+) {
+  worker.once(event, then);
+  signal.addEventListener('abort', () => worker.off(event, then));
+}
+
 /** The models start with the first photo, and again if their thread ends. One photo at a time. */
 @Injectable()
 export class OnnxPhotoChecker implements PhotoChecker, OnApplicationShutdown {
@@ -24,15 +34,16 @@ export class OnnxPhotoChecker implements PhotoChecker, OnApplicationShutdown {
 
   async check(jpeg: Buffer): Promise<PhotoScores> {
     const worker = this.start();
+    const over = new AbortController();
+    const once = (event: string, then: (value: unknown) => void) =>
+      listenUntil(worker, event, then, over.signal);
     try {
       const answer = await new Promise<Answer>((done, fail) => {
         const timer = setTimeout(() => fail(new Error('It took too long')), PATIENCE);
-        const end = () => clearTimeout(timer);
-        worker.once('message', (value: Answer) => done(value));
-        worker.once('message', end);
-        worker.once('error', (error) => fail(error));
-        worker.once('exit', () => fail(new Error('Its thread ended')));
-        worker.once('exit', end);
+        over.signal.addEventListener('abort', () => clearTimeout(timer));
+        once('message', (answer) => done(answer as Answer));
+        once('error', fail);
+        once('exit', () => fail(new Error('Its thread ended')));
         worker.postMessage(jpeg);
       });
       if ('failed' in answer) throw new Error(`The photo could not be checked: ${answer.failed}`);
@@ -42,7 +53,7 @@ export class OnnxPhotoChecker implements PhotoChecker, OnApplicationShutdown {
       await this.stop();
       throw error;
     } finally {
-      for (const event of ['message', 'error', 'exit']) worker.removeAllListeners(event);
+      over.abort();
     }
   }
 
@@ -53,11 +64,19 @@ export class OnnxPhotoChecker implements PhotoChecker, OnApplicationShutdown {
   private start(): Worker {
     if (!this.worker) {
       const workerData = { models: resolve(this.config.MODELS_DIR), harmless, violent };
-      this.worker = new Worker(FILE, { workerData, execArgv: [] });
+      const worker = new Worker(FILE, { workerData, execArgv: [] });
+      // Also between photos: an error nobody listens to would take the whole API down.
+      worker.on('error', () => this.forget(worker));
+      worker.on('exit', () => this.forget(worker));
       // It does not keep the process alive by itself.
-      this.worker.unref();
+      worker.unref();
+      this.worker = worker;
     }
     return this.worker;
+  }
+
+  private forget(worker: Worker) {
+    if (this.worker === worker) this.worker = undefined;
   }
 
   private async stop() {

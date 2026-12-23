@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import type { Worker } from 'node:worker_threads';
 import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
 import { OnnxPhotoChecker } from '../src/modules/moderation/adapters/onnx-photo-checker';
@@ -7,6 +8,7 @@ import { verdictOf } from '../src/modules/moderation/domain/photo-verdict';
 
 // The real ones: `node scripts/fetch-models.mts` brings them.
 const checker = new OnnxPhotoChecker({ MODELS_DIR: join(__dirname, '../models') });
+const PORTRAIT = readFileSync(join(__dirname, '../../app/.maestro/photo.jpg'));
 const drawn = (body: string) =>
   sharp(
     Buffer.from(
@@ -25,8 +27,7 @@ describe('the models that check the photos (spec 007, research D1)', () => {
   afterAll(() => checker.onApplicationShutdown());
 
   it('publish the portrait of the end-to-end tests', async () => {
-    const portrait = readFileSync(join(__dirname, '../../app/.maestro/photo.jpg'));
-    expect(verdictOf(await checker.check(portrait))).toEqual({ result: 'published' });
+    expect(verdictOf(await checker.check(PORTRAIT))).toEqual({ result: 'published' });
   });
 
   it('refuse a figure without a face', async () => {
@@ -43,6 +44,15 @@ describe('the models that check the photos (spec 007, research D1)', () => {
     await expect(checker.check(Buffer.from('no'))).rejects.toThrow();
     const verdict = verdictOf(await checker.check(await drawn(SILHOUETTE)));
     expect(verdict).toMatchObject({ reason: 'no_face' });
+  });
+
+  it('leave the API standing if their thread ends between photos', async () => {
+    await checker.check(PORTRAIT);
+    const { worker } = checker as unknown as { worker: Worker };
+    // As when it runs out of memory: without anyone listening, this would end the process.
+    worker.emit('error', new Error('Out of memory'));
+    await worker.terminate();
+    expect(verdictOf(await checker.check(PORTRAIT))).toEqual({ result: 'published' });
   });
 
   it('say so when they are not there', async () => {
