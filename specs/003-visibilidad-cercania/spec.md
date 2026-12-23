@@ -4,7 +4,7 @@
 
 Estado: aprobada por el propietario el 2026-12-22.
 
-Cambio del 2026-12-23, pendiente de aprobación del propietario: seguir visible en Android al cerrar la app, y gastar menos
+Cambio aprobado por el propietario el 2026-12-23: seguir visible en Android al cerrar la app, y gastar menos
 batería al estar quieto (historia 1, puntos 10 a 13; FR-020 y FR-021; SC-010).
 
 **Objetivo**: que una persona se haga visible un rato, cuando ella quiera, y vea en «Cerca» a quienes han estado en el
