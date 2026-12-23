@@ -1,4 +1,4 @@
-import { getNearby } from '@miradas/api-client';
+import { getNearby, type NearbyPerson } from '@miradas/api-client';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
@@ -8,7 +8,7 @@ import { NearbyList } from './nearby-state';
 
 const EVERY_MS = 30_000;
 
-export const nearby = new NearbyList(async (after) => {
+export const nearby = new NearbyList<NearbyPerson>(async (after) => {
   const answer = await answered((signal) =>
     getNearby({ signal, ...(after ? { query: { after } } : {}) }),
   );

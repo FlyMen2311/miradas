@@ -255,7 +255,7 @@
     "loading": "Mirando con quién has coincidido…",
     "error": "No llegamos al servidor, así que no sabemos con quién has coincidido.",
     "empty": {
-      "title": "Todavía no hay nadie",
+      "title": "Ahora no hay nadie",
       "hidden": "Hazte visible un rato donde estés. Si alguien que encaja contigo pasa unos 5 minutos en el mismo sitio, aparecerá aquí durante 24 horas.",
       "visible": "Ya eres visible. Si alguien que encaja contigo pasa unos 5 minutos en el mismo sitio, aparecerá aquí durante 24 horas."
     },
@@ -268,7 +268,7 @@
     "removed": "Has quitado a {{name}} de tu «Cerca». No lo sabrá.",
     "undo": "Deshacer",
     "failed": "No se ha podido. Comprueba tu conexión e inténtalo de nuevo.",
-    "gone": "Ha pasado demasiado tiempo desde que viste a esta persona. Vuelve a «Cerca».",
+    "gone": "Ha pasado demasiado tiempo desde que viste a esta persona. Vuelve atrás y ábrela otra vez.",
     "sending": "Enviando…",
     "cancel": "Cancelar",
     "block": {
@@ -294,16 +294,76 @@
       "done": {
         "title": "Hemos recibido tu denuncia",
         "body": "No volveréis a veros en Miradas. Si estás en peligro, llama al 112.",
-        "action": "Volver a «Cerca»"
+        "action": "Volver"
       }
     },
     "disappear": {
       "action": "Desaparecer de Cerca",
       "title": "¿Desaparecer de «Cerca»?",
-      "body": "Dejas de ser visible y se borran todas tus coincidencias, para ti y para los demás. No avisamos a nadie. No se puede deshacer.",
+      "body": "Dejas de ser visible y se borran todas tus coincidencias, para ti y para los demás, y tus miradas pendientes, enviadas y recibidas. Con quien ya te has mirado no cambia nada. No avisamos a nadie. No se puede deshacer.",
       "confirm": "Sí, desaparecer",
       "done": "Ya no estás en el «Cerca» de nadie.",
       "failed": "No llegamos al servidor, así que puede que aún te vean. Inténtalo de nuevo."
     }
+  },
+  "sections": {
+    "nearby": "Cerca",
+    "looks": "Miradas",
+    "profile": "Perfil",
+    "new_one": "{{label}}, {{count}} nueva",
+    "new_other": "{{label}}, {{count}} nuevas"
+  },
+  "looks": {
+    "title": "Miradas",
+    "loading": "Buscando tus miradas…",
+    "error": "No llegamos al servidor, así que no podemos enseñarte estas miradas.",
+    "more": "Ver más",
+    "back": "Volver",
+    "look": "Mirar",
+    "lookAt": "Mirar a {{name}}",
+    "looked": "Ya le has mirado.",
+    "explain": "Una mirada no lleva texto. Si también quiere, os lo decimos a los dos.",
+    "left_one": "Te queda {{count}} mirada.",
+    "left_other": "Te quedan {{count}} miradas.",
+    "now": {
+      "label": "Ahora",
+      "explain": "Le llega en este momento."
+    },
+    "apart": {
+      "label": "Cuando nos separemos",
+      "explain": "Le llega cuando llevéis un rato sin estar en el mismo sitio, o mañana como tarde."
+    },
+    "none": {
+      "title": "No te quedan miradas",
+      "until": "Podrás volver a mirar a partir de las {{time}}.",
+      "body": "Recuperas cada una 24 horas después de enviarla."
+    },
+    "gone": "Esta persona ya no está en tu «Cerca».",
+    "sent": {
+      "title": "Enviada",
+      "body": "Si también quiere, os lo decimos a los dos. Si no hay respuesta, no te diremos por qué."
+    },
+    "received": {
+      "title": "Por responder",
+      "empty": "Ahora no tienes miradas por responder."
+    },
+    "accept": "Yo también",
+    "pass": "Dejar pasar",
+    "passed": "Has dejado pasar la mirada de {{name}}. No lo sabrá.",
+    "over": "Esta mirada ya no está disponible.",
+    "mutual": {
+      "title": "Os habéis mirado",
+      "body": "{{name}} y tú habéis querido. Hablar por aquí llegará más adelante.",
+      "talk": "Hablar por aquí llegará más adelante.",
+      "empty": "Aquí verás con quién os habéis mirado.",
+      "go": "Seguir"
+    },
+    "sentTo": {
+      "title": "Enviadas",
+      "empty": "No tienes miradas enviadas.",
+      "status": "Enviada"
+    },
+    "blockWho": "Bloquear a {{name}}",
+    "reportWho": "Denunciar a {{name}}"
   }
 }

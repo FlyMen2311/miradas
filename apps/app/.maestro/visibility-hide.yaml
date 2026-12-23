@@ -15,6 +15,8 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Ya no eres visible. Quien ya te tenía.*"
     timeout: 15000
+- scrollUntilVisible:
+    element: "Desaparecer de Cerca"
 - tapOn:
     text: "Desaparecer de Cerca"
     index: 0
@@ -25,6 +27,6 @@ appId: app.miradas
     element: "Sí, desaparecer"
 - tapOn: "Sí, desaparecer"
 - extendedWaitUntil:
-    visible: "Todavía no hay nadie"
+    visible: "Ahora no hay nadie"
     timeout: 15000
 - assertNotVisible: "Ya no eres visible.*"

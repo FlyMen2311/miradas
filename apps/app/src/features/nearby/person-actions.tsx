@@ -40,7 +40,7 @@ export function PersonActions({
   return (
     <>
       {message ? (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {message}
         </Text>
       ) : null}

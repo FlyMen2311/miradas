@@ -22,11 +22,9 @@ appId: app.miradas
 - tapOn: "Entrar"
 # Not the birth date: it is the same account.
 - extendedWaitUntil:
-    visible: "Todavía no hay nadie"
+    visible: "Ahora no hay nadie"
     timeout: 15000
-- scrollUntilVisible:
-    element: "Mi perfil"
-- tapOn: "Mi perfil"
+- tapOn: "Perfil"
 - extendedWaitUntil:
     visible: "Cambiar la foto"
     timeout: 15000

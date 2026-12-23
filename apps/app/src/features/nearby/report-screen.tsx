@@ -63,7 +63,7 @@ export function ReportScreen({
         testID="report-text"
       />
       {message && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {message}
         </Text>
       )}

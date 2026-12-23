@@ -21,6 +21,7 @@ primero.
 | `boton`        | `#0B2621`                     | `#5EE6C1`                     | Botón principal                                    |
 | `boton-texto`  | `#FFFFFF`                     | `#04211B`                     | Texto del botón principal                          |
 | `aviso`        | `#FF5C7A`                     | `#FF5C7A`                     | Contador de miradas nuevas                         |
+| `aviso-texto`  | `#0B2621`                     | `#0B2621`                     | Número sobre `aviso`                               |
 | `mancha-1/2/3` | `#7DF0CF` `#9CCBFF` `#C9F59E` | `#095344` `#1A4985` `#26521D` | Manchas del fondo                                  |
 
 Contraste comprobado (WCAG 2.2 AA), claro y oscuro: texto 14,6 y 18,0; texto suave 6,6 y 12,3; acento como texto 4,9 y
@@ -43,7 +44,8 @@ texto se lea. Donde el sistema no desenfoca, se usa el color sólido equivalente
 - «Cerca»: carrusel con profundidad; la tarjeta del centro delante y las de los lados inclinadas y algo borrosas.
 - Enviar mirada: ondas que salen de la foto.
 - Os habéis mirado: las dos fotos llegan desde los lados, se juntan y salen burbujas de colores.
-- Menú: una burbuja marca la sección y se desliza al cambiar.
+- Menú (Cerca, Miradas y Perfil): una burbuja marca la sección y se desliza al cambiar. Su letra crece hasta 1,5 veces,
+  porque son tres en una fila; el lector de pantalla dice la sección y cuántas miradas nuevas hay.
 - Con «reducir movimiento» activado no se mueve nada: todo aparece ya en su sitio.
 
 ## Pantallas

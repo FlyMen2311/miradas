@@ -29,7 +29,7 @@ export function BlockScreen({
       body={t('nearby.block.body')}
     >
       {message && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {message}
         </Text>
       )}

@@ -4,8 +4,10 @@ import { View } from 'react-native';
 import { PrivatePhoto } from '@/features/photo/private-photo';
 import { Text } from '@/ui/text';
 
-/** A photo, a name and an age, and nothing else of them (FR-006). `near`: only then is the photo asked for. */
-export function PersonCard({ person, near }: { person: Person; near: boolean }) {
+export type From = 'nearby' | 'looks/received' | 'looks/sent' | 'looks/mutual';
+
+/** A photo, a name and an age, and nothing else of them (FR-006). `near`: only then is the photo asked for. `from`: the list they are in. */
+export function PersonCard({ person, near, from }: { person: Person; near: boolean; from: From }) {
   const { t } = useTranslation();
   const { id, name, age } = person;
   return (
@@ -13,7 +15,7 @@ export function PersonCard({ person, near }: { person: Person; near: boolean }) 
       <View className="aspect-square w-full items-center justify-center overflow-hidden rounded-photo border border-glass-border bg-glass">
         {near && (
           <PrivatePhoto
-            path={`/nearby/${id}/photo`}
+            path={`/${from}/${id}/photo`}
             label={t('nearby.photo', { name })}
             unseen={t('nearby.unseen')}
             className="h-full w-full"

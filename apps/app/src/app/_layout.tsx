@@ -11,6 +11,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useSignedIn } from '@/features/auth/use-signed-in';
+import { useLooksOf } from '@/features/looks/looks';
 import { useVisibilityOf } from '@/features/visibility/use-visibility';
 import { VisibilityBar } from '@/features/visibility/visibility-bar';
 
@@ -26,6 +27,7 @@ export default function RootLayout() {
 
   const signedIn = useSignedIn();
   useVisibilityOf(signedIn);
+  useLooksOf(signedIn);
   const ready = (loaded || error) && signedIn !== undefined;
 
   useEffect(() => {
@@ -46,9 +48,12 @@ export default function RootLayout() {
         </Stack.Protected>
         <Stack.Protected guard={signedIn === true} redirectTo="index">
           <Stack.Screen name="registro/index" />
-          <Stack.Screen name="cerca/index" />
+          {/* The menu's sections change without sliding: only its bubble moves. */}
+          <Stack.Screen name="cerca/index" options={{ animation: 'none' }} />
           <Stack.Screen name="cerca/desaparecer" />
-          <Stack.Screen name="perfil/index" />
+          <Stack.Screen name="miradas/index" options={{ animation: 'none' }} />
+          <Stack.Screen name="miradas/nueva" options={{ animation: 'fade' }} />
+          <Stack.Screen name="perfil/index" options={{ animation: 'none' }} />
           <Stack.Screen name="perfil/borrar" />
           <Stack.Screen name="visible/index" />
         </Stack.Protected>

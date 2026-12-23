@@ -3,13 +3,11 @@ appId: app.miradas
 ---
 - launchApp:
     stopApp: false
-- scrollUntilVisible:
-    element: "Volver"
-- tapOn: "Volver"
 - extendedWaitUntil:
-    visible: "(Ana|Bea), 3[0-9]"
+    visible: "Foto de (Ana|Bea)"
     timeout: 45000
-- assertVisible: "Foto de (Ana|Bea)"
+- scrollUntilVisible:
+    element: "(Ana|Bea), 3[0-9]"
 - assertNotVisible: "Ahora no podemos mostrar su foto."
 - scrollUntilVisible:
     element: "Siguiente"
@@ -51,9 +49,9 @@ appId: app.miradas
     visible: "Hemos recibido tu denuncia"
     timeout: 15000
 - scrollUntilVisible:
-    element: "Volver a «Cerca»"
-- tapOn: "Volver a «Cerca»"
+    element: "Volver"
+- tapOn: "Volver"
 - extendedWaitUntil:
-    visible: "(Ana|Bea), 3[0-9]"
+    visible: "Foto de (Ana|Bea)"
     timeout: 15000
 - assertNotVisible: "Siguiente"

@@ -43,7 +43,7 @@ export function DeleteAccountScreen() {
   return (
     <FormScreen title={t('deleteAccount.title')} body={t('deleteAccount.body')}>
       {state === 'failed' && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {t('deleteAccount.failed')}
         </Text>
       )}

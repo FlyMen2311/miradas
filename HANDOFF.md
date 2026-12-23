@@ -54,8 +54,9 @@
      `chore/field-test`): registro, visible, coincidir a los 6 minutos, quitar, deshacer, ocultarse y denunciar, bien. Del
      bloqueo directo solo se abrió el aviso. La posición era puesta a mano: no sustituye a T050.
    - Texto por mejorar: al quitar a la única persona, «Cerca» dice «Todavía no hay nadie».
-6. Spec 004 (`specs/004-miradas/`), aprobada con su plan. El servidor está en `feat/004-servidor` (fases 1 a 3, T001 a T021);
-   falta la app en `feat/004-app` (fases 4 a 6, desde T022). Permiso del propietario para fusionar las dos en verde (2026-12-23).
-   Comprobado el 2026-12-23: 243 tests de la API, 114 de la app, tipos, formato, arquitectura y specs.
+6. Spec 004 (`specs/004-miradas/`): las 35 tareas hechas, y el recorrido de la CI pasado también en local. El servidor está en `main` (PR #23) y la app en la PR #25, con permiso
+   del propietario para fusionar las dos en verde (2026-12-23). Comprobado el 2026-12-23: 243 tests de la API, 120 de la app,
+   tipos, formato y arquitectura, y el recorrido con dos emuladores (`checklists/manual.md`). Falta el repaso del propietario.
+   El hook que impide empujar a `main` ya mira a dónde va cada push y no la rama (PR #24, fusionada).
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

@@ -12,10 +12,13 @@ const SafeAreaView = withUniwind(NativeSafeAreaView);
 export function FormScreen({
   title,
   body,
+  footer,
   children,
 }: {
   title: string;
   body?: string;
+  /** Under the content, always in sight. */
+  footer?: ReactNode;
   children: ReactNode;
 }) {
   return (
@@ -34,6 +37,7 @@ export function FormScreen({
             <GlassPanel className="gap-3 p-5">{children}</GlassPanel>
           </ScrollView>
         </KeyboardAvoidingView>
+        {footer}
       </SafeAreaView>
     </GlassScreen>
   );

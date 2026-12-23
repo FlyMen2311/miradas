@@ -21,7 +21,7 @@ export function TextField({
         {...props}
       />
       {error && (
-        <Text accessibilityLiveRegion="polite" className="font-medium">
+        <Text accessibilityLiveRegion="polite" variant="strong">
           {error}
         </Text>
       )}
