@@ -1,0 +1,16 @@
+# Spec 007, story 4: the answer is read, and everything is as it was.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Tenías razón.*"
+    timeout: 40000
+- assertVisible: "Lo hemos revisado."
+- scrollUntilVisible:
+    element: "Entendido"
+- tapOn: "Entendido"
+- extendedWaitUntil:
+    visible: "Cerca"
+    timeout: 15000
+- assertNotVisible: "Tu cuenta está suspendida"

@@ -3,7 +3,8 @@ import type { Pool } from 'pg';
 /** Gives an account every answer and a photo's row, without going through the sign-up again. */
 export async function completeAccount(db: Pool, userId: string): Promise<void> {
   await db.query(
-    `insert into profile (user_id, name, birth_date, gender) values ($1, 'Julia', '1990-05-03', 'woman')`,
+    `insert into profile (user_id, name, birth_date, gender) values ($1, 'Julia', '1990-05-03', 'woman')
+     on conflict (user_id) do update set name = excluded.name, birth_date = excluded.birth_date, gender = excluded.gender`,
     [userId],
   );
   await db.query(

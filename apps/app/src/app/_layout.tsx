@@ -14,6 +14,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useSignedIn } from '@/features/auth/use-signed-in';
 import { useLiveOf } from '@/features/live/use-live';
 import { useLooksOf } from '@/features/looks/looks';
+import { useStandingOf } from '@/features/standing/standing';
+import { StandingGate } from '@/features/standing/standing-gate';
 import { useVisibilityOf } from '@/features/visibility/use-visibility';
 import { VisibilityBar } from '@/features/visibility/visibility-bar';
 import { Opening } from '@/ui/opening';
@@ -30,6 +32,7 @@ export default function RootLayout() {
 
   const signedIn = useSignedIn();
   useVisibilityOf(signedIn);
+  useStandingOf(signedIn);
   useLiveOf(signedIn);
   useLooksOf(signedIn);
   const ready = (loaded || error) && signedIn !== undefined;
@@ -45,30 +48,32 @@ export default function RootLayout() {
     <>
       <StatusBar style="auto" />
       {/* Its own margins: while the bar is under the screens, it is the bar that keeps clear of the phone's edge. */}
-      <SafeAreaProvider>
-        <Stack screenOptions={{ headerShown: false }}>
-          {/* Where to land is said here: left to itself, the router goes to the open screen with the shortest name. */}
-          <Stack.Protected guard={!signedIn} redirectTo="registro/index">
-            <Stack.Screen name="index" />
-            <Stack.Screen name="entrar/index" />
-          </Stack.Protected>
-          <Stack.Protected guard={signedIn === true} redirectTo="index">
-            <Stack.Screen name="registro/index" />
-            {/* The menu's sections change without sliding: only its bubble moves. */}
-            <Stack.Screen name="cerca/index" options={{ animation: 'none' }} />
-            <Stack.Screen name="cerca/desaparecer" />
-            <Stack.Screen name="miradas/index" options={{ animation: 'none' }} />
-            <Stack.Screen name="miradas/[id]" />
-            <Stack.Screen name="miradas/nueva" options={{ animation: 'fade' }} />
-            <Stack.Screen name="perfil/index" options={{ animation: 'none' }} />
-            <Stack.Screen name="perfil/borrar" />
-            <Stack.Screen name="visible/index" />
-          </Stack.Protected>
-          {/* Open to everyone: it is shown as the session of a refused account is being forgotten. */}
-          <Stack.Screen name="registro/no-puedes" />
-        </Stack>
-      </SafeAreaProvider>
-      {signedIn && <VisibilityBar />}
+      <StandingGate>
+        <SafeAreaProvider>
+          <Stack screenOptions={{ headerShown: false }}>
+            {/* Where to land is said here: left to itself, the router goes to the open screen with the shortest name. */}
+            <Stack.Protected guard={!signedIn} redirectTo="registro/index">
+              <Stack.Screen name="index" />
+              <Stack.Screen name="entrar/index" />
+            </Stack.Protected>
+            <Stack.Protected guard={signedIn === true} redirectTo="index">
+              <Stack.Screen name="registro/index" />
+              {/* The menu's sections change without sliding: only its bubble moves. */}
+              <Stack.Screen name="cerca/index" options={{ animation: 'none' }} />
+              <Stack.Screen name="cerca/desaparecer" />
+              <Stack.Screen name="miradas/index" options={{ animation: 'none' }} />
+              <Stack.Screen name="miradas/[id]" />
+              <Stack.Screen name="miradas/nueva" options={{ animation: 'fade' }} />
+              <Stack.Screen name="perfil/index" options={{ animation: 'none' }} />
+              <Stack.Screen name="perfil/borrar" />
+              <Stack.Screen name="visible/index" />
+            </Stack.Protected>
+            {/* Open to everyone: it is shown as the session of a refused account is being forgotten. */}
+            <Stack.Screen name="registro/no-puedes" />
+          </Stack>
+        </SafeAreaProvider>
+        {signedIn && <VisibilityBar />}
+      </StandingGate>
       <Opening />
     </>
   );

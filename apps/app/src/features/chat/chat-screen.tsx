@@ -122,7 +122,12 @@ function OneChat({ id }: { id: string }) {
             onReport={() => acting.report(chat, state.messages.length > 0)}
             onEnd={() => setEnding(true)}
           />
-          <Messages chat={chat} thread={thread} state={state} />
+          <Messages
+            chat={chat}
+            thread={thread}
+            state={state}
+            onReport={() => acting.report(chat, true)}
+          />
           <Composer thread={thread} />
         </SafeAreaView>
       </KeyboardAvoidingView>
@@ -194,7 +199,17 @@ function Header({
   );
 }
 
-function Messages({ chat, thread, state }: { chat: Chat; thread: Thread; state: ThreadState }) {
+function Messages({
+  chat,
+  thread,
+  state,
+  onReport,
+}: {
+  chat: Chat;
+  thread: Thread;
+  state: ThreadState;
+  onReport: () => void;
+}) {
   const { t } = useTranslation();
   const { name } = chat;
   const items = useMemo(() => itemsOf(state), [state]);
@@ -204,12 +219,13 @@ function Messages({ chat, thread, state }: { chat: Chat; thread: Thread; state: 
   // Those that have already been shown and said.
   const announced = useRef(upTo);
   useEffect(() => {
-    for (const { mine, number, text } of state.messages) {
+    for (const { mine, number, text, covered } of state.messages) {
       if (number <= announced.current) continue;
       announced.current = number;
-      if (!mine) AccessibilityInfo.announceForAccessibility(`${name}: ${text}`);
+      const said = covered ? t('chat.covered.text') : text;
+      if (!mine) AccessibilityInfo.announceForAccessibility(`${name}: ${said}`);
     }
-  }, [state.messages, name]);
+  }, [state.messages, name, t]);
 
   const arriving = (item: Item) =>
     item.kind === 'pending' || (item.kind === 'message' && item.message.number > announced.current);
@@ -240,6 +256,7 @@ function Messages({ chat, thread, state }: { chat: Chat; thread: Thread; state: 
           arriving={arriving(item)}
           onRetry={(id) => thread.retry(id)}
           onDiscard={(id) => thread.discard(id)}
+          onReport={onReport}
         />
       )}
     />

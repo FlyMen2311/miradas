@@ -12,7 +12,14 @@ import type { FastifyRequest } from 'fastify';
 import type { Database } from '../../db/database';
 import { DATABASE } from '../../db/database.module';
 import { AUTH, type Auth } from './auth';
-import { LEAST_STANDING, refusal, restricted, type Standing } from './standing';
+import {
+  LEAST_STANDING,
+  RULES,
+  refusal,
+  restricted,
+  rulesAccepted,
+  type Standing,
+} from './standing';
 
 type SignedRequest = FastifyRequest & { userId?: string };
 
@@ -44,6 +51,12 @@ export class SessionGuard implements CanActivate {
     const least = this.reflector.get<Standing | undefined>(LEAST_STANDING, context.getHandler());
     const code = refusal(standing, least ?? 'hidden');
     if (code) throw new ForbiddenException({ code });
+    if (
+      this.reflector.get<boolean | undefined>(RULES, context.getHandler()) &&
+      !(await rulesAccepted(this.db, userId))
+    ) {
+      throw new ForbiddenException({ code: 'RULES_REQUIRED' });
+    }
     request.userId = userId;
     return true;
   }

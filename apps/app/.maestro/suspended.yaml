@@ -1,0 +1,39 @@
+# Spec 007, stories 2 and 4: with the app open, in seconds, only why and until when, and what can still be done.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Tu cuenta está suspendida"
+    timeout: 40000
+- assertVisible: "Dura hasta el .*"
+- assertVisible: "No acoses, amenaces, insultes ni discrimines a nadie."
+- assertVisible: "Has insultado a otra persona."
+- scrollUntilVisible:
+    element: "Reclamar"
+- tapOn: "Reclamar"
+- tapOn:
+    id: "appeal-text"
+- inputText: "No fui yo"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Enviar la reclamación"
+- tapOn: "Enviar la reclamación"
+- extendedWaitUntil:
+    visible: "Hemos recibido tu reclamación"
+    timeout: 15000
+- tapOn: "Volver"
+- extendedWaitUntil:
+    visible: "Has reclamado.*"
+    timeout: 15000
+- assertNotVisible: "Reclamar"
+- scrollUntilVisible:
+    element: "Cerrar sesión"
+- scrollUntilVisible:
+    element: "Borrar mi cuenta"
+# Opening it again does not open the app.
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Tu cuenta está suspendida"
+    timeout: 20000

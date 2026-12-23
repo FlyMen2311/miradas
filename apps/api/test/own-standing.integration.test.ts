@@ -30,7 +30,7 @@ describe('what each person is told about their account (spec 007, FR-008, FR-020
       measures: [],
       reportAnswers: { acted: 0, dismissed: 0 },
       rulesVersion: 1,
-      rulesAccepted: false,
+      rulesAccepted: true,
       moderates: false,
     });
   });

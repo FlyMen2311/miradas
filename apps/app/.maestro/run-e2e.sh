@@ -151,10 +151,20 @@ if [ "$(valkey dbsize)" != 0 ]; then
 fi
 
 kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report), (select count(*) from mutual), (select count(*) from look where arrives_at is not null), (select count(*) from message), (select jsonb_array_length(messages) from report where messages is not null)")
-if [ "$kept" != "0|4|2|0|0|0|4" ]; then
-  echo "Expected no coincidence, four blocks, two reports, no mutual look, none pending, no message and the four of the report, and there are: $kept" >&2
+if [ "$kept" != "0|4|2|0|0|0|5" ]; then
+  echo "Expected no coincidence, four blocks, two reports, no mutual look, none pending, no message and the five of the report, and there are: $kept" >&2
   exit 1
 fi
+
+# Spec 007. Someone moderates on the page, with its two steps: suspends this person, who reads why and appeals, and then
+# accepts the appeal. Before, what came of the own reports is told.
+sql "update report set state = 'acted', decided_at = now(), expires_at = now() + interval '1 year' where reporter = $me"
+report=$(sql "insert into report (reporter, reported, reported_hash, reason) select (select user_id from profile where name = 'Ana'), $me, 'e2e', 'harassment' returning id" | head -1)
+flow report-answers
+node apps/app/.maestro/moderator.mjs suspend "$report"
+flow suspended
+node apps/app/.maestro/moderator.mjs accept
+flow appeal-accepted
 
 flow sign-out
 # The same address asks for a second code, which it may do only once a minute.

@@ -5,11 +5,11 @@ import Camera from 'lucide-react-native/icons/camera';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, View } from 'react-native';
-import { signOutHere } from '@/features/auth/auth-client';
+import { View } from 'react-native';
 import { Sections } from '@/features/looks/sections';
 import { MarksScreen } from '@/features/marks/marks-screen';
 import { OwnPhoto } from '@/features/photo/own-photo';
+import { PhotoNote } from '@/features/photo/photo-note';
 import { PhotoScreen } from '@/features/photo/photo-screen';
 import { longDate } from '@/features/register/birth-date-state';
 import { MeScreen } from '@/features/register/me-screen';
@@ -20,7 +20,9 @@ import {
   SeeksQuestion,
 } from '@/features/register/questions';
 import { useSave } from '@/features/register/use-save';
-import { hideHere } from '@/features/visibility/visibility';
+import { HelpRows } from '@/features/standing/help-rows';
+import { MeasuresScreen } from '@/features/standing/measures-screen';
+import { ModerationCodeScreen } from '@/features/standing/moderation-code-screen';
 import { Button } from '@/ui/button';
 import { CancelButton } from '@/ui/cancel-button';
 import { FormScreen } from '@/ui/form-screen';
@@ -29,6 +31,7 @@ import { Icon } from '@/ui/icon';
 import { RoundButton } from '@/ui/round-button';
 import { Springy } from '@/ui/springy';
 import { Text } from '@/ui/text';
+import { SignOut } from './sign-out';
 
 const QUESTIONS = {
   name: NameQuestion,
@@ -36,7 +39,8 @@ const QUESTIONS = {
   seeks: SeeksQuestion,
   ageRange: AgeRangeQuestion,
 };
-type Editing = keyof typeof QUESTIONS | 'secondChance' | 'withdraw' | 'photo' | null;
+type Editing =
+  keyof typeof QUESTIONS | 'secondChance' | 'withdraw' | 'photo' | 'measures' | 'code' | null;
 
 export function ProfileScreen() {
   return <MeScreen>{(me, { replace }) => <Answers me={me} onSaved={replace} />}</MeScreen>;
@@ -56,6 +60,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
   if (editing === 'photo') {
     return (
       <PhotoScreen
+        me={me}
         onSaved={(saved) => {
           setPhotoVersion((version) => version + 1);
           done(saved);
@@ -64,6 +69,8 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
       />
     );
   }
+  if (editing === 'measures') return <MeasuresScreen onClose={() => setEditing(null)} />;
+  if (editing === 'code') return <ModerationCodeScreen onClose={() => setEditing(null)} />;
   if (editing === 'withdraw') {
     return <Withdraw onDone={done} onCancel={() => setEditing(null)} />;
   }
@@ -101,7 +108,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
         {me.hasPhoto ? (
           <View>
             <View className="h-40 w-40 overflow-hidden rounded-full border-4 border-glass-border bg-glass">
-              <OwnPhoto version={photoVersion} />
+              <OwnPhoto version={`${photoVersion}-${me.newPhoto?.state ?? ''}`} />
             </View>
             <RoundButton
               bare
@@ -126,6 +133,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
           </Text>
         )}
       </View>
+      <PhotoNote photo={me.newPhoto} onChange={() => setEditing('photo')} />
       <GlassPanel className="px-5 py-2">
         {me.birthDate && (
           <View className="gap-1 py-3">
@@ -149,6 +157,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
           </Springy>
         ))}
       </GlassPanel>
+      <HelpRows onMeasures={() => setEditing('measures')} onCode={() => setEditing('code')} />
       {me.seeks && (
         <Button
           kind="quiet"
@@ -164,35 +173,6 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
         onPress={() => router.push('/perfil/borrar')}
       />
     </FormScreen>
-  );
-}
-
-/** Closes the session here and on the server. Without a connection it says so, instead of leaving it open there. */
-function SignOut() {
-  const { t } = useTranslation();
-  const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
-  const signOut = async () => {
-    setState('busy');
-    const closed = await signOutHere(hideHere);
-    if (!closed) {
-      AccessibilityInfo.announceForAccessibility(t('profile.signOut.failed'));
-      setState('failed');
-    }
-  };
-  return (
-    <>
-      {state === 'failed' && (
-        <Text accessibilityLiveRegion="polite" variant="strong">
-          {t('profile.signOut.failed')}
-        </Text>
-      )}
-      <Button
-        kind="secondary"
-        label={t('profile.signOut.action')}
-        disabled={state === 'busy'}
-        onPress={signOut}
-      />
-    </>
   );
 }
 

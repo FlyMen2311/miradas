@@ -3,8 +3,12 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { answered } from '@/features/api/answered';
 import { authClient } from '@/features/auth/auth-client';
+import { useStanding } from '@/features/standing/standing';
 
 export type MeState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; me: Me };
+
+/** While a new photo is being checked. */
+const CHECKING_MS = 3_000;
 
 /** The person's own account, as the server has it. A session the server no longer accepts is closed here too. */
 export function useMe() {
@@ -33,6 +37,14 @@ export function useMe() {
     };
   }, [read]);
 
+  // Its result comes on its own, in seconds.
+  const checking = state.status === 'ready' && state.me.newPhoto?.state === 'checking';
+  useEffect(() => {
+    if (!checking) return;
+    const timer = setInterval(read, CHECKING_MS);
+    return () => clearInterval(timer);
+  }, [checking, read]);
+
   // And again each time the screen comes to the front, as another screen may have changed the account.
   useFocusEffect(read);
 
@@ -40,6 +52,17 @@ export function useMe() {
     setState({ status: 'loading' });
     read();
   }, [read]);
+
+  // While suspended the account cannot be read. Under that notice, this is ready for when it ends.
+  const suspended = useStanding()?.state === 'suspended';
+  const wasSuspended = useRef(suspended);
+  useEffect(() => {
+    if (wasSuspended.current && !suspended) {
+      setState((shown) => (shown.status === 'ready' ? shown : { status: 'loading' }));
+      read();
+    }
+    wasSuspended.current = suspended;
+  }, [suspended, read]);
   /** After a change the server answers with the account as it is now. */
   const replace = useCallback((me: Me) => {
     latest.current += 1;
