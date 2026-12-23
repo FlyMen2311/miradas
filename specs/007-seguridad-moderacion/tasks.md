@@ -88,7 +88,7 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 - [X] T044 Accesibilidad: contraste, 44 puntos, lector de pantalla, letra al máximo, modo oscuro y movimiento reducido, en la app y en las páginas (SC-008)
 - [X] T045 Revisión de código y de seguridad de todo lo añadido; corregir lo que salga
 - [X] T046 [P] `docs/arquitectura.md`, `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`, con SC-001, SC-002 y SC-007 para el propietario
-- [ ] T047 `pnpm check`, `HANDOFF.md`, hoja de ruta y tercera pull request con la CI en verde
+- [X] T047 `pnpm check`, `HANDOFF.md`, hoja de ruta y tercera pull request con la CI en verde
 
 ## Orden
 
