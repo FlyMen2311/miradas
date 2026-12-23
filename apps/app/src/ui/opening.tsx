@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, {
   runOnJS,
@@ -24,6 +24,11 @@ export function Opening() {
       withTiming(1, { duration: 300 }, () => runOnJS(setGone)(true)),
     );
   });
+  useEffect(() => {
+    // Should the system cut the animation short, the app is not left covered.
+    const timer = setTimeout(() => setGone(true), 5000);
+    return () => clearTimeout(timer);
+  }, []);
   if (still || gone) return null;
   return (
     <Animated.View
