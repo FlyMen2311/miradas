@@ -2,7 +2,7 @@
 
 **Rama**: `005-chat-contactos` · **Fecha**: 2026-12-23
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-23.
 
 **Objetivo**: que dos personas que se han mirado puedan hablar en la app, sin dar su teléfono, y que cualquiera de las dos
 pueda dejarlo cuando quiera sin dar explicaciones. Es lo que viene después de «Os habéis mirado» (004).

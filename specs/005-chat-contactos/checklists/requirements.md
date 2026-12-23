@@ -31,4 +31,4 @@
 
 ## Notes
 
-- The owner answered the three questions on 2026-12-23. The spec waits for their approval.
+- The owner answered the three questions on 2026-12-23. They approved the spec the same day.
