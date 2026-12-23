@@ -8,7 +8,7 @@ import { Text } from '@/ui/text';
 import { Carousel } from './carousel';
 import type { From, Shown } from './person-card';
 
-/** One person at a time: with a finger, or with the two buttons, which also say who comes. */
+/** One person at a time: with a finger, or with the two buttons on the photo, which also say who comes. */
 export function Pager({
   people,
   index,
@@ -32,23 +32,30 @@ export function Pager({
     }
   };
   return (
-    <>
+    <View>
       <Carousel people={people} index={index} onIndex={move} from={from} />
       {people.length > 1 && (
-        <View className="flex-row items-center justify-center gap-6">
+        <View
+          pointerEvents="box-none"
+          className="absolute left-3 right-3 top-3 flex-row items-center justify-between"
+        >
           <RoundButton
             bare
+            onPhoto
             icon={ChevronLeft}
             label={t('nearby.previous')}
             disabled={index === 0}
             accessibilityState={{ disabled: index === 0 }}
             onPress={() => move(index - 1)}
           />
-          <Text variant="strong">
-            {t('nearby.place', { place: index + 1, total: people.length })}
-          </Text>
+          <View className="rounded-button bg-glass-photo px-4 py-1">
+            <Text variant="strong">
+              {t('nearby.place', { place: index + 1, total: people.length })}
+            </Text>
+          </View>
           <RoundButton
             bare
+            onPhoto
             icon={ChevronRight}
             label={t('nearby.next')}
             disabled={index === people.length - 1}
@@ -57,7 +64,7 @@ export function Pager({
           />
         </View>
       )}
-    </>
+    </View>
   );
 }
 

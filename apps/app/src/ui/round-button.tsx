@@ -13,12 +13,15 @@ export function RoundButton({
   icon,
   label,
   bare = false,
+  onPhoto = false,
   outer,
   ...props
 }: Omit<PressableProps, 'children' | 'onPressIn' | 'onPressOut'> & {
   icon: LucideIcon;
   label: string;
   bare?: boolean;
+  /** Less see-through, to be told apart from any photo. */
+  onPhoto?: boolean;
   outer?: string;
 }) {
   return (
@@ -28,7 +31,9 @@ export function RoundButton({
       className="min-h-touch min-w-touch items-center gap-1"
       {...props}
     >
-      <View className="h-12 w-12 items-center justify-center rounded-full border border-glass-border bg-glass">
+      <View
+        className={`h-12 w-12 items-center justify-center rounded-full border border-glass-border ${onPhoto ? 'bg-glass-photo' : 'bg-glass'}`}
+      >
         <Icon of={icon} />
       </View>
       {!bare && (

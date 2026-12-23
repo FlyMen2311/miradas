@@ -65,10 +65,11 @@
    CI, el permiso del propietario para fusionarlo y su prueba en móviles reales (marcas que cierran apps y batería).
    - Spec 005 (chat) en `main` (PR #28 a #31). El cambio de la 003, seguir visible en Android al cerrar la app, también (PR #32).
    - **Spec 006** (`specs/006-segunda-oportunidad/`), segunda oportunidad: spec y plan aprobados el 2026-12-23. El
-     servidor está en `main` (PR #34) y la app va en `feat/006-app`. Las tareas están hechas. **Sigue**: fusionar la app en
-     verde, como aprobó el propietario. El rediseño va en `feat/diseno-cuidado`, y lo aprueba él. Falta su repaso
-     (`checklists/manual.md`).
-     Comprobado el 2026-12-23 en un emulador: los flujos de la CI, letra al máximo, modo oscuro, sin conexión y 20 marcas.
+     servidor (PR #34) y la app (PR #35) están en `main` con la CI en verde y las 26 tareas hechas. Falta el repaso del
+     propietario (`checklists/manual.md`).
+   - **Diseño** (`feat/diseno-cuidado`): la foto manda, un solo botón fuerte por pantalla y la barra de «visible» en una línea
+     (`docs/diseno.md`, Composición). Comprobado en un emulador en claro, en oscuro y con la letra al máximo.
+     En `main` (PR #36) con la CI en verde, recorrido incluido.
    - **Spec 007** (`specs/007-seguridad-moderacion/`), seguridad y moderación: spec y plan aprobados el 2026-12-23. Va en
      tres pull requests de código. La primera, `feat/007-moderacion`, es el servidor de moderación (T001 a T026).
      **Sigue**: el filtro de fotos y textos (T027 a T035) y después la app (T036 a T047). El propietario aprobó fusionar cada
