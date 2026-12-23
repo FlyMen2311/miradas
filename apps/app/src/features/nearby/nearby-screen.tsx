@@ -7,6 +7,7 @@ import { refreshLists } from '@/features/looks/looks';
 import { Sections } from '@/features/looks/sections';
 import { SendLookScreen } from '@/features/looks/send-look-screen';
 import { MarkScreen } from '@/features/marks/mark-screen';
+import { useSeen } from '@/features/notices/use-notices';
 import { PhotoNote } from '@/features/photo/photo-note';
 import { MeScreen } from '@/features/register/me-screen';
 import { BecomeVisibleButton } from '@/features/visibility/become-visible-button';
@@ -37,6 +38,7 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const state = useNearby();
+  useSeen('coincidence');
   const visible = useVisibility().status === 'visible';
   const acting = useActing((person) => {
     nearby.drop(person.id);

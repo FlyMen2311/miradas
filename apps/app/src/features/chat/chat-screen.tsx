@@ -18,6 +18,7 @@ import { looks, refreshLists } from '@/features/looks/looks';
 import { nearby } from '@/features/nearby/nearby';
 import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
+import { useSeen } from '@/features/notices/use-notices';
 import { PrivatePhoto } from '@/features/photo/private-photo';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
@@ -42,6 +43,7 @@ export function ChatScreen() {
 }
 
 function OneChat({ id }: { id: string }) {
+  useSeen(`message:${id}`);
   const { t } = useTranslation();
   const router = useRouter();
   const { thread, state, chat, lost, load } = useChat(id);

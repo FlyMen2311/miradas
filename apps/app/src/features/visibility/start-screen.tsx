@@ -2,6 +2,8 @@ import { useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Platform } from 'react-native';
+import { AskNoticesScreen } from '@/features/notices/ask-screen';
+import { useNoticesQuestion } from '@/features/notices/use-notices';
 import { Button } from '@/ui/button';
 import { Choice } from '@/ui/choice';
 import { FormScreen } from '@/ui/form-screen';
@@ -25,9 +27,13 @@ export function StartScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
   const starting = useRef(false);
+  const notices = useNoticesQuestion();
 
-  if (!access) return <FormScreen title={t('register.loading')}>{null}</FormScreen>;
+  if (!access || notices.pending === undefined)
+    return <FormScreen title={t('register.loading')}>{null}</FormScreen>;
   if (access !== 'ready') return <PermissionScreen access={access} onAsk={() => void ask()} />;
+  // The fixed notice that one is visible needs the same permission.
+  if (notices.pending) return <AskNoticesScreen onDone={notices.done} />;
 
   const start = async (minutes: Minutes) => {
     if (starting.current) return;

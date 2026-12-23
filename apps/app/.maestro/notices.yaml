@@ -1,0 +1,53 @@
+# Spec 008, story 3, after visibility.yaml, where our question was answered «Ahora no»: the permission is given from the
+# profile, and each kind is switched on its own.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- tapOn: "Perfil"
+- scrollUntilVisible:
+    element: "Avisos"
+- tapOn: "Avisos"
+- extendedWaitUntil:
+    visible: "Tu móvil no deja que Miradas te avise."
+    timeout: 15000
+- tapOn: "Activar avisos"
+- extendedWaitUntil:
+    visible: "Allow"
+    timeout: 15000
+- tapOn: "Allow"
+- extendedWaitUntil:
+    notVisible: "Tu móvil no deja que Miradas te avise."
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Coincidencias"
+- assertVisible:
+    text: "Coincidencias"
+    checked: true
+- tapOn: "Coincidencias"
+- extendedWaitUntil:
+    visible:
+      text: "Coincidencias"
+      checked: false
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Volver"
+- tapOn: "Volver"
+# Kept on the server, and only that one.
+- scrollUntilVisible:
+    element: "Avisos"
+- tapOn: "Avisos"
+- extendedWaitUntil:
+    visible:
+      text: "Coincidencias"
+      checked: false
+    timeout: 15000
+- assertVisible:
+    text: "Miradas"
+    checked: true
+- assertVisible:
+    text: "Mensajes"
+    checked: true
+- scrollUntilVisible:
+    element: "Volver"
+- tapOn: "Volver"

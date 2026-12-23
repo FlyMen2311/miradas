@@ -63,6 +63,21 @@ proyecto de Google Cloud (`specs/002-identidad-perfil/google.md`):
 EXPO_PUBLIC_API_URL=http://192.168.1.20:3100 pnpm --filter @miradas/app exec expo run:android --device
 ```
 
+**Los avisos con la app cerrada** también necesitan una compilación propia, con el archivo de Firebase, que no está en el
+repositorio (`specs/008-avisos/firebase.md`). Sin él la app compila y funciona, y no llega ninguno:
+
+```sh
+GOOGLE_SERVICES_FILE=/ruta/google-services.json EXPO_PUBLIC_API_URL=http://192.168.1.20:3100 \
+  pnpm --filter @miradas/app exec expo run:android --device
+```
+
+El servidor necesita además `FCM_SERVICE_ACCOUNT` en `.env`. Para ver a dónde lleva un aviso sin Firebase, se abre la app con lo
+que trae Google al tocarlo:
+
+```sh
+adb shell am start -n app.miradas/.MainActivity --es google.message_id prueba --es kind coincidence
+```
+
 PostgreSQL no sale nunca de `127.0.0.1`.
 
 ## Comprobar las historias de la 001

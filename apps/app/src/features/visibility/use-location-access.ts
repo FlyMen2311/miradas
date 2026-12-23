@@ -1,7 +1,6 @@
 import * as Location from 'expo-location';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState } from 'react-native';
-import { askNotifications } from './ask-notifications';
 import { type Access, judgeAccess } from './location-access';
 
 async function readAccess(): Promise<Access> {
@@ -29,8 +28,7 @@ export function useLocationAccess() {
 
   /** The system's own question, only after ours. */
   const ask = useCallback(async () => {
-    const { granted } = await Location.requestForegroundPermissionsAsync();
-    if (granted) await askNotifications();
+    await Location.requestForegroundPermissionsAsync();
     read();
   }, [read]);
 

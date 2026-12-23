@@ -1,4 +1,5 @@
 import type { LucideIcon } from 'lucide-react-native';
+import Bell from 'lucide-react-native/icons/bell';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import IdCard from 'lucide-react-native/icons/id-card';
 import KeyRound from 'lucide-react-native/icons/key-round';
@@ -14,15 +15,24 @@ import { Text } from '@/ui/text';
 import { standing, useStanding } from './standing';
 import { openPage, type WebPage } from './web-pages';
 
-type Row = 'age' | 'measures' | 'rules' | 'contact' | 'moderation';
+type Row = 'notices' | 'age' | 'measures' | 'rules' | 'contact' | 'moderation';
 
 /** The rules and where to complain, for everyone; the rest, only for whom it concerns (FR-018). */
-export function HelpRows({ onMeasures, onCode }: { onMeasures: () => void; onCode: () => void }) {
+export function HelpRows({
+  onNotices,
+  onMeasures,
+  onCode,
+}: {
+  onNotices: () => void;
+  onMeasures: () => void;
+  onCode: () => void;
+}) {
   const { t } = useTranslation();
   const own = useStanding();
   const [unopened, setUnopened] = useState(false);
   const open = async (page: WebPage) => setUnopened(!(await openPage(page)));
   const all: [Row, boolean, LucideIcon, () => void][] = [
+    ['notices', true, Bell, onNotices],
     ['age', own?.ageCheck?.state === 'asked', IdCard, () => standing.bringBack()],
     ['measures', (own?.measures.length ?? 0) > 0, Scale, onMeasures],
     ['rules', true, ShieldCheck, () => void open('normas')],
