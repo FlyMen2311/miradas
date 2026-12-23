@@ -1,0 +1,12 @@
+# Opens the notifications and waits for ours. Maestro closes them when a flow starts, so it has to be a gesture, and a
+# slow one: measured on a busy emulator, one of 400 ms opened them 1 time in 8, and one of a second or more, 16 of 16.
+appId: app.miradas
+---
+- swipe:
+    start: 50%, 1%
+    end: 50%, 80%
+    duration: 1500
+# The system can hold a service's notification for ten seconds.
+- extendedWaitUntil:
+    visible: "Eres visible en Miradas"
+    timeout: 20000

@@ -16,12 +16,6 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Visible. Quedan 30 minutos"
     timeout: 20000
-# The button comes with the notification, which the system can hold for ten seconds.
-- swipe:
-    start: 50%, 0%
-    end: 50%, 80%
-- extendedWaitUntil:
-    visible: "Eres visible en Miradas"
-    timeout: 20000
+- runFlow: open-shade.yaml
 - assertVisible: "Hasta las .*, aunque la cierres."
 - pressKey: Back

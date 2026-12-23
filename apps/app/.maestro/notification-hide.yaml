@@ -1,12 +1,7 @@
 # Spec 003, FR-020: hidden from the notification, without opening the app, which was closed.
 appId: app.miradas
 ---
-- swipe:
-    start: 50%, 0%
-    end: 50%, 80%
-- extendedWaitUntil:
-    visible: "Eres visible en Miradas"
-    timeout: 15000
+- runFlow: open-shade.yaml
 # The system shows it folded when there are others.
 - runFlow:
     when:

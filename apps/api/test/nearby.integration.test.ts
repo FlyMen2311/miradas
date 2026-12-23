@@ -197,11 +197,11 @@ describe('«Cerca»', () => {
       [ana.userId, bea.userId, third.userId],
     );
     await api.db.query(
-      `insert into block (blocker, blocked_hash, expires_at) values ($1, 'old', now()), ($1, 'new', now() + interval '1 day')`,
+      `insert into block (blocker, blocked_hash, expires_at) values ($1, 'old', now() - interval '1 second'), ($1, 'new', now() + interval '1 day')`,
       [ana.userId],
     );
     await api.db.query(
-      `insert into report (reported_hash, reason, expires_at) values ('old', 'other', now()), ('new', 'other', null)`,
+      `insert into report (reported_hash, reason, expires_at) values ('old', 'other', now() - interval '1 second'), ('new', 'other', null)`,
     );
     await api.app.get(CleanupTimer, { strict: false }).run();
     const rows = async (query: string) => (await api.db.query(query)).rows;
