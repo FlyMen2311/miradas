@@ -44,7 +44,7 @@
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "backgroundColor": "#EEF7F3",
-          "dark": { "image": "./assets/splash-icon.png", "backgroundColor": "#061513" }
+          "dark": { "backgroundColor": "#061513" }
         }
       ],
       ["expo-secure-store", { "faceIDPermission": false }],
