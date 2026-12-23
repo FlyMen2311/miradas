@@ -65,6 +65,7 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | 009 | Aviso legal sobre la ubicación, los bloqueos y las denuncias que se guardan 1 año, revisado por el asesor | RGPD; spec 003, FR-015 |
 | 009 | Probar en un iPhone real que la ubicación sigue con el móvil bloqueado, y hacer en él la lista de la 003 | Spec 003, `checklists/manual.md` |
 | 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
+| 009 | Comprobar el logotipo y el nombre en los registros de marcas (EUIPO y OEPM): hay apps de citas llamadas «Wink» y caras con guiño registradas | Propietario |
 | 009 | Entrar con Google: pasar la app de «en pruebas» a publicada, botón con el logotipo que pide su guía de marca, y un cliente de Android con la firma de Google Play | Google |
 | 009 | Pantalla de licencias con los avisos de las dependencias | Licencias MIT, Apache-2.0, ISC y OFL: todas permiten una app comercial |
 

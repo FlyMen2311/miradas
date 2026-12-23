@@ -1,5 +1,6 @@
 import type { NearbyPerson } from '@miradas/api-client';
 import { Redirect, useRouter } from 'expo-router';
+import Eye from 'lucide-react-native/icons/eye';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { refreshLists } from '@/features/looks/looks';
@@ -10,6 +11,8 @@ import { BecomeVisibleButton } from '@/features/visibility/become-visible-button
 import { useVisibility } from '@/features/visibility/use-visibility';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
+import { GlassPanel } from '@/ui/glass-panel';
+import { Radar } from '@/ui/radar';
 import { Text } from '@/ui/text';
 import { nearby, useNearby } from './nearby';
 import { Pager, useCurrent } from './pager';
@@ -46,7 +49,7 @@ function People() {
   if (looking) return <SendLookScreen person={looking} onClose={stopLooking} />;
 
   return (
-    <FormScreen title={t('nearby.title')} footer={<Sections current="nearby" />}>
+    <FormScreen bare title={t('nearby.title')} footer={<Sections current="nearby" />}>
       {state.status === 'loading' && (
         <Text accessibilityLiveRegion="polite">{t('nearby.loading')}</Text>
       )}
@@ -63,22 +66,28 @@ function People() {
         </>
       )}
       {state.status === 'ready' && !person && (
-        <>
-          <Text variant="strong">{t('nearby.empty.title')}</Text>
-          <Text>{t(visible ? 'nearby.empty.visible' : 'nearby.empty.hidden')}</Text>
-        </>
+        <GlassPanel className="gap-3 p-5">
+          <Radar searching={visible} />
+          <Text variant="heading" className="text-center">
+            {t('nearby.empty.title')}
+          </Text>
+          <Text className="text-center">
+            {t(visible ? 'nearby.empty.visible' : 'nearby.empty.hidden')}
+          </Text>
+        </GlassPanel>
       )}
       {person && <Pager people={people} index={index} go={go} from="nearby" />}
       {person?.looked && <Text variant="strong">{t('looks.looked')}</Text>}
       {person && !person.looked && (
         <Button
+          icon={Eye}
           label={t('looks.look')}
           accessibilityLabel={t('looks.lookAt', { name: person.name })}
           onPress={() => setLooking(person)}
         />
       )}
       <PersonActions person={person} onBlock={acting.block} onReport={acting.report} />
-      <BecomeVisibleButton />
+      <BecomeVisibleButton quiet={person !== undefined && !person.looked} />
       <Button
         kind="secondary"
         label={t('nearby.disappear.action')}

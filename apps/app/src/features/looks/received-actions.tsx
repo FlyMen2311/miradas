@@ -1,5 +1,6 @@
 import { acceptLook, type Person, passLook, undoPassLook } from '@miradas/api-client';
 import { useRouter } from 'expo-router';
+import Eye from 'lucide-react-native/icons/eye';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo } from 'react-native';
@@ -79,6 +80,7 @@ export function ReceivedActions({ person }: { person: Person | undefined }) {
       {person && (
         <>
           <Button
+            icon={Eye}
             label={t(accepting ? 'nearby.sending' : 'looks.accept')}
             disabled={waiting}
             onPress={() => accept(person)}

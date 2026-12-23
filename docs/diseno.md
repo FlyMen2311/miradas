@@ -32,7 +32,8 @@ El texto y el texto suave dan 4,5 o más también sobre el centro de las manchas
 al 85 % (oscuro: al 12 %) y sombra suave. Sobre una foto, el panel sube al 84 % (oscuro: `#061513` al 78 %) para que el
 texto se lea. Donde el sistema no desenfoca, se usa el color sólido equivalente.
 
-**Letra**: Plus Jakarta Sans. Títulos en 800 con interletraje −0,035 em; texto de 16 puntos; nada por debajo de 13.
+**Letra**: Plus Jakarta Sans. Títulos en 800 con interletraje −0,035 em, de 48 puntos en la bienvenida, 34 en cada
+pantalla y 22 dentro de ella; texto de 16 puntos; nada por debajo de 13.
 
 **Formas**: botones de 56 a 58 puntos de alto con radio 22; tarjetas de foto con radio 30 a 34; paneles con radio 24 a
 34. Objetivos táctiles de 44 puntos como mínimo.
@@ -41,12 +42,31 @@ texto se lea. Donde el sistema no desenfoca, se usa el color sólido equivalente
 
 - Manchas del fondo: deriva lenta, de 14 a 19 segundos.
 - Entradas: subir y enfocar (0,55 a 0,7 s, curva suave al final), escalonadas 80 ms.
+- Botones: se hunden un poco bajo el dedo y vuelven con rebote.
+- Logotipo: empieza con los dos ojos abiertos y cierra el derecho. Al abrir la app, una vez, y deja paso a la pantalla; en
+  la bienvenida y donde no hay nadie, cada pocos segundos. Salen ondas de él mientras eres visible.
 - «Cerca»: carrusel con profundidad; la tarjeta del centro delante y las de los lados inclinadas y algo borrosas.
 - Enviar mirada: ondas que salen de la foto.
 - Os habéis mirado: las dos fotos llegan desde los lados, se juntan y salen burbujas de colores.
-- Menú (Cerca, Miradas y Perfil): una burbuja marca la sección y se desliza al cambiar. Su letra crece hasta 1,5 veces,
+- Menú (Cerca, Miradas y Perfil): cada sección con su icono; una burbuja marca la actual y se desliza con rebote al
+  cambiar. El número de miradas nuevas salta al cambiar. Su letra crece hasta 1,5 veces,
   porque son tres en una fila; el lector de pantalla dice la sección y cuántas miradas nuevas hay.
 - Con «reducir movimiento» activado no se mueve nada: todo aparece ya en su sitio.
+
+## Logotipo
+
+**El guiño**, elegido por el propietario el 2026-12-23 entre catorce: una cara que sonríe y guiña el ojo derecho. Verde
+`#C9F59E` con trazos `#0B2621`, igual en claro y en oscuro (`logo` y `logo-tinta`). En la app lo dibuja
+`src/ui/logo.tsx`; los iconos y la pantalla de carga están en `apps/app/assets/`. En un solo color, solo los trazos.
+Antes de publicar (009) hay que comprobar que no choca con una marca registrada: hay apps de citas llamadas «Wink».
+
+## Composición
+
+- **Persona**: la foto, vertical (4:5) y a todo el ancho, con el nombre y la edad sobre cristal. En una lista, foto redonda.
+- **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Bloquear y Denunciar, siempre a la
+  vista en botones redondos con su nombre debajo; en una lista, sin el nombre, que lo dice el lector de pantalla.
+- **Pantallas con menú**: el contenido empieza arriba, sin un panel que lo envuelva todo. Las que piden algo sí lo llevan.
+- **Iconos**: Lucide (licencia ISC), importados de uno en uno para que la app no cargue los dos mil.
 
 ## Pantallas
 

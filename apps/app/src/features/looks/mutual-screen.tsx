@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { answered } from '@/features/api/answered';
 import { nearby } from '@/features/nearby/nearby';
+import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
 import { PrivatePhoto } from '@/features/photo/private-photo';
 import { Button } from '@/ui/button';
@@ -64,18 +65,13 @@ function Both({ person }: { person: MutualPerson }) {
         }
       />
       <Button label={t('looks.mutual.go')} onPress={() => router.back()} />
-      <View className="flex-row flex-wrap gap-3">
-        <Button
-          kind="secondary"
-          label={t('nearby.block.action')}
-          accessibilityLabel={t('looks.blockWho', { name })}
-          onPress={() => acting.block(person)}
-        />
-        <Button
-          kind="secondary"
-          label={t('nearby.report.action')}
-          accessibilityLabel={t('looks.reportWho', { name })}
-          onPress={() => acting.report(person)}
+      <View className="flex-row justify-center">
+        <SafetyButtons
+          person={person}
+          who
+          outer="flex-1"
+          onBlock={acting.block}
+          onReport={acting.report}
         />
       </View>
     </FormScreen>

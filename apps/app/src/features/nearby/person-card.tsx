@@ -11,18 +11,18 @@ export function PersonCard({ person, near, from }: { person: Person; near: boole
   const { t } = useTranslation();
   const { id, name, age } = person;
   return (
-    <View className="gap-3">
-      <View className="aspect-square w-full items-center justify-center overflow-hidden rounded-photo border border-glass-border bg-glass">
-        {near && (
-          <PrivatePhoto
-            path={`/${from}/${id}/photo`}
-            label={t('nearby.photo', { name })}
-            unseen={t('nearby.unseen')}
-            className="h-full w-full"
-          />
-        )}
+    <View className="aspect-[4/5] w-full items-center justify-center overflow-hidden rounded-photo border border-glass-border bg-glass">
+      {near && (
+        <PrivatePhoto
+          path={`/${from}/${id}/photo`}
+          label={t('nearby.photo', { name })}
+          unseen={t('nearby.unseen')}
+          className="h-full w-full"
+        />
+      )}
+      <View className="absolute bottom-3 left-3 right-3 rounded-button border border-glass-border bg-glass-photo px-4 py-3">
+        <Text variant="heading">{t('nearby.person', { name, age })}</Text>
       </View>
-      <Text variant="title">{t('nearby.person', { name, age })}</Text>
     </View>
   );
 }

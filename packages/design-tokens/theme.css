@@ -11,7 +11,9 @@
   --font-display: "PlusJakartaSans_800ExtraBold";
   --text-caption: 13px;
   --text-body: 16px;
+  --text-heading: 22px;
   --text-title: 34px;
+  --text-display: 48px;
   --tracking-title: -0.035em;
 
   /* Shapes */
@@ -44,6 +46,9 @@
       --color-glass-photo: rgb(255 255 255 / 0.84);
       /* Where the system does not blur: the glass laid over the background, opaque. */
       --color-glass-solid: #f7fbfa;
+      /* The logo is the same in both modes. */
+      --color-logo: #c9f59e;
+      --color-logo-ink: #0b2621;
       --color-shadow: rgb(11 38 33 / 0.12);
     }
 
@@ -65,6 +70,9 @@
       --color-glass-border: rgb(255 255 255 / 0.12);
       --color-glass-photo: rgb(6 21 19 / 0.78);
       --color-glass-solid: #172524;
+      /* The logo is the same in both modes. */
+      --color-logo: #c9f59e;
+      --color-logo-ink: #0b2621;
       --color-shadow: rgb(0 0 0 / 0.45);
     }
   }
