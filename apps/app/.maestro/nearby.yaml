@@ -12,6 +12,9 @@ appId: app.miradas
 - scrollUntilVisible:
     element: "Siguiente"
 - tapOn: "Siguiente"
+# Until the photo stops: the arrows are always at hand, and it would go past them.
+- waitForAnimationToEnd:
+    timeout: 1500
 - scrollUntilVisible:
     element: "Quitar"
 - tapOn: "Quitar"

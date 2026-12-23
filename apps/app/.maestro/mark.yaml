@@ -23,7 +23,9 @@ appId: app.miradas
             notVisible: "1 de 3"
           commands:
             - tapOn: "Anterior"
-            - waitForAnimationToEnd
+            # Until the photo stops: the arrows are always at hand, and it would go past them.
+            - waitForAnimationToEnd:
+                timeout: 1500
 # The name is under the photo: without looking for it first, whoever is shown would be passed by.
 - scrollUntilVisible:
     element: "(Ana|Bea|Eva), 3[0-9]"
@@ -38,6 +40,9 @@ appId: app.miradas
             - scrollUntilVisible:
                 element: "Siguiente"
             - tapOn: "Siguiente"
+            # Until the photo stops: the arrows are always at hand, and it would go past them.
+            - waitForAnimationToEnd:
+                timeout: 1500
             - scrollUntilVisible:
                 element: "(Ana|Bea|Eva), 3[0-9]"
                 direction: UP
