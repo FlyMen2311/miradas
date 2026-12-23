@@ -163,7 +163,7 @@ function Header({
   return (
     <View className="flex-row flex-wrap items-center gap-1 border-b border-glass-border bg-glass-solid px-2 py-1">
       <RoundButton bare icon={ArrowLeft} label={t('chat.back')} onPress={onBack} />
-      <View className="h-10 w-10 overflow-hidden rounded-full border-2 border-accent bg-glass">
+      <View className="h-10 w-10 overflow-hidden rounded-full border-2 border-glass-border bg-glass">
         <PrivatePhoto
           path={`/looks/mutual/${id}/photo`}
           label={t('nearby.photo', { name })}

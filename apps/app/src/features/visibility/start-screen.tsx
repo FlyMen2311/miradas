@@ -52,9 +52,11 @@ export function StartScreen() {
       />
       <Text variant="muted">{t('visibility.start.travellingBody')}</Text>
       <Text variant="muted">{t(CLOSING)}</Text>
-      {DURATIONS.map((minutes) => (
+      {DURATIONS.map((minutes, place) => (
         <Button
           key={minutes}
+          // The shortest leads: the one that shows someone the least.
+          kind={place === 0 ? 'primary' : 'secondary'}
           label={t(`visibility.start.minutes.${minutes}`)}
           disabled={busy}
           onPress={() => void start(minutes)}
@@ -62,7 +64,7 @@ export function StartScreen() {
       ))}
       {error && <Text>{error}</Text>}
       <Button
-        kind="secondary"
+        kind="quiet"
         label={t('visibility.back')}
         disabled={busy}
         onPress={() => router.back()}

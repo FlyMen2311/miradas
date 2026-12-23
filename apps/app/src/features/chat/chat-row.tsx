@@ -33,7 +33,10 @@ export function ChatRow({
           className="min-h-touch min-w-40 flex-1 flex-row items-center gap-3 active:opacity-80"
           onPress={open}
         >
-          <View className="h-16 w-16 overflow-hidden rounded-full border-2 border-accent bg-glass">
+          {/* The coloured ring says that there is something new. */}
+          <View
+            className={`h-16 w-16 overflow-hidden rounded-full border-2 bg-glass ${unread > 0 ? 'border-accent' : 'border-glass-border'}`}
+          >
             <PrivatePhoto
               path={`/looks/mutual/${id}/photo`}
               label={t('nearby.photo', { name })}
@@ -69,8 +72,8 @@ export function ChatRow({
           {latest}
         </Text>
         {unread > 0 && (
-          <View className="rounded-full bg-button px-3 py-1">
-            <NativeText className="font-medium text-caption text-button-text">{news}</NativeText>
+          <View className="rounded-full bg-marked px-3 py-1">
+            <NativeText className="font-medium text-caption text-text">{news}</NativeText>
           </View>
         )}
       </Pressable>

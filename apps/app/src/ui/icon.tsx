@@ -1,7 +1,12 @@
 import type { LucideIcon } from 'lucide-react-native';
 import { useCSSVariable } from 'uniwind';
 
-type Colour = '--color-text' | '--color-text-muted' | '--color-button-text' | '--color-accent';
+type Colour =
+  | '--color-text'
+  | '--color-text-muted'
+  | '--color-button-text'
+  | '--color-accent'
+  | '--color-on-photo';
 
 /** A drawing next to words that already say the same: a screen reader skips it. */
 export function Icon({

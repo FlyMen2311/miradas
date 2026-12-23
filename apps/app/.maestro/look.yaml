@@ -18,7 +18,11 @@ appId: app.miradas
           commands:
             - scrollUntilVisible:
                 element: "Siguiente"
+                direction: UP
             - tapOn: "Siguiente"
+            # Until the photo stops: the arrows are always at hand, and it would go past them.
+            - waitForAnimationToEnd:
+                timeout: 1500
             - scrollUntilVisible:
                 element: "(Ana|Bea|Dora), 3[0-9]"
                 direction: UP

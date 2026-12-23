@@ -26,6 +26,7 @@ import { CancelButton } from '@/ui/cancel-button';
 import { FormScreen } from '@/ui/form-screen';
 import { GlassPanel } from '@/ui/glass-panel';
 import { Icon } from '@/ui/icon';
+import { RoundButton } from '@/ui/round-button';
 import { Springy } from '@/ui/springy';
 import { Text } from '@/ui/text';
 
@@ -97,17 +98,33 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
       {...(me.complete ? { footer: <Sections current="profile" /> } : {})}
     >
       <View className="items-center gap-3">
-        {me.hasPhoto && (
-          <View className="h-40 w-40 overflow-hidden rounded-full border-4 border-accent bg-glass">
-            <OwnPhoto version={photoVersion} />
+        {me.hasPhoto ? (
+          <View>
+            <View className="h-40 w-40 overflow-hidden rounded-full border-4 border-glass-border bg-glass">
+              <OwnPhoto version={photoVersion} />
+            </View>
+            <RoundButton
+              bare
+              onPhoto
+              outer="absolute bottom-0 right-0"
+              icon={Camera}
+              label={t('profile.change.photo')}
+              onPress={() => setEditing('photo')}
+            />
           </View>
+        ) : (
+          <Button
+            kind="secondary"
+            icon={Camera}
+            label={t('profile.change.photo')}
+            onPress={() => setEditing('photo')}
+          />
         )}
-        <Button
-          kind="secondary"
-          icon={Camera}
-          label={t('profile.change.photo')}
-          onPress={() => setEditing('photo')}
-        />
+        {me.name && (
+          <Text variant="heading" className="text-center">
+            {me.name}
+          </Text>
+        )}
       </View>
       <GlassPanel className="px-5 py-2">
         {me.birthDate && (
@@ -134,7 +151,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
       </GlassPanel>
       {me.seeks && (
         <Button
-          kind="secondary"
+          kind="quiet"
           label={t('profile.withdraw.action')}
           onPress={() => setEditing('withdraw')}
         />
@@ -142,7 +159,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
       {!me.complete && <Button label={t('profile.back')} onPress={() => router.back()} />}
       <SignOut />
       <Button
-        kind="secondary"
+        kind="quiet"
         label={t('profile.delete')}
         onPress={() => router.push('/perfil/borrar')}
       />
