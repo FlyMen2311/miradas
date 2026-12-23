@@ -1,0 +1,78 @@
+openapi: 3.1.0
+info:
+  title: Miradas API, spec 008
+  version: 1.0.0
+  description: |
+    Lo que se añade a /v1. Todas las rutas piden sesión. Ninguna respuesta dice si a otra persona le ha llegado un aviso.
+security:
+  - session: []
+paths:
+  /v1/me/phone:
+    put:
+      operationId: registerPhone
+      description: Este móvil recibe los avisos de esta sesión, y de ninguna otra. Repetirlo no cambia nada.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Phone' }
+      responses:
+        '204': { description: Guardado. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: forgetPhone
+      responses:
+        '204': { description: Ya no recibe avisos, los recibiera o no. }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/me/notices:
+    get:
+      operationId: getNoticeSettings
+      responses:
+        '200':
+          description: Qué tipos están encendidos.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NoticeSettings' }
+        '401': { $ref: '#/components/responses/Error' }
+    put:
+      operationId: putNoticeSettings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NoticeSettings' }
+      responses:
+        '204': { description: Guardado. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
+  responses:
+    Error:
+      description: El motivo, en `code`.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Phone:
+      type: object
+      additionalProperties: false
+      required: [platform, token]
+      properties:
+        platform: { type: string, enum: [android, ios] }
+        token: { type: string, minLength: 1, maxLength: 4096 }
+    NoticeSettings:
+      type: object
+      additionalProperties: false
+      required: [looks, messages, coincidences]
+      properties:
+        looks: { type: boolean }
+        messages: { type: boolean }
+        coincidences: { type: boolean }
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string }
