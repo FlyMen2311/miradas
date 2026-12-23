@@ -46,6 +46,17 @@ export class SeeStanding {
     };
   }
 
+  /** False if there is a newer version to read. */
+  async acceptRules(userId: string, version: unknown): Promise<boolean> {
+    if (version !== RULES_VERSION) return false;
+    await this.store.acceptRules(userId, version, this.clock());
+    return true;
+  }
+
+  seeReportAnswers(userId: string): Promise<void> {
+    return this.store.seeReportAnswers(userId);
+  }
+
   seeMeasure(userId: string, id: string): Promise<boolean> {
     return this.store.seeMeasure(userId, id, this.clock());
   }

@@ -38,6 +38,36 @@ export interface StandingStore {
   read(userId: string, now: Date): Promise<OwnStanding>;
   /** False if it is not theirs. */
   seeMeasure(userId: string, id: string, now: Date): Promise<boolean>;
+  seeReportAnswers(userId: string): Promise<void>;
+  acceptRules(userId: string, version: number, now: Date): Promise<void>;
+}
+
+export const APPEALS = Symbol('Appeals');
+
+export type WaitingAppeal = { id: string; createdAt: Date };
+
+export type AppealFile = Pick<OwnMeasure, 'kind' | 'rule' | 'note' | 'automatic' | 'createdAt'> & {
+  text: string;
+  appealedAt: Date;
+  /** What it was decided on. */
+  reports: ReadReport[];
+};
+
+export type AppealResult = 'done' | 'NOT_FOUND' | 'ALREADY_APPEALED' | 'TOO_LATE';
+
+/** Nobody who took part in the reports, nor the person of the measure, finds here their appeal. */
+export interface Appeals {
+  /** One for each measure of one's own. */
+  make(userId: string, measure: string, text: string, now: Date): Promise<AppealResult>;
+  waiting(moderator: string): Promise<WaitingAppeal[]>;
+  read(moderator: string, measure: string): Promise<AppealFile | null>;
+  /** False if someone answered before. Accepting takes away the measure and what it did. */
+  answer(
+    moderator: string,
+    measure: string,
+    answer: { accepted: boolean; text: string },
+    now: Date,
+  ): Promise<boolean>;
 }
 
 export const MODERATORS = Symbol('Moderators');
@@ -66,8 +96,10 @@ export const CASES = Symbol('Cases');
 /** All the open reports about one person. `id` is that of the oldest: an address must not carry anything of theirs. */
 export type OpenCase = Case & { id: string };
 
+export type ReadReport = OpenReport & { text: string | null; messages: KeptMessage[] | null };
+
 export type CaseFile = {
-  reports: (OpenReport & { text: string | null; messages: KeptMessage[] | null })[];
+  reports: ReadReport[];
   /** Null if the account is gone. */
   person: { name: string | null; birthDate: string | null; hasPhoto: boolean } | null;
   hidden: boolean;

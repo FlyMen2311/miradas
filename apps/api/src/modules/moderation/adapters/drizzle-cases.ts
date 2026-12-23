@@ -13,16 +13,7 @@ import {
 } from '../../../db/schema';
 import type { CaseFile, Cases, Decision, DecisionResult, OpenCase } from '../application/ports';
 import { ageCheckEnds, isPossible, measureExpires, restrictionAfter } from '../domain/measures';
-import { hides, type OpenReport } from '../domain/reports';
-
-type Queries = Pick<Database, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
-
-const OPEN_REPORT = {
-  id: report.id,
-  reporter: report.reporter,
-  reason: report.reason,
-  createdAt: report.createdAt,
-};
+import { inTurn, OPEN_REPORT, type Queries, restrict, stillHidden } from './effects';
 
 @Injectable()
 export class DrizzleCases implements Cases {
@@ -180,23 +171,9 @@ export class DrizzleCases implements Cases {
     // Dismissing leaves a suspension as it was, like any lesser measure.
     const { kind, rule } = chosen ?? { kind: 'warning' as const, rule: 'other' as const };
     const next =
-      restrictionAfter(kind, rule, current ?? null, now) ??
-      (await this.stillHidden(tx, person, now));
+      restrictionAfter(kind, rule, current ?? null, now) ?? (await stillHidden(tx, person, now));
     if (next === current) return;
-    await tx.delete(restriction).where(eq(restriction.person, person));
-    if (next) await tx.insert(restriction).values({ person, ...next });
-  }
-
-  /** By a report that came in meanwhile, or because their age is still to be proved. */
-  private async stillHidden(tx: Queries, person: string, now: Date) {
-    const open: OpenReport[] = await tx
-      .select(OPEN_REPORT)
-      .from(report)
-      .where(and(eq(report.reported, person), eq(report.state, 'open')));
-    const [age] = await tx.select().from(ageCheck).where(eq(ageCheck.person, person));
-    const pending = age && age.state !== 'proved';
-    const why = pending ? 'underage' : hides(open, age?.state === 'proved', now);
-    return why ? { kind: 'hidden' as const, until: null, why } : null;
+    await restrict(tx, person, next);
   }
 
   private async about(moderator: string, id: string) {
@@ -215,7 +192,3 @@ export class DrizzleCases implements Cases {
     )`;
   }
 }
-
-/** The same turn in which reports about that person are written. */
-const inTurn = (tx: Queries, person: string) =>
-  tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${person}, 0))`);

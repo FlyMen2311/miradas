@@ -7,6 +7,7 @@ import { BeVisible } from '../encounters/application/be-visible';
 import { EncountersModule } from '../encounters/encounters.module';
 import { PHOTO_STORE, type PhotoStore } from '../profile/application/photo-ports';
 import { PhotoStoreModule } from '../profile/photo-store.module';
+import { DrizzleAppeals } from './adapters/drizzle-appeals';
 import { DrizzleCases } from './adapters/drizzle-cases';
 import { DrizzleModerators } from './adapters/drizzle-moderators';
 import { DrizzleRestricted } from './adapters/drizzle-restricted';
@@ -16,12 +17,16 @@ import { EnforceTimer } from './adapters/enforce-timer';
 import { EnterPage } from './adapters/enter-page';
 import { ModerationPage } from './adapters/moderation-page';
 import { NoticeTimer } from './adapters/notice-timer';
+import { RulesPages } from './adapters/rules-pages';
 import { StandingController } from './adapters/standing.controller';
 import { checkTotp } from './adapters/totp';
 import { ValkeyEntryCodes } from './adapters/valkey-entry-codes';
+import { Appealing } from './application/appeals';
 import { Enforce } from './application/enforce';
 import { Enter } from './application/enter';
 import {
+  APPEALS,
+  type Appeals,
   CASES,
   type Cases,
   ENTRY_CODES,
@@ -45,7 +50,7 @@ const random = {
 /** Reading the reports and keeping out whoever does harm (spec 007). */
 @Module({
   imports: [ChatModule, EncountersModule, PhotoStoreModule],
-  controllers: [StandingController, EnterPage, ModerationPage],
+  controllers: [StandingController, EnterPage, ModerationPage, RulesPages],
   providers: [
     { provide: RESTRICTED, useClass: DrizzleRestricted },
     {
@@ -75,6 +80,12 @@ const random = {
       inject: [CASES, PHOTO_STORE, CLOCK],
       useFactory: (cases: Cases, photos: PhotoStore, clock: Clock) =>
         new Review(cases, photos, clock),
+    },
+    { provide: APPEALS, useClass: DrizzleAppeals },
+    {
+      provide: Appealing,
+      inject: [APPEALS, CLOCK],
+      useFactory: (appeals: Appeals, clock: Clock) => new Appealing(appeals, clock),
     },
     { provide: REVIEW_NOTICES, useClass: DrizzleReviewNotices },
     NoticeTimer,

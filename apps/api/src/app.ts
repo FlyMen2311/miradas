@@ -10,7 +10,7 @@ import { AUTH } from './modules/identity/auth';
 import { mountAuth } from './modules/identity/auth.route';
 import { UnexpectedErrorFilter } from './unexpected-error';
 
-const PAGES = ['borrar-cuenta', 'entrar', 'moderacion'];
+const PAGES = ['borrar-cuenta', 'contacto', 'entrar', 'moderacion', 'normas', 'proteccion-menores'];
 
 /** Installed apps are not updated with the server, so all they use lives under /v1 (principle VI). */
 export const API_PREFIX = 'v1';

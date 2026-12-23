@@ -210,6 +210,14 @@ export type Standing = {
     moderates: boolean;
 };
 
+export type Appeal = {
+    text: string;
+};
+
+export type AcceptRules = {
+    version: number;
+};
+
 export type ModerationCode = {
     code: string;
     expiresAt: string;
@@ -1168,6 +1176,69 @@ export type SeeMeasureResponses = {
 };
 
 export type SeeMeasureResponse = SeeMeasureResponses[keyof SeeMeasureResponses];
+
+export type AppealMeasureData = {
+    body: Appeal;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/me/measures/{id}/appeal';
+};
+
+export type AppealMeasureErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+    409: ErrorDto;
+};
+
+export type AppealMeasureError = AppealMeasureErrors[keyof AppealMeasureErrors];
+
+export type AppealMeasureResponses = {
+    204: void;
+};
+
+export type AppealMeasureResponse = AppealMeasureResponses[keyof AppealMeasureResponses];
+
+export type AcceptRulesData = {
+    body: AcceptRules;
+    path?: never;
+    query?: never;
+    url: '/v1/me/rules';
+};
+
+export type AcceptRulesErrors = {
+    401: ErrorDto;
+    409: ErrorDto;
+};
+
+export type AcceptRulesError = AcceptRulesErrors[keyof AcceptRulesErrors];
+
+export type AcceptRulesResponses = {
+    204: void;
+};
+
+export type AcceptRulesResponse = AcceptRulesResponses[keyof AcceptRulesResponses];
+
+export type SeeReportAnswersData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/report-answers/seen';
+};
+
+export type SeeReportAnswersErrors = {
+    401: ErrorDto;
+};
+
+export type SeeReportAnswersError = SeeReportAnswersErrors[keyof SeeReportAnswersErrors];
+
+export type SeeReportAnswersResponses = {
+    204: void;
+};
+
+export type SeeReportAnswersResponse = SeeReportAnswersResponses[keyof SeeReportAnswersResponses];
 
 export type CreateModerationCodeData = {
     body?: never;

@@ -46,6 +46,20 @@ export function restrictionAfter(
   }
 }
 
+/** What is left of the suspensions someone has, once those that were annulled are out: the one that ends last. */
+export function suspensionFrom(
+  measures: { kind: MeasureKind; rule: Rule; createdAt: Date }[],
+  now: Date,
+): Restriction | null {
+  return [...measures]
+    .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
+    .reduce<Restriction | null>((standing, { kind, rule, createdAt }) => {
+      if (kind !== 'week' && kind !== 'forever') return standing;
+      const next = restrictionAfter(kind, rule, standing, createdAt);
+      return next && isLive(next, now) ? next : null;
+    }, null);
+}
+
 export const isLive = ({ until }: Restriction, now: Date) => until === null || until > now;
 
 export const ageCheckEnds = (now: Date) => later(now, AGE_CHECK_DAYS);

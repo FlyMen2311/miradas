@@ -88,3 +88,15 @@ export class ModerationCodeDto {
   @ApiProperty({ format: 'date-time' })
   expiresAt!: Date;
 }
+
+@ApiSchema({ name: 'Appeal' })
+export class AppealDto {
+  @ApiProperty({ minLength: 1, maxLength: 1000 })
+  text!: string;
+}
+
+@ApiSchema({ name: 'AcceptRules' })
+export class AcceptRulesDto {
+  @ApiProperty({ type: 'integer' })
+  version!: number;
+}

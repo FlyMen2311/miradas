@@ -6,6 +6,7 @@ import {
   measureExpires,
   type Restriction,
   restrictionAfter,
+  suspensionFrom,
 } from './measures';
 
 const now = new Date('2027-01-10T10:00:00Z');
@@ -69,5 +70,25 @@ describe('what can be decided and how long it is kept', () => {
     expect(measureExpires('warning', true, now)).toEqual(year);
     expect(measureExpires('forever', true, now)).toBeNull();
     expect(measureExpires('forever', false, now)).toEqual(year);
+  });
+});
+
+describe('what is left when a measure is annulled', () => {
+  const week = (days: number) => ({
+    kind: 'week' as const,
+    rule: 'photo' as const,
+    createdAt: inDays(days),
+  });
+
+  it('is the suspension that ends last, or none', () => {
+    expect(suspensionFrom([], now)).toBeNull();
+    expect(suspensionFrom([week(-8), { ...week(-1), kind: 'warning' }], now)).toBeNull();
+    expect(suspensionFrom([week(-1), week(-3)], now)?.until).toEqual(inDays(6));
+    const good = { kind: 'forever' as const, rule: 'other' as const, createdAt: inDays(-30) };
+    expect(suspensionFrom([week(-1), good], now)).toEqual({
+      kind: 'suspended',
+      until: null,
+      why: 'other',
+    });
   });
 });

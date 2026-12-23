@@ -1,6 +1,7 @@
 import { asText, page } from '../../../pages/page';
 import { yearsOld } from '../../encounters/domain/can-meet';
-import type { CaseFile } from '../application/ports';
+import type { Appealing } from '../application/appeals';
+import type { AppealFile, CaseFile, ReadReport } from '../application/ports';
 import type { Review } from '../application/review';
 import { isPossible, MEASURES, type MeasureKind, RULES, type Rule } from '../domain/measures';
 
@@ -34,20 +35,43 @@ const hours = (from: Date, to: Date) => Math.floor((to.getTime() - from.getTime(
 const plural = (howMany: number, one: string, more: string) =>
   `${howMany} ${howMany === 1 ? one : more}`;
 
-export function listPage(cases: Awaited<ReturnType<Review['list']>>, now: Date): string {
+const deadline = (dueAt: Date, late: boolean, now: Date) =>
+  late
+    ? `<span class="late">Fuera de plazo desde hace ${plural(hours(dueAt, now), 'hora', 'horas')}</span>`
+    : `Quedan ${plural(hours(now, dueAt), 'hora', 'horas')}`;
+
+export function listPage(
+  cases: Awaited<ReturnType<Review['list']>>,
+  appeals: Awaited<ReturnType<Appealing['waiting']>>,
+  now: Date,
+): string {
   const items = cases.map(({ id, reports, hidden, dueAt, late }) => {
     const reasons = [...new Set(reports.map(({ reason }) => RULE[reason]))].join(', ');
     const waiting = hours(reports[0]?.createdAt ?? now, now);
-    const limit = late
-      ? `<span class="late">Fuera de plazo desde hace ${plural(hours(dueAt, now), 'hora', 'horas')}</span>`
-      : `Quedan ${plural(hours(now, dueAt), 'hora', 'horas')}`;
-    return `<li><a href="${LIST}/denuncias/${id}">${reasons}</a><br>${plural(reports.length, 'denuncia', 'denuncias')}, la primera hace ${plural(waiting, 'hora', 'horas')}. ${limit}${hidden ? '. Su perfil está oculto hasta que decidas' : ''}</li>`;
+    return `<li><a href="${LIST}/denuncias/${id}">${reasons}</a><br>${plural(reports.length, 'denuncia', 'denuncias')}, la primera hace ${plural(waiting, 'hora', 'horas')}. ${deadline(dueAt, late, now)}${hidden ? '. Su perfil está oculto hasta que decidas' : ''}</li>`;
   });
+  const asked = appeals.map(
+    ({ id, createdAt, dueAt, late }) =>
+      `<li><a href="${LIST}/reclamaciones/${id}">Reclamación del ${when.format(createdAt)}</a><br>${deadline(dueAt, late, now)}</li>`,
+  );
   return page(
     'Por revisar',
-    `${items.length > 0 ? `<ol>${items.join('')}</ol>` : '<p>No hay nada por revisar.</p>'}
+    `<h2>Denuncias</h2>${items.length > 0 ? `<ol>${items.join('')}</ol>` : '<p>No hay ninguna.</p>'}
+<h2>Reclamaciones</h2>${asked.length > 0 ? `<ol>${asked.join('')}</ol>` : '<p>No hay ninguna.</p>'}
 <form method="post" action="${LIST}/salir"><button>Salir</button></form>`,
   );
+}
+
+function reportItem({ reason, text, messages, createdAt }: ReadReport): string {
+  const said = (messages ?? []).map(
+    (one) =>
+      `<li><strong>${one.reported ? 'Persona denunciada' : 'Quien denuncia'}</strong>, ${when.format(new Date(one.sentAt))}<blockquote>${asText(one.text)}</blockquote></li>`,
+  );
+  return `<li><strong>${RULE[reason]}</strong>, ${when.format(createdAt)}${text ? `<blockquote>${asText(text)}</blockquote>` : ''}${
+    said.length > 0
+      ? `<details><summary>${plural(said.length, 'mensaje', 'mensajes')}</summary><ol>${said.join('')}</ol></details>`
+      : ''
+  }</li>`;
 }
 
 export function casePage(
@@ -64,17 +88,6 @@ export function casePage(
 ${person.hasPhoto ? `<img src="${address}/foto" alt="Foto de perfil de la persona denunciada">` : '<p>No tiene foto.</p>'}
 ${hidden ? '<p>Su perfil está oculto hasta que decidas.</p>' : ''}${provedAge ? '<p>Ya demostró que es mayor de 18 años.</p>' : ''}`
     : '<p>Ha borrado su cuenta. Solo puedes descartar la denuncia o impedir que vuelva.</p>';
-  const told = reports.map(({ reason, text, messages, createdAt }) => {
-    const said = (messages ?? []).map(
-      (one) =>
-        `<li><strong>${one.reported ? 'Persona denunciada' : 'Quien denuncia'}</strong>, ${when.format(new Date(one.sentAt))}<blockquote>${asText(one.text)}</blockquote></li>`,
-    );
-    return `<li><strong>${RULE[reason]}</strong>, ${when.format(createdAt)}${text ? `<blockquote>${asText(text)}</blockquote>` : ''}${
-      said.length > 0
-        ? `<details><summary>${plural(said.length, 'mensaje', 'mensajes')}</summary><ol>${said.join('')}</ol></details>`
-        : ''
-    }</li>`;
-  });
   const before = measures.map(
     ({ kind, rule, note, createdAt }) =>
       `<li>${when.format(createdAt)}: ${MEASURE[kind]}. ${RULE[rule]}<blockquote>${asText(note)}</blockquote></li>`,
@@ -83,7 +96,7 @@ ${hidden ? '<p>Su perfil está oculto hasta que decidas.</p>' : ''}${provedAge ?
   return page(
     'Denuncia',
     `${who}
-<h2>${plural(reports.length, 'denuncia', 'denuncias')}</h2><ol>${told.join('')}</ol>
+<h2>${plural(reports.length, 'denuncia', 'denuncias')}</h2><ol>${reports.map(reportItem).join('')}</ol>
 <h2>Medidas anteriores</h2>${before.length > 0 ? `<ul>${before.join('')}</ul>` : '<p>Ninguna.</p>'}
 <h2>Decidir</h2>
 <form method="post" action="${address}">
@@ -103,3 +116,24 @@ ${hidden ? '<p>Su perfil está oculto hasta que decidas.</p>' : ''}${provedAge ?
 
 export const decidedPage = (title: string, text: string) =>
   page(title, `<p>${text}</p><p><a href="${LIST}">Volver a la lista</a></p>`);
+
+export function appealPage(id: string, file: AppealFile, error?: string, answer = ''): string {
+  return page(
+    'Reclamación',
+    `<h2>Lo que se decidió</h2>
+<p>${when.format(file.createdAt)}: ${MEASURE[file.kind]}. ${RULE[file.rule]}${file.automatic ? '. Lo detectó una máquina' : ''}</p><blockquote>${asText(file.note)}</blockquote>
+${file.reports.length > 0 ? `<h2>Por estas denuncias</h2><ol>${file.reports.map(reportItem).join('')}</ol>` : ''}
+<h2>Lo que dice la persona</h2>
+<p>${when.format(file.appealedAt)}</p><blockquote>${asText(file.text)}</blockquote>
+<h2>Responder</h2>
+<form method="post" action="${LIST}/reclamaciones/${id}">
+<label for="verdict">Decisión</label>
+<select class="field" id="verdict" name="verdict" required><option value="">Elige</option><option value="accept">Tiene razón: quitar la medida</option><option value="reject">Mantener la medida</option></select>
+<label for="answer">Respuesta que leerá la persona</label>
+<p>No digas quién ha denunciado, cuándo ni en qué conversación.</p>
+<textarea class="field" id="answer" name="answer" maxlength="1000" rows="5" required>${asText(answer)}</textarea>
+<button>Responder</button></form>
+<p><a href="${LIST}">Volver sin responder</a></p>`,
+    error,
+  );
+}

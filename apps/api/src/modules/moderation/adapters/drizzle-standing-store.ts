@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, gt, inArray, isNull, ne, or, sql } from 'drizzle-orm';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
 import {
@@ -84,6 +84,21 @@ export class DrizzleStandingStore implements StandingStore {
       rulesVersion: own?.rulesVersion ?? null,
       moderates: Boolean(moderates),
     };
+  }
+
+  async seeReportAnswers(userId: string): Promise<void> {
+    await this.db
+      .update(report)
+      .set({ answerSeen: true })
+      .where(and(eq(report.reporter, userId), ne(report.state, 'open')));
+  }
+
+  async acceptRules(userId: string, version: number, now: Date): Promise<void> {
+    const accepted = { rulesVersion: version, rulesAt: now };
+    await this.db
+      .insert(profile)
+      .values({ userId, ...accepted })
+      .onConflictDoUpdate({ target: profile.userId, set: accepted });
   }
 
   async seeMeasure(userId: string, id: string, now: Date): Promise<boolean> {

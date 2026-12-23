@@ -48,11 +48,11 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 
 **Objetivo**: que quien recibe una medida pueda contestarla. **Prueba independiente**: por la API y la página de moderación.
 
-- [ ] T020 [US4] Test en `apps/api/test/appeals.integration.test.ts` y reclamar en `moderation/application/appeals.ts`: una por medida, 6 meses, aceptarla quita la medida y su efecto al momento (FR-015)
+- [X] T020 [US4] Test en `apps/api/test/appeals.integration.test.ts` y reclamar en `moderation/application/appeals.ts`: una por medida, 6 meses, aceptarla quita la medida y su efecto al momento (FR-015)
 - [ ] T021 [US5] Test en `apps/api/test/age-check.integration.test.ts` y edad en `moderation/application/age-check.ts`: cifrada, sin metadatos, solo visible para quien modera, borrada al decidir; 14 días sin respuesta o ser menor acaba como en la 002; demostrada, no se vuelve a ocultar por edad (FR-017)
-- [ ] T022 [US6] Respuesta a quien denunció, sin decir de quién ni qué medida, en `moderation/application/standing.ts`, con test (FR-020)
-- [ ] T023 [P] [US6] Páginas `/normas`, `/proteccion-menores` y `/contacto` en `moderation/adapters/rules-pages.ts`, legibles sin cuenta (FR-016, FR-018)
-- [ ] T024 [US6] Aceptar las normas en `moderation/application/accept-rules.ts`; sin la versión actual no se publica nada, con test (FR-019)
+- [X] T022 [US6] Respuesta a quien denunció, sin decir de quién ni qué medida, en `moderation/application/standing.ts`, con test (FR-020)
+- [X] T023 [P] [US6] Páginas `/normas`, `/proteccion-menores` y `/contacto` en `moderation/adapters/rules-pages.ts`, legibles sin cuenta (FR-016, FR-018)
+- [X] T024 [US6] Aceptar las normas en `moderation/application/accept-rules.ts`; con test (FR-019). No dejar publicar sin ellas va con la pantalla que las acepta (tercera pull request): la app de hoy no sabría aceptarlas
 - [ ] T025 Limpieza diaria de medidas, anotaciones, reclamaciones y comprobaciones caducadas, y borrado de cuenta, en `moderation/adapters/moderation-timer.ts`, con test (data-model.md)
 - [ ] T026 Test de que ni registros ni correos llevan nombres, textos ni motivos (FR-021); contrato y cliente en `packages/api-client/`; primera pull request con la CI en verde
 
@@ -79,7 +79,7 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 - [ ] T038 [US5] Demostrar la edad en `standing/age-check-screen.tsx`, con el ejemplo de cómo tapar el documento
 - [ ] T039 [US3] Comprobándose, en revisión y rechazada en `apps/app/src/features/photo/`, con elegir otra y pedir revisión; nombre rechazado en el registro y en el perfil
 - [ ] T040 [US3] Mensaje tapado, con «Ver» y «Denunciar», en `apps/app/src/features/chat/`
-- [ ] T041 [US6] Aceptar las normas al abrir la cuenta y cuando cambian; normas y contacto a 2 toques en el perfil; respuesta a una denuncia (FR-018, FR-019, FR-020)
+- [ ] T041 [US6] Aceptar las normas al abrir la cuenta y cuando cambian; normas y contacto a 2 toques en el perfil; respuesta a una denuncia (FR-018, FR-019, FR-020). En el servidor, sin la versión actual de las normas no se publica foto, nombre, mirada, marca ni mensaje, ni se hace nadie visible, con test
 - [ ] T042 [US1] «Moderación» en el perfil de quien modera, con el código y su cuenta atrás, en `standing/moderation-code-screen.tsx`
 - [ ] T043 Flujos de extremo a extremo de las historias 1, 2 y 3 en `apps/app/.maestro/`, y en `run-e2e.sh`
 

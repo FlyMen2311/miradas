@@ -15,13 +15,7 @@ const CONTRACTS = [
 ];
 
 /** Approved and still to be written; empty when spec 007 is finished. */
-const NOT_YET = [
-  '/v1/me/measures/{id}/appeal',
-  '/v1/me/age-check',
-  '/v1/me/photo/review',
-  '/v1/me/rules',
-  '/v1/me/report-answers/seen',
-];
+const NOT_YET = ['/v1/me/age-check', '/v1/me/photo/review'];
 
 const documents = CONTRACTS.map((path) =>
   parse(readFileSync(resolve(__dirname, '../../../specs', path), 'utf8')),

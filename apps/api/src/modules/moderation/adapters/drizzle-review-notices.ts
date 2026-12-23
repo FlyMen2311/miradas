@@ -1,11 +1,28 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { sql } from 'drizzle-orm';
+import { type SQL, sql } from 'drizzle-orm';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
 import type { ReviewNotices } from '../application/ports';
 
 /** Any number of its own: only one copy of the API tells at a time. */
 const NOTICE_LOCK = 7_002_007;
+
+const newOnes = [
+  sql`update report set notified = 'new' where state = 'open' and notified = 'no'`,
+  sql`update appeal set notified = 'new' where accepted is null and notified = 'no'`,
+];
+
+/** The limits of FR-004 and FR-015, the same as in the list. */
+const lateOnes = (at: SQL) => [
+  sql`update report set notified = 'late' from (
+    select r.id from report r left join restriction x on x.person = r.reported
+    where r.state = 'open' and r.notified <> 'late' and r.created_at < ${at} - case
+      when r.reason in ('underage', 'harassment') or x.kind = 'hidden' then interval '24 hours'
+      else interval '72 hours' end
+  ) overdue where report.id = overdue.id`,
+  sql`update appeal set notified = 'late'
+    where accepted is null and notified <> 'late' and created_at < ${at} - interval '7 days'`,
+];
 
 @Injectable()
 export class DrizzleReviewNotices implements ReviewNotices {
@@ -21,17 +38,10 @@ export class DrizzleReviewNotices implements ReviewNotices {
         );
         // Without anyone to tell, it waits until there is.
         if (people.length === 0) return;
-        const { rowCount } = await tx.execute(
-          late
-            ? sql`update report set notified = 'late' from (
-                select r.id from report r left join restriction x on x.person = r.reported
-                where r.state = 'open' and r.notified <> 'late' and r.created_at < ${at} - case
-                  when r.reason in ('underage', 'harassment') or x.kind = 'hidden' then interval '24 hours'
-                  else interval '72 hours' end
-              ) overdue where report.id = overdue.id`
-            : sql`update report set notified = 'new' where state = 'open' and notified = 'no'`,
-        );
-        if (!rowCount) return;
+        const queries = late ? lateOnes(at) : newOnes;
+        let howMany = 0;
+        for (const query of queries) howMany += (await tx.execute(query)).rowCount ?? 0;
+        if (howMany === 0) return;
         await tell(
           people.map(({ email }) => email),
           late,
