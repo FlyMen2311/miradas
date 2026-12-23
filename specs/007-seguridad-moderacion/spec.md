@@ -2,7 +2,7 @@
 
 **Rama**: `007-seguridad-moderacion` · **Fecha**: 2026-12-23
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-23.
 
 **Objetivo**: que una denuncia sirva para algo. Alguien la lee pronto, puede apartar a quien hace daño y se lo explica, y las
 fotos y los textos inadecuados se paran antes de que los vea nadie. Bloquear y denunciar ya existen (003 a 006). Sin esta
