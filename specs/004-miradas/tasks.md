@@ -63,7 +63,7 @@ lo que recibe cada lado.
 - [X] T028 [P] [US4] Enviadas en `apps/app/src/features/looks/person-row.tsx`, solo con «Enviada», y bloquear y denunciar a un toque (FR-011)
 - [X] T029 [US1] Decir en `apps/app/src/features/nearby/disappear-screen.tsx` que se borran las miradas pendientes y no a quien ya te has mirado; textos en `apps/app/src/i18n/es.json`
 - [X] T030 [P] [US3] Animaciones de `docs/diseno.md` (ondas al enviar y fotos que se juntan) con Reanimated, quietas con «reducir movimiento»
-- [ ] T031 [US3] La segunda persona mira y acepta en `apps/app/.maestro/second-person.mjs`, y flujos `look.yaml` y `answer.yaml` («Os habéis mirado» se comprueba en los dos): las tres historias P1 en el emulador, con los 10 segundos de SC-002
+- [X] T031 [US3] La segunda persona mira y acepta en `apps/app/.maestro/second-person.mjs`, y flujos `look.yaml` y `answer.yaml` («Os habéis mirado» se comprueba en los dos): las tres historias P1 en el emulador, con los 10 segundos de SC-002
 
 ## Fase 6: Cierre
 

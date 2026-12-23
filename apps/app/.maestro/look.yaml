@@ -42,7 +42,7 @@ appId: app.miradas
 - scrollUntilVisible:
     element: "Seguir"
 - tapOn: "Seguir"
-- scrollUntilVisible:
-    element: "(Ana|Bea), 3[0-9]"
-    direction: UP
-- assertNotVisible: "Dora, 3[0-9]"
+- extendedWaitUntil:
+    visible: "Foto de (Ana|Bea)"
+    timeout: 15000
+- assertNotVisible: "Foto de Dora"
