@@ -8,6 +8,8 @@ export const RESTRICTED = Symbol('Restricted');
 export interface Restricted {
   /** Those of the last minute: more than once each, so that a failure in one round is made up for in the next. */
   recent(): Promise<{ person: string; kind: Restriction['kind'] }[]>;
+  /** Suspensions whose time is up: gone, or out of sight if there is something still to settle. */
+  end(): Promise<void>;
 }
 
 export const STANDING_STORE = Symbol('StandingStore');

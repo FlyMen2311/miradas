@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { Enforce } from '../src/modules/moderation/application/enforce';
 import { startMeetingApp } from './meeting-app';
 
 describe('deleting the account and coming back (spec 007)', () => {
@@ -64,5 +65,52 @@ describe('deleting the account and coming back (spec 007)', () => {
       'select person is null as gone, expires_at from measure order by created_at desc',
     );
     expect(rows.filter(({ gone }) => gone)).toEqual([]);
+  });
+});
+
+describe('when a suspension of a week is over (spec 007)', () => {
+  let api: Awaited<ReturnType<typeof startMeetingApp>>;
+  beforeAll(async () => {
+    api = await startMeetingApp();
+  });
+  afterAll(() => api?.stop());
+
+  const over = async (person: string) => {
+    await api.db.query(
+      `insert into restriction (person, kind, until, why)
+       values ($1, 'suspended', now() - interval '1 second', 'harassment')`,
+      [person],
+    );
+    await api.app.get(Enforce, { strict: false }).execute();
+  };
+
+  it('is out of sight still whoever has their age to prove, or was reported for it meanwhile', async () => {
+    const asked = await api.person('asked@x.test', 'Eva');
+    await api.db.query(
+      `insert into age_check (person, state, expires_at) values ($1, 'asked', now() + interval '9 days')`,
+      [asked.userId],
+    );
+    const young = await api.person('young@x.test', 'Noa');
+    const ana = await api.person('ana@x.test', 'Ana');
+    await api.meet(ana, young);
+    const [card] = await api.cards(ana);
+    await api.send(ana, 'POST', '/reports', { ticket: card?.ticket, reason: 'underage' });
+    // As if it had come during the suspension, which it does not replace.
+    await api.db.query('delete from restriction where person = $1', [young.userId]);
+    for (const who of [asked, young]) {
+      await over(who.userId);
+      const standing = (await api.send(who, 'GET', '/me/standing')).json();
+      expect(standing.state).toBe('hidden');
+    }
+  });
+
+  it('is back to normal anyone else', async () => {
+    const eva = await api.person('back@x.test', 'Eva');
+    await over(eva.userId);
+    expect((await api.send(eva, 'GET', '/me/standing')).json().state).toBe('good');
+    const { rowCount } = await api.db.query('select 1 from restriction where person = $1', [
+      eva.userId,
+    ]);
+    expect(rowCount).toBe(0);
   });
 });

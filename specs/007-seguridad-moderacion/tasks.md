@@ -54,7 +54,7 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 - [X] T023 [P] [US6] Páginas `/normas`, `/proteccion-menores` y `/contacto` en `moderation/adapters/rules-pages.ts`, legibles sin cuenta (FR-016, FR-018)
 - [X] T024 [US6] Aceptar las normas en `moderation/application/accept-rules.ts`; con test (FR-019). No dejar publicar sin ellas va con la pantalla que las acepta (tercera pull request): la app de hoy no sabría aceptarlas
 - [X] T025 Limpieza diaria de medidas, anotaciones, reclamaciones y comprobaciones caducadas, y borrado de cuenta, en `moderation/application/clean-up.ts`, con test (data-model.md). Quien borra la cuenta y vuelve con el mismo correo sigue suspendido o con la edad por demostrar
-- [ ] T026 Test de que ni registros ni correos llevan nombres, textos ni motivos (FR-021); contrato y cliente en `packages/api-client/`; primera pull request con la CI en verde
+- [X] T026 Test de que ni registros ni correos llevan nombres, textos ni motivos (FR-021); contrato y cliente en `packages/api-client/`; primera pull request con la CI en verde
 
 ## Fase 5: Servidor del filtro (historia 3, P1)
 

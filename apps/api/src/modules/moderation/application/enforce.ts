@@ -15,6 +15,7 @@ export class Enforce {
   ) {}
 
   async execute(): Promise<void> {
+    await this.restricted.end();
     for (const { person, kind } of await this.restricted.recent()) {
       if (kind === 'suspended') this.live.cut(person);
       await this.visible.hide(person);
