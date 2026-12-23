@@ -1,3 +1,4 @@
+import { MOVING, type Pace, pace } from './interval';
 import { type Fix, follow, NOWHERE } from './leaving';
 
 export type Minutes = 30 | 60 | 120;
@@ -24,7 +25,9 @@ export interface Ports {
     send(id: string, fix: Fix, simulated: boolean): Promise<'sent' | 'ended' | 'lost'>;
   };
   locations: {
-    start(onFix: (fix: Fix, simulated: boolean) => void): Promise<void>;
+    /** `until`: the system has to end it then, even if no position comes. */
+    start(onFix: (fix: Fix, simulated: boolean) => void, until: number): Promise<void>;
+    every(ms: number): Promise<void>;
     stop(): Promise<void>;
   };
   memory: { read(): Promise<Kept | null>; write(kept: Kept | null): Promise<void> };
@@ -34,18 +37,20 @@ export interface Ports {
 /** For the turn of a request whose answer never came: the server may have started it. */
 const UNKNOWN_ID = '';
 
-/** iPhones give a position every second. A little under 30 s, so that one that comes slightly early is not skipped. */
-const BETWEEN_MS = 28_000;
+/** iPhones give a position every second, so most are skipped; one that comes slightly early is not. */
+const EARLY_MS = 2_000;
 
 type Turn = {
   id: string;
   until: number;
   travelling: boolean;
   place: typeof NOWHERE;
+  pace: Pace;
   sentAt: number;
 };
 
-/** This phone's side of being visible. The turn that is sending lives only in memory: if the app dies, it ends. */
+/** This phone's side of being visible. The turn that is sending lives only in memory. On Android it stays there
+ * while the notification does, also with the app closed; if the system kills the app, the turn ends (research D15). */
 export class Visibility {
   state: State = { status: 'unknown' };
   private turn: Turn | null = null;
@@ -94,11 +99,18 @@ export class Visibility {
     }
     if (answer === 'incomplete') return answer;
     this.elsewhere = null;
-    const turn: Turn = { id: answer.id, until, travelling, place: NOWHERE, sentAt: 0 };
+    const turn: Turn = {
+      id: answer.id,
+      until,
+      travelling,
+      place: NOWHERE,
+      pace: MOVING,
+      sentAt: 0,
+    };
     this.turn = turn;
     await memory.write({ id: turn.id, until });
     try {
-      await locations.start((fix, simulated) => void this.receive(turn, fix, simulated));
+      await locations.start((fix, simulated) => void this.receive(turn, fix, simulated), until);
     } catch {
       await this.hide();
       return 'location' as const;
@@ -180,7 +192,10 @@ export class Visibility {
     if (this.turn !== turn) return;
     const now = this.ports.now();
     if (now >= turn.until) return void (await this.end('time'));
-    if (now - turn.sentAt < BETWEEN_MS) return;
+    const { every } = turn.pace;
+    turn.pace = pace(turn.pace, fix, now);
+    if (turn.pace.every !== every) void this.ports.locations.every(turn.pace.every);
+    if (now - turn.sentAt < turn.pace.every - EARLY_MS) return;
     turn.sentAt = now;
     const { place, left } = follow(turn.place, fix);
     turn.place = place;

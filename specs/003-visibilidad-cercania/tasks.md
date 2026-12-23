@@ -95,6 +95,19 @@ vuelve a ver al otro; denunciar y comprobar que queda guardado.
 - [ ] T050 Pruebas del propietario con dos móviles según `checklists/manual.md`; ajustar los números de research D6 con el resultado. No para la fusión, pero la spec no se cierra sin ellas
 - [X] T051 Revisión de código y revisión de seguridad; corregir lo que salga
 
+## Fase 8: Seguir visible en Android al cerrar la app (cambio del 2026-12-23, FR-020, FR-021, SC-010)
+
+La medida (T052) hizo innecesario guardar nada más en el móvil: la memoria de la app sigue mientras vive el servicio (D15).
+
+- [X] T052 Medir en el emulador con una versión de usar y tirar: posiciones más de 10 minutos después de quitar la app de las recientes, botón, fin del tiempo, cambio de intervalo y caída del proceso. Resultado en `research.md`, D15 a D17
+- [X] T053 El servicio sigue al cerrar la app y termina por hora, servidor o 300 metros, con sus pruebas, en `apps/app/src/features/visibility/location-task.ts`, `visibility.ts` y `visibility-state.ts`
+- [X] T054 Módulo propio solo para Android en `apps/app/modules/visibility-service/`: «Ocultarme» en la misma notificación, parada a la hora de fin sin posiciones y cambio de intervalo con la app cerrada
+- [X] T055 Si el sistema mata la app y levanta su servicio, se retira al nacer el proceso, en `VisibilityServicePackage.kt`
+- [X] T056 Intervalo de 60 segundos tras 5 minutos quieto y vuelta a 30 al moverse, con sus pruebas, en `apps/app/src/features/visibility/interval.ts`
+- [X] T057 Textos de la notificación, con la hora de fin, y de qué pasa al cerrar la app en cada sistema, en `es.json` y `start-screen.tsx`
+- [ ] T058 De extremo a extremo en `apps/app/.maestro/`: cerrar la app y seguir enviando, caída del proceso y «Ocultarme» desde la notificación
+- [ ] T059 `docs/arquitectura.md`, `checklists/manual.md` (marcas que cierran apps y batería) y revisión de código y de seguridad
+
 ## Dependencias
 
 - Fase 1 → 2 → 3 → 4 → 5 → 6 → 7. T009 necesita T008; T006 necesita T005.

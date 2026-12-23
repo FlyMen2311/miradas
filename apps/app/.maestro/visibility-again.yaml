@@ -1,0 +1,27 @@
+# Spec 003, story 1: visible once more, with the permission already given.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Hacerme visible"
+    timeout: 15000
+- tapOn: "Hacerme visible"
+- extendedWaitUntil:
+    visible: "Seguirás visible aunque cierres la app.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "30 minutos"
+- tapOn: "30 minutos"
+- extendedWaitUntil:
+    visible: "Visible. Quedan 30 minutos"
+    timeout: 20000
+# The button comes with the notification, which the system can hold for ten seconds.
+- swipe:
+    start: 50%, 0%
+    end: 50%, 80%
+- extendedWaitUntil:
+    visible: "Eres visible en Miradas"
+    timeout: 20000
+- assertVisible: "Hasta las .*, también con la app cerrada."
+- pressKey: Back

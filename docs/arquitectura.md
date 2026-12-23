@@ -79,6 +79,9 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 - `safety`: bloqueos y denuncias, con el vale cifrado de cada tarjeta. Al borrarse una cuenta, un disparador les pone 1 año
   de plazo; si vuelve el mismo correo, se recuperan al hacerse visible.
 - En la app, `visibility` decide en el móvil cuándo se ha alejado uno del sitio: el punto de partida nunca se envía.
+- En Android se sigue visible al cerrar la app: el servicio de `expo-location` mantiene vivos el proceso y su memoria.
+  `apps/app/modules/visibility-service` le añade lo que no ofrece: «Ocultarme» en la notificación, el fin a su hora y otro
+  intervalo en segundo plano. Un proceso nuevo empieza siempre retirando ese servicio: sin memoria no hay visibilidad.
 - La limpieza es cada hora en `encounters` y diaria en `account`.
 
 ## Miradas (004)
