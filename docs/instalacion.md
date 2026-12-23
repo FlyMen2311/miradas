@@ -83,6 +83,8 @@ compilación propia.
 | --- | --- |
 | `pnpm check` | Lo mismo que la CI: formato, specs, tipos, arquitectura, pruebas y compilación |
 | `node apps/api/test/load.mjs` | Prueba de carga contra la pila local, un minuto y medio; crea personas `load-…` y las borra |
+| `pnpm --filter @miradas/api models` | Descarga los modelos que comprueban las fotos (190 MB). Hace falta una vez para `pnpm check`; la imagen de Docker ya los trae |
+| `pnpm --filter @miradas/api measure-filter <carpeta>` | Mide el acierto del filtro con fotos propias; solo escribe porcentajes |
 | `pnpm format` | Formatea y ordena los imports |
 | `pnpm api:generate` | Regenera `apps/api/openapi.json` y el cliente de `packages/api-client` tras cambiar la API |
 | `docker compose down` | Para todo; con `--volumes` borra también los datos |

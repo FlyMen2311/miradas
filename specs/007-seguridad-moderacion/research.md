@@ -16,6 +16,9 @@ cara en los tres retratos. Es una prueba de que funciona, no una medida de acier
 
 **Por qué**: FR-013 prohíbe enviar fotos a otras empresas, y las licencias permiten una app comercial.
 
+**Comprobado el 2026-12-23 en la imagen de Docker y sin red**: de 1,2 a 3 segundos por foto con los tres modelos y unos 460 MB. Van en un
+hilo aparte, así que la API sigue contestando mientras tanto.
+
 **Descartado**: `onnxruntime-node`, que ocupa 307 MB y no publica versión para Alpine; CLIP de OpenAI, cuya ficha desaconseja
 usarlo en productos; NudeNet, por su licencia; un servicio externo, por FR-013.
 

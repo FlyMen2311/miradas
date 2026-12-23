@@ -112,6 +112,7 @@ describe('the answers of sign-up', () => {
     const before = (await send(cookie, 'GET', '')).json();
     const refused = [
       ['/profile', { name: 'a'.repeat(31) }, 'INVALID_PROFILE'],
+      ['/profile', { name: 'Eva 612345678' }, 'NAME_NOT_ALLOWED'],
       ['/profile', { gender: 'other' }, 'INVALID_PROFILE'],
       ['/seeks', { seeks: [], ...consent }, 'INVALID_SEEKS'],
       ['/seeks', { seeks: ['man'] }, 'INVALID_SEEKS'],

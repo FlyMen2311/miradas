@@ -1,6 +1,10 @@
+import { cp, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import { Pool } from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { migrateDatabase } from '../src/db/database';
+import { migrateDatabase, openDatabase } from '../src/db/database';
 import { startPostgres } from './services';
 
 describe('migrations on a real PostgreSQL', () => {
@@ -274,5 +278,40 @@ describe('migrations on a real PostgreSQL', () => {
     );
     expect(rows).toEqual([{ person: null, a_year: true }]);
     await pool.end();
+  });
+
+  it('puts the photos of before to be checked, and loses none (spec 007, FR-012)', async () => {
+    const old = await startPostgres();
+    const folder = await mkdtemp(join(tmpdir(), 'drizzle-'));
+    const pool = new Pool({ connectionString: old.url });
+    try {
+      // The migrations as they were before that one.
+      await cp(join(__dirname, '../drizzle'), folder, { recursive: true });
+      const path = join(folder, 'meta/_journal.json');
+      const journal = JSON.parse(await readFile(path, 'utf8'));
+      const entries = journal.entries.filter(({ idx }: { idx: number }) => idx < 21);
+      expect(journal.entries[21].tag).toBe('0021_photo-candidate');
+      await writeFile(path, JSON.stringify({ ...journal, entries }));
+      await migrate(openDatabase(pool), { migrationsFolder: folder });
+      await pool.query(
+        `insert into "user" (id, name, email, email_verified) values ('u', '', 'u@x.test', true)`,
+      );
+      await pool.query(
+        `insert into photo (user_id, object_key, width, height, bytes) values ('u', 'k.jpg', 1, 2, 3)`,
+      );
+      await migrateDatabase(old.url);
+      const read = async (query: string) => (await pool.query(query)).rows;
+      expect(await read('select * from photo')).toEqual([]);
+      expect(
+        await read('select person, object_key, width, height, bytes, state from photo_candidate'),
+      ).toEqual([
+        { person: 'u', object_key: 'k.jpg', width: 1, height: 2, bytes: 3, state: 'checking' },
+      ]);
+      expect(await read('select * from pending_object_deletion')).toEqual([]);
+    } finally {
+      await pool.end();
+      await rm(folder, { recursive: true });
+      await old.stop();
+    }
   });
 });

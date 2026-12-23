@@ -59,6 +59,9 @@ Se borra 1 año después; las de `forever`, 1 año después de borrarse la cuent
 | `state` | texto | `checking`, `review` o `rejected` |
 | `reason` | texto | `nudity`, `violence` o `no_face`, si se rechazó o es dudosa |
 | `created_at` | fecha | Las rechazadas se borran a los 30 días |
+| `id` | uuid | Nuevo con cada foto: la dirección de la página de moderación no dice de quién es, ni una decisión cae sobre la siguiente |
+| `final` | sí o no | La rechazó una persona: no se vuelve a pedir revisión |
+| `review_at` | fecha | Desde cuándo espera a una persona. Avisa a las 72 horas |
 
 La migración pasa las filas de `photo` a `photo_candidate` en `checking`: las de antes también se comprueban (FR-012).
 
