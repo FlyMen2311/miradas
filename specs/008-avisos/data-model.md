@@ -1,6 +1,6 @@
 # Modelo de datos 008
 
-Tres tablas nuevas y dos columnas. Nada guarda nombres, textos ni lugares.
+Tres tablas nuevas. Nada guarda nombres, textos ni lugares.
 
 ## `phone`: móvil que recibe avisos
 
@@ -17,24 +17,22 @@ Tres tablas nuevas y dos columnas. Nada guarda nombres, textos ni lugares.
 | --- | --- | --- |
 | `person` | texto, clave | Se borra con la cuenta. Sin fila, todo encendido |
 | `looks`, `messages`, `coincidences` | sí o no | «Miradas» incluye las mutuas y la segunda oportunidad (FR-011) |
+| `coincidence_told_at` | fecha o nada | Último aviso de coincidencia: el siguiente espera una hora (D5) |
 
-## `notice`: aviso pendiente
+## `notice`: aviso pendiente o enseñado
 
 | Campo | Tipo | Regla |
 | --- | --- | --- |
 | `person` | texto | Clave con `kind` y `about`. Se borra con la cuenta |
 | `kind` | `look`, `mutual`, `again`, `message`, `coincidence`, `account` | |
-| `about` | texto | La mirada o la conversación; vacío en `coincidence` y `account`: uno por persona (FR-008) |
-| `due_at` | fecha | Desde cuándo puede salir |
+| `about` | texto | La mirada, la conversación o la coincidencia; vacío en `account`. Al salir uno de coincidencia, cuenta por todas (FR-008) |
+| `due_at` | fecha o nada | Desde cuándo puede salir. Vacía cuando ya ha salido |
 | `expires_at` | fecha | Cuándo deja de tener sentido: la vida de lo que anuncia |
 | `tries` | número | Para esperar más tras cada fallo pasajero |
 
-**Vida**: se crea con lo que anuncia → al tocarle se comprueba → sale, se pospone o se borra. Nunca queda después de enviarse ni de
-caducar.
-
-## Columnas en `coincidence`
-
-`known_a` y `known_b`, sí o no, al principio no: si cada persona ya la ha visto en «Cerca» o ha recibido el aviso.
+**Vida**: se crea con lo que anuncia → al tocarle se comprueba → sale, se pospone o se borra. El que ha salido queda anotado hasta
+que la persona lo ve en la app, para retirarlo de sus otros móviles, o hasta que caduca. Verlo antes en la app también lo borra: por
+eso no se avisa de una coincidencia ya vista en «Cerca».
 
 ## Qué se comprueba al salir
 
@@ -43,7 +41,7 @@ caducar.
 | `look` | La mirada ha llegado, sigue por responder y se pueden ver |
 | `mutual`, `again` | La pareja sigue, la persona no la ha abierto y se pueden ver |
 | `message` | Hay un mensaje de la otra persona sin leer y la conversación sigue |
-| `coincidence` | Hay alguna sin ver, vigente, con alguien con quien ya no está, y hace una hora del anterior |
+| `coincidence` | Sigue sin ver y vigente, ya no están juntos, se pueden ver y hace una hora del anterior |
 | `account` | Hay una medida, una respuesta o una foto decidida sin leer, o faltan 2 días para demostrar la edad |
 
 En todos menos `account`: la persona no está oculta ni suspendida y tiene ese tipo encendido.

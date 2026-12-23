@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Module } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../clock';
+import { PhonesModule } from '../notices/phones.module';
 import { PHOTO_STORE, type PhotoStore } from '../profile/application/photo-ports';
 import { PhotoStoreModule } from '../profile/photo-store.module';
 import { Recover } from '../safety/application/recover';
@@ -43,7 +44,7 @@ import { SendLook } from './application/send-look';
 
 /** Being visible, meeting others (spec 003) looking at them (spec 004) and marking them in secret (spec 006). */
 @Module({
-  imports: [SafetyModule, PhotoStoreModule],
+  imports: [SafetyModule, PhotoStoreModule, PhonesModule],
   controllers: [VisibilityController, NearbyController, LooksController, MarksController],
   providers: [
     { provide: VISIBILITY_STORE, useClass: ValkeyVisibilityStore },
@@ -124,7 +125,7 @@ import { SendLook } from './application/send-look';
     LooksTimer,
     CleanupTimer,
   ],
-  // An account that is deleted or withdraws its consent is hidden too. The chat shows people with the same cards.
-  exports: [BeVisible, Cards],
+  // An account that is deleted or withdraws its consent is hidden too. The chat shows people with the same cards, and the notices ask before telling.
+  exports: [BeVisible, Cards, COINCIDENCE_STORE, LOOK_STORE, VISIBILITY_STORE],
 })
 export class EncountersModule {}

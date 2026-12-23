@@ -1,6 +1,7 @@
 import type { NestFastifyApplication } from '@nestjs/platform-fastify';
 import { Pool } from 'pg';
 import { createApp } from '../src/app';
+import type { Config } from '../src/config/env';
 import { migrateDatabase } from '../src/db/database';
 import { PHOTO_STORE, type PhotoStore } from '../src/modules/profile/application/photo-ports';
 import { completeAccount } from './complete-account';
@@ -13,7 +14,7 @@ export type Card = { id: string; ticket: string; name: string; age: number };
 export type Who = Card & { looked?: boolean; new?: boolean; marked?: boolean; again?: boolean };
 
 /** The API with all its services, and people who can already meet. */
-export async function startMeetingApp() {
+export async function startMeetingApp(more: Partial<Config> = {}) {
   const [postgres, mailbox, photos, valkey] = await Promise.all([
     startPostgres(),
     startMailbox(),
@@ -26,6 +27,7 @@ export async function startMeetingApp() {
     SMTP_URL: mailbox.smtpUrl,
     S3_ENDPOINT: photos.endpoint,
     VALKEY_URL: valkey.url,
+    ...more,
   });
   const app: NestFastifyApplication = await createApp(config);
   await app.init();

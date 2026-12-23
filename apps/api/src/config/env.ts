@@ -1,3 +1,4 @@
+import { createPrivateKey } from 'node:crypto';
 import { z } from 'zod';
 
 /** Set but empty, as Compose leaves an unset variable, is the same as not set. */
@@ -11,6 +12,26 @@ const list = z.string().transform((value) => {
     .map((item) => item.trim())
     .filter(Boolean);
   return items.length > 0 ? items : undefined;
+});
+
+/** Google's file for a server, as text. What is wrong with it is said without its content. */
+const serviceAccount = optional.transform((text, context) => {
+  if (!text) return undefined;
+  try {
+    const { project_id, client_email, private_key } = JSON.parse(text);
+    if ([project_id, client_email, private_key].every((part) => typeof part === 'string' && part)) {
+      createPrivateKey(private_key);
+      return { projectId: project_id, email: client_email, privateKey: private_key } as {
+        projectId: string;
+        email: string;
+        privateKey: string;
+      };
+    }
+  } catch {
+    // The error's own text can carry part of the key.
+  }
+  context.addIssue({ code: 'custom', message: 'is not the JSON of a service account' });
+  return z.NEVER;
 });
 
 const Env = z
@@ -51,7 +72,22 @@ const Env = z
     APPLE_KEY_ID: optional,
     /** The .p8 file's text; its line breaks may be written as \\n. */
     APPLE_PRIVATE_KEY: optional.transform((key) => key?.replaceAll('\\n', '\n')),
+    /** Notices on Android: the text of the service account's file. Without it, none are sent. */
+    FCM_SERVICE_ACCOUNT: serviceAccount,
+    FCM_URL: z.url({ protocol: /^https?$/ }).default('https://fcm.googleapis.com'),
+    GOOGLE_TOKEN_URL: z
+      .url({ protocol: /^https?$/ })
+      .default('https://oauth2.googleapis.com/token'),
+    /** Notices on iPhone: Apple's key for them, besides the team and the app above. Without it, none are sent. */
+    APNS_KEY_ID: optional,
+    APNS_PRIVATE_KEY: optional.transform((key) => key?.replaceAll('\\n', '\n')),
+    APNS_URL: z.url({ protocol: /^https?$/ }).default('https://api.push.apple.com'),
   })
+  .refine(
+    (env) =>
+      !env.APNS_KEY_ID === !env.APNS_PRIVATE_KEY && (!env.APNS_KEY_ID || !!env.APPLE_TEAM_ID),
+    { path: ['APNS_*'], message: 'give both, with the APPLE_* ones, or none' },
+  )
   .refine(
     (env) => {
       const given = [

@@ -74,8 +74,8 @@
      verde, recorrido incluido. Lo que queda para el propietario está en `checklists/manual.md`: textos y asesor legal, quién
      modera, y medir el acierto del filtro con `measure-filter`. 530 tests de la API y 175 de la app.
      `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.
-   - **Spec 008** (`specs/008-avisos/`), avisos: spec y plan aprobados (2026-12-24), 31 tareas. **Sigue**: el servidor (T001 a
-     T018) en `feat/008-servidor` y después la app. El propietario aprobó fusionar cada pull request cuando esté entera en
+   - **Spec 008** (`specs/008-avisos/`), avisos: spec y plan aprobados (2026-12-24), 31 tareas. Servidor hecho (T001 a
+     T018) en `feat/008-servidor`. **Sigue**: la app (T019 a T031) en `feat/008-app`. El propietario aprobó fusionar cada pull request cuando esté entera en
      verde. T027 necesita su proyecto de Firebase; hasta entonces se prueba con un servicio de mentira.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

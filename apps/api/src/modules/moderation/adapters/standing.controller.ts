@@ -15,6 +15,7 @@ import { ApiBody, ApiOperation, ApiParam, ApiResponse } from '@nestjs/swagger';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
 import { EvenIfSuspended } from '../../identity/standing';
+import { SeenNotices } from '../../notices/application/seen-notices';
 import { Appealing } from '../application/appeals';
 import { Enter } from '../application/enter';
 import { ReviewPhotos } from '../application/review-photos';
@@ -34,14 +35,17 @@ export class StandingController {
     private readonly enter: Enter,
     private readonly appealing: Appealing,
     private readonly photos: ReviewPhotos,
+    private readonly notices: SeenNotices,
   ) {}
 
   @EvenIfSuspended()
   @Get('standing')
   @ApiOperation({ operationId: 'getStanding' })
   @ApiResponse({ status: 200, type: StandingDto })
-  get(@UserId() userId: string): Promise<StandingDto> {
-    return this.standing.read(userId);
+  async get(@UserId() userId: string): Promise<StandingDto> {
+    const standing = await this.standing.read(userId);
+    await this.notices.execute(userId, ['account'], ['']);
+    return standing;
   }
 
   @EvenIfSuspended()

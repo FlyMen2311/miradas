@@ -23,6 +23,12 @@ export function testConfig(overrides: Partial<Config> = {}): Config {
     APPLE_TEAM_ID: undefined,
     APPLE_KEY_ID: undefined,
     APPLE_PRIVATE_KEY: undefined,
+    FCM_SERVICE_ACCOUNT: undefined,
+    FCM_URL: 'http://127.0.0.1:1',
+    GOOGLE_TOKEN_URL: 'http://127.0.0.1:1',
+    APNS_KEY_ID: undefined,
+    APNS_PRIVATE_KEY: undefined,
+    APNS_URL: 'http://127.0.0.1:1',
     ...overrides,
   };
 }

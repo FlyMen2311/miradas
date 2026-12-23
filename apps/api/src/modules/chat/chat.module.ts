@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../clock';
 import { Cards } from '../encounters/application/cards';
 import { EncountersModule } from '../encounters/encounters.module';
+import { PhonesModule } from '../notices/phones.module';
 import { Tickets } from '../safety/application/tickets';
 import { SafetyModule } from '../safety/safety.module';
 import { ChatController } from './adapters/chat.controller';
@@ -17,7 +18,7 @@ import { SeeEndedChats } from './application/see-ended-chats';
 import { SendMessage } from './application/send-message';
 
 @Module({
-  imports: [EncountersModule, SafetyModule],
+  imports: [EncountersModule, SafetyModule, PhonesModule],
   controllers: [ChatController],
   providers: [
     { provide: CHAT_STORE, useClass: DrizzleChatStore },
@@ -57,6 +58,6 @@ import { SendMessage } from './application/send-message';
     },
     ChatCleanupTimer,
   ],
-  exports: [NOTICES],
+  exports: [NOTICES, CHAT_STORE],
 })
 export class ChatModule {}
