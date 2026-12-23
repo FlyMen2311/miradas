@@ -24,17 +24,24 @@ describe('migrations on a real PostgreSQL', () => {
     await pool.end();
     expect(rows.map((row) => row.table_name)).toEqual([
       'account',
+      'age_check',
       'apart',
+      'appeal',
       'apple_token',
       'block',
       'blocked_identity',
       'coincidence',
       'dismissal',
       'ended_chat',
+      'kept_evidence',
       'look',
       'look_spent',
       'mark',
+      'measure',
       'message',
+      'moderation_log',
+      'moderation_session',
+      'moderator',
       'mutual',
       'pending_apple_revocation',
       'pending_object_deletion',
@@ -43,6 +50,7 @@ describe('migrations on a real PostgreSQL', () => {
       'profile',
       'rate_limit',
       'report',
+      'restriction',
       'reunion',
       'session',
       'user',
@@ -200,6 +208,70 @@ describe('migrations on a real PostgreSQL', () => {
       expect([end, await left()]).toEqual([end, { marks, reunions: marks === 'Hg gH' ? 1 : 0 }]);
       await pool.query(`delete from "user" where id in ('g', 'H')`);
     }
+    await pool.end();
+  });
+
+  it('queue the images that prove an age as soon as they are not needed', async () => {
+    await migrateDatabase(postgres.url);
+    const pool = new Pool({ connectionString: postgres.url });
+    const ends = [
+      [
+        `update age_check set state = 'proved', document_key = null, selfie_key = null, expires_at = null`,
+        'd1 s1',
+      ],
+      [`update age_check set document_key = 'd2'`, 'd1'],
+      [`delete from age_check`, 'd1 s1'],
+      [`delete from "user" where id = 'k'`, 'd1 s1'],
+      [`update age_check set expires_at = now()`, ''],
+    ];
+    for (const [end, queued] of ends) {
+      await pool.query(`insert into "user" (id, name, email) values ('k', '', 'k@x.test')`);
+      await pool.query(`insert into age_check values ('k', 'sent', 'd1', 's1', now())`);
+      await pool.query('delete from pending_object_deletion');
+
+      await pool.query(end ?? '');
+
+      const { rows } = await pool.query(
+        'select object_key from pending_object_deletion order by 1',
+      );
+      expect([end, rows.map((row) => row.object_key).join(' ')]).toEqual([end, queued]);
+      await pool.query(`delete from "user" where id = 'k'`);
+    }
+    await pool.end();
+  });
+
+  it('keep the notes of moderation as they were written, and evidence until it is handed over', async () => {
+    await migrateDatabase(postgres.url);
+    const pool = new Pool({ connectionString: postgres.url });
+    await pool.query(`insert into moderation_log (moderator, did) values ('m', 'opened')`);
+    await expect(pool.query(`update moderation_log set moderator = 'n'`)).rejects.toThrow();
+    await expect(pool.query('delete from moderation_log')).rejects.toThrow();
+    await pool.query(
+      `insert into moderation_log (moderator, did, created_at) values ('old', 'opened', now() - interval '366 days')`,
+    );
+    await pool.query(`delete from moderation_log where moderator = 'old'`);
+
+    await pool.query(
+      `insert into kept_evidence (report, moderator, content) values (gen_random_uuid(), 'm', 'x')`,
+    );
+    await expect(pool.query('delete from kept_evidence')).rejects.toThrow();
+    await pool.query(`update kept_evidence set told_at = now(), reference = 'r'`);
+    await pool.query('delete from kept_evidence');
+    await pool.end();
+  });
+
+  it('keep a measure without an end for a year once the account is gone', async () => {
+    await migrateDatabase(postgres.url);
+    const pool = new Pool({ connectionString: postgres.url });
+    await pool.query(`insert into "user" (id, name, email) values ('z', '', 'z@x.test')`);
+    await pool.query(
+      `insert into measure (person, person_hash, kind, rule, note) values ('z', 'hz', 'forever', 'harassment', '')`,
+    );
+    await pool.query(`delete from "user" where id = 'z'`);
+    const { rows } = await pool.query(
+      `select person, expires_at between now() + interval '364 days' and now() + interval '367 days' as a_year from measure`,
+    );
+    expect(rows).toEqual([{ person: null, a_year: true }]);
     await pool.end();
   });
 });

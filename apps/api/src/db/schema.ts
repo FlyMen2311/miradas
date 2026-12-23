@@ -104,6 +104,9 @@ export const profile = pgTable('profile', {
   birthDate: date('birth_date', { mode: 'string' }),
   gender: text('gender', { enum: ['woman', 'man', 'non_binary'] }),
   secondChance: boolean('second_chance').notNull().default(false),
+  /** Which rules were accepted, and when (spec 007, FR-019). */
+  rulesVersion: integer('rules_version'),
+  rulesAt: at('rules_at'),
 });
 
 /** Keyed fingerprints of the ways in of those refused for their age; nothing here says who (research D5). */
@@ -373,6 +376,8 @@ export const REPORT_REASONS = [
   'other',
 ] as const;
 
+export const REPORT_STATES = ['open', 'dismissed', 'acted'] as const;
+
 /** For the moderation of spec 007. The same trigger as in `block` gives it its end. */
 export const report = pgTable(
   'report',
@@ -386,9 +391,16 @@ export const report = pgTable(
     text: text('text'),
     /** The last 50 of their chat; emptied a year after the report. */
     messages: jsonb('messages').$type<KeptMessage[]>(),
+    state: text('state', { enum: REPORT_STATES }).notNull().default('open'),
+    decidedAt: at('decided_at'),
+    /** Whether the reporter has read that it was decided. */
+    answerSeen: boolean('answer_seen').notNull().default(false),
     expiresAt: at('expires_at'),
   },
   (table) => [
+    index('report_state').on(table.state, table.createdAt),
+    check('report_state_known', sql`${table.state} in ('open', 'dismissed', 'acted')`),
+    check('report_decided', sql`(${table.state} = 'open') = (${table.decidedAt} is null)`),
     index('report_reporter').on(table.reporter),
     index('report_reported').on(table.reported),
     index('report_reported_hash').on(table.reportedHash),
@@ -399,3 +411,158 @@ export const report = pgTable(
     check('report_text', sql`char_length(${table.text}) <= 500`),
   ],
 );
+
+/** The rules of the app that can be broken (spec 007). */
+export const RULES = ['underage', 'impersonation', 'harassment', 'photo', 'name', 'other'] as const;
+
+const RULE_LIST = sql.raw(RULES.map((rule) => `'${rule}'`).join(', '));
+
+/** Who cannot use the app as usual: out of sight until a report is read, or suspended (spec 007, research D4). */
+export const restriction = pgTable(
+  'restriction',
+  {
+    person: person('person').primaryKey(),
+    kind: text('kind', { enum: ['hidden', 'suspended'] }).notNull(),
+    /** Null while it has no end. */
+    until: at('until'),
+    why: text('why', { enum: RULES }).notNull(),
+    createdAt: createdAt(),
+  },
+  (table) => [
+    index('restriction_until').on(table.until),
+    check('restriction_kind', sql`${table.kind} in ('hidden', 'suspended')`),
+    check('restriction_until_kind', sql`${table.until} is null or ${table.kind} = 'suspended'`),
+    check('restriction_why', sql`${table.why} in (${RULE_LIST})`),
+  ],
+);
+
+export const MEASURES = [
+  'photo_removed',
+  'name_removed',
+  'warning',
+  'week',
+  'forever',
+  'age_check',
+] as const;
+
+/** What was decided about someone and why. A trigger gives those without an end a year once the account is gone. */
+export const measure = pgTable(
+  'measure',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    person: goneAccount('person'),
+    personHash: text('person_hash').notNull(),
+    kind: text('kind', { enum: MEASURES }).notNull(),
+    rule: text('rule', { enum: RULES }).notNull(),
+    /** The explanation, for whom it is about to read. */
+    note: text('note').notNull(),
+    automatic: boolean('automatic').notNull().default(false),
+    createdAt: createdAt(),
+    seenAt: at('seen_at'),
+    annulledAt: at('annulled_at'),
+    expiresAt: at('expires_at'),
+  },
+  (table) => [
+    index('measure_person').on(table.person),
+    index('measure_person_hash').on(table.personHash),
+    index('measure_expires').on(table.expiresAt),
+    check(
+      'measure_kind',
+      sql`${table.kind} in ('photo_removed', 'name_removed', 'warning', 'week', 'forever', 'age_check')`,
+    ),
+    check('measure_rule', sql`${table.rule} in (${RULE_LIST})`),
+    check('measure_note', sql`char_length(${table.note}) <= 500`),
+  ],
+);
+
+/** One for each measure (spec 007, FR-015). */
+export const appeal = pgTable(
+  'appeal',
+  {
+    measure: uuid('measure')
+      .primaryKey()
+      .references(() => measure.id, { onDelete: 'cascade' }),
+    text: text('text').notNull(),
+    createdAt: createdAt(),
+    accepted: boolean('accepted'),
+    answer: text('answer'),
+    answeredAt: at('answered_at'),
+  },
+  (table) => [
+    check('appeal_text', sql`char_length(${table.text}) between 1 and 1000`),
+    check(
+      'appeal_answered',
+      sql`(${table.accepted} is null) = (${table.answeredAt} is null) and (${table.accepted} is null) = (${table.answer} is null)`,
+    ),
+  ],
+);
+
+/** Proving one's age. The images are there only until someone decides; a trigger queues them for removal. */
+export const ageCheck = pgTable(
+  'age_check',
+  {
+    person: person('person').primaryKey(),
+    state: text('state', { enum: ['asked', 'sent', 'proved'] }).notNull(),
+    documentKey: text('document_key'),
+    selfieKey: text('selfie_key'),
+    /** Null once it is proved. */
+    expiresAt: at('expires_at'),
+  },
+  (table) => [
+    index('age_check_expires').on(table.expiresAt),
+    check('age_check_state', sql`${table.state} in ('asked', 'sent', 'proved')`),
+    check(
+      'age_check_images',
+      sql`(${table.state} = 'sent') = (${table.documentKey} is not null) and (${table.state} = 'sent') = (${table.selfieKey} is not null)`,
+    ),
+    check('age_check_end', sql`(${table.state} = 'proved') = (${table.expiresAt} is null)`),
+  ],
+);
+
+/** Who may read the reports. Only a command on the server writes here (spec 007, research D3). */
+export const moderator = pgTable('moderator', {
+  person: person('person').primaryKey(),
+  /** Encrypted: whoever reads the database cannot make codes. */
+  totpSecret: text('totp_secret').notNull(),
+  /** The period of the last code used: none is good twice. */
+  lastPeriod: integer('last_period').notNull().default(0),
+});
+
+export const moderationSession = pgTable(
+  'moderation_session',
+  {
+    /** The fingerprint of what the browser keeps. */
+    hash: text('hash').primaryKey(),
+    moderator: text('moderator')
+      .notNull()
+      .references(() => moderator.person, { onDelete: 'cascade' }),
+    expiresAt: at('expires_at').notNull(),
+  },
+  (table) => [index('moderation_session_moderator').on(table.moderator)],
+);
+
+/** Who did what in moderation. A trigger refuses to change it; without foreign keys, so that nothing else does. */
+export const moderationLog = pgTable(
+  'moderation_log',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    moderator: text('moderator').notNull(),
+    did: text('did', { enum: ['opened', 'decided', 'answered', 'age_seen', 'kept'] }).notNull(),
+    report: uuid('report'),
+    measure: uuid('measure'),
+    createdAt: createdAt(),
+  },
+  (table) => [index('moderation_log_created').on(table.createdAt)],
+);
+
+/** What must be handed to the authorities. A trigger refuses to delete it before (spec 007, research D9). */
+export const keptEvidence = pgTable('kept_evidence', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  report: uuid('report').notNull(),
+  moderator: text('moderator').notNull(),
+  /** Encrypted: the photo and the messages. */
+  content: text('content').notNull(),
+  createdAt: createdAt(),
+  toldAt: at('told_at'),
+  reference: text('reference'),
+});

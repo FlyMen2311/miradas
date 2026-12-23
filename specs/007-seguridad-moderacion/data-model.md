@@ -36,6 +36,7 @@ Se sigue borrando al año. Índice por (`state`, `created_at`).
 | `automatic` | sí o no | Si la detectó una máquina |
 | `created_at`, `seen_at` | fecha | Cuándo se decidió y cuándo la leyó |
 | `annulled_at` | fecha | Si se aceptó la reclamación: deja de ser antecedente |
+| `expires_at` | fecha | Cuándo se borra. Vacía en las de `forever` mientras exista la cuenta |
 
 Se borra 1 año después; las de `forever`, 1 año después de borrarse la cuenta.
 

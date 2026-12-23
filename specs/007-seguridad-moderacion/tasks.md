@@ -14,10 +14,10 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 
 ## Fase 1: Base común
 
-- [ ] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `report.state`, `report.decided_at`, `report.answer_seen`, `restriction.kind`, `restriction.until`, `restriction.why`, `measure.kind`, `measure.rule`, `measure.note`, `appeal.text`, `appeal.created_at`, `age_check.state`, `age_check.expires_at`, `moderator`, `moderation_session`, `moderation_log`, `kept_evidence`, `profile.rules_version` y `profile.rules_at`
-- [ ] T002 Tests en `apps/api/test/database.integration.test.ts` y disparadores: las imágenes de `age_check` van a la cola al decidir, caducar o borrar la cuenta (FR-017); `moderation_log` no se puede cambiar (FR-003); nada borra `kept_evidence` (research D9)
+- [X] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `report.state`, `report.decided_at`, `report.answer_seen`, `restriction.kind`, `restriction.until`, `restriction.why`, `measure.kind`, `measure.rule`, `measure.note`, `appeal.text`, `appeal.created_at`, `age_check.state`, `age_check.expires_at`, `moderator`, `moderation_session`, `moderation_log`, `kept_evidence`, `profile.rules_version` y `profile.rules_at`
+- [X] T002 Tests en `apps/api/test/database.integration.test.ts` y disparadores: las imágenes de `age_check` van a la cola al decidir, caducar o borrar la cuenta (FR-017); `moderation_log` no se puede cambiar (FR-003); nada borra `kept_evidence` (research D9)
 - [ ] T003 [P] Añadir el contrato de la 007 a `apps/api/test/contract.ts`
-- [ ] T004 [P] Tests y reglas en `moderation/domain/`: medidas y plazos (FR-005, FR-015), orden y urgencia de las denuncias (FR-004), y cuándo se oculta a alguien (FR-011; research D5)
+- [X] T004 [P] Tests y reglas en `moderation/domain/`: medidas y plazos (FR-005, FR-015), orden y urgencia de las denuncias (FR-004), y cuándo se oculta a alguien (FR-011; research D5)
 - [ ] T005 [P] Sacar lo común de `apps/api/src/modules/account/adapters/delete-page.ts` a `apps/api/src/pages/`, sin cambiar lo que se ve
 - [ ] T006 Puertos en `moderation/application/ports.ts` y almacén en `moderation/adapters/drizzle-moderation-store.ts`
 
