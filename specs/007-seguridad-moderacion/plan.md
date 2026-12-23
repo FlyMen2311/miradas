@@ -2,7 +2,7 @@
 
 **Rama**: `007-seguridad-moderacion` | **Fecha**: 2026-12-23 | **Spec**: [spec.md](spec.md)
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobado por el propietario el 2026-12-23.
 
 ## Resumen
 Las denuncias, que hoy solo se guardan, pasan a una página privada donde alguien las resuelve. Lo que decide se guarda como
