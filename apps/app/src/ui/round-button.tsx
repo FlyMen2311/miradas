@@ -28,7 +28,7 @@ export function RoundButton({
       </View>
       {!bare && (
         <NativeText
-          // Three side by side: beyond this they would not fit, and a screen reader says them.
+          // Four side by side: beyond this they would not fit, and a screen reader says them.
           maxFontSizeMultiplier={1.5}
           className="text-center font-medium text-caption text-text"
         >

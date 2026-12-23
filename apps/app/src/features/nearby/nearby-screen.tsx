@@ -1,4 +1,4 @@
-import type { NearbyPerson } from '@miradas/api-client';
+import type { Me, NearbyPerson } from '@miradas/api-client';
 import { Redirect, useRouter } from 'expo-router';
 import Eye from 'lucide-react-native/icons/eye';
 import { useCallback, useEffect, useState } from 'react';
@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { refreshLists } from '@/features/looks/looks';
 import { Sections } from '@/features/looks/sections';
 import { SendLookScreen } from '@/features/looks/send-look-screen';
+import { MarkScreen } from '@/features/marks/mark-screen';
 import { MeScreen } from '@/features/register/me-screen';
 import { BecomeVisibleButton } from '@/features/visibility/become-visible-button';
 import { useVisibility } from '@/features/visibility/use-visibility';
@@ -21,10 +22,16 @@ import { useActing } from './use-acting';
 
 /** Where someone whose account is complete lands: with whom they have met in the last 24 hours (story 3). */
 export function NearbyScreen() {
-  return <MeScreen>{(me) => (me.complete ? <People /> : <Redirect href="/registro" />)}</MeScreen>;
+  return (
+    <MeScreen>
+      {(me, { replace }) =>
+        me.complete ? <People me={me} onMe={replace} /> : <Redirect href="/registro" />
+      }
+    </MeScreen>
+  );
 }
 
-function People() {
+function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const state = useNearby();
@@ -36,6 +43,8 @@ function People() {
   // Kept apart from the list: they leave it if both have looked.
   const [looking, setLooking] = useState<NearbyPerson>();
   const stopLooking = useCallback(() => setLooking(undefined), []);
+  const [marking, setMarking] = useState<NearbyPerson>();
+  const stopMarking = useCallback(() => setMarking(undefined), []);
   const people = state.status === 'ready' ? state.people : NOBODY;
   const { index, go } = useCurrent(people);
   const person = people[index];
@@ -47,6 +56,7 @@ function People() {
 
   if (acting.screen) return acting.screen;
   if (looking) return <SendLookScreen person={looking} onClose={stopLooking} />;
+  if (marking) return <MarkScreen person={marking} me={me} onMe={onMe} onClose={stopMarking} />;
 
   return (
     <FormScreen bare title={t('nearby.title')} footer={<Sections current="nearby" />}>
@@ -86,7 +96,12 @@ function People() {
           onPress={() => setLooking(person)}
         />
       )}
-      <PersonActions person={person} onBlock={acting.block} onReport={acting.report} />
+      <PersonActions
+        person={person}
+        onMark={setMarking}
+        onBlock={acting.block}
+        onReport={acting.report}
+      />
       <BecomeVisibleButton quiet={person !== undefined && !person.looked} />
       <Button
         kind="secondary"

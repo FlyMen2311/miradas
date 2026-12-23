@@ -1,0 +1,26 @@
+# Spec 006, story 2: they have met again, and it opens by itself. The server looks every minute, and the app every 8 s.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Os habéis vuelto a cruzar"
+    timeout: 90000
+- assertVisible: "Eva y tú os habíais marcado en secreto.*"
+- extendedWaitUntil:
+    visible: "Foto de Eva"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Escribir"
+- scrollUntilVisible:
+    element: "Bloquear a Eva"
+- tapOn: "Bloquear a Eva"
+- extendedWaitUntil:
+    visible: "¿Bloquear a Eva\\?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Sí, bloquear"
+- tapOn: "Sí, bloquear"
+- extendedWaitUntil:
+    visible: "Foto de (Ana|Bea)"
+    timeout: 20000

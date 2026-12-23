@@ -15,7 +15,7 @@ import { FormScreen } from '@/ui/form-screen';
 import { MeetingPhotos } from '@/ui/meeting-photos';
 import { looks, meeting, refreshLists } from './looks';
 
-/** Both have looked at each other (story 3). It opens by itself, once. */
+/** Both have looked at each other (spec 004), or had marked each other and met again (006). It opens by itself, once. */
 export function MutualScreen() {
   // Taken once: another one can be waiting for its turn.
   const [person] = useState(() => meeting.person);
@@ -49,7 +49,10 @@ function Both({ person }: { person: MutualPerson }) {
   if (gone) return null;
   const photo = 'aspect-square w-full rounded-photo';
   return (
-    <FormScreen title={t('looks.mutual.title')} body={t('looks.mutual.body', { name })}>
+    <FormScreen
+      title={t(person.again ? 'looks.mutual.again.title' : 'looks.mutual.title')}
+      body={t(person.again ? 'looks.mutual.again.body' : 'looks.mutual.body', { name })}
+    >
       <MeetingPhotos
         left={
           <PrivatePhoto

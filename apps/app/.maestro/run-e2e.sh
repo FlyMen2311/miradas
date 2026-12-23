@@ -47,6 +47,10 @@ fresh_flow sign-in
 flow photo
 
 # Spec 003, story 1. The emulator's own GPS, moving a few metres: positions from another app would count as made up.
+sql() {
+  docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
+}
+
 valkey() {
   docker compose exec -T valkey valkey-cli "$@"
 }
@@ -98,6 +102,21 @@ flow look
 flow chat
 wait "$dora" || { cat "$out/dora.log" >&2; exit 1; }
 flow chat-end
+# Spec 006. Eva marks this person too, and they meet again: the database says so, and the real clock of the server tells
+# both. The rest of the rule, with its times, is tested in apps/api/test/reunion.integration.test.ts.
+node apps/app/.maestro/second-person.mjs Eva:woman:non_binary:ready
+me="(select user_id from profile where name = 'Prueba')"
+eva="(select user_id from profile where name = 'Eva')"
+pair="least($me collate \\\"C\\\", $eva), greatest($me collate \\\"C\\\", $eva)"
+sql "insert into coincidence (person_a, person_b, expires_at) values ($pair, now() + interval '1 day')"
+flow mark
+if [ "$(sql "select count(*) from mark where marker = $me and person = $eva")" != 1 ]; then
+  echo "The app says that Eva is marked, and the server has no mark." >&2
+  exit 1
+fi
+sql "insert into mark (marker, person, expires_at) values ($eva, $me, now() + interval '1 day')"
+sql "insert into reunion values ($pair, now(), now())"
+flow again
 flow nearby
 flow block
 flow visibility-hide
@@ -126,12 +145,9 @@ if [ "$(valkey dbsize)" != 0 ]; then
   exit 1
 fi
 
-sql() {
-  docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
-}
 kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report), (select count(*) from mutual), (select count(*) from look where arrives_at is not null), (select count(*) from message), (select jsonb_array_length(messages) from report where messages is not null)")
-if [ "$kept" != "0|3|2|0|0|0|4" ]; then
-  echo "Expected no coincidence, three blocks, two reports, no mutual look, none pending, no message and the four of the report, and there are: $kept" >&2
+if [ "$kept" != "0|4|2|0|0|0|4" ]; then
+  echo "Expected no coincidence, four blocks, two reports, no mutual look, none pending, no message and the four of the report, and there are: $kept" >&2
   exit 1
 fi
 

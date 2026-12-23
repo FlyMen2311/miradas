@@ -2,6 +2,8 @@
 // emulator is, and it ends well once each has met somebody. The 5 minutes are the real ones.
 // With a fourth part, spec 004: `look` looks at whoever they meet, and `talk` waits for a look and accepts it.
 // Spec 005: it then writes first, answers what it is told and undoes the contact when it hears goodbye.
+// Spec 006: `ready` only signs up, with the second chance on. Meeting again takes over half an hour, so the run notes it
+// in the database, and the server does the rest.
 // Usage: node second-person.mjs Ana:woman:non_binary Cleo:woman:non_binary:look Dora:woman:non_binary:talk
 import { readFile } from 'node:fs/promises';
 
@@ -103,6 +105,10 @@ async function talk(name, cookie) {
 async function stayUntilMet(person) {
   const [name, gender, seeks, then] = person.split(':');
   const cookie = await signUp(name, gender, seeks);
+  if (then === 'ready') {
+    await call('/me/profile', { method: 'PUT', cookie, body: { secondChance: true } });
+    return;
+  }
   const started = await call('/visibility', { method: 'POST', cookie, body: { minutes: 30 } });
   const { id: visibilityId } = await started.json();
   process.stdout.write(`${name} is visible\n`);
