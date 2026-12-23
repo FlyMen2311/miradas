@@ -1,18 +1,22 @@
-import type { Person } from '@miradas/api-client';
 import { type ReactElement, useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo } from 'react-native';
 import { BlockScreen } from './block-screen';
 import { ReportScreen } from './report-screen';
+import type { Someone } from './safety-buttons';
 
 /**
  * Blocking and reporting, one tap away wherever there is another person (principle II). While `screen` is there, it
  * takes the place of the one that asked for it.
  */
-export function useActing(onGone: (person: Person) => void) {
+export function useActing(onGone: (person: Someone) => void) {
   const { t } = useTranslation();
   // Kept apart from the lists: they may leave them while they are being reported.
-  const [acting, setActing] = useState<{ what: 'block' | 'report'; person: Person }>();
+  const [acting, setActing] = useState<{
+    what: 'block' | 'report';
+    person: Someone;
+    talked?: boolean;
+  }>();
   const close = useCallback(() => setActing(undefined), []);
 
   let screen: ReactElement | null = null;
@@ -30,12 +34,18 @@ export function useActing(onGone: (person: Person) => void) {
     );
   } else if (acting) {
     screen = (
-      <ReportScreen person={acting.person} onClose={close} onSent={() => onGone(acting.person)} />
+      <ReportScreen
+        person={acting.person}
+        talked={acting.talked === true}
+        onClose={close}
+        onSent={() => onGone(acting.person)}
+      />
     );
   }
   return {
     screen,
-    block: (person: Person) => setActing({ what: 'block', person }),
-    report: (person: Person) => setActing({ what: 'report', person }),
+    block: (person: Someone) => setActing({ what: 'block', person }),
+    /** `talked`: they have written to each other, and that goes with the report. */
+    report: (person: Someone, talked = false) => setActing({ what: 'report', person, talked }),
   };
 }

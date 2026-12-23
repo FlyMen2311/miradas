@@ -2,7 +2,7 @@ import type { Person } from '@miradas/api-client';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import type { From } from '@/features/nearby/person-card';
-import { SafetyButtons } from '@/features/nearby/safety-buttons';
+import { SafetyButtons, type Someone } from '@/features/nearby/safety-buttons';
 import { PrivatePhoto } from '@/features/photo/private-photo';
 import { Text } from '@/ui/text';
 
@@ -17,8 +17,8 @@ export function PersonRow({
   person: Person;
   from: From;
   status: string;
-  onBlock: (person: Person) => void;
-  onReport: (person: Person) => void;
+  onBlock: (person: Someone) => void;
+  onReport: (person: Someone) => void;
 }) {
   const { t } = useTranslation();
   const { id, name, age } = person;

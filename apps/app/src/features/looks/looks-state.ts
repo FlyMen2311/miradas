@@ -37,7 +37,7 @@ export class LooksCounts {
 }
 
 export const totalNew = (counts: Looks | undefined) =>
-  counts ? counts.received + counts.mutual : 0;
+  counts ? counts.received + counts.mutual + counts.unreadChats : 0;
 
 export type Sent = 'sent' | 'none left' | 'gone' | 'failed';
 

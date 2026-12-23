@@ -1,0 +1,36 @@
+# Spec 005, story 3, after chat.yaml: the contact with Cleo, who has not written, is undone from the chat.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- tapOn: "Miradas"
+- extendedWaitUntil:
+    visible: "Os habéis mirado"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Abrir la conversación con Cleo.*"
+- tapOn: "Abrir la conversación con Cleo.*"
+- extendedWaitUntil:
+    visible: "Empieza tú: di hola a Cleo.*"
+    timeout: 15000
+- tapOn: "Deshacer el contacto con Cleo"
+- extendedWaitUntil:
+    visible: "¿Deshacer el contacto con Cleo\\?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Cancelar"
+- tapOn: "Cancelar"
+- extendedWaitUntil:
+    visible: "Empieza tú: di hola a Cleo.*"
+    timeout: 15000
+- tapOn: "Deshacer el contacto con Cleo"
+- scrollUntilVisible:
+    element: "Sí, deshacer contacto"
+- tapOn: "Sí, deshacer contacto"
+- extendedWaitUntil:
+    visible: "Por responder"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Aquí verás con quién os habéis mirado."
+- assertNotVisible: "Abrir la conversación con Cleo.*"
+- tapOn: "Cerca"

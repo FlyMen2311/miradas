@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { answered } from '@/features/api/answered';
+import { mayHaveTalked } from '@/features/chat/chat-state';
+import { chats } from '@/features/chat/chats';
 import { nearby } from '@/features/nearby/nearby';
 import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
@@ -19,6 +21,8 @@ export function MutualScreen() {
   const [person] = useState(() => meeting.person);
   return person ? <Both person={person} /> : <Redirect href="/miradas" />;
 }
+
+const known = () => (chats.state.status === 'ready' ? chats.state.people : undefined);
 
 function Both({ person }: { person: MutualPerson }) {
   const { t } = useTranslation();
@@ -64,14 +68,15 @@ function Both({ person }: { person: MutualPerson }) {
           />
         }
       />
-      <Button label={t('looks.mutual.go')} onPress={() => router.back()} />
+      <Button label={t('chat.write')} onPress={() => router.replace(`/miradas/${id}`)} />
+      <Button kind="secondary" label={t('looks.mutual.go')} onPress={() => router.back()} />
       <View className="flex-row justify-center">
         <SafetyButtons
           person={person}
           who
           outer="flex-1"
           onBlock={acting.block}
-          onReport={acting.report}
+          onReport={(who) => acting.report(who, mayHaveTalked(known(), id))}
         />
       </View>
     </FormScreen>

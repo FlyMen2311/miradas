@@ -2,10 +2,10 @@ import type { Looks } from '@miradas/api-client';
 import { describe, expect, it, vi } from 'vitest';
 import { LooksCounts, sentAs, totalNew } from './looks-state';
 
-const counts = (received = 0, mutual = 0, left = 5): Looks => ({
+const counts = (received = 0, mutual = 0, left = 5, unreadChats = 0): Looks => ({
   received,
   mutual,
-  unreadChats: 0,
+  unreadChats,
   left,
 });
 
@@ -41,6 +41,7 @@ describe('how many looks there are', () => {
 
   it('counts in the menu what is to be answered and who is new', () => {
     expect([totalNew(undefined), totalNew(counts()), totalNew(counts(2, 1))]).toEqual([0, 0, 3]);
+    expect(totalNew(counts(2, 1, 5, 4))).toBe(7);
   });
 });
 

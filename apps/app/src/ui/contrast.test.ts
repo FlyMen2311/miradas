@@ -67,6 +67,14 @@ describe.each(['light', 'dark'] as const)('text in %s mode (WCAG 2.2 AA, 4.5)', 
     expect(contrast(solid('text-muted'), solid('glass-solid'))).toBeGreaterThanOrEqual(4.5);
   });
 
+  it('is readable in the field and the messages of a chat, over its solid bar', () => {
+    const field = over(colour, alpha, solid('glass-solid'));
+    for (const name of ['text', 'text-muted']) {
+      expect(contrast(solid(name), field)).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(solid(name), solid('glass-solid'))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it.each(['text', 'text-muted'])('%s is readable wherever it falls', (name) => {
     for (const ground of grounds) {
       expect(contrast(solid(name), ground)).toBeGreaterThanOrEqual(4.5);
