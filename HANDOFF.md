@@ -59,10 +59,9 @@
    tipos, formato y arquitectura, y el recorrido con dos emuladores (`checklists/manual.md`). Falta el repaso del propietario.
    El hook que impide empujar a `main` ya mira a dónde va cada push y no la rama (PR #24, fusionada).
    El rediseño y el logotipo «El guiño» están en `main` (PR #26, 2026-12-23).
-   Spec 005 (`specs/005-chat-contactos/`): el servidor está en `main` (PR #30) y la app (T021 a T035) en `feat/005-app`.
-   Comprobado el 2026-12-23: 146 tests de la app, tipos, formato y arquitectura, y las pantallas a mano en un emulador
-   (`checklists/manual.md`). El propietario ha dado permiso para fusionar la app en verde. Falta su repaso.
-   Cambio de la 003 (seguir visible al cerrar la app en Android): spec y plan aprobados. Se hace después de la 005; empieza por
-   medir (plan de la 003, última sección) y le faltan las tareas.
+   Spec 005 (`specs/005-chat-contactos/`): en `main` (PR #30 y #31), con la CI en verde. Falta el repaso del propietario
+   (`checklists/manual.md`).
+   Cambio de la 003 (seguir visible al cerrar la app en Android): programado en `feat/003-seguir-visible`, T052 a T059. Falta la
+   CI, el permiso del propietario para fusionarlo y su prueba en móviles reales (marcas que cierran apps y batería).
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

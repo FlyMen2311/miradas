@@ -3,7 +3,7 @@ import * as SecureStore from 'expo-secure-store';
 import i18n from 'i18next';
 import { answered } from '@/features/api/answered';
 import { authClient } from '@/features/auth/auth-client';
-import { startLocations, stopLocations } from './location-task';
+import { lookEvery, onSystem, startLocations, stopLocations } from './location-task';
 import { type Kept, Visibility } from './visibility-state';
 
 const KEPT = 'miradas.visibility';
@@ -13,6 +13,9 @@ let cookie: string | undefined;
 /** The server answered that it cannot reach its position store. */
 let storeDown = false;
 const headers = async () => ({ cookie: cookie ?? (await authClient.getCookie()) });
+
+const timeOf = (at: number) =>
+  new Date(at).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' });
 
 /** This phone's visibility, one for the whole app: it goes on while screens come and go. */
 export const visibility = new Visibility({
@@ -54,18 +57,21 @@ export const visibility = new Visibility({
     },
   },
   locations: {
-    start: (onFix) =>
+    start: (onFix, until) =>
       startLocations(
         {
           title: i18n.t('visibility.notification.title'),
-          body: i18n.t('visibility.notification.body'),
+          body: i18n.t('visibility.notification.body', { time: timeOf(until) }),
+          hide: i18n.t('visibility.hide'),
         },
+        until,
         ({ coords, mocked }) => {
           const { latitude, longitude, accuracy } = coords;
           // Without knowing how precise it is, it cannot be relied on.
           if (accuracy !== null) onFix({ latitude, longitude, accuracy }, mocked ?? false);
         },
       ),
+    every: lookEvery,
     stop: stopLocations,
   },
   memory: {
@@ -87,6 +93,11 @@ export const visibility = new Visibility({
   },
   now: Date.now,
 });
+
+onSystem(
+  () => void visibility.hide(),
+  () => void visibility.refresh(),
+);
 
 /**
  * Before closing the session. A server without its position store must not prevent it: this phone no longer sends, and
