@@ -10,6 +10,15 @@ persona hizo lo mismo y vuelven a coincidir, lo saben las dos a la vez. Si no, n
 **En qué se diferencia de una mirada (004)**: la mirada le llega a la otra persona, que decide. Marcar no le llega nunca: solo
 sale a la luz si las dos se marcaron y además vuelven a coincidir.
 
+## Clarifications
+
+### Session 2026-12-23
+
+- Q: ¿Cuándo se reconoce que dos personas que se marcaron han vuelto a coincidir? → A: Solo cuando las dos se han hecho
+  visibles. Sin ubicación en segundo plano aparte. Cambia la decisión 7 de la hoja de ruta.
+- Q: ¿Qué pasa al abrir el aviso? → A: Ya pueden hablar; las dos lo quisieron al marcarse.
+- Q: ¿Cuánto dura una marca? → A: 90 días.
+
 ## Historias de usuario
 
 ### 1. Marcar a alguien en secreto (P1)
@@ -44,10 +53,10 @@ mismo a la vez; repetir con una sola marca y comprobar que no pasa nada.
    vez que nos hemos vuelto a cruzar y que los dos nos marcamos.
 2. **Dado** ese aviso, **entonces** no dice dónde, a qué hora ni a qué distancia, y no llega mientras seguimos en el mismo sitio.
 3. **Dado** que solo marcó uno, **cuando** volvemos a coincidir, **entonces** nadie recibe nada.
-4. **Dado** ese aviso, **cuando** lo abro, **entonces**
-   [NEEDS CLARIFICATION: ¿se abre directamente la conversación, o cada uno tiene que decir otra vez que quiere?]
-5. **Dado** que nos marcamos los dos, **entonces** se nos reconoce al volver a coincidir
-   [NEEDS CLARIFICATION: ¿solo si los dos nos hemos hecho visibles, o siempre, con ubicación en segundo plano?]
+4. **Dado** ese aviso, **cuando** lo abro, **entonces** podemos hablar igual que si nos hubiéramos mirado los dos, y esa
+   persona queda en «Miradas».
+5. **Dado** que nos marcamos los dos, **cuando** estamos en el mismo sitio y alguno no se ha hecho visible, **entonces** no cuenta
+   como volver a coincidir. La app lo explica al marcar.
 
 ### 3. Tener el control (P1)
 
@@ -62,8 +71,7 @@ marca guardada.
    caduca, y puedo quitar cada una.
 2. **Dado** que apago la segunda oportunidad, **cuando** lo confirmo, **entonces** se borran todas mis marcas y la app me lo ha
    dicho antes.
-3. **Dada** una marca, **entonces** caduca sola
-   [NEEDS CLARIFICATION: ¿a los cuántos días?]
+3. **Dada** una marca, **cuando** pasan 90 días, **entonces** se borra sola, sin avisar a nadie.
 4. **Dada** la lista, **cuando** toco a alguien, **entonces** puedo bloquearle y denunciarle.
 
 ## Casos límite
@@ -76,6 +84,8 @@ marca guardada.
   denuncia, se borra también la suya, sin que lo note.
 - Uno cambia lo que busca o su edad deja de encajar antes de volver a coincidir: no se avisa.
 - Uno se oculta justo después de coincidir: el aviso llega igual cuando se hayan separado.
+- Uno quita la marca, apaga la segunda oportunidad, bloquea o denuncia después de volver a coincidir y antes del aviso: no le
+  llega a ninguno de los dos, y nadie sabe por qué. Si en ese rato solo caduca la marca, el aviso llega igual.
 - Uno borra su cuenta: sus marcas y las que otros le hicieron desaparecen, sin avisar.
 - Sin conexión al marcar o al quitar la marca: la app dice que no se ha guardado y deja reintentar.
 - Llego al máximo de marcas: la app me lo dice y me deja quitar una.
@@ -89,20 +99,22 @@ marca guardada.
   persona, ni que tiene apagada la segunda oportunidad, hasta que se cumpla FR-004.
 - **FR-004**: el aviso DEBE llegar solo si los dos tienen la segunda oportunidad activada, los dos se han marcado, han vuelto a
   coincidir después de la última de las dos marcas y siguen encajando (003).
-- **FR-005**: volver a coincidir DEBE ser una coincidencia nueva, con el mismo rato juntos que en la 003 y después de haberse
-  separado de la anterior.
+- **FR-005**: volver a coincidir DEBE ser una coincidencia nueva, con los dos visibles, con el mismo rato juntos que en la 003
+  y después de haberse separado de la anterior. La app NO DEBE pedir otro permiso de ubicación para esto.
 - **FR-006**: el aviso DEBE llegar a los dos a la vez, tras 15 minutos sin estar en el mismo sitio, y como tarde a las 24 horas,
   igual que «Cuando nos separemos» (004, FR-003).
 - **FR-007**: el aviso NO DEBE decir dónde, cuándo ni a qué distancia se han cruzado.
 - **FR-008**: DEBE haber un máximo de 20 marcas vivas por persona, contadas en el servidor.
-- **FR-009**: cada marca DEBE caducar sola, y quitarla, apagar la segunda oportunidad, bloquear, denunciar, quitar de «Cerca» o
-  deshacer el contacto DEBEN borrarla del servidor.
+- **FR-009**: cada marca DEBE caducar sola a los 90 días, y quitarla, apagar la segunda oportunidad, bloquear, denunciar,
+  quitar de «Cerca» o deshacer el contacto DEBEN borrarla del servidor.
 - **FR-010**: la lista de personas marcadas DEBE mostrar solo el nombre y la fecha en que caduca, nunca la foto ni cuándo se
   coincidió.
 - **FR-011**: bloquear y denunciar DEBEN estar a un toque en el aviso y en la lista de personas marcadas.
 - **FR-012**: del aviso y de la marca DEBE quedar guardado solo quién marcó a quién y hasta cuándo. Ni posición ni lugar.
-- **FR-013**: el texto que explica la segunda oportunidad en el registro y en el perfil DEBE dejar de decir que llegará más
-  adelante.
+- **FR-013**: desde que llega el aviso, los dos DEBEN poder hablar con las mismas reglas que quienes se han mirado (005), y sus
+  marcas se borran.
+- **FR-014**: el texto que explica la segunda oportunidad en el registro y en el perfil DEBE dejar de decir que llegará más
+  adelante, y DEBE decir que solo cuenta cuando los dos sois visibles.
 
 ## Entidades
 
@@ -125,6 +137,7 @@ marca guardada.
 - Avisar con la app cerrada (008): en esta spec se ve al abrir la app.
 - Marcar a alguien con quien no se ha coincidido, o buscar por nombre.
 - Repetir una segunda oportunidad ya cumplida.
+- Reconocer a la otra persona sin que las dos se hayan hecho visibles.
 
 ## Supuestos y dependencias
 
