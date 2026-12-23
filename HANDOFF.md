@@ -76,6 +76,8 @@
      una cuando esté entera en verde.
      La segunda, `feat/007-filtro`, comprueba fotos, nombres y mensajes (T027 a T035). La foto de las pruebas es ahora un
      retrato dibujado que el filtro publica. El acierto (SC-006) se mide antes de abrir la app, con `measure-filter`.
+     La tercera, `feat/007-app`, tiene las pantallas (T036 a T042) y los recorridos escritos (T043). Falta pasarlos, y
+     T044 a T047: letra grande, modo oscuro, revisión, documentos y la pull request, después de la PR #39 (el filtro).
      Comprobado el 2026-12-23: 438 tests de la API con `main` dentro, tipos, formato, arquitectura y contrato.
      Hasta la app, el servidor guarda quién acepta las normas pero no lo exige: la app de hoy no sabría aceptarlas.
      `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.

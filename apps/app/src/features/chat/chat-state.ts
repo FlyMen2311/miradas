@@ -3,7 +3,7 @@ import type { Chat, Message } from '@miradas/api-client';
 export const MAX_TEXT = 1000;
 
 /** Why a message has not left: it stays, to try again (story 1). */
-export type Failure = 'offline' | 'too many' | 'unanswered';
+export type Failure = 'offline' | 'too many' | 'unanswered' | 'refused';
 export type Pending = { id: string; text: string; failure?: Failure; wait?: number };
 
 export type SendAnswer =
@@ -208,6 +208,7 @@ export function answerTo(
 ): SendAnswer {
   if (message) return { message };
   if (status === 404) return 'gone';
+  if (status === 403) return { failure: 'refused' };
   if (status === 409) return { failure: 'unanswered' };
   if (status !== 429) return { failure: 'offline' };
   const wait = Number(retryAfter);

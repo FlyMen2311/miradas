@@ -5,6 +5,7 @@ import { AccessibilityInfo } from 'react-native';
 import { answered } from '@/features/api/answered';
 import { nearby } from '@/features/nearby/nearby';
 import { useBack } from '@/features/nearby/use-send';
+import { useFailed } from '@/features/standing/standing';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
@@ -23,6 +24,7 @@ export function MarkScreen({
   onClose: () => void;
 }) {
   const { t } = useTranslation();
+  const trouble = useFailed();
   const [state, setState] = useState<'choosing' | 'sending' | Marked>('choosing');
   const sending = useRef(false);
   useBack(onClose);
@@ -60,7 +62,7 @@ export function MarkScreen({
       {!on && !over && <Text variant="strong">{t('marks.off')}</Text>}
       {(over || state === 'failed') && (
         <Text accessibilityLiveRegion="polite" variant="strong">
-          {t(state === 'gone' ? 'looks.gone' : state === 'full' ? 'marks.full' : 'nearby.failed')}
+          {state === 'failed' ? trouble : t(state === 'gone' ? 'looks.gone' : 'marks.full')}
         </Text>
       )}
       {!over && (

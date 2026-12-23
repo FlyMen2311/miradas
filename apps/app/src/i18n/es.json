@@ -247,7 +247,8 @@
       "error": {
         "offline": "No llegamos al servidor. Sigues sin ser visible.",
         "incomplete": "Para hacerte visible, termina tu perfil y espera a que comprobemos tu foto.",
-        "location": "Tu móvil no nos ha dado la ubicación. Sigues sin ser visible."
+        "location": "Tu móvil no nos ha dado la ubicación. Sigues sin ser visible.",
+        "refused": "Mientras revisamos tu perfil no puedes hacerte visible."
       }
     },
     "access": {
@@ -422,7 +423,8 @@
       "offline": "No se ha enviado. Comprueba tu conexión.",
       "too many_one": "Vas muy deprisa. Podrás seguir en {{count}} segundo.",
       "too many_other": "Vas muy deprisa. Podrás seguir en {{count}} segundos.",
-      "unanswered": "Has escrito 10 mensajes seguidos. Podrás seguir cuando {{name}} te conteste."
+      "unanswered": "Has escrito 10 mensajes seguidos. Podrás seguir cuando {{name}} te conteste.",
+      "refused": "No se ha enviado: mientras revisamos tu perfil no puedes escribir."
     },
     "over_one": "Te sobra {{count}} carácter. El máximo son 1.000.",
     "over_other": "Te sobran {{count}} caracteres. El máximo son 1.000.",
@@ -611,6 +613,7 @@
       "another": "Crear otro código",
       "left": "Caduca en {{left}}",
       "over": "Ese código ha caducado."
-    }
+    },
+    "refused": "Mientras revisamos tu perfil no puedes hacerlo."
   }
 }

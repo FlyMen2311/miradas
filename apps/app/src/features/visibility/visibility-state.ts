@@ -14,7 +14,7 @@ export type ServerVisibility = { id: string; until: number } | null;
 /** All that is written in the phone: which visibility was its own, to recognise it. Never a position. */
 export type Kept = { id: string; until: number; ended?: Ended };
 
-export type StartAnswer = { id: string } | 'offline' | 'incomplete';
+export type StartAnswer = { id: string } | 'offline' | 'incomplete' | 'refused';
 
 export interface Ports {
   server: {
@@ -76,7 +76,7 @@ export class Visibility {
   async start(
     minutes: Minutes,
     travelling: boolean,
-  ): Promise<'started' | 'offline' | 'incomplete' | 'location'> {
+  ): Promise<'started' | 'offline' | 'incomplete' | 'refused' | 'location'> {
     this.starting = true;
     try {
       return await this.begin(minutes, travelling);
@@ -97,7 +97,7 @@ export class Visibility {
       await this.undoStart(until);
       return answer;
     }
-    if (answer === 'incomplete') return answer;
+    if (answer === 'incomplete' || answer === 'refused') return answer;
     this.elsewhere = null;
     const turn: Turn = {
       id: answer.id,

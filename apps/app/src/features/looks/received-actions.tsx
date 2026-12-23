@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo } from 'react-native';
 import { answered } from '@/features/api/answered';
 import { useSend } from '@/features/nearby/use-send';
+import { useFailed } from '@/features/standing/standing';
 import { Button } from '@/ui/button';
 import { Text } from '@/ui/text';
 import { looks, meeting, received } from './looks';
@@ -13,12 +14,13 @@ import { looks, meeting, received } from './looks';
 /** Accept, or let pass, which nobody is told and can be undone (story 2). */
 export function ReceivedActions({ person }: { person: Person | undefined }) {
   const { t } = useTranslation();
+  const trouble = useFailed();
   const router = useRouter();
   const [passed, setPassed] = useState<Person>();
   const [accepting, setAccepting] = useState(false);
   const [notice, setNotice] = useState<string>();
   const asked = useRef(false);
-  const { busy, message, send } = useSend({ gone: t('looks.over'), failed: t('nearby.failed') });
+  const { busy, message, send } = useSend({ gone: t('looks.over'), failed: trouble });
 
   const accept = async ({ id }: Person) => {
     if (asked.current) return;
@@ -35,7 +37,7 @@ export function ReceivedActions({ person }: { person: Person | undefined }) {
       return;
     }
     const gone = answer?.response?.status === 404;
-    const text = t(gone ? 'looks.over' : 'nearby.failed');
+    const text = gone ? t('looks.over') : trouble;
     setNotice(text);
     AccessibilityInfo.announceForAccessibility(text);
     if (gone) received.drop(id);

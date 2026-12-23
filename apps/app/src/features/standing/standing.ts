@@ -7,6 +7,7 @@ import {
   seeReportAnswers,
 } from '@miradas/api-client';
 import { useEffect, useSyncExternalStore } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 import { Latest } from '@/features/api/latest';
 import { ask } from '@/features/chat/chats';
@@ -104,6 +105,16 @@ export function useStandingOf(signedIn: boolean | undefined) {
 }
 
 export const useStanding = () => useSyncExternalStore(standing.subscribe, () => standing.state);
-export const useStandingAsked = () =>
-  useSyncExternalStore(standing.subscribe, () => standing.asked);
+/** Not before the rules, which would have the first question and its keyboard under them. */
+export const useMayStart = () =>
+  useSyncExternalStore(
+    standing.subscribe,
+    () => standing.asked && standing.state?.rulesAccepted !== false,
+  );
 export const useLater = () => useSyncExternalStore(standing.subscribe, () => standing.later);
+
+/** What to say of something that could not be done: while out of sight, that is why, and not the connection. */
+export function useFailed(): string {
+  const { t } = useTranslation();
+  return t(useStanding()?.state === 'hidden' ? 'standing.refused' : 'nearby.failed');
+}
