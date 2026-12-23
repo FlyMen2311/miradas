@@ -13,6 +13,7 @@ import {
 import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
+import { WithRules } from '../../identity/standing';
 import type { ProfileStore } from '../application/profile-store';
 import { PROFILE_STORE } from '../application/profile-store';
 import { SetBirthDate } from '../application/set-birth-date';
@@ -59,6 +60,7 @@ export class MeController {
   }
 
   @Put('profile')
+  @WithRules()
   @ApiOperation({ operationId: 'putProfile' })
   @ApiBody({ type: ProfilePatchDto })
   @ApiResponse({ status: 200, type: MeDto })

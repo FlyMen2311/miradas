@@ -172,6 +172,7 @@ describe('asking for a measure to be looked at again (spec 007, story 4)', () =>
 
   it('keeps which rules were accepted, and only the ones of today', async () => {
     const zoe = await api.person('rules@x.test');
+    await api.db.query('update profile set rules_version = 0 where user_id = $1', [zoe.userId]);
     const accept = (version: unknown) => api.send(zoe, 'PUT', '/me/rules', { version });
     for (const version of [0, 2, '1', undefined]) {
       const { statusCode, body } = await accept(version);

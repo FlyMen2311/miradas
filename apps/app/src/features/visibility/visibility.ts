@@ -26,7 +26,9 @@ export const visibility = new Visibility({
         return becomeVisible({ body: { minutes }, signal });
       });
       if (answer?.data?.id) return { id: answer.data.id };
-      return answer?.response?.status === 409 ? 'incomplete' : 'offline';
+      const status = answer?.response?.status;
+      if (status === 403) return 'refused';
+      return status === 409 ? 'incomplete' : 'offline';
     },
     async read() {
       const { data } = (await answered((signal) => getVisibility({ signal }))) ?? {};

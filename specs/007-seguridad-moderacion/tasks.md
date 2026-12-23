@@ -74,20 +74,20 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 
 **Objetivo**: entender qué pasa y qué se puede hacer. **Prueba independiente**: cada estado, en el emulador.
 
-- [ ] T036 [US2] Tests del estado en `standing/standing-state.test.ts` y pantallas de oculto, suspendido y aviso en `standing/`, por encima de todo lo demás, con salir y borrar la cuenta (FR-008, FR-009)
-- [ ] T037 [US4] Reclamar y leer la respuesta en `standing/appeal-screen.tsx`, sin perder lo escrito si falla la conexión
-- [ ] T038 [US5] Demostrar la edad en `standing/age-check-screen.tsx`, con el ejemplo de cómo tapar el documento
-- [ ] T039 [US3] Comprobándose, en revisión y rechazada en `apps/app/src/features/photo/`, con elegir otra y pedir revisión; nombre rechazado en el registro y en el perfil
-- [ ] T040 [US3] Mensaje tapado, con «Ver» y «Denunciar», en `apps/app/src/features/chat/`
-- [ ] T041 [US6] Aceptar las normas al abrir la cuenta y cuando cambian; normas y contacto a 2 toques en el perfil; respuesta a una denuncia (FR-018, FR-019, FR-020). En el servidor, sin la versión actual de las normas no se publica foto, nombre, mirada, marca ni mensaje, ni se hace nadie visible, con test
-- [ ] T042 [US1] «Moderación» en el perfil de quien modera, con el código y su cuenta atrás, en `standing/moderation-code-screen.tsx`
-- [ ] T043 Flujos de extremo a extremo de las historias 1, 2 y 3 en `apps/app/.maestro/`, y en `run-e2e.sh`
+- [X] T036 [US2] Tests del estado en `standing/standing-state.test.ts` y pantallas de oculto, suspendido y aviso en `standing/`, por encima de todo lo demás, con salir y borrar la cuenta (FR-008, FR-009)
+- [X] T037 [US4] Reclamar y leer la respuesta en `standing/appeal-screen.tsx`, sin perder lo escrito si falla la conexión
+- [X] T038 [US5] Demostrar la edad en `standing/age-check-screen.tsx`, con el ejemplo de cómo tapar el documento
+- [X] T039 [US3] Comprobándose, en revisión y rechazada en `apps/app/src/features/photo/`, con elegir otra y pedir revisión; nombre rechazado en el registro y en el perfil
+- [X] T040 [US3] Mensaje tapado, con «Ver» y «Denunciar», en `apps/app/src/features/chat/`
+- [X] T041 [US6] Aceptar las normas al abrir la cuenta y cuando cambian; normas y contacto a 2 toques en el perfil; respuesta a una denuncia (FR-018, FR-019, FR-020). En el servidor, sin la versión actual de las normas no se publica foto, nombre, mirada, marca ni mensaje, ni se hace nadie visible, con test
+- [X] T042 [US1] «Moderación» en el perfil de quien modera, con el código y su cuenta atrás, en `standing/moderation-code-screen.tsx`
+- [X] T043 Flujos de extremo a extremo de las historias 1, 2 y 3 en `apps/app/.maestro/`, y en `run-e2e.sh`
 
 ## Fase 7: Cierre
 
-- [ ] T044 Accesibilidad: contraste, 44 puntos, lector de pantalla, letra al máximo, modo oscuro y movimiento reducido, en la app y en las páginas (SC-008)
-- [ ] T045 Revisión de código y de seguridad de todo lo añadido; corregir lo que salga
-- [ ] T046 [P] `docs/arquitectura.md`, `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`, con SC-001, SC-002 y SC-007 para el propietario
+- [X] T044 Accesibilidad: contraste, 44 puntos, lector de pantalla, letra al máximo, modo oscuro y movimiento reducido, en la app y en las páginas (SC-008)
+- [X] T045 Revisión de código y de seguridad de todo lo añadido; corregir lo que salga
+- [X] T046 [P] `docs/arquitectura.md`, `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`, con SC-001, SC-002 y SC-007 para el propietario
 - [ ] T047 `pnpm check`, `HANDOFF.md`, hoja de ruta y tercera pull request con la CI en verde
 
 ## Orden

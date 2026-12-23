@@ -1,0 +1,13 @@
+# Spec 007, story 6: what came of the own reports is told once, without saying which.
+appId: app.miradas
+---
+- launchApp
+- extendedWaitUntil:
+    visible: "Hemos revisado tu denuncia"
+    timeout: 20000
+- assertVisible: "En 2 denuncias hemos tomado medidas."
+- tapOn: "Entendido"
+- extendedWaitUntil:
+    notVisible: "Hemos revisado tu denuncia"
+    timeout: 15000
+- assertVisible: "Cerca"

@@ -72,6 +72,27 @@ describe('an account with a restriction (spec 007, FR-006, FR-009, FR-011)', () 
     expect(await refused(eva, 'SUSPENDED')).toEqual(all.sort());
   });
 
+  it('publishes nothing without the rules of today (spec 007, FR-019)', async () => {
+    const up = await api.person('rules@example.com');
+    expect(await refused(up, 'RULES_REQUIRED')).toEqual([]);
+    for (const version of [null, 0]) {
+      const ana = await api.person(`rules-${version}@example.com`);
+      await api.db.query('update profile set rules_version = $2 where user_id = $1', [
+        ana.userId,
+        version,
+      ]);
+      expect(await refused(ana, 'RULES_REQUIRED')).toEqual([
+        'acceptLook',
+        'becomeVisible',
+        'look',
+        'markPerson',
+        'putPhoto',
+        'putProfile',
+        'sendMessage',
+      ]);
+    }
+  });
+
   it('cannot approach anyone while out of sight, and keeps the rest', async () => {
     const ana = await api.person('ana@example.com');
     await restrict(ana, 'hidden');

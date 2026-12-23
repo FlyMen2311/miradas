@@ -91,7 +91,10 @@ describe('the age at sign-up', () => {
     expect(await accounts('ines@example.com')).toBe(0);
     expect((await getMe(cookie)).statusCode).toBe(401);
     // Only the adult of the first test has a profile.
-    expect((await db.query('select count(*)::int as n from profile')).rows[0].n).toBe(1);
+    expect(
+      (await db.query('select count(*)::int as n from profile where birth_date is not null'))
+        .rows[0].n,
+    ).toBe(1);
 
     // What is kept: a fingerprint, that it was for the age and when it stops counting. Nothing that says who.
     const { rows } = await db.query(

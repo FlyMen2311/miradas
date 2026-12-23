@@ -16,6 +16,7 @@ import { ApiBody, ApiConsumes, ApiOperation, ApiResponse } from '@nestjs/swagger
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
+import { WithRules } from '../../identity/standing';
 import { PHOTO_STORE, type PhotoStore } from '../application/photo-ports';
 import { PROFILE_STORE, type ProfileStore } from '../application/profile-store';
 import { SetPhoto } from '../application/set-photo';
@@ -66,6 +67,7 @@ export class PhotoController {
   }
 
   @Put()
+  @WithRules()
   @ApiOperation({ operationId: 'putPhoto' })
   @ApiConsumes('multipart/form-data')
   @ApiBody({

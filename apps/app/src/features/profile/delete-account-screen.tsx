@@ -1,5 +1,4 @@
 import { deleteMe } from '@miradas/api-client';
-import { useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo } from 'react-native';
@@ -14,9 +13,8 @@ import { isGone } from './is-gone';
 const LIMIT_MS = 30_000;
 
 /** What is lost and that it cannot be undone, before deleting the account (story 6). */
-export function DeleteAccountScreen() {
+export function DeleteAccountScreen({ onKeep }: { onKeep: () => void }) {
   const { t } = useTranslation();
-  const router = useRouter();
   const [state, setState] = useState<'asking' | 'deleting' | 'failed'>('asking');
   const sending = useRef(false);
 
@@ -52,12 +50,7 @@ export function DeleteAccountScreen() {
         disabled={busy}
         onPress={remove}
       />
-      <Button
-        kind="secondary"
-        label={t('deleteAccount.keep')}
-        disabled={busy}
-        onPress={() => router.back()}
-      />
+      <Button kind="secondary" label={t('deleteAccount.keep')} disabled={busy} onPress={onKeep} />
     </FormScreen>
   );
 }

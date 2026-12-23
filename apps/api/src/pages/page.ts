@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import type { FastifyReply } from 'fastify';
 
+// What can be tapped is 44 points high or more: the padding of a link does not move the lines around it.
 const STYLE = `:root{color-scheme:light dark;--ink:#0b2420;--paper:#eef6f3;--action:#0b5c4c;--on:#fff;--bad:#a3182b}
 @media(prefers-color-scheme:dark){:root{--ink:#e8f5f1;--paper:#0b1b18;--action:#8ff0d2;--on:#06231d;--bad:#ffb3bd}}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.6 system-ui,sans-serif}
@@ -10,7 +11,7 @@ label{display:block;font-weight:600;margin-top:1.25rem}.sure{display:flex;gap:.7
 .field{width:100%;min-height:3rem;margin-top:.35rem;padding:.6rem .9rem;font:inherit;color:inherit;background:transparent;border:2px solid currentColor;border-radius:.75rem}
 button{min-height:3rem;width:100%;margin-top:1.5rem;border:0;border-radius:1.5rem;background:var(--action);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
 img{display:block;max-width:100%;border-radius:1rem}blockquote{margin:.5rem 0;padding:.6rem .9rem;border-left:4px solid var(--action);overflow-wrap:anywhere}li{margin-bottom:.75rem}.late{color:var(--bad);font-weight:600}
-:focus-visible{outline:3px solid var(--action);outline-offset:3px}.error{color:var(--bad);font-weight:600}a{color:inherit}`;
+:focus-visible{outline:3px solid var(--action);outline-offset:3px}.error{color:var(--bad);font-weight:600}a{color:inherit;padding:.8rem 0}summary,.sure{padding:.55rem 0}`;
 
 const POLICY = [
   "default-src 'none'",

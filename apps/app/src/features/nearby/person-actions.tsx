@@ -3,6 +3,7 @@ import Sparkles from 'lucide-react-native/icons/sparkles';
 import X from 'lucide-react-native/icons/x';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
+import { useFailed } from '@/features/standing/standing';
 import { RoundButton, usePlace } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 import { nearby } from './nearby';
@@ -24,9 +25,10 @@ export function PersonActions({
   onReport: (person: Someone) => void;
 }) {
   const { t } = useTranslation();
+  const trouble = useFailed();
   const place = usePlace();
   // Gone by itself is as good as taken out.
-  const { busy, message, send } = useSend({ gone: '', failed: t('nearby.failed') });
+  const { busy, message, send } = useSend({ gone: '', failed: trouble });
 
   const remove = async (person: NearbyPerson) => {
     const { id, name, marked } = person;

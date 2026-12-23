@@ -210,6 +210,7 @@ describe('the answer to a message', () => {
   it('says whether it arrived, may arrive or cannot', () => {
     expect(answerTo(200, message, null)).toEqual({ message });
     expect(answerTo(404, undefined, null)).toBe('gone');
+    expect(answerTo(403, undefined, null)).toEqual({ failure: 'refused' });
     expect(answerTo(409, undefined, null)).toEqual({ failure: 'unanswered' });
     expect(answerTo(429, undefined, '12')).toEqual({ failure: 'too many', wait: 12 });
     expect(answerTo(429, undefined, null)).toEqual({ failure: 'too many', wait: 60 });

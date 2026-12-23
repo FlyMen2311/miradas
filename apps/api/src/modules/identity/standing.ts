@@ -1,7 +1,8 @@
 import { SetMetadata } from '@nestjs/common';
-import { and, gt, inArray, isNull, or, sql } from 'drizzle-orm';
+import { and, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm';
 import type { Database } from '../../db/database';
-import { restriction } from '../../db/schema';
+import { profile, restriction } from '../../db/schema';
+import { RULES_VERSION } from '../moderation/domain/rules-version';
 
 export type Standing = 'good' | 'hidden' | 'suspended';
 
@@ -31,6 +32,20 @@ export const InGoodStanding = () => SetMetadata(LEAST_STANDING, 'good' satisfies
 
 /** For what nobody can be denied: knowing why, appealing and leaving. */
 export const EvenIfSuspended = () => SetMetadata(LEAST_STANDING, 'suspended' satisfies Standing);
+
+export const RULES = 'rules-accepted';
+
+/** For what others may come to see: not before accepting the rules as they are now (spec 007, FR-019). */
+export const WithRules = () => SetMetadata(RULES, true);
+
+/** Whether that person has accepted the version of the rules that is in force. */
+export async function rulesAccepted(db: Database, userId: string): Promise<boolean> {
+  const [own] = await db
+    .select({ version: profile.rulesVersion })
+    .from(profile)
+    .where(eq(profile.userId, userId));
+  return own?.version === RULES_VERSION;
+}
 
 /** The code of the refusal, or null if the route is open to that account. */
 export function refusal(standing: Standing, least: Standing): 'SUSPENDED' | 'UNDER_REVIEW' | null {

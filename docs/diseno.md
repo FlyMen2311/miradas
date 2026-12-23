@@ -79,6 +79,11 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
 - **Pantallas con menú**: el contenido empieza arriba, sin un panel que lo envuelva todo. Las que piden algo sí lo llevan.
 - **Iconos**: Lucide (licencia ISC), importados de uno en uno para que la app no cargue los dos mil.
 
+- **Lo que decide la moderación**: ocupa toda la pantalla, de una cosa en una, y dice primero qué pasa, después por qué y al final
+  qué se puede hacer. Sin rojo ni iconos de alarma: quien lo lee ya está preocupado.
+- **Estados de algo propio**, con título y una frase: en un panel de cristal si van sueltos en la pantalla (la foto que se
+  comprueba); con el fondo de «marcado» si ya están dentro de un panel (la reclamación enviada).
+
 ## Pantallas
 
 Bienvenida; registro en tres pasos (a quién conocer y edades, nacionalidades, segunda oportunidad); hacerse visible;

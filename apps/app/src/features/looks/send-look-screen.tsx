@@ -6,6 +6,7 @@ import { answered } from '@/features/api/answered';
 import { nearby } from '@/features/nearby/nearby';
 import { useBack } from '@/features/nearby/use-send';
 import { PrivatePhoto } from '@/features/photo/private-photo';
+import { useFailed } from '@/features/standing/standing';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
@@ -16,6 +17,7 @@ import { type Sent, sentAs } from './looks-state';
 /** «Mirar»: now, or once they have been apart for a while. Two taps from «Cerca» (SC-001). */
 export function SendLookScreen({ person, onClose }: { person: NearbyPerson; onClose: () => void }) {
   const { t, i18n } = useTranslation();
+  const trouble = useFailed();
   const counts = useLooks();
   const [state, setState] = useState<'choosing' | 'sending' | Sent>('choosing');
   const sending = useRef(false);
@@ -66,7 +68,7 @@ export function SendLookScreen({ person, onClose }: { person: NearbyPerson; onCl
     <FormScreen title={t('looks.lookAt', { name })} body={t('looks.explain')}>
       {(state === 'failed' || state === 'gone') && (
         <Text accessibilityLiveRegion="polite" variant="strong">
-          {t(state === 'gone' ? 'looks.gone' : 'nearby.failed')}
+          {state === 'gone' ? t('looks.gone') : trouble}
         </Text>
       )}
       {none && (

@@ -50,7 +50,8 @@
         "seconds": "Podrás pedir otro código en {{count}} s.",
         "minutes": "Podrás pedir otro código en {{count}} min."
       },
-      "blocked": "Con este correo no puedes registrarte: Miradas es solo para mayores de 18 años."
+      "blocked": "Con este correo no puedes registrarte: Miradas es solo para mayores de 18 años.",
+      "suspended": "Con esta cuenta no puedes entrar: está suspendida para siempre por incumplir las normas."
     }
   },
   "register": {
@@ -122,7 +123,8 @@
     },
     "error": {
       "offline": "No hemos podido conectar. Comprueba tu conexión e inténtalo de nuevo.",
-      "invalid": "No se ha podido guardar. Revisa la respuesta."
+      "invalid": "No se ha podido guardar. Revisa la respuesta.",
+      "notAllowed": "Ese nombre no se puede usar: no puede llevar insultos, contenido sexual, teléfonos ni direcciones web. Escribe otro."
     }
   },
   "profile": {
@@ -179,6 +181,25 @@
       "notAPhoto": "Ese archivo no es una foto que podamos usar. Elige otra.",
       "tooLarge": "Esa foto es demasiado grande. Elige otra.",
       "offline": "No hemos podido conectar. Tu foto sigue aquí: inténtalo de nuevo."
+    },
+    "checking": {
+      "title": "Estamos comprobando tu foto",
+      "body": "Suele tardar menos de un minuto. Hasta entonces nadie más la ve."
+    },
+    "review": {
+      "title": "Una persona va a mirar tu foto",
+      "body": "Puede tardar hasta 3 días. Hasta entonces nadie más la ve."
+    },
+    "rejected": {
+      "title": "Tu última foto no se ha publicado",
+      "nudity": "Hemos visto desnudos en ella, y las normas no lo permiten.",
+      "violence": "Hemos visto violencia o armas en ella, y las normas no lo permiten.",
+      "no_face": "No se ve bien tu cara. Prueba con otra en la que se te reconozca.",
+      "change": "Ver qué puedo hacer",
+      "ask": "Creo que es un error",
+      "asked": "Hecho. Una persona la mirará en un máximo de 3 días.",
+      "final": "Una persona ya la ha revisado. Elige otra foto.",
+      "failed": "No hemos podido enviarlo. Inténtalo de nuevo."
     }
   },
   "deleteAccount": {
@@ -225,8 +246,9 @@
       "travellingBody": "Si te alejas unos 300 metros te ocultamos solo. Marca esto en un tren o un autobús para que no pase, y ocúltate al llegar.",
       "error": {
         "offline": "No llegamos al servidor. Sigues sin ser visible.",
-        "incomplete": "Termina tu registro para poder hacerte visible.",
-        "location": "Tu móvil no nos ha dado la ubicación. Sigues sin ser visible."
+        "incomplete": "Para hacerte visible, termina tu perfil y espera a que comprobemos tu foto.",
+        "location": "Tu móvil no nos ha dado la ubicación. Sigues sin ser visible.",
+        "refused": "Mientras revisamos tu perfil no puedes hacerte visible."
       }
     },
     "access": {
@@ -401,7 +423,8 @@
       "offline": "No se ha enviado. Comprueba tu conexión.",
       "too many_one": "Vas muy deprisa. Podrás seguir en {{count}} segundo.",
       "too many_other": "Vas muy deprisa. Podrás seguir en {{count}} segundos.",
-      "unanswered": "Has escrito 10 mensajes seguidos. Podrás seguir cuando {{name}} te conteste."
+      "unanswered": "Has escrito 10 mensajes seguidos. Podrás seguir cuando {{name}} te conteste.",
+      "refused": "No se ha enviado: mientras revisamos tu perfil no puedes escribir."
     },
     "over_one": "Te sobra {{count}} carácter. El máximo son 1.000.",
     "over_other": "Te sobran {{count}} caracteres. El máximo son 1.000.",
@@ -428,6 +451,11 @@
       "title": "Conversaciones terminadas",
       "body": "Ya no están disponibles. Durante 7 días todavía puedes denunciar lo que te escribieron.",
       "who": "Denunciar a {{name}}"
+    },
+    "covered": {
+      "text": "Mensaje tapado: puede contener amenazas, insultos o contenido sexual.",
+      "from": "{{name}}, {{time}}: mensaje tapado. Puede contener amenazas, insultos o contenido sexual.",
+      "show": "Ver"
     }
   },
   "marks": {
@@ -453,5 +481,139 @@
       "body": "Se borrarán todas tus marcas y no podrás recuperarlas. Nadie lo sabrá.",
       "confirm": "Sí, desactivar y borrar"
     }
+  },
+  "standing": {
+    "failed": "No hemos podido conectar. Inténtalo de nuevo.",
+    "understood": "Entendido",
+    "back": "Volver",
+    "cancel": "Cancelar",
+    "sending": "Enviando…",
+    "rules": {
+      "title": "Antes de empezar",
+      "body": "Para que Miradas sea un buen sitio, todas las personas aceptamos las mismas normas.",
+      "adult": "Tengo 18 años o más y soy quien digo ser.",
+      "photo": "Mi foto es mía, se me ve la cara y no lleva desnudos ni violencia.",
+      "respect": "Trato bien a los demás: sin acoso, amenazas, insultos ni engaños.",
+      "follow": "No sigo a nadie ni intento averiguar dónde está.",
+      "read": "Leer las normas completas",
+      "accept": "Acepto las normas"
+    },
+    "rule": {
+      "label": "Norma",
+      "underage": "Miradas es solo para mayores de 18 años.",
+      "impersonation": "No te hagas pasar por otra persona.",
+      "harassment": "No acoses, amenaces, insultes ni discrimines a nadie.",
+      "photo": "Nada de fotos con desnudos, violencia o sin que se te vea la cara.",
+      "name": "Nada de nombres ofensivos, ni con teléfonos, direcciones o anuncios.",
+      "other": "Has incumplido las normas de Miradas."
+    },
+    "automatic": "Lo ha detectado un programa nuestro, no una persona.",
+    "appealed": {
+      "waiting": "Has reclamado. Te contestará una persona en un máximo de 7 días.",
+      "accepted": "Tenías razón: hemos quitado esta medida y ya no cuenta.",
+      "rejected": "Hemos revisado tu reclamación y mantenemos la medida. Esta decisión es definitiva."
+    },
+    "suspended": {
+      "title": "Tu cuenta está suspendida",
+      "until": "Dura hasta el {{day}}. Después podrás volver a usar Miradas sin hacer nada más.",
+      "forever": "La suspensión no tiene fecha de fin. Nadie te ve y no puedes usar Miradas."
+    },
+    "hidden": {
+      "title": "Estamos revisando tu perfil",
+      "body": "Hemos recibido una denuncia y una persona la va a revisar en un máximo de 24 horas. Mientras tanto, nadie más te ve.",
+      "sent": "Hemos recibido tu documento y tu selfie. Una persona los mirará y después los borraremos. Mientras tanto, nadie más te ve.",
+      "meanwhile": "Puedes leer tus conversaciones y cambiar tu perfil, pero no escribir, mirar a nadie ni hacerte visible. Si todo está bien, lo recuperas como estaba."
+    },
+    "measure": {
+      "warning": {
+        "title": "Un aviso sobre tu cuenta",
+        "body": "Hemos revisado una denuncia y has incumplido una norma. Puedes seguir usando Miradas; si se repite, podemos suspender tu cuenta."
+      },
+      "photo_removed": {
+        "title": "Hemos retirado tu foto",
+        "body": "Nadie puede verla. Para volver a hacerte visible, pon otra en la que se te vea la cara."
+      },
+      "name_removed": {
+        "title": "Hemos retirado tu nombre",
+        "body": "Para volver a hacerte visible, escribe otro."
+      },
+      "week": {
+        "title": "Suspensión de 7 días",
+        "body": "Tu cuenta se suspendió durante 7 días."
+      },
+      "forever": {
+        "title": "Suspensión para siempre",
+        "body": "Tu cuenta se suspendió sin fecha de fin."
+      },
+      "age_check": {
+        "title": "Comprobación de tu edad",
+        "body": "Te pedimos que demostraras que eres mayor de edad."
+      }
+    },
+    "measures": {
+      "title": "Avisos y medidas",
+      "body": "Puedes reclamar cada una, una sola vez, durante 6 meses."
+    },
+    "appeal": {
+      "action": "Reclamar",
+      "title": "Cuéntanos qué ha pasado",
+      "body": "Lo leerá una persona y te contestará en un máximo de 7 días. Solo puedes reclamar una vez, así que explícalo todo aquí.",
+      "text": "Tu explicación",
+      "confirm": "Enviar la reclamación",
+      "failed": "No se ha enviado. Lo que has escrito sigue aquí: inténtalo de nuevo.",
+      "done": "Hemos recibido tu reclamación",
+      "doneBody": "Leerás la respuesta aquí, en la app, en un máximo de 7 días.",
+      "late": "Esta medida ya no se puede reclamar"
+    },
+    "answers": {
+      "title": "Hemos revisado tu denuncia",
+      "body": "Gracias por avisar. No volveréis a veros en Miradas.",
+      "acted_one": "Hemos tomado medidas con la persona a la que denunciaste.",
+      "acted_other": "En {{count}} denuncias hemos tomado medidas.",
+      "dismissed_one": "No hemos visto que se incumplieran las normas, así que no hemos tomado medidas.",
+      "dismissed_other": "En {{count}} denuncias no hemos visto que se incumplieran las normas."
+    },
+    "age": {
+      "title": "Demuestra que eres mayor de edad",
+      "body": "Alguien ha denunciado que pareces menor. Hasta que lo comprobemos, nadie más te ve. Tienes hasta el {{day}}; si no lo envías, se borrará tu cuenta.",
+      "document": "1. Tu documento, tapado",
+      "example": "Ejemplo: un documento en el que solo se ven la foto y la fecha de nacimiento. Todo lo demás está tapado.",
+      "born": "Nacimiento\n14/05/1998",
+      "cover": "Tapa con papel o cinta tu nombre, el número y todo lo demás. Solo tienen que verse tu foto y tu fecha de nacimiento.",
+      "documentChosen": "Tu documento",
+      "again": "Repetir la foto",
+      "selfie": "2. Un selfie",
+      "why": "Para comprobar que eres la persona del documento.",
+      "take": "Hacerme un selfie",
+      "selfieAgain": "Repetir el selfie",
+      "selfieChosen": "Tu selfie",
+      "kept": "Se guarda cifrado, solo lo ve quien modera y se borra en cuanto lo decida, o a los 14 días.",
+      "send": "Enviar",
+      "later": "Ahora no",
+      "error": {
+        "noCamera": "Sin permiso no podemos usar la cámara. Puedes darlo en los ajustes del móvil.",
+        "unreadable": "No hemos podido abrir esa foto. Prueba con otra.",
+        "notAPhoto": "Uno de los archivos no es una foto que podamos usar. Repítelas.",
+        "tooLarge": "Una de las fotos es demasiado grande. Repítela.",
+        "offline": "No se han enviado. Tus fotos siguen aquí: inténtalo de nuevo."
+      }
+    },
+    "help": {
+      "age": "Demostrar mi edad",
+      "measures": "Avisos y medidas",
+      "rules": "Normas",
+      "contact": "Contacto y quejas",
+      "moderation": "Moderación",
+      "unopened": "No hemos podido abrir la página. Comprueba que tienes un navegador."
+    },
+    "code": {
+      "title": "Entrar en moderación",
+      "body": "Abre la página de moderación en tu ordenador y escribe este código. Después te pedirá el de tu aplicación de códigos.",
+      "create": "Crear un código",
+      "another": "Crear otro código",
+      "left": "Caduca en {{left}}",
+      "over": "Ese código ha caducado."
+    },
+    "refused": "Mientras revisamos tu perfil no puedes hacerlo."
   }
 }

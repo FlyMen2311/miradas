@@ -19,6 +19,12 @@ appId: app.miradas
 - inputText: ${output.code}
 - tapOn: "Entrar"
 - extendedWaitUntil:
+    visible: "Antes de empezar"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Acepto las normas"
+- tapOn: "Acepto las normas"
+- extendedWaitUntil:
     visible: "¿Cuándo naciste?"
     timeout: 15000
 - inputText: "3"

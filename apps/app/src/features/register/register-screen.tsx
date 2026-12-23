@@ -36,7 +36,7 @@ export function RegisterScreen() {
         if (step === 'birthDate') return <BirthDateScreen onSaved={reload} />;
         if (step === 'photo') {
           return (
-            <PhotoScreen onSaved={replace}>
+            <PhotoScreen me={me} onSaved={replace}>
               {/* The answers can be looked over and changed before the last step. */}
               <Button
                 kind="secondary"
