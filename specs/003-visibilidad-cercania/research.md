@@ -100,3 +100,27 @@ de ubicación en segundo plano. Se hace en la 009; aquí queda el aviso previo q
 La segunda persona es un script que usa la API. La posición se pone con `adb emu geo fix`, porque la de Maestro sale marcada
 como simulada y el servidor la rechaza, como debe. El flujo espera los 5 minutos de verdad: no hay ningún atajo que pueda
 llegar a producción.
+
+## D15. Seguir visible en Android al cerrar la app (2026-12-23)
+**Decisión**: el servicio en primer plano deja de pararse al quitar la app de las recientes (`killServiceOnDestroy: false`), con el
+mismo permiso «mientras se usa la app». Sustituye a esa parte de D1. En iPhone no cambia nada.
+**Lo que hay que resolver**: al cerrar la app se pierde su memoria, y hoy la tarea se para si no la encuentra. Pasa a guardar en el
+móvil, cifrado, solo hasta cuándo es visible, si va de viaje y el punto de partida, y lo borra al terminar por cualquier motivo.
+**Quién la para**: cada posición mira primero si ha pasado la hora, si la sesión sigue valiendo, si el servidor la da por oculta y si
+se ha alejado 300 metros. Además, un aviso del sistema a la hora de fin la para aunque no llegue ninguna posición.
+**Si Android mata el proceso** y lo levanta después, no se reanuda: se para y quita la notificación. Nadie vuelve a ser visible solo.
+**Descartado**: permiso «siempre»; arrancar al encender el móvil.
+
+## D16. «Ocultarme» en la notificación
+**Problema**: `expo-location` 58.0.24 no admite botones en su notificación.
+**Decisión**: un módulo propio pequeño, solo para Android, que añade el botón a esa misma notificación. Al tocarlo se para el
+servicio en el momento y una tarea sin pantalla avisa al servidor; sin conexión, vale lo de siempre: deja de enviar y el servidor
+lo aplica al volver la conexión o al acabar el tiempo.
+**Descartado**: `expo-notifications`, que pondría una segunda notificación; modificar `expo-location`, que se rompería en cada
+actualización.
+
+## D17. Menos batería estando quieto
+**Decisión**: tras 5 minutos sin moverse más que el error de la señal, se pide la posición cada 60 segundos en vez de cada 30. Al
+primer movimiento mayor, vuelve a 30.
+**Por qué 60 y no más**: para coincidir, la posición del otro tiene que ser de hace menos de 90 segundos (D6).
+**Por medir**: si el sistema deja cambiar el intervalo con la app cerrada. Si no, se deja en 30 con la app cerrada y se dice.

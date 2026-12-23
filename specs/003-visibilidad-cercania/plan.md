@@ -90,3 +90,31 @@ packages/api-client/            cliente generado
 | --- | --- | --- |
 | Vale cifrado en cada tarjeta | Sin él, quien acosa evita la denuncia desapareciendo antes (D9) | Guardar un rato las coincidencias borradas: incumple FR-018 |
 | La CI espera 5 minutos reales | Un tiempo configurable podría llegar a producción | Bajar el tiempo en las pruebas |
+
+## Cambio del 2026-12-23: seguir visible al cerrar la app
+
+Estado: aprobado por el propietario el 2026-12-23. Se hace después de la 005.
+
+Solo Android, FR-020, FR-021 y SC-010 (D15 a D17). El servidor, los datos y la API no cambian. Ninguna dependencia ni permiso nuevo.
+
+1. **Medir antes de construir**, en el emulador, con una versión de usar y tirar: que lleguen posiciones 10 minutos después de cerrar
+   la app, que el botón pare el servicio y que se pueda cambiar el intervalo. Si lo primero falla, se para y se consulta.
+2. Tarea que funciona sin la app abierta y se para sola, con sus reglas probadas antes.
+3. Botón en la notificación y sus textos; en iPhone, la explicación.
+4. Intervalo según el movimiento.
+5. Emulador de extremo a extremo: cerrar la app, seguir coincidiendo, «Ocultarme» y fin del tiempo.
+
+| Principio | Cómo se cumple |
+| --- | --- |
+| II. Seguridad | Nunca más allá del tiempo elegido, notificación siempre a la vista, y ante la duda queda oculto. Cada forma de parar, un test. |
+| III. Privacidad | El punto de partida sigue sin salir del móvil, se guarda cifrado y se borra al terminar. |
+| VIII. Un código | El módulo propio es solo para Android, porque en iPhone el sistema no lo permite. |
+
+| Riesgo | Qué se hace |
+| --- | --- |
+| Una marca cierra el servicio igualmente | Queda oculto y la app lo explica al abrirla; se prueba en móviles reales (T050) |
+| Google Play pide justificar el servicio | Ya está previsto en la 009; el vídeo enseñará también el botón |
+
+| Excepción | Por qué | Alternativa descartada |
+| --- | --- | --- |
+| Código nativo propio | Es la única forma de tener el botón sin una segunda notificación (D16) | `expo-notifications` |
