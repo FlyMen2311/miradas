@@ -93,5 +93,7 @@ appId: app.miradas
     element: "Marcar en secreto"
 - tapOn: "Marcar en secreto"
 - extendedWaitUntil:
-    visible: "Quitar la marca de Eva"
+    visible: "Le has marcado en secreto."
     timeout: 15000
+- scrollUntilVisible:
+    element: "Quitar la marca de Eva"
