@@ -6,10 +6,10 @@
 | 002 | Identidad y perfil     | Cuenta con Google o correo, registro con sus preguntas, foto, borrado                       | En curso  |
 | 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | En curso  |
 | 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | En curso  |
-| 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | Pendiente |
+| 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | En spec   |
 | 006 | Segunda oportunidad    | Marcar a quien viste; si es mutuo y os volvéis a cruzar, aviso a los dos                    | Pendiente |
 | 007 | Seguridad              | Bloquear, denunciar, moderar y suspender                                                    | Pendiente |
-| 008 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje                                            | Pendiente |
+| 008 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje, has coincidido                            | Pendiente |
 | 009 | Lanzamiento            | Servidor, copias, textos legales, App Store y Google Play                                   | Pendiente |
 
 La app no se abre a nadie sin la 007.
@@ -59,10 +59,11 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | 003 | Ubicación en segundo plano: aviso propio antes del permiso del sistema, explicando para qué, y solo para quien lo activa | Google Play exige declaración y vídeo; Apple 5.1.5 pide justificarlo |
 | 003 | Filtrar por nacionalidad, solo después de la revisión del asesor legal | Normas contra la discriminación de las dos tiendas; RGPD |
 | 007 | Denunciar, bloquear, filtrar contenido y un contacto para quejas | Apple 1.2 y Google Play: contenido de usuarios |
+| 008 | «Has coincidido con alguien»: sin nombre ni foto, con algo de retraso para que no diga quién está al lado, y se puede apagar en el perfil | Propietario, 2026-12-23; principio II |
 | 009 | Las copias de seguridad caducan en 30 días o menos, para que una cuenta borrada desaparezca también de ellas | RGPD; spec 002, FR-007 |
 | 009 | Política de privacidad, ficha de privacidad de Apple y de seguridad de datos de Google | Las dos tiendas |
 | 009 | Declarar el servicio de ubicación en primer plano, con un vídeo, y la de ubicación en segundo plano si Google la pide | Google Play; spec 003 |
-| 009 | Aviso legal sobre la ubicación, los bloqueos y las denuncias que se guardan 1 año, revisado por el asesor | RGPD; spec 003, FR-015 |
+| 009 | Aviso legal sobre la ubicación, los bloqueos y las denuncias que se guardan 1 año, con sus mensajes, y los 7 días de las conversaciones terminadas (005, FR-016 y FR-017), revisado por el asesor | RGPD; spec 003, FR-015 |
 | 009 | Probar en un iPhone real que la ubicación sigue con el móvil bloqueado, y hacer en él la lista de la 003 | Spec 003, `checklists/manual.md` |
 | 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
 | 009 | Comprobar el logotipo y el nombre en los registros de marcas (EUIPO y OEPM): hay apps de citas llamadas «Wink» y caras con guiño registradas | Propietario |

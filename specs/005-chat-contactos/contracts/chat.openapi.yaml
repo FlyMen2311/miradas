@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  title: Miradas, chat (spec 005)
+  version: 1.0.0
+  description: |
+    Se añade a /v1. Todas las rutas piden sesión. Una conversación ajena, terminada o inexistente da el mismo 404.
+    WebSocket en /v1/live, con la misma sesión: el servidor envía {"type":"changed"} o {"type":"changed","chat":"<id>"} y nada más.
+    POST /v1/blocks y POST /v1/reports (spec 003) no cambian: la denuncia guarda los mensajes por su cuenta.
+security: [{ session: [] }]
+paths:
+  /v1/looks:
+    get:
+      operationId: getLooks
+      description: Ya existe (spec 004). Añade `unreadChats`, cuántas conversaciones tienen mensajes sin leer.
+      responses:
+        '200': { description: Números de «Miradas» }
+  /v1/chats:
+    get:
+      operationId: getChats
+      description: Con quién me he mirado. Primero la conversación más reciente; las que no tienen mensajes, al final.
+      parameters:
+        - { name: after, in: query, schema: { type: string, maxLength: 200 } }
+      responses:
+        '200': { description: Página, content: { application/json: { schema: { $ref: '#/components/schemas/Chats' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+  /v1/chats/{id}:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      operationId: getChat
+      responses:
+        '200': { description: La conversación, content: { application/json: { schema: { $ref: '#/components/schemas/Chat' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+    delete:
+      operationId: endChat
+      description: Deshacer el contacto. Repetirlo da 204.
+      responses:
+        '204': { description: Hecho }
+  /v1/chats/{id}/messages:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    get:
+      operationId: getMessages
+      description: 50 como mucho, en orden. Sin parámetros, los últimos; `before` o `after`, a partir de ese número.
+      parameters:
+        - { name: before, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: after, in: query, schema: { type: integer, minimum: 0 } }
+      responses:
+        '200': { description: Mensajes, content: { application/json: { schema: { $ref: '#/components/schemas/Messages' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/chats/{id}/messages/{messageId}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+      - { name: messageId, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      operationId: sendMessage
+      description: El móvil elige el identificador. Repetirlo con el mismo texto responde lo mismo y no lo duplica.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text]
+              properties: { text: { type: string, minLength: 1, maxLength: 4000, description: 1.000 caracteres tras recortar } }
+      responses:
+        '200': { description: Guardado, content: { application/json: { schema: { $ref: '#/components/schemas/Message' } } } }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409': { description: 'WAIT_FOR_ANSWER: 10 seguidos sin que haya contestado nunca', content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+        '429':
+          description: Más de 30 en un minuto
+          headers: { Retry-After: { schema: { type: integer } } }
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  /v1/chats/{id}/read:
+    parameters: [{ $ref: '#/components/parameters/Id' }]
+    put:
+      operationId: markChatRead
+      description: Hasta qué mensaje he leído. Nunca baja. La otra persona no se entera.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [number]
+              properties: { number: { type: integer, minimum: 0 } }
+      responses:
+        '204': { description: Hecho }
+        '400': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/ended-chats:
+    get:
+      operationId: getEndedChats
+      description: Terminadas por la otra persona hace menos de 7 días, en orden de identificador. Sin motivo ni fecha.
+      responses:
+        '200':
+          description: Todas
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [chats]
+                properties: { chats: { type: array, items: { $ref: '#/components/schemas/EndedChat' } } }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Error: { description: Error, content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } } }
+  schemas:
+    Error:
+      type: object
+      required: [code]
+      properties: { code: { type: string } }
+    Message:
+      type: object
+      required: [id, number, mine, text, sentAt]
+      properties:
+        id: { type: string, format: uuid }
+        number: { type: integer, minimum: 1 }
+        mine: { type: boolean }
+        text: { type: string }
+        sentAt: { type: string, format: date-time }
+    Messages:
+      type: object
+      required: [messages, more]
+      properties:
+        messages: { type: array, maxItems: 50, items: { $ref: '#/components/schemas/Message' } }
+        more: { type: boolean, description: Quedan más en la dirección pedida }
+    Chat:
+      type: object
+      description: La foto está en /v1/looks/mutual/{id}/photo (spec 004), con el mismo identificador.
+      required: [id, name, age, ticket, unread, opened]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        age: { type: integer }
+        ticket: { type: string, description: Para bloquear o denunciar }
+        last: { $ref: '#/components/schemas/Message' }
+        unread: { type: integer, minimum: 0 }
+        opened: { type: boolean, description: Si yo la he abierto alguna vez }
+    Chats:
+      type: object
+      required: [chats]
+      properties:
+        chats: { type: array, items: { $ref: '#/components/schemas/Chat' } }
+        next: { type: string, description: Para pedir la página siguiente }
+    EndedChat:
+      type: object
+      required: [id, name, ticket]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        ticket: { type: string }
