@@ -1,4 +1,7 @@
 import { useIsFocused, useRouter } from 'expo-router';
+import Blend from 'lucide-react-native/icons/blend';
+import Eye from 'lucide-react-native/icons/eye';
+import UserRound from 'lucide-react-native/icons/user-round';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { SectionMenu } from '@/ui/section-menu';
@@ -6,6 +9,7 @@ import { meeting, newMutual, useLooks } from './looks';
 import { totalNew } from './looks-state';
 
 const SECTIONS = ['nearby', 'looks', 'profile'] as const;
+const ICONS = { nearby: Blend, looks: Eye, profile: UserRound };
 type Section = (typeof SECTIONS)[number];
 const RETRY_MS = 5_000;
 
@@ -54,6 +58,7 @@ export function Sections({ current }: { current: Section }) {
       items={SECTIONS.map((key) => ({
         key,
         label: t(`sections.${key}`),
+        icon: ICONS[key],
         count: key === 'looks' ? count : 0,
         spoken: t('sections.new', { label: t(`sections.${key}`), count }),
       }))}

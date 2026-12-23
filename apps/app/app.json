@@ -27,9 +27,8 @@
         "android.permission.RECEIVE_BOOT_COMPLETED"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#EEF7F3",
+        "backgroundColor": "#C9F59E",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -39,7 +38,15 @@
       "expo-status-bar",
       "expo-font",
       "expo-localization",
-      "expo-splash-screen",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#EEF7F3",
+          "dark": { "image": "./assets/splash-icon.png", "backgroundColor": "#061513" }
+        }
+      ],
       ["expo-secure-store", { "faceIDPermission": false }],
       "expo-web-browser",
       [

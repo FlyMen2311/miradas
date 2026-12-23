@@ -1,6 +1,8 @@
 // The answers of sign-up, to read and change (spec 002, story 3). The birth date is shown but cannot be changed.
 import { type Me, withdrawSeeks } from '@miradas/api-client';
 import { useRouter } from 'expo-router';
+import Camera from 'lucide-react-native/icons/camera';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
@@ -22,6 +24,9 @@ import { hideHere } from '@/features/visibility/visibility';
 import { Button } from '@/ui/button';
 import { CancelButton } from '@/ui/cancel-button';
 import { FormScreen } from '@/ui/form-screen';
+import { GlassPanel } from '@/ui/glass-panel';
+import { Icon } from '@/ui/icon';
+import { Springy } from '@/ui/springy';
 import { Text } from '@/ui/text';
 
 const QUESTIONS = {
@@ -85,32 +90,46 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
 
   return (
     <FormScreen
+      bare
       title={t('profile.title')}
       {...(me.complete ? { footer: <Sections current="profile" /> } : {})}
     >
-      {me.hasPhoto && <OwnPhoto version={photoVersion} />}
-      <Button
-        kind="secondary"
-        label={t('profile.change.photo')}
-        onPress={() => setEditing('photo')}
-      />
-      {me.birthDate && (
-        <View className="gap-1">
-          <Text variant="muted">{t('profile.birthDate')}</Text>
-          <Text>{longDate(me.birthDate)}</Text>
-        </View>
-      )}
-      {rows.map(([row, value]) => (
-        <View key={row} className="gap-1">
-          <Text variant="muted">{t(`profile.${row}`)}</Text>
-          <Text>{value}</Text>
-          <Button
-            kind="secondary"
-            label={t(`profile.change.${row}`)}
+      <View className="items-center gap-3">
+        {me.hasPhoto && (
+          <View className="h-40 w-40 overflow-hidden rounded-full border-4 border-accent bg-glass">
+            <OwnPhoto version={photoVersion} />
+          </View>
+        )}
+        <Button
+          kind="secondary"
+          icon={Camera}
+          label={t('profile.change.photo')}
+          onPress={() => setEditing('photo')}
+        />
+      </View>
+      <GlassPanel className="px-5 py-2">
+        {me.birthDate && (
+          <View className="gap-1 py-3">
+            <Text variant="caption">{t('profile.birthDate')}</Text>
+            <Text variant="strong">{longDate(me.birthDate)}</Text>
+          </View>
+        )}
+        {rows.map(([row, value]) => (
+          <Springy
+            key={row}
+            accessibilityLabel={t(`profile.change.${row}`)}
+            accessibilityValue={{ text: value }}
+            className="min-h-button flex-row items-center gap-3 border-t border-glass-border py-3"
             onPress={() => setEditing(row)}
-          />
-        </View>
-      ))}
+          >
+            <View className="flex-1 gap-1">
+              <Text variant="caption">{t(`profile.${row}`)}</Text>
+              <Text variant="strong">{value}</Text>
+            </View>
+            <Icon of={ChevronRight} colour="--color-text-muted" />
+          </Springy>
+        ))}
+      </GlassPanel>
       {me.seeks && (
         <Button
           kind="secondary"

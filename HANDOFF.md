@@ -54,11 +54,14 @@
      `chore/field-test`): registro, visible, coincidir a los 6 minutos, quitar, deshacer, ocultarse y denunciar, bien. Del
      bloqueo directo solo se abrió el aviso. La posición era puesta a mano: no sustituye a T050.
    - Texto por mejorar: al quitar a la única persona, «Cerca» dice «Todavía no hay nadie».
-6. Spec 004 (`specs/004-miradas/`): las 35 tareas hechas, y el recorrido de la CI pasado también en local. El servidor está en `main` (PR #23) y la app en la PR #25, con permiso
-   del propietario para fusionar las dos en verde (2026-12-23). Comprobado el 2026-12-23: 243 tests de la API, 120 de la app,
+6. Spec 004 (`specs/004-miradas/`): las 35 tareas hechas y en `main` (PR #23 el servidor y #25 la app), con el recorrido
+   de la CI pasado también en local. Comprobado el 2026-12-23: 243 tests de la API, 120 de la app,
    tipos, formato y arquitectura, y el recorrido con dos emuladores (`checklists/manual.md`). Falta el repaso del propietario.
    El hook que impide empujar a `main` ya mira a dónde va cada push y no la rama (PR #24, fusionada).
+   El rediseño y el logotipo «El guiño» están en `main` (PR #26, 2026-12-23).
    Spec 005 (`specs/005-chat-contactos/`, rama `005-chat-contactos`): completa, a la espera de que el
    propietario la apruebe. Después, el plan y las tareas.
+   El propietario aceptó el 2026-12-23 preparar el cambio de la 003 para seguir visible al cerrar la app en Android con
+   menos batería; tiene que aprobar el texto antes de programarlo.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

@@ -1,8 +1,11 @@
 import type { Person } from '@miradas/api-client';
+import ChevronLeft from 'lucide-react-native/icons/chevron-left';
+import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
-import { Button } from '@/ui/button';
+import { RoundButton } from '@/ui/round-button';
+import { Text } from '@/ui/text';
 import { Carousel } from './carousel';
 import type { From } from './person-card';
 
@@ -33,25 +36,26 @@ export function Pager({
     <>
       <Carousel people={people} index={index} onIndex={move} from={from} />
       {people.length > 1 && (
-        <View className="flex-row gap-3">
-          <View className="flex-1">
-            <Button
-              kind="secondary"
-              label={t('nearby.previous')}
-              disabled={index === 0}
-              accessibilityState={{ disabled: index === 0 }}
-              onPress={() => move(index - 1)}
-            />
-          </View>
-          <View className="flex-1">
-            <Button
-              kind="secondary"
-              label={t('nearby.next')}
-              disabled={index === people.length - 1}
-              accessibilityState={{ disabled: index === people.length - 1 }}
-              onPress={() => move(index + 1)}
-            />
-          </View>
+        <View className="flex-row items-center justify-center gap-6">
+          <RoundButton
+            bare
+            icon={ChevronLeft}
+            label={t('nearby.previous')}
+            disabled={index === 0}
+            accessibilityState={{ disabled: index === 0 }}
+            onPress={() => move(index - 1)}
+          />
+          <Text variant="strong">
+            {t('nearby.place', { place: index + 1, total: people.length })}
+          </Text>
+          <RoundButton
+            bare
+            icon={ChevronRight}
+            label={t('nearby.next')}
+            disabled={index === people.length - 1}
+            accessibilityState={{ disabled: index === people.length - 1 }}
+            onPress={() => move(index + 1)}
+          />
         </View>
       )}
     </>

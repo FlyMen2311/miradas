@@ -14,6 +14,7 @@ import { useSignedIn } from '@/features/auth/use-signed-in';
 import { useLooksOf } from '@/features/looks/looks';
 import { useVisibilityOf } from '@/features/visibility/use-visibility';
 import { VisibilityBar } from '@/features/visibility/visibility-bar';
+import { Opening } from '@/ui/opening';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -61,6 +62,7 @@ export default function RootLayout() {
         <Stack.Screen name="registro/no-puedes" />
       </Stack>
       {signedIn && <VisibilityBar />}
+      <Opening />
     </>
   );
 }

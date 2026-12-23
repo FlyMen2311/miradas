@@ -264,6 +264,7 @@
     "unseen": "Ahora no podemos mostrar su foto.",
     "previous": "Anterior",
     "next": "Siguiente",
+    "place": "{{place}} de {{total}}",
     "remove": "Quitar",
     "removed": "Has quitado a {{name}} de tu «Cerca». No lo sabrá.",
     "undo": "Deshacer",

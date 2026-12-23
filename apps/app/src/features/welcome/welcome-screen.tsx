@@ -1,12 +1,13 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { SafeAreaView as NativeSafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 import { ServerNotice } from '@/features/server-status/server-notice';
 import { useServerStatus } from '@/features/server-status/use-server-status';
 import { Button } from '@/ui/button';
 import { GlassPanel, GlassScreen } from '@/ui/glass-panel';
+import { Radar } from '@/ui/radar';
 import { Rise } from '@/ui/rise';
 import { Text } from '@/ui/text';
 
@@ -27,8 +28,11 @@ export function WelcomeScreen() {
           contentContainerClassName="grow justify-end gap-6 px-6 pb-6 pt-12"
           showsVerticalScrollIndicator={false}
         >
+          <View className="grow justify-center">
+            <Radar searching />
+          </View>
           <Rise order={0} className="gap-3">
-            <Text variant="title">{t('welcome.name')}</Text>
+            <Text variant="display">{t('welcome.name')}</Text>
             <Text variant="muted">{t('welcome.tagline')}</Text>
           </Rise>
 

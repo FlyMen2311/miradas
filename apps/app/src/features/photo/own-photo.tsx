@@ -9,7 +9,7 @@ export function OwnPhoto({ version }: { version: number }) {
       path={`/me/photo?v=${version}`}
       label={t('photo.own')}
       unseen={t('photo.error.unseen')}
-      className="aspect-square w-full rounded-button"
+      className="aspect-square w-full"
     />
   );
 }

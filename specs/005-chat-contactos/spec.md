@@ -14,6 +14,8 @@ pueda dejarlo cuando quiera sin dar explicaciones. Es lo que viene después de �
 - Q: ¿Qué se puede enviar? → A: Solo texto y emojis.
 - Q: ¿Ve quien escribe si han leído su mensaje? → A: No.
 - Q: ¿Se envían mensajes con una denuncia desde el chat? → A: Los últimos 50, avisando antes de enviarla.
+- Q: ¿Se puede denunciar cuando la otra persona ya ha terminado la conversación? → A: Sí, durante 7 días, desde
+  «Conversaciones terminadas». El servidor guarda los mensajes ocultos ese tiempo y después los borra.
 
 ## Historias de usuario
 
@@ -65,18 +67,25 @@ bloqueando y denunciando.
 
 1. **Dada** una conversación, **cuando** toco «Deshacer contacto» y lo confirmo, **entonces** desaparecen para los dos la
    conversación, sus mensajes y el contacto, y ninguno puede volver a escribir al otro.
-2. **Dado** que la otra persona ha deshecho el contacto, **cuando** vuelvo a «Miradas», **entonces** ya no está, sin ningún
-   aviso ni explicación, igual que si me hubiera bloqueado o borrado su cuenta.
+2. **Dado** que la otra persona ha terminado una conversación en la que había mensajes, **cuando** vuelvo a «Miradas»,
+   **entonces** ya no está en la lista y su nombre sale 7 días en «Conversaciones terminadas», sin foto, sin mensajes y sin
+   explicación: es igual si deshizo el contacto, me bloqueó, me denunció o borró su cuenta.
 3. **Dada** una conversación, **cuando** quiero bloquear o denunciar, **entonces** lo tengo a un toque, con las mismas
    reglas que en «Cerca».
 4. **Dado** que denuncio a alguien con quien he hablado, **cuando** voy a enviar la denuncia, **entonces** leo antes que se
    mandan con ella los últimos 50 mensajes de los dos y que se guardan 1 año; al enviarla, esa persona queda bloqueada.
+5. **Dada** una conversación terminada hace menos de 7 días, **cuando** toco «Denunciar», **entonces** puedo hacerlo como si
+   siguiera abierta, y se mandan los últimos 50 mensajes aunque yo ya no pueda leerlos.
 
 ## Casos límite
 
 - He leído un mensaje y no contesto: quien lo envió ve lo mismo que si no lo hubiera abierto.
 - Me denuncia alguien con quien he hablado: veo lo mismo que si hubiera deshecho el contacto.
 - La conversación tiene menos de 50 mensajes: se mandan todos. Si está vacía, la denuncia va sin mensajes y no se avisa.
+- La otra persona escribe algo grave y termina la conversación enseguida, o borra su cuenta: puedo denunciarla 7 días.
+- La conversación terminada no tenía ningún mensaje: no sale en «Conversaciones terminadas».
+- Quien termina la conversación no la ve en «Conversaciones terminadas»: puede denunciar antes de terminarla.
+- Borro mi cuenta: pierdo mis conversaciones terminadas.
 - Uno envía un mensaje a la vez que el otro deshace el contacto o bloquea: el mensaje no se entrega ni se guarda.
 - Tengo la conversación abierta cuando la otra persona lo deja: la pantalla dice «Esta conversación ya no está disponible»
   y vuelve a «Miradas». Es la misma frase para deshacer, bloquear y borrar la cuenta.
@@ -103,12 +112,14 @@ bloqueando y denunciando.
   línea, si ha leído un mensaje ni dónde está. El servidor tampoco DEBE decirlo.
 - **FR-006**: de cada mensaje DEBE verse la hora en que se envió, agrupada por días.
 - **FR-007**: el servidor DEBE contar las conversaciones con mensajes sin leer, y leerlas en un móvil DEBE valer para todos.
-- **FR-008**: deshacer el contacto DEBE pedir confirmación, valer para los dos a la vez, borrar los mensajes y no avisar. El
-  otro NO DEBE poder distinguirlo de un bloqueo ni de una cuenta borrada, tampoco por lo que responde el servidor.
+- **FR-008**: deshacer el contacto DEBE pedir confirmación, valer para los dos a la vez, quitar los mensajes de la vista de
+  los dos y no avisar. El otro NO DEBE poder distinguirlo de un bloqueo, una denuncia ni una cuenta borrada, tampoco por lo
+  que responde el servidor. La confirmación DEBE decir que los mensajes se guardan ocultos 7 días por si hay una denuncia.
 - **FR-009**: quienes deshacen un contacto NO DEBEN aparecer en el «Cerca» del otro ni poder mirarse hasta 30 días después.
 - **FR-010**: bloquear y denunciar DEBEN estar a un toque en la conversación y en la lista, con las reglas de la 003.
   Bloquear borra la conversación para los dos.
-- **FR-011**: borrar la cuenta DEBE borrar sus conversaciones enteras, con los mensajes de los dos, salvo la copia de FR-016.
+- **FR-011**: borrar la cuenta DEBE terminar sus conversaciones para los dos. Sus mensajes se borran a los 7 días (FR-017),
+  salvo la copia de una denuncia (FR-016). Antes de borrar la cuenta se dice.
 - **FR-012**: el texto de un mensaje NO DEBE aparecer en registros, direcciones ni avisos del sistema.
 - **FR-013**: una persona DEBE poder enviar como máximo 30 mensajes por minuto en total, y 10 seguidos a quien todavía no le
   ha contestado nunca. Se cuentan en el servidor.
@@ -119,6 +130,9 @@ bloqueando y denunciando.
 - **FR-016**: denunciar a alguien con quien se ha hablado, desde cualquier pantalla, DEBE guardar con la denuncia una copia
   de los últimos 50 mensajes de los dos, después de avisarlo. La copia solo sirve para revisar la denuncia, no la puede
   leer ningún usuario y se borra con ella al año, aunque alguno borre antes su cuenta.
+- **FR-017**: al terminar una conversación con mensajes, por lo que sea, el servidor DEBE guardar ocultos 7 días los últimos
+  50, y el nombre de quien la terminó, solo para que la otra persona pueda denunciar. Ninguno de los dos puede leerlos. A
+  los 7 días, o cuando ya no quede quien pueda denunciar, se borran.
 
 ## Entidades
 
@@ -126,7 +140,8 @@ bloqueando y denunciando.
 - **Mensaje**: de quién, en qué contacto, el texto y cuándo se envió.
 - **Leído hasta**: por persona y contacto, el último mensaje que ha visto.
 - **Copia de la denuncia**: los últimos 50 mensajes, con quién escribió cada uno y cuándo. Dura lo que la denuncia: 1 año.
-- **Contacto deshecho**: qué dos personas y hasta cuándo no vuelven a verse. No guarda quién lo deshizo ni nada de lo hablado.
+- **Contacto deshecho**: qué dos personas y hasta cuándo no vuelven a verse. No guarda nada de lo hablado.
+- **Conversación terminada**: quién puede denunciar, a quién, su nombre, los últimos 50 mensajes ocultos y cuándo se borra.
 
 ## Criterios de éxito
 
@@ -136,8 +151,8 @@ bloqueando y denunciando.
 - **SC-004**: nadie puede escribir a alguien con quien no se ha mirado, ni leer una conversación ajena, en ninguna prueba.
 - **SC-005**: comparando lo que ve y recibe quien se queda, no hay diferencia entre contacto deshecho, bloqueo, denuncia y
   cuenta borrada, ni entre un mensaje leído y uno sin leer.
-- **SC-006**: 5 segundos después de deshacer un contacto con conexión, no queda ningún mensaje suyo guardado,
-  salvo lo que se haya enviado con una denuncia.
+- **SC-006**: 5 segundos después de terminar una conversación con conexión, ninguno de los dos puede leer sus mensajes, y
+  pasados 7 días no queda ninguno guardado, salvo la copia de una denuncia.
 - **SC-007**: en las pantallas nuevas no hay fallos de contraste ni objetivos táctiles de menos de 44 puntos.
 
 ## Fuera de alcance
