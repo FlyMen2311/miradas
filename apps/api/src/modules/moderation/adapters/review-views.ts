@@ -1,7 +1,9 @@
 import { asText, page } from '../../../pages/page';
 import { yearsOld } from '../../encounters/domain/can-meet';
+import type { AgeChecking } from '../application/age-check';
 import type { Appealing } from '../application/appeals';
-import type { AppealFile, CaseFile, ReadReport } from '../application/ports';
+import type { KeepEvidence } from '../application/keep-evidence';
+import type { AgeFile, AppealFile, CaseFile, ReadReport } from '../application/ports';
 import type { Review } from '../application/review';
 import { isPossible, MEASURES, type MeasureKind, RULES, type Rule } from '../domain/measures';
 
@@ -40,9 +42,14 @@ const deadline = (dueAt: Date, late: boolean, now: Date) =>
     ? `<span class="late">Fuera de plazo desde hace ${plural(hours(dueAt, now), 'hora', 'horas')}</span>`
     : `Quedan ${plural(hours(now, dueAt), 'hora', 'horas')}`;
 
+const section = (title: string, items: string[]) =>
+  `<h2>${title}</h2>${items.length > 0 ? `<ol>${items.join('')}</ol>` : '<p>No hay ninguna.</p>'}`;
+
 export function listPage(
   cases: Awaited<ReturnType<Review['list']>>,
   appeals: Awaited<ReturnType<Appealing['waiting']>>,
+  ages: Awaited<ReturnType<AgeChecking['waiting']>>,
+  proofs: Awaited<ReturnType<KeepEvidence['pending']>>,
   now: Date,
 ): string {
   const items = cases.map(({ id, reports, hidden, dueAt, late }) => {
@@ -54,10 +61,19 @@ export function listPage(
     ({ id, createdAt, dueAt, late }) =>
       `<li><a href="${LIST}/reclamaciones/${id}">Reclamación del ${when.format(createdAt)}</a><br>${deadline(dueAt, late, now)}</li>`,
   );
+  const toProve = ages.map(
+    ({ id, sentAt, dueAt, late }) =>
+      `<li><a href="${LIST}/edades/${id}">Enviada el ${when.format(sentAt)}</a><br>${deadline(dueAt, late, now)}</li>`,
+  );
+  const kept = proofs.map(
+    ({ id, createdAt }) =>
+      `<li>Conservada el ${when.format(createdAt)}<br>Identificador: ${id}
+<form method="post" action="${LIST}/pruebas/${id}"><label for="ref-${id}">Referencia de la comunicación</label><input class="field" id="ref-${id}" name="reference" maxlength="200" autocomplete="off" required><button>Anotar que se ha comunicado</button></form></li>`,
+  );
   return page(
     'Por revisar',
     `<h2>Denuncias</h2>${items.length > 0 ? `<ol>${items.join('')}</ol>` : '<p>No hay ninguna.</p>'}
-<h2>Reclamaciones</h2>${asked.length > 0 ? `<ol>${asked.join('')}</ol>` : '<p>No hay ninguna.</p>'}
+${section('Edades por comprobar', toProve)}${section('Reclamaciones', asked)}${section('Pruebas por comunicar', kept)}
 <form method="post" action="${LIST}/salir"><button>Salir</button></form>`,
   );
 }
@@ -109,6 +125,12 @@ ${hidden ? '<p>Su perfil está oculto hasta que decidas.</p>' : ''}${provedAge ?
 <p>No digas quién ha denunciado, cuándo ni en qué conversación.</p>
 <textarea class="field" id="note" name="note" maxlength="500" rows="5">${asText(note)}</textarea>
 <button>Decidir</button></form>
+<h2>Si hay abuso de menores</h2>
+<p>Esto suspende la cuenta para siempre, retira la foto y guarda la prueba cifrada para las autoridades. No lo uses para nada más. No se le dice el motivo.</p>
+<form method="post" action="${address}/conservar">
+<input type="hidden" name="reports" value="${reports.map((one) => one.id).join(',')}">
+<label class="sure"><input type="checkbox" name="sure" value="yes" required> He visto abuso o explotación de menores</label>
+<button>Conservar y comunicar</button></form>
 <p><a href="${LIST}">Volver sin decidir</a></p>`,
     error,
   );
@@ -134,6 +156,28 @@ ${file.reports.length > 0 ? `<h2>Por estas denuncias</h2><ol>${file.reports.map(
 <textarea class="field" id="answer" name="answer" maxlength="1000" rows="5" required>${asText(answer)}</textarea>
 <button>Responder</button></form>
 <p><a href="${LIST}">Volver sin responder</a></p>`,
+    error,
+  );
+}
+
+export function agePage(id: string, file: AgeFile, now: Date, error?: string): string {
+  const address = `${LIST}/edades/${id}`;
+  const declared = file.birthDate
+    ? `<p>Dice que nació el ${asText(file.birthDate.split('-').reverse().join('/'))} (${yearsOld(file.birthDate, now)} años).</p>`
+    : '';
+  return page(
+    'Comprobar la edad',
+    `${declared}
+<p>Comprueba que la cara es la misma y que el documento dice que tiene 18 años o más. Al decidir se borran las dos imágenes.</p>
+<h2>Documento</h2><img src="${address}/document" alt="Documento de identidad, con los demás datos tapados">
+<h2>Selfie</h2><img src="${address}/selfie" alt="Selfie de la persona">
+<h2>Decidir</h2>
+<form method="post" action="${address}">
+<input type="hidden" name="seen" value="${asText(file.documentKey)}">
+<label for="verdict">Qué has visto</label>
+<select class="field" id="verdict" name="verdict" required><option value="">Elige</option><option value="adult">Es mayor de edad</option><option value="again">No se ve bien o enseña datos de más: pedir otras imágenes</option><option value="minor">Es menor de edad: borrar su cuenta</option></select>
+<button>Decidir</button></form>
+<p><a href="${LIST}">Volver sin decidir</a></p>`,
     error,
   );
 }

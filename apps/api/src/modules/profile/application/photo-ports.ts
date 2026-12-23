@@ -3,7 +3,8 @@ export const PHOTO_CLEANER = Symbol('PhotoCleaner');
 
 /** Where the images are kept, by key. */
 export interface PhotoStore {
-  put(key: string, jpeg: Buffer): Promise<void>;
+  /** A JPEG, if nothing else is said. */
+  put(key: string, file: Buffer, type?: string): Promise<void>;
   get(key: string): Promise<Buffer | null>;
   delete(key: string): Promise<void>;
 }

@@ -112,6 +112,8 @@ export type Decision = {
   reports: string[];
   /** Null dismisses them. */
   measure: { kind: MeasureKind; rule: Rule; note: string } | null;
+  /** What is kept for the authorities, already sealed: the photo goes with it. */
+  evidence?: string;
 };
 
 export type DecisionResult = 'done' | 'ALREADY_DECIDED' | 'NOT_POSSIBLE';
@@ -133,4 +135,72 @@ export interface ReviewNotices {
    * copies of the API do not tell the same.
    */
   pending(now: Date, tell: (to: string[], late: boolean) => Promise<void>): Promise<void>;
+}
+
+/** Closed with a key that is not in the database nor in the store. */
+export interface Seal {
+  close(text: string): string;
+  /** Throws if it was changed. */
+  open(sealed: string): string;
+}
+
+export const AGE_CHECKS = Symbol('AgeChecks');
+
+export type AgeFile = {
+  documentKey: string;
+  selfieKey: string;
+  birthDate: string | null;
+};
+
+export type AgeVerdict = 'adult' | 'minor' | 'again';
+
+/** Not one's own, nor that of someone one has reported. */
+export interface AgeChecks {
+  isAsked(userId: string): Promise<boolean>;
+  queue(keys: string[]): Promise<void>;
+  /** False if it was decided meanwhile. */
+  save(
+    userId: string,
+    keys: { document: string; selfie: string },
+    expiresAt: Date,
+  ): Promise<boolean>;
+  waiting(moderator: string): Promise<{ id: string; sentAt: Date }[]>;
+  read(moderator: string, measure: string): Promise<AgeFile | null>;
+  /** Of age, back to normal; a minor leaves as in spec 002; again, it is asked for once more. */
+  decide(
+    moderator: string,
+    measure: string,
+    documentKey: string,
+    verdict: AgeVerdict,
+    now: Date,
+    expiresAt: Date,
+  ): Promise<boolean>;
+}
+
+export const EVIDENCE = Symbol('Evidence');
+
+/** What has to reach the authorities (research D9). Its content is only read with a command on the server. */
+export interface EvidenceStore {
+  /** All that is known of the person and what was reported; null if it is not a case one can decide on. */
+  collect(
+    moderator: string,
+    id: string,
+  ): Promise<{
+    reports: string[];
+    content: Record<string, unknown>;
+    photoKey: string | null;
+  } | null>;
+  pending(): Promise<{ id: string; createdAt: Date }[]>;
+  /** False if it was already told. */
+  told(id: string, reference: string, now: Date): Promise<boolean>;
+}
+
+export const LEFTOVERS = Symbol('Leftovers');
+
+export interface Leftovers {
+  /** Whoever did not prove their age in time leaves as in spec 002. */
+  removeUnproved(now: Date): Promise<void>;
+  /** What was sent and nobody looked at in time is erased, and asked for again: it is not the person's fault. */
+  askAgain(now: Date, expiresAt: Date): Promise<void>;
+  forget(now: Date): Promise<void>;
 }

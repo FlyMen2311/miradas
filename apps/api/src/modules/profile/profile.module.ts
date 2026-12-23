@@ -6,7 +6,6 @@ import { EncountersModule } from '../encounters/encounters.module';
 import { DrizzleProfileStore } from './adapters/drizzle-profile-store';
 import { MeController } from './adapters/me.controller';
 import { PhotoController } from './adapters/photo.controller';
-import { SharpPhotoCleaner } from './adapters/sharp-photo-cleaner';
 import {
   PHOTO_CLEANER,
   PHOTO_STORE,
@@ -35,7 +34,6 @@ import { PhotoStoreModule } from './photo-store.module';
         new UpdateMe(store, visible, clock),
       inject: [PROFILE_STORE, BeVisible, CLOCK],
     },
-    { provide: PHOTO_CLEANER, useClass: SharpPhotoCleaner },
     {
       provide: SetPhoto,
       useFactory: (

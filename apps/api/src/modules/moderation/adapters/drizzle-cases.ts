@@ -4,6 +4,7 @@ import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
 import {
   ageCheck,
+  keptEvidence,
   measure,
   moderationLog,
   photo,
@@ -98,7 +99,7 @@ export class DrizzleCases implements Cases {
 
   async decide(
     moderator: string,
-    { reports: ids, measure: chosen }: Decision,
+    { reports: ids, measure: chosen, evidence }: Decision,
     now: Date,
   ): Promise<DecisionResult> {
     const about = await this.about(moderator, ids[0] ?? '');
@@ -143,6 +144,13 @@ export class DrizzleCases implements Cases {
           .returning({ id: measure.id });
         decided = row?.id ?? null;
       }
+      if (evidence) {
+        // Under the first: its content carries all the reports of the case.
+        const [first = about.id] = ids;
+        await tx.insert(keptEvidence).values({ report: first, moderator, content: evidence });
+        await tx.insert(moderationLog).values({ moderator, did: 'kept', report: first });
+        if (person) await tx.delete(photo).where(eq(photo.userId, person));
+      }
       if (person) await this.carryOut(tx, person, chosen, now);
       await tx
         .insert(moderationLog)
@@ -178,7 +186,7 @@ export class DrizzleCases implements Cases {
 
   private async about(moderator: string, id: string) {
     const [row] = await this.db
-      .select({ hash: report.reportedHash, person: report.reported })
+      .select({ id: report.id, hash: report.reportedHash, person: report.reported })
       .from(report)
       .where(and(eq(report.id, id), eq(report.state, 'open'), this.notParty(moderator)));
     return row ?? null;

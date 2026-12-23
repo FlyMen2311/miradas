@@ -1260,6 +1260,30 @@ export type CreateModerationCodeResponses = {
 
 export type CreateModerationCodeResponse = CreateModerationCodeResponses[keyof CreateModerationCodeResponses];
 
+export type SendAgeCheckData = {
+    body: {
+        document: Blob | File;
+        selfie: Blob | File;
+    };
+    path?: never;
+    query?: never;
+    url: '/v1/me/age-check';
+};
+
+export type SendAgeCheckErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    409: ErrorDto;
+};
+
+export type SendAgeCheckError = SendAgeCheckErrors[keyof SendAgeCheckErrors];
+
+export type SendAgeCheckResponses = {
+    204: void;
+};
+
+export type SendAgeCheckResponse = SendAgeCheckResponses[keyof SendAgeCheckResponses];
+
 export type PutAppleAuthorizationData = {
     body: AppleAuthorizationDto;
     path?: never;

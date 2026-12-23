@@ -1,14 +1,26 @@
-import { randomBytes, randomInt } from 'node:crypto';
+import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import { Module } from '@nestjs/common';
 import { CLOCK, type Clock } from '../../clock';
+import { CONFIG, type Config } from '../../config/env';
 import { NOTICES, type Notices } from '../chat/application/ports';
 import { ChatModule } from '../chat/chat.module';
 import { BeVisible } from '../encounters/application/be-visible';
 import { EncountersModule } from '../encounters/encounters.module';
-import { PHOTO_STORE, type PhotoStore } from '../profile/application/photo-ports';
+import {
+  PHOTO_CLEANER,
+  PHOTO_STORE,
+  type PhotoCleaner,
+  type PhotoStore,
+} from '../profile/application/photo-ports';
 import { PhotoStoreModule } from '../profile/photo-store.module';
+import { aesSeal } from './adapters/aes-seal';
+import { AgeCheckController } from './adapters/age-check.controller';
+import { CleanUpTimer } from './adapters/clean-up-timer';
+import { DrizzleAgeChecks } from './adapters/drizzle-age-checks';
 import { DrizzleAppeals } from './adapters/drizzle-appeals';
 import { DrizzleCases } from './adapters/drizzle-cases';
+import { DrizzleEvidence } from './adapters/drizzle-evidence';
+import { DrizzleLeftovers } from './adapters/drizzle-leftovers';
 import { DrizzleModerators } from './adapters/drizzle-moderators';
 import { DrizzleRestricted } from './adapters/drizzle-restricted';
 import { DrizzleReviewNotices } from './adapters/drizzle-review-notices';
@@ -21,16 +33,25 @@ import { RulesPages } from './adapters/rules-pages';
 import { StandingController } from './adapters/standing.controller';
 import { checkTotp } from './adapters/totp';
 import { ValkeyEntryCodes } from './adapters/valkey-entry-codes';
+import { AgeChecking } from './application/age-check';
 import { Appealing } from './application/appeals';
+import { CleanUp } from './application/clean-up';
 import { Enforce } from './application/enforce';
 import { Enter } from './application/enter';
+import { KeepEvidence } from './application/keep-evidence';
 import {
+  AGE_CHECKS,
+  type AgeChecks,
   APPEALS,
   type Appeals,
   CASES,
   type Cases,
   ENTRY_CODES,
   type EntryCodes,
+  EVIDENCE,
+  type EvidenceStore,
+  LEFTOVERS,
+  type Leftovers,
   MODERATORS,
   type Moderators,
   RESTRICTED,
@@ -50,7 +71,7 @@ const random = {
 /** Reading the reports and keeping out whoever does harm (spec 007). */
 @Module({
   imports: [ChatModule, EncountersModule, PhotoStoreModule],
-  controllers: [StandingController, EnterPage, ModerationPage, RulesPages],
+  controllers: [StandingController, AgeCheckController, EnterPage, ModerationPage, RulesPages],
   providers: [
     { provide: RESTRICTED, useClass: DrizzleRestricted },
     {
@@ -87,6 +108,43 @@ const random = {
       inject: [APPEALS, CLOCK],
       useFactory: (appeals: Appeals, clock: Clock) => new Appealing(appeals, clock),
     },
+    { provide: AGE_CHECKS, useClass: DrizzleAgeChecks },
+    {
+      provide: AgeChecking,
+      inject: [AGE_CHECKS, PHOTO_STORE, PHOTO_CLEANER, CONFIG, CLOCK],
+      useFactory: (
+        checks: AgeChecks,
+        photos: PhotoStore,
+        cleaner: PhotoCleaner,
+        config: Config,
+        clock: Clock,
+      ) => {
+        const seal = aesSeal(config.IDENTITY_HASH_KEY, 'age-image');
+        return new AgeChecking(checks, photos, cleaner, seal, clock, randomUUID);
+      },
+    },
+    { provide: EVIDENCE, useClass: DrizzleEvidence },
+    {
+      provide: KeepEvidence,
+      inject: [EVIDENCE, CASES, PHOTO_STORE, CONFIG, CLOCK],
+      useFactory: (
+        evidence: EvidenceStore,
+        cases: Cases,
+        photos: PhotoStore,
+        config: Config,
+        clock: Clock,
+      ) => {
+        const seal = aesSeal(config.IDENTITY_HASH_KEY, 'evidence');
+        return new KeepEvidence(evidence, cases, photos, seal, clock);
+      },
+    },
+    { provide: LEFTOVERS, useClass: DrizzleLeftovers },
+    {
+      provide: CleanUp,
+      inject: [LEFTOVERS, CLOCK],
+      useFactory: (leftovers: Leftovers, clock: Clock) => new CleanUp(leftovers, clock),
+    },
+    CleanUpTimer,
     { provide: REVIEW_NOTICES, useClass: DrizzleReviewNotices },
     NoticeTimer,
   ],

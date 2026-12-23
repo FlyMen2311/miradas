@@ -42,18 +42,18 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 - [X] T016 [US1] Lista y ficha en `moderation/adapters/moderation-page.ts`, con test de que no aparecen correos, posiciones, a quién busca ni otras conversaciones (FR-002), y de que la foto solo se abre con esa sesión
 - [X] T017 [US1] Decidir en `moderation/application/decide.ts`, con test: cada medida, gana la primera decisión, nadie resuelve lo suyo, y todo queda anotado (FR-003, FR-005)
 - [X] T018 [US1] Correos de aviso, al llegar una denuncia y al pasarse de plazo, sin datos (FR-004, FR-021), en `moderation/adapters/moderation-timer.ts`, con test
-- [ ] T019 [US1] «Conservar y comunicar» en `moderation/application/keep-evidence.ts`, con test, y el borrador de `docs/proteccion-menores.md` (FR-016; research D9)
+- [X] T019 [US1] «Conservar y comunicar» en `moderation/application/keep-evidence.ts`, con test, y el borrador de `docs/proteccion-menores.md` (FR-016; research D9)
 
 ## Fase 4: Servidor de reclamar, edad y respuesta (historias 4, 5 y 6, P2)
 
 **Objetivo**: que quien recibe una medida pueda contestarla. **Prueba independiente**: por la API y la página de moderación.
 
 - [X] T020 [US4] Test en `apps/api/test/appeals.integration.test.ts` y reclamar en `moderation/application/appeals.ts`: una por medida, 6 meses, aceptarla quita la medida y su efecto al momento (FR-015)
-- [ ] T021 [US5] Test en `apps/api/test/age-check.integration.test.ts` y edad en `moderation/application/age-check.ts`: cifrada, sin metadatos, solo visible para quien modera, borrada al decidir; 14 días sin respuesta o ser menor acaba como en la 002; demostrada, no se vuelve a ocultar por edad (FR-017)
+- [X] T021 [US5] Test en `apps/api/test/age-check.integration.test.ts` y edad en `moderation/application/age-check.ts`: cifrada, sin metadatos, solo visible para quien modera, borrada al decidir; 14 días sin respuesta o ser menor acaba como en la 002; demostrada, no se vuelve a ocultar por edad (FR-017)
 - [X] T022 [US6] Respuesta a quien denunció, sin decir de quién ni qué medida, en `moderation/application/standing.ts`, con test (FR-020)
 - [X] T023 [P] [US6] Páginas `/normas`, `/proteccion-menores` y `/contacto` en `moderation/adapters/rules-pages.ts`, legibles sin cuenta (FR-016, FR-018)
 - [X] T024 [US6] Aceptar las normas en `moderation/application/accept-rules.ts`; con test (FR-019). No dejar publicar sin ellas va con la pantalla que las acepta (tercera pull request): la app de hoy no sabría aceptarlas
-- [ ] T025 Limpieza diaria de medidas, anotaciones, reclamaciones y comprobaciones caducadas, y borrado de cuenta, en `moderation/adapters/moderation-timer.ts`, con test (data-model.md)
+- [X] T025 Limpieza diaria de medidas, anotaciones, reclamaciones y comprobaciones caducadas, y borrado de cuenta, en `moderation/application/clean-up.ts`, con test (data-model.md). Quien borra la cuenta y vuelve con el mismo correo sigue suspendido o con la edad por demostrar
 - [ ] T026 Test de que ni registros ni correos llevan nombres, textos ni motivos (FR-021); contrato y cliente en `packages/api-client/`; primera pull request con la CI en verde
 
 ## Fase 5: Servidor del filtro (historia 3, P1)

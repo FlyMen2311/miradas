@@ -8,6 +8,7 @@ import { fingerprint } from '../../identity/fingerprint';
 import type { SafetyStore } from '../application/ports';
 import type { Report } from '../domain/report';
 import type { Somebody } from '../domain/ticket';
+import { followMeasures } from './follow-measures';
 import { hideIfReported, inTurn } from './hide-reported';
 
 type Queries = Pick<Database, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
@@ -76,6 +77,7 @@ export class DrizzleSafetyStore implements SafetyStore {
         .where(
           and(isNull(report.reported), eq(report.reportedHash, hash), gt(report.expiresAt, now)),
         );
+      await followMeasures(tx, userId, hash, now);
       await hideIfReported(tx, userId, now);
     });
   }

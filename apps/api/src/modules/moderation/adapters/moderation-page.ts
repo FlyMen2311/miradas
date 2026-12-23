@@ -3,11 +3,13 @@ import { ApiExcludeController } from '@nestjs/swagger';
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { CLOCK, type Clock } from '../../../clock';
 import { field, send } from '../../../pages/page';
+import { AGE_IMAGES, AgeChecking, type AgeImage } from '../application/age-check';
 import { Appealing } from '../application/appeals';
 import { Enter } from '../application/enter';
+import { KeepEvidence } from '../application/keep-evidence';
 import { Review } from '../application/review';
 import { ModeratorGuard, ModeratorId, noSuchPage, readSession } from './moderation-session';
-import { appealPage, casePage, decidedPage, listPage } from './review-views';
+import { agePage, appealPage, casePage, decidedPage, listPage } from './review-views';
 
 const DECIDED_BEFORE = 'Otra persona ha decidido antes. Vale su decisión, no la tuya.';
 
@@ -25,20 +27,20 @@ export class ModerationPage {
     private readonly enter: Enter,
     private readonly review: Review,
     private readonly appealing: Appealing,
+    private readonly ages: AgeChecking,
+    private readonly evidence: KeepEvidence,
     @Inject(CLOCK) private readonly clock: Clock,
   ) {}
 
   @Get()
   async list(@ModeratorId() moderator: string, @Res() reply: FastifyReply): Promise<void> {
-    await send(
-      reply,
-      200,
-      listPage(
-        await this.review.list(moderator),
-        await this.appealing.waiting(moderator),
-        this.clock(),
-      ),
-    );
+    const [cases, appeals, ages, proofs] = await Promise.all([
+      this.review.list(moderator),
+      this.appealing.waiting(moderator),
+      this.ages.waiting(moderator),
+      this.evidence.pending(),
+    ]);
+    await send(reply, 200, listPage(cases, appeals, ages, proofs, this.clock()));
   }
 
   @Get('denuncias/:id')
@@ -62,11 +64,7 @@ export class ModerationPage {
   ): Promise<void> {
     const jpeg = await this.review.photo(moderator, id);
     if (!jpeg) throw noSuchPage(request);
-    await reply
-      .header('content-type', 'image/jpeg')
-      .header('cache-control', 'no-store')
-      .header('x-content-type-options', 'nosniff')
-      .send(jpeg);
+    await sendImage(reply, jpeg);
   }
 
   @Post('denuncias/:id')
@@ -128,6 +126,87 @@ export class ModerationPage {
     return send(reply, 400, appealPage(id, file, error, text));
   }
 
+  @Post('denuncias/:id/conservar')
+  async keep(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    if (field(body, 'sure') !== 'yes') {
+      const text = 'Marca la casilla para confirmar lo que has visto. No se ha hecho nada.';
+      return send(reply, 400, decidedPage('Falta confirmar', text));
+    }
+    const result = await this.evidence.keep(moderator, id, field(body, 'reports'));
+    if (result !== 'done') {
+      const text =
+        'La denuncia ha cambiado o ya estaba decidida. Vuelve a abrirla. No se ha hecho nada.';
+      return send(reply, 409, decidedPage('No se ha conservado', text));
+    }
+    const text =
+      'La cuenta está suspendida y la prueba, guardada. Comunícalo ahora a las autoridades y anota la referencia en la lista.';
+    return send(reply, 200, decidedPage('Prueba conservada', text));
+  }
+
+  @Post('pruebas/:id')
+  async told(
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const result = await this.evidence.told(id, field(body, 'reference'));
+    if (result === 'done')
+      return send(reply, 200, decidedPage('Anotado', 'Ya consta que se ha comunicado.'));
+    const missing = result === 'INCOMPLETE';
+    const text = missing ? 'Escribe la referencia, de 200 letras como mucho.' : DECIDED_BEFORE;
+    return send(reply, missing ? 400 : 409, decidedPage('No se ha anotado', text));
+  }
+
+  @Get('edades/:id')
+  async readAge(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const file = await this.ages.read(moderator, id);
+    if (!file) throw noSuchPage(request);
+    await send(reply, 200, agePage(id, file, this.clock()));
+  }
+
+  @Get('edades/:id/:image')
+  async ageImage(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Param('image') image: string,
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const known = AGE_IMAGES.includes(image as AgeImage);
+    const jpeg = known ? await this.ages.image(moderator, id, image as AgeImage) : null;
+    if (!jpeg) throw noSuchPage(request);
+    await sendImage(reply, jpeg);
+  }
+
+  @Post('edades/:id')
+  async decideAge(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const given = { verdict: field(body, 'verdict'), seen: field(body, 'seen') };
+    const result = await this.ages.decide(moderator, id, given);
+    if (result === 'done') {
+      return send(reply, 200, decidedPage('Decidido', 'Las dos imágenes ya no están.'));
+    }
+    const file = result === 'INCOMPLETE' ? await this.ages.read(moderator, id) : null;
+    if (file) return send(reply, 400, agePage(id, file, this.clock(), 'Elige qué has visto.'));
+    const text =
+      'Otra persona ha decidido antes, o se han enviado otras imágenes. Vuelve a la lista.';
+    return send(reply, 409, decidedPage('No se ha decidido', text));
+  }
+
   @Post('salir')
   async leave(@Req() request: FastifyRequest, @Res() reply: FastifyReply): Promise<void> {
     const session = readSession(request.headers.cookie);
@@ -135,3 +214,10 @@ export class ModerationPage {
     await reply.redirect('/entrar', 303);
   }
 }
+
+const sendImage = (reply: FastifyReply, jpeg: Buffer) =>
+  reply
+    .header('content-type', 'image/jpeg')
+    .header('cache-control', 'no-store')
+    .header('x-content-type-options', 'nosniff')
+    .send(jpeg);

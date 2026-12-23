@@ -517,6 +517,7 @@ export const ageCheck = pgTable(
     state: text('state', { enum: ['asked', 'sent', 'proved'] }).notNull(),
     documentKey: text('document_key'),
     selfieKey: text('selfie_key'),
+    sentAt: at('sent_at'),
     /** Null once it is proved. */
     expiresAt: at('expires_at'),
     notified: notified(),
