@@ -1,9 +1,10 @@
 import { askPhotoReview, type Me } from '@miradas/api-client';
 import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, View } from 'react-native';
+import { AccessibilityInfo } from 'react-native';
 import { ask } from '@/features/chat/chats';
 import { Button } from '@/ui/button';
+import { GlassPanel } from '@/ui/glass-panel';
 import { Text } from '@/ui/text';
 
 type Sent = Me['newPhoto'];
@@ -74,5 +75,5 @@ function Rejection({ photo }: { photo: NonNullable<Sent> }) {
 }
 
 function Box({ children }: { children: ReactNode }) {
-  return <View className="gap-2 rounded-button bg-marked px-4 py-3">{children}</View>;
+  return <GlassPanel className="gap-2 p-5">{children}</GlassPanel>;
 }

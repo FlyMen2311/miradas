@@ -8,6 +8,7 @@ import { Text } from './text';
 export function TextField({
   label,
   error,
+  multiline = false,
   ...props
 }: TextInputProps & { label: string; error?: string }) {
   return (
@@ -16,7 +17,10 @@ export function TextField({
       <TextInput
         accessibilityLabel={label}
         accessibilityHint={error}
-        className="min-h-button rounded-button border border-text-muted bg-glass px-5 font-sans text-body text-text"
+        // Room for several lines from the start says that they are welcome.
+        className={`rounded-button border border-text-muted bg-glass px-5 font-sans text-body text-text ${multiline ? 'min-h-36 py-4' : 'min-h-button'}`}
+        multiline={multiline}
+        textAlignVertical={multiline ? 'top' : 'center'}
         placeholderTextColorClassName="accent-text-muted"
         {...props}
       />

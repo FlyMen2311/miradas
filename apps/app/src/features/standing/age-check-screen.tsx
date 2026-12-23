@@ -39,7 +39,7 @@ export function AgeCheckScreen({ until, onClose }: { until: string; onClose: () 
     AccessibilityInfo.announceForAccessibility(t(`standing.age.error.${what}`));
   };
   const pick = async (from: Source, keep: (uri: string) => void) => {
-    const picked = await pickPhoto(from);
+    const picked = await pickPhoto(from, { whole: true });
     if (!picked) return;
     if ('error' in picked) return fail(picked.error);
     setError(undefined);
@@ -154,7 +154,7 @@ function Example() {
         <View className="h-9 w-9 rounded-full bg-accent" />
         <View className="mt-1 h-9 w-16 rounded-t-full bg-accent" />
       </View>
-      <View className="flex-1 justify-between">
+      <View className="flex-1 justify-between gap-2">
         <View className={`${covered} w-full`} />
         <View className={`${covered} w-3/4`} />
         <Text variant="small">{t('standing.age.born')}</Text>

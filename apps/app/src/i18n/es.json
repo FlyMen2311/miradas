@@ -578,7 +578,7 @@
       "body": "Alguien ha denunciado que pareces menor. Hasta que lo comprobemos, nadie más te ve. Tienes hasta el {{day}}; si no lo envías, se borrará tu cuenta.",
       "document": "1. Tu documento, tapado",
       "example": "Ejemplo: un documento en el que solo se ven la foto y la fecha de nacimiento. Todo lo demás está tapado.",
-      "born": "Nacimiento: 14 05 1998",
+      "born": "Nacimiento\n14/05/1998",
       "cover": "Tapa con papel o cinta tu nombre, el número y todo lo demás. Solo tienen que verse tu foto y tu fecha de nacimiento.",
       "documentChosen": "Tu documento",
       "again": "Repetir la foto",

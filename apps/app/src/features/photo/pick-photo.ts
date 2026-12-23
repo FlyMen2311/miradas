@@ -8,8 +8,6 @@ export const UPLOAD_LIMIT_MS = 60_000;
 
 const PICK: ImagePicker.ImagePickerOptions = {
   mediaTypes: ['images'],
-  // The system's own crop.
-  allowsEditing: true,
   quality: 1,
 };
 
@@ -35,9 +33,13 @@ export function forgetPhoto(uri: string): void {
 
 export type Source = 'camera' | 'selfie' | 'gallery';
 
-/** Null if the person went back without choosing. */
+/**
+ * Null if the person went back without choosing. `whole` skips the system's own crop: on iOS it is always a square, which
+ * would cut a document, and it leaves the photo as it was taken in the phone, next to the cropped one.
+ */
 export async function pickPhoto(
   from: Source,
+  { whole = false } = {},
 ): Promise<{ uri: string } | { error: 'noCamera' | 'unreadable' } | null> {
   try {
     // The camera's permission is asked for only now; the system's gallery needs none (spec 002, FR-011).
@@ -47,8 +49,8 @@ export async function pickPhoto(
     const cameraType =
       from === 'selfie' ? ImagePicker.CameraType.front : ImagePicker.CameraType.back;
     const result = await (from === 'gallery'
-      ? ImagePicker.launchImageLibraryAsync(PICK)
-      : ImagePicker.launchCameraAsync({ ...PICK, cameraType }));
+      ? ImagePicker.launchImageLibraryAsync({ ...PICK, allowsEditing: !whole })
+      : ImagePicker.launchCameraAsync({ ...PICK, allowsEditing: !whole, cameraType }));
     const asset = result.assets?.[0];
     return asset ? { uri: await prepare(asset) } : null;
   } catch {

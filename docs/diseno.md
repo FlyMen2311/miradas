@@ -81,8 +81,8 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
 
 - **Lo que decide la moderación**: ocupa toda la pantalla, de una cosa en una, y dice primero qué pasa, después por qué y al final
   qué se puede hacer. Sin rojo ni iconos de alarma: quien lo lee ya está preocupado.
-- **Estados de algo propio** (foto comprobándose, reclamación enviada): un recuadro con el fondo de «marcado», con título y una
-  frase.
+- **Estados de algo propio**, con título y una frase: en un panel de cristal si van sueltos en la pantalla (la foto que se
+  comprueba); con el fondo de «marcado» si ya están dentro de un panel (la reclamación enviada).
 
 ## Pantallas
 

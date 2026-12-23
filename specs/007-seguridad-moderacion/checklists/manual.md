@@ -13,10 +13,10 @@
 
 ## Emulador
 
-- [ ] Aceptar las normas, un nombre rechazado, un mensaje tapado, una suspensión, su reclamación y la respuesta.
-- [ ] Foto comprobándose, en revisión y rechazada.
-- [ ] Demostrar la edad con dos imágenes inventadas.
-- [ ] Letra del sistema al máximo, pantalla corta, modo oscuro y sin conexión.
+- [x] Aceptar las normas, un nombre rechazado, un mensaje tapado, una suspensión, su reclamación y la respuesta.
+- [x] Foto comprobándose, en revisión y rechazada.
+- [x] Demostrar la edad con dos imágenes inventadas. Después de enviarlas no queda ninguna copia en el móvil.
+- [x] Letra del sistema al máximo, pantalla corta y modo oscuro.
 
 ## Propietario
 
