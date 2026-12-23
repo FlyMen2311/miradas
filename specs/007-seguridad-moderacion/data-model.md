@@ -69,7 +69,8 @@ La migración pasa las filas de `photo` a `photo_candidate` en `checking`: las d
 | `person` | persona | Clave |
 | `state` | texto | `asked`, `sent` o `proved` |
 | `document_key`, `selfie_key` | texto | Solo en `sent`; al salir de él van a la cola de borrado |
-| `expires_at` | fecha | 14 días después de pedirla. Al caducar se borra la cuenta, con el rechazo de la 002 |
+| `sent_at` | fecha | Cuándo se envió. La lista avisa a las 72 horas |
+| `expires_at` | fecha | 14 días después de pedirla o de enviarla. Si caduca sin enviar nada, se borra la cuenta, con el rechazo de la 002; si estaba enviada y nadie la miró, se borran las imágenes y se vuelve a pedir |
 
 ## `moderator` y `moderation_session`
 `moderator`: la persona, su clave TOTP cifrada, y el último código usado, que no vale dos veces. `moderation_session`: la
