@@ -1,10 +1,16 @@
 import { sendAgeCheck } from '@miradas/api-client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Image, Linking, View } from 'react-native';
 import { answered } from '@/features/api/answered';
 import { photoResult } from '@/features/photo/photo-state';
-import { photoForm, pickPhoto, type Source, UPLOAD_LIMIT_MS } from '@/features/photo/pick-photo';
+import {
+  forgetPhoto,
+  photoForm,
+  pickPhoto,
+  type Source,
+  UPLOAD_LIMIT_MS,
+} from '@/features/photo/pick-photo';
 import { SignOut } from '@/features/profile/sign-out';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
@@ -23,6 +29,10 @@ export function AgeCheckScreen({ until, onClose }: { until: string; onClose: () 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<Error>();
   const sending = useRef(false);
+
+  // Neither stays in the phone: not the one that is replaced, nor any on leaving this screen.
+  useForgotten(document);
+  useForgotten(selfie);
 
   const fail = (what: Error) => {
     setError(what);
@@ -110,6 +120,12 @@ export function AgeCheckScreen({ until, onClose }: { until: string; onClose: () 
       <SignOut quiet />
     </FormScreen>
   );
+}
+
+function useForgotten(uri: string | undefined) {
+  useEffect(() => {
+    if (uri) return () => forgetPhoto(uri);
+  }, [uri]);
 }
 
 function Chosen({ uri, label }: { uri: string | undefined; label: string }) {

@@ -119,6 +119,20 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 - En la app, `features/marks`. La marca se pone desde «Cerca» y la lista está en el perfil; el aviso es «Os habéis mirado» con
   otro texto.
 
+## Seguridad y moderación (007)
+
+- **Quién puede qué**: `restriction` guarda quién está oculto o suspendido. `SessionGuard` lo mira en cada petición y contesta
+  `SUSPENDED`, `UNDER_REVIEW` o `RULES_REQUIRED` (sin las normas de hoy no se publica nada). Los demás no notan la diferencia
+  entre suspendida y cuenta borrada.
+- **Moderar**: páginas del propio servidor, sin JavaScript. Se entra con un código de la app y otro de una aplicación de
+  autenticación. Se autoriza con `node dist/modules/moderation/moderator.js add <correo>` dentro del contenedor.
+- **Fotos**: la nueva espera en `photo_candidate` y nadie más la ve hasta que tres modelos la dan por buena o la mira una
+  persona. Corren en un hilo de la API, sin red. Si fallan, la foto espera; no se publica sin comprobar.
+- **Nombres y mensajes**: una lista de palabras en `moderation/domain/words.ts`. El nombre se rechaza; el mensaje llega tapado,
+  y eso se calcula al entregarlo y no se guarda.
+- **Edad y pruebas**: cifradas con su propia clave, fuera del almacén de fotos, y con fecha de borrado.
+- **En la app**: `features/standing/` pregunta cómo está la cuenta y pone lo que haya que contar encima de todo lo demás.
+
 ## Puertos locales
 
 Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, Valkey en `6389`, API en `3100`, Metro en

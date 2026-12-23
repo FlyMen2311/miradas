@@ -1,4 +1,4 @@
-import { File } from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { smallerSide } from './photo-state';
@@ -19,7 +19,18 @@ async function prepare({ uri, width, height }: ImagePicker.ImagePickerAsset): Pr
   const side = smallerSide(width, height);
   if (side) context.resize(side);
   const image = await context.renderAsync();
-  return (await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.85 })).uri;
+  const copy = await image.saveAsync({ format: SaveFormat.JPEG, compress: 0.85 });
+  forgetPhoto(uri);
+  return copy.uri;
+}
+
+/** Erases the app's own temporary copy, never a photo of the gallery. */
+export function forgetPhoto(uri: string): void {
+  try {
+    if (uri.startsWith(Paths.cache.uri)) new File(uri).delete();
+  } catch {
+    // Already gone: the system also empties that folder.
+  }
 }
 
 export type Source = 'camera' | 'selfie' | 'gallery';
