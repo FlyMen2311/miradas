@@ -39,7 +39,7 @@ marcan, vuelven a coincidir y se separan.
 - [X] T013 [US2] Test: quitar la marca, apagar, bloquear o denunciar antes del aviso lo anula para los dos; si solo caduca, llega (casos límite de la spec)
 - [X] T014 [US2] Test: desde el aviso pueden hablar, deshacer, bloquear y denunciar con las reglas de la 005, y mirarse antes borra las marcas sin avisar (FR-013)
 - [X] T015 [US1] Test en `apps/api/test/marks-secrecy.integration.test.ts`: todas las respuestas de una persona son idénticas antes y después de que la marquen, y marcar a quien la tiene apagada responde igual (FR-003, SC-002); ninguna dice dónde, cuándo ni a qué distancia (FR-007)
-- [ ] T016 OpenAPI, cliente generado en `packages/api-client/`, `pnpm check` y pull request del servidor
+- [X] T016 OpenAPI, cliente generado en `packages/api-client/`, `pnpm check` y pull request del servidor
 
 ## Fase 4: App, marcar y tener el control (historias 1 y 3)
 
