@@ -17,6 +17,7 @@ import { ApiBody, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import type { FastifyReply } from 'fastify';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
+import { InGoodStanding } from '../../identity/standing';
 import { SeeNearby } from '../application/see-nearby';
 import { SendLook } from '../application/send-look';
 import { isUuid } from '../domain/visibility';
@@ -87,6 +88,7 @@ export class NearbyController {
     if (!isUuid(id) || !(await this.nearby.undoDismissal(userId, id))) throw notFound();
   }
 
+  @InGoodStanding()
   @Put(':id/look')
   @HttpCode(204)
   @ApiOperation({ operationId: 'look' })

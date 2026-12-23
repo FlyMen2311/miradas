@@ -41,6 +41,19 @@ export function createMailer(config: Config) {
         ].join('\n'),
       });
     },
+    /** To whoever moderates. Nothing about what it is, nor about anyone (spec 007, FR-021). */
+    async sendToReview(to: string, late: boolean): Promise<void> {
+      await transport.sendMail({
+        from: config.MAIL_FROM,
+        to,
+        subject: late ? 'Miradas: se ha pasado un plazo' : 'Miradas: hay algo por revisar',
+        text: [
+          late ? 'Hay algo que ya debería estar revisado.' : 'Hay algo nuevo por revisar.',
+          '',
+          `Pide un código en tu perfil y entra en ${config.AUTH_URL}/entrar`,
+        ].join('\n'),
+      });
+    },
     async sendInactivityWarning(to: string, removal: Date): Promise<void> {
       await transport.sendMail({
         from: config.MAIL_FROM,

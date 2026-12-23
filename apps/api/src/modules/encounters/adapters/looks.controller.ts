@@ -13,6 +13,7 @@ import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import type { FastifyReply } from 'fastify';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
+import { InGoodStanding } from '../../identity/standing';
 import { AnswerLook } from '../application/answer-look';
 import { SeeLooks } from '../application/see-looks';
 import { isUuid } from '../domain/visibility';
@@ -59,6 +60,7 @@ export class LooksController {
     await sendPhoto(reply, isUuid(id) ? await this.looks.photo(userId, 'received', id) : null);
   }
 
+  @InGoodStanding()
   @Put('received/:id/acceptance')
   @ApiOperation({ operationId: 'acceptLook' })
   @Id()

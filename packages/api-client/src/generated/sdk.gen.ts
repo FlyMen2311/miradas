@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptLookData, AcceptLookErrors, AcceptLookResponses, BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, EndChatData, EndChatErrors, EndChatResponses, GetChatData, GetChatErrors, GetChatResponses, GetChatsData, GetChatsErrors, GetChatsResponses, GetEndedChatsData, GetEndedChatsErrors, GetEndedChatsResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetLooksData, GetLooksErrors, GetLooksResponses, GetMarksData, GetMarksErrors, GetMarksResponses, GetMeData, GetMeErrors, GetMeResponses, GetMessagesData, GetMessagesErrors, GetMessagesResponses, GetMutualLookPhotoData, GetMutualLookPhotoErrors, GetMutualLookPhotoResponses, GetMutualLooksData, GetMutualLooksErrors, GetMutualLooksResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetReceivedLookPhotoData, GetReceivedLookPhotoErrors, GetReceivedLookPhotoResponses, GetReceivedLooksData, GetReceivedLooksErrors, GetReceivedLooksResponses, GetSentLookPhotoData, GetSentLookPhotoErrors, GetSentLookPhotoResponses, GetSentLooksData, GetSentLooksErrors, GetSentLooksResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, LookData, LookErrors, LookResponses, MarkChatReadData, MarkChatReadErrors, MarkChatReadResponses, MarkPersonData, MarkPersonErrors, MarkPersonResponses, PassLookData, PassLookErrors, PassLookResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, RemoveMarkData, RemoveMarkErrors, RemoveMarkResponses, ReportData, ReportErrors, ReportResponses, SeeMutualLookData, SeeMutualLookErrors, SeeMutualLookResponses, SendMessageData, SendMessageErrors, SendMessageResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, UndoPassLookData, UndoPassLookErrors, UndoPassLookResponses, UnmarkPersonData, UnmarkPersonErrors, UnmarkPersonResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
+import type { AcceptLookData, AcceptLookErrors, AcceptLookResponses, AcceptRulesData, AcceptRulesErrors, AcceptRulesResponses, AppealMeasureData, AppealMeasureErrors, AppealMeasureResponses, BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, CreateModerationCodeData, CreateModerationCodeErrors, CreateModerationCodeResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, EndChatData, EndChatErrors, EndChatResponses, GetChatData, GetChatErrors, GetChatResponses, GetChatsData, GetChatsErrors, GetChatsResponses, GetEndedChatsData, GetEndedChatsErrors, GetEndedChatsResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetLooksData, GetLooksErrors, GetLooksResponses, GetMarksData, GetMarksErrors, GetMarksResponses, GetMeData, GetMeErrors, GetMeResponses, GetMessagesData, GetMessagesErrors, GetMessagesResponses, GetMutualLookPhotoData, GetMutualLookPhotoErrors, GetMutualLookPhotoResponses, GetMutualLooksData, GetMutualLooksErrors, GetMutualLooksResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetReceivedLookPhotoData, GetReceivedLookPhotoErrors, GetReceivedLookPhotoResponses, GetReceivedLooksData, GetReceivedLooksErrors, GetReceivedLooksResponses, GetSentLookPhotoData, GetSentLookPhotoErrors, GetSentLookPhotoResponses, GetSentLooksData, GetSentLooksErrors, GetSentLooksResponses, GetStandingData, GetStandingErrors, GetStandingResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, LookData, LookErrors, LookResponses, MarkChatReadData, MarkChatReadErrors, MarkChatReadResponses, MarkPersonData, MarkPersonErrors, MarkPersonResponses, PassLookData, PassLookErrors, PassLookResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, RemoveMarkData, RemoveMarkErrors, RemoveMarkResponses, ReportData, ReportErrors, ReportResponses, SeeMeasureData, SeeMeasureErrors, SeeMeasureResponses, SeeMutualLookData, SeeMutualLookErrors, SeeMutualLookResponses, SeeReportAnswersData, SeeReportAnswersErrors, SeeReportAnswersResponses, SendAgeCheckData, SendAgeCheckErrors, SendAgeCheckResponses, SendMessageData, SendMessageErrors, SendMessageResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, UndoPassLookData, UndoPassLookErrors, UndoPassLookResponses, UnmarkPersonData, UnmarkPersonErrors, UnmarkPersonResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -175,6 +175,42 @@ export const markChatRead = <ThrowOnError extends boolean = false>(options: Opti
 });
 
 export const getEndedChats = <ThrowOnError extends boolean = false>(options?: Options<GetEndedChatsData, ThrowOnError>): RequestResult<GetEndedChatsResponses, GetEndedChatsErrors, ThrowOnError> => (options?.client ?? client).get<GetEndedChatsResponses, GetEndedChatsErrors, ThrowOnError>({ url: '/v1/ended-chats', ...options });
+
+export const getStanding = <ThrowOnError extends boolean = false>(options?: Options<GetStandingData, ThrowOnError>): RequestResult<GetStandingResponses, GetStandingErrors, ThrowOnError> => (options?.client ?? client).get<GetStandingResponses, GetStandingErrors, ThrowOnError>({ url: '/v1/me/standing', ...options });
+
+export const seeMeasure = <ThrowOnError extends boolean = false>(options: Options<SeeMeasureData, ThrowOnError>): RequestResult<SeeMeasureResponses, SeeMeasureErrors, ThrowOnError> => (options.client ?? client).put<SeeMeasureResponses, SeeMeasureErrors, ThrowOnError>({ url: '/v1/me/measures/{id}/seen', ...options });
+
+export const appealMeasure = <ThrowOnError extends boolean = false>(options: Options<AppealMeasureData, ThrowOnError>): RequestResult<AppealMeasureResponses, AppealMeasureErrors, ThrowOnError> => (options.client ?? client).post<AppealMeasureResponses, AppealMeasureErrors, ThrowOnError>({
+    url: '/v1/me/measures/{id}/appeal',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const acceptRules = <ThrowOnError extends boolean = false>(options: Options<AcceptRulesData, ThrowOnError>): RequestResult<AcceptRulesResponses, AcceptRulesErrors, ThrowOnError> => (options.client ?? client).put<AcceptRulesResponses, AcceptRulesErrors, ThrowOnError>({
+    url: '/v1/me/rules',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const seeReportAnswers = <ThrowOnError extends boolean = false>(options?: Options<SeeReportAnswersData, ThrowOnError>): RequestResult<SeeReportAnswersResponses, SeeReportAnswersErrors, ThrowOnError> => (options?.client ?? client).put<SeeReportAnswersResponses, SeeReportAnswersErrors, ThrowOnError>({ url: '/v1/me/report-answers/seen', ...options });
+
+export const createModerationCode = <ThrowOnError extends boolean = false>(options?: Options<CreateModerationCodeData, ThrowOnError>): RequestResult<CreateModerationCodeResponses, CreateModerationCodeErrors, ThrowOnError> => (options?.client ?? client).post<CreateModerationCodeResponses, CreateModerationCodeErrors, ThrowOnError>({ url: '/v1/me/moderation-code', ...options });
+
+export const sendAgeCheck = <ThrowOnError extends boolean = false>(options: Options<SendAgeCheckData, ThrowOnError>): RequestResult<SendAgeCheckResponses, SendAgeCheckErrors, ThrowOnError> => (options.client ?? client).put<SendAgeCheckResponses, SendAgeCheckErrors, ThrowOnError>({
+    ...formDataBodySerializer,
+    url: '/v1/me/age-check',
+    ...options,
+    headers: {
+        'Content-Type': null,
+        ...options.headers
+    }
+});
 
 export const putAppleAuthorization = <ThrowOnError extends boolean = false>(options: Options<PutAppleAuthorizationData, ThrowOnError>): RequestResult<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError> => (options.client ?? client).put<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError>({
     url: '/v1/me/apple-authorization',

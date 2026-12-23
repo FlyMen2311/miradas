@@ -10,6 +10,7 @@ En PostgreSQL. Las reglas están en `domain/`; aquí, lo que se guarda y quién 
 | `state` | texto | `open`, `dismissed` o `acted`. Las que ya existen empiezan en `open` |
 | `decided_at` | fecha | Vacía mientras está abierta |
 | `answer_seen` | sí o no | Si quien denunció ya ha leído la respuesta |
+| `notified` | texto | `no`, `new` o `late`: qué correo de aviso se ha enviado. También en `appeal` y `age_check` |
 
 Se sigue borrando al año. Índice por (`state`, `created_at`).
 
@@ -36,6 +37,7 @@ Se sigue borrando al año. Índice por (`state`, `created_at`).
 | `automatic` | sí o no | Si la detectó una máquina |
 | `created_at`, `seen_at` | fecha | Cuándo se decidió y cuándo la leyó |
 | `annulled_at` | fecha | Si se aceptó la reclamación: deja de ser antecedente |
+| `expires_at` | fecha | Cuándo se borra. Vacía en las de `forever` mientras exista la cuenta |
 
 Se borra 1 año después; las de `forever`, 1 año después de borrarse la cuenta.
 
@@ -67,7 +69,8 @@ La migración pasa las filas de `photo` a `photo_candidate` en `checking`: las d
 | `person` | persona | Clave |
 | `state` | texto | `asked`, `sent` o `proved` |
 | `document_key`, `selfie_key` | texto | Solo en `sent`; al salir de él van a la cola de borrado |
-| `expires_at` | fecha | 14 días después de pedirla. Al caducar se borra la cuenta, con el rechazo de la 002 |
+| `sent_at` | fecha | Cuándo se envió. La lista avisa a las 72 horas |
+| `expires_at` | fecha | 14 días después de pedirla o de enviarla. Si caduca sin enviar nada, se borra la cuenta, con el rechazo de la 002; si estaba enviada y nadie la miró, se borran las imágenes y se vuelve a pedir |
 
 ## `moderator` y `moderation_session`
 `moderator`: la persona, su clave TOTP cifrada, y el último código usado, que no vale dos veces. `moderation_session`: la

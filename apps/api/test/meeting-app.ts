@@ -21,14 +21,13 @@ export async function startMeetingApp() {
     startValkey(),
   ]);
   await migrateDatabase(postgres.url);
-  const app: NestFastifyApplication = await createApp(
-    testConfig({
-      DATABASE_URL: postgres.url,
-      SMTP_URL: mailbox.smtpUrl,
-      S3_ENDPOINT: photos.endpoint,
-      VALKEY_URL: valkey.url,
-    }),
-  );
+  const config = testConfig({
+    DATABASE_URL: postgres.url,
+    SMTP_URL: mailbox.smtpUrl,
+    S3_ENDPOINT: photos.endpoint,
+    VALKEY_URL: valkey.url,
+  });
+  const app: NestFastifyApplication = await createApp(config);
   await app.init();
   await app.getHttpAdapter().getInstance().ready();
   const db = new Pool({ connectionString: postgres.url });
@@ -49,9 +48,16 @@ export async function startMeetingApp() {
 
   return {
     app,
+    config,
     db,
     valkeyUrl: valkey.url,
     send,
+    mails: () => mailbox.messages(),
+    /** Into the account of that address, new or not, without answering anything. */
+    async signIn(email: string): Promise<Account> {
+      await db.query('delete from rate_limit');
+      return signInByMail(app, mailbox, email);
+    },
     async person(email: string, name = 'Julia'): Promise<Account> {
       await db.query('delete from rate_limit');
       const account = await signInByMail(app, mailbox, email);

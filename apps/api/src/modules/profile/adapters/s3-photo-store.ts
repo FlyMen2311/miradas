@@ -32,14 +32,14 @@ export class S3PhotoStore implements PhotoStore, OnApplicationShutdown {
     });
   }
 
-  async put(key: string, jpeg: Buffer): Promise<void> {
+  async put(key: string, file: Buffer, type = 'image/jpeg'): Promise<void> {
     const send = () =>
       this.client.send(
         new PutObjectCommand({
           Bucket: this.bucket,
           Key: key,
-          Body: jpeg,
-          ContentType: 'image/jpeg',
+          Body: file,
+          ContentType: type,
         }),
       );
     try {

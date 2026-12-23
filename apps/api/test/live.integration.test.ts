@@ -86,6 +86,20 @@ describe('news while the app is open', () => {
     await expect.poll(() => [phones(ana), phones(bea)]).toEqual([0, 0]);
   });
 
+  it('cuts whoever is suspended and does not let them back in', async () => {
+    const { ana, bea } = await pair('suspended');
+    const [hers, theirs] = [await open(ana), await open(bea)];
+    await api.db.query(
+      `insert into restriction (person, kind, why) values ($1, 'suspended', 'harassment')`,
+      [ana.userId],
+    );
+    const end = closed(hers.socket);
+    await api.app.get(LiveGateway).check();
+    expect(await end).toBe(4401);
+    expect(await closed(connect(ana.cookie))).toBe(4401);
+    expect(theirs.socket.readyState).toBe(1);
+  });
+
   it('does not take a failure of its own for a session that has ended', async () => {
     const ana = await api.person('failure@x.test', 'Ana');
     const { socket } = await open(ana);

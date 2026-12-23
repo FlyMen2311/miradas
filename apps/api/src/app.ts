@@ -10,6 +10,8 @@ import { AUTH } from './modules/identity/auth';
 import { mountAuth } from './modules/identity/auth.route';
 import { UnexpectedErrorFilter } from './unexpected-error';
 
+const PAGES = ['borrar-cuenta', 'contacto', 'entrar', 'moderacion', 'normas', 'proteccion-menores'];
+
 /** Installed apps are not updated with the server, so all they use lives under /v1 (principle VI). */
 export const API_PREFIX = 'v1';
 
@@ -25,8 +27,8 @@ export async function createApp(config: Config): Promise<NestFastifyApplication>
   await app.register(multipart, {
     limits: { fileSize: 10 * 1024 * 1024, files: 1, fields: 0, parts: 1 },
   });
-  // The page to delete an account is for people, not for the app: its address has no version.
-  app.setGlobalPrefix(API_PREFIX, { exclude: ['borrar-cuenta', 'borrar-cuenta/*path'] });
+  // The pages are for people, not for the app: their address has no version.
+  app.setGlobalPrefix(API_PREFIX, { exclude: PAGES.flatMap((page) => [page, `${page}/*path`]) });
   app.useWebSocketAdapter(new WsAdapter(app));
   app.enableShutdownHooks();
   mountAuth(app.getHttpAdapter().getInstance(), app.get(AUTH), config.AUTH_URL);

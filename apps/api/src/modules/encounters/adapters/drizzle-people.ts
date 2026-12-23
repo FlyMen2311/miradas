@@ -5,6 +5,7 @@ import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
 import { apart, block, photo, preference, profile, user } from '../../../db/schema';
 import { fingerprint } from '../../identity/fingerprint';
+import { restricted } from '../../identity/standing';
 import { isComplete } from '../../profile/domain/completion';
 import type { People } from '../application/ports';
 import type { Person } from '../domain/can-meet';
@@ -23,6 +24,7 @@ export class DrizzlePeople implements People {
       .innerJoin(preference, eq(preference.userId, profile.userId))
       .leftJoin(photo, eq(photo.userId, profile.userId))
       .where(inArray(profile.userId, ids));
+    const kept = await restricted(this.db, ids);
     return rows.map((row) => {
       const answers = {
         name: row.profile.name ?? undefined,
@@ -36,7 +38,9 @@ export class DrizzlePeople implements People {
       };
       const { name, birthDate, gender, seeks, ageMin, ageMax } = answers;
       const complete = isComplete(answers);
-      return { id: row.profile.userId, complete, name, birthDate, gender, seeks, ageMin, ageMax };
+      const { userId: id } = row.profile;
+      const person = { id, complete, name, birthDate, gender, seeks, ageMin, ageMax };
+      return kept.has(id) ? { ...person, restricted: true } : person;
     });
   }
 

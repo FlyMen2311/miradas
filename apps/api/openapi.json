@@ -2038,6 +2038,339 @@
         ]
       }
     },
+    "/v1/me/standing": {
+      "get": {
+        "operationId": "getStanding",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Standing"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
+    "/v1/me/measures/{id}/seen": {
+      "put": {
+        "operationId": "seeMeasure",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
+    "/v1/me/measures/{id}/appeal": {
+      "post": {
+        "operationId": "appealMeasure",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Appeal"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
+    "/v1/me/rules": {
+      "put": {
+        "operationId": "acceptRules",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AcceptRules"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
+    "/v1/me/report-answers/seen": {
+      "put": {
+        "operationId": "seeReportAnswers",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
+    "/v1/me/moderation-code": {
+      "post": {
+        "operationId": "createModerationCode",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationCode"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "Standing"
+        ]
+      }
+    },
+    "/v1/me/age-check": {
+      "put": {
+        "operationId": "sendAgeCheck",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "document",
+                  "selfie"
+                ],
+                "properties": {
+                  "document": {
+                    "type": "string",
+                    "format": "binary"
+                  },
+                  "selfie": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          },
+          "400": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "",
+        "tags": [
+          "AgeCheck"
+        ]
+      }
+    },
     "/v1/me/apple-authorization": {
       "put": {
         "operationId": "putAppleAuthorization",
@@ -2857,6 +3190,212 @@
         },
         "required": [
           "chats"
+        ],
+        "additionalProperties": false
+      },
+      "AgeCheck": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "asked",
+              "sent"
+            ]
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "expiresAt"
+        ],
+        "additionalProperties": false
+      },
+      "Measure": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "photo_removed",
+              "name_removed",
+              "warning",
+              "week",
+              "forever",
+              "age_check"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "enum": [
+              "underage",
+              "impersonation",
+              "harassment",
+              "photo",
+              "name",
+              "other"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "automatic": {
+            "type": "boolean"
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "seen": {
+            "type": "boolean"
+          },
+          "appeal": {
+            "type": "string",
+            "enum": [
+              "possible",
+              "waiting",
+              "accepted",
+              "rejected",
+              "too_late"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "rule",
+          "note",
+          "automatic",
+          "createdAt",
+          "seen",
+          "appeal"
+        ],
+        "additionalProperties": false
+      },
+      "ReportAnswers": {
+        "type": "object",
+        "properties": {
+          "acted": {
+            "type": "integer"
+          },
+          "dismissed": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "acted",
+          "dismissed"
+        ],
+        "additionalProperties": false
+      },
+      "Standing": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "good",
+              "hidden",
+              "suspended"
+            ]
+          },
+          "rule": {
+            "type": "string",
+            "enum": [
+              "underage",
+              "impersonation",
+              "harassment",
+              "photo",
+              "name",
+              "other"
+            ]
+          },
+          "until": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "ageCheck": {
+            "$ref": "#/components/schemas/AgeCheck"
+          },
+          "measures": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Measure"
+            }
+          },
+          "reportAnswers": {
+            "$ref": "#/components/schemas/ReportAnswers"
+          },
+          "rulesVersion": {
+            "type": "integer"
+          },
+          "rulesAccepted": {
+            "type": "boolean"
+          },
+          "moderates": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "state",
+          "measures",
+          "reportAnswers",
+          "rulesVersion",
+          "rulesAccepted",
+          "moderates"
+        ],
+        "additionalProperties": false
+      },
+      "Appeal": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "AcceptRules": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "ModerationCode": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "expiresAt"
         ],
         "additionalProperties": false
       },

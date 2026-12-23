@@ -63,6 +63,13 @@ describe('who can meet whom', () => {
     expect(meet(julia, marcos, true)).toBe(false);
   });
 
+  it('does not let anyone meet someone with a restriction, and leaves their contacts as they are', () => {
+    const restricted = { ...julia, restricted: true };
+    expect(meet(restricted, marcos)).toBe(false);
+    expect(meet(marcos, restricted)).toBe(false);
+    expect(keepInTouch(marcos, restricted, NOTHING_BETWEEN)).toBe(true);
+  });
+
   it('is not oneself', () => {
     const anyone: Person = { ...julia, seeks: ['woman'] };
     expect(meet(anyone, anyone)).toBe(false);

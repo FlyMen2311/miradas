@@ -68,7 +68,14 @@
      servidor (PR #34) y la app (PR #35) están en `main` con la CI en verde y las 26 tareas hechas. Falta el repaso del
      propietario (`checklists/manual.md`).
    - **Diseño** (`feat/diseno-cuidado`): la foto manda, un solo botón fuerte por pantalla y la barra de «visible» en una línea
-     (`docs/diseno.md`, Composición). Comprobado en un emulador en claro, en oscuro y con la letra al máximo. **Sigue**: su
-     pull request; la fusiona el propietario o quien él diga. Después, el borrador de la 007.
+     (`docs/diseno.md`, Composición). Comprobado en un emulador en claro, en oscuro y con la letra al máximo.
+     En `main` (PR #36) con la CI en verde, recorrido incluido.
+   - **Spec 007** (`specs/007-seguridad-moderacion/`), seguridad y moderación: spec y plan aprobados el 2026-12-23. Va en
+     tres pull requests de código. La primera, `feat/007-moderacion`, es el servidor de moderación (T001 a T026).
+     **Sigue**: el filtro de fotos y textos (T027 a T035) y después la app (T036 a T047). El propietario aprobó fusionar cada
+     una cuando esté entera en verde.
+     Comprobado el 2026-12-23: 438 tests de la API con `main` dentro, tipos, formato, arquitectura y contrato.
+     Hasta la app, el servidor guarda quién acepta las normas pero no lo exige: la app de hoy no sabría aceptarlas.
+     `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

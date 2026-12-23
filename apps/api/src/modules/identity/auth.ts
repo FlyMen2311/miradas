@@ -10,7 +10,7 @@ import type { Config } from '../../config/env';
 import type { Database } from '../../db/database';
 import * as schema from '../../db/schema';
 import { logUnexpected } from '../../unexpected-error';
-import { isBlockedAccount, isBlockedEmail } from './blocks';
+import { type WhyBlocked, whyBlockedAccount, whyBlockedEmail } from './blocks';
 import { giveBackMailSend, takeMailSend } from './mail-limit';
 import type { Mailer } from './mailer';
 
@@ -32,8 +32,11 @@ function claimedAccount(body: unknown): string | null {
   }
 }
 
-const underage = () =>
-  new APIError('FORBIDDEN', { code: 'UNDERAGE_BLOCKED', message: 'Refused for age' });
+const blocked = (why: WhyBlocked) =>
+  new APIError('FORBIDDEN', {
+    code: why === 'underage' ? 'UNDERAGE_BLOCKED' : 'SUSPENDED',
+    message: 'Refused',
+  });
 
 /** Tokens carry a name and a picture, and nothing is asked of Google or Apple later: none is kept (principle III). */
 const NO_TOKENS = {
@@ -106,10 +109,9 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
       user: {
         create: {
           before: async (user) => {
-            // Whoever was refused for their age does not get a new account for a year (FR-002).
-            if (await isBlockedEmail(db, config.IDENTITY_HASH_KEY, user.email, clock())) {
-              throw underage();
-            }
+            // Whoever was refused for their age, or suspended for good, does not get a new account for a year.
+            const why = await whyBlockedEmail(db, config.IDENTITY_HASH_KEY, user.email, clock());
+            if (why) throw blocked(why);
             // Otherwise someone could open an account at another's address and wait for its owner to use it.
             if (!user.emailVerified) {
               throw new APIError('FORBIDDEN', {
@@ -149,9 +151,9 @@ export function createAuth(config: Config, db: Database, mailer: Mailer, clock: 
           if (!sub)
             throw new APIError('BAD_REQUEST', { code: 'UNSUPPORTED', message: 'Unsupported' });
           const provider = String(context.body.provider);
-          if (await isBlockedAccount(db, config.IDENTITY_HASH_KEY, provider, sub, clock())) {
-            throw underage();
-          }
+          const key = config.IDENTITY_HASH_KEY;
+          const why = await whyBlockedAccount(db, key, provider, sub, clock());
+          if (why) throw blocked(why);
           return;
         }
         if (context.path !== '/email-otp/send-verification-otp') return;

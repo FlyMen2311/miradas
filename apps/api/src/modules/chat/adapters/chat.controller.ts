@@ -19,6 +19,7 @@ import type { FastifyReply } from 'fastify';
 import { ErrorDto } from '../../../error.dto';
 import { isUuid } from '../../encounters/domain/visibility';
 import { SessionGuard, UserId } from '../../identity/session.guard';
+import { InGoodStanding } from '../../identity/standing';
 import { EndChat } from '../application/end-chat';
 import type { Which } from '../application/ports';
 import { ReadChat } from '../application/read-chat';
@@ -111,6 +112,7 @@ export class ChatController {
     return found;
   }
 
+  @InGoodStanding()
   @Put('chats/:id/messages/:messageId')
   @ApiOperation({ operationId: 'sendMessage' })
   @Uuid('id')
