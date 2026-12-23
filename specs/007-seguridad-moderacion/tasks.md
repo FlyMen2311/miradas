@@ -27,10 +27,10 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 
 - [X] T007 [US2] Test en `apps/api/test/standing.integration.test.ts` que recorre todas las rutas del contrato con una cuenta suspendida y otra oculta: solo contestan las permitidas (FR-006, FR-009)
 - [X] T008 [US2] `Standing` en `moderation/application/standing.ts`, y consultarlo en `apps/api/src/modules/identity/session.guard.ts` y en la conexión del chat (research D4)
-- [ ] T009 [US2] Test y cambio en `apps/api/src/modules/encounters/domain/can-meet.ts`: con una restricción nadie se cruza; al empezar se borra su posición de Valkey y se cierra su chat, en menos de 10 segundos (FR-006, SC-003)
-- [ ] T010 [US2] Suspender termina lo compartido igual que borrar la cuenta. Test en `apps/api/test/suspended-secrecy.integration.test.ts` que compara todas las respuestas de la otra persona en los dos casos (FR-007, SC-004)
-- [ ] T011 [US2] Ocultar al denunciar en `apps/api/src/modules/safety/adapters/drizzle-safety-store.ts`, en la misma transacción, con test: menor de edad, tercera persona distinta, las repetidas y las de cuentas borradas valen una, y descartar lo devuelve todo (FR-011)
-- [ ] T012 [US2] Suspender para siempre impide volver con el mismo correo, Google o Apple, también después de borrar la cuenta, 1 año más (FR-010), con test en `apps/api/test/standing.integration.test.ts`
+- [X] T009 [US2] Test y cambio en `apps/api/src/modules/encounters/domain/can-meet.ts`: con una restricción nadie se cruza; al empezar se borra su posición de Valkey y se cierra su chat, en menos de 10 segundos (FR-006, SC-003)
+- [X] T010 [US2] Suspender termina lo compartido igual que borrar la cuenta. Test en `apps/api/test/suspended-secrecy.integration.test.ts` que compara todas las respuestas de la otra persona en los dos casos (FR-007, SC-004)
+- [X] T011 [US2] Ocultar al denunciar en `apps/api/src/modules/safety/adapters/drizzle-safety-store.ts`, en la misma transacción, con test: menor de edad, tercera persona distinta, las repetidas y las de cuentas borradas valen una, y descartar lo devuelve todo (FR-011)
+- [X] T012 [US2] Suspender para siempre impide volver con el mismo correo, Google o Apple, también después de borrar la cuenta, 1 año más (FR-010), con test en `apps/api/test/standing.integration.test.ts`
 - [ ] T013 [US2] `GET /v1/me/standing` y marcar una medida como leída en `moderation/adapters/standing.controller.ts`; test de que nada dice quién denunció, cuándo ni en qué conversación (FR-008)
 
 ## Fase 3: Servidor de revisar (historia 1, P1)

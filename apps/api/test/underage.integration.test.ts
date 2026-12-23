@@ -93,12 +93,12 @@ describe('the age at sign-up', () => {
     // Only the adult of the first test has a profile.
     expect((await db.query('select count(*)::int as n from profile')).rows[0].n).toBe(1);
 
-    // What is kept: a fingerprint and when it stops counting. Nothing that says who.
+    // What is kept: a fingerprint, that it was for the age and when it stops counting. Nothing that says who.
     const { rows } = await db.query(
       'select *, round(extract(epoch from expires_at - now()) / 86400)::int as days from blocked_identity',
     );
     expect(rows).toHaveLength(1);
-    expect(Object.keys(rows[0]).sort()).toEqual(['days', 'expires_at', 'hash']);
+    expect(Object.keys(rows[0]).sort()).toEqual(['days', 'expires_at', 'hash', 'why']);
     expect(rows[0].hash).toMatch(/^[0-9a-f]{64}$/);
     expect(rows[0].days).toBeGreaterThanOrEqual(365);
     expect(rows[0].days).toBeLessThanOrEqual(366);

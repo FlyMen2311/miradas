@@ -109,9 +109,13 @@ export const profile = pgTable('profile', {
   rulesAt: at('rules_at'),
 });
 
-/** Keyed fingerprints of the ways in of those refused for their age; nothing here says who (research D5). */
+/** Keyed fingerprints of the ways in of those refused for their age or suspended for good; nothing here says who. */
 export const blockedIdentity = pgTable('blocked_identity', {
   hash: text('hash').primaryKey(),
+  /** To give each their own explanation. */
+  why: text('why', { enum: ['underage', 'suspended'] })
+    .notNull()
+    .default('underage'),
   expiresAt: at('expires_at').notNull(),
 });
 

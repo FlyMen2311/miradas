@@ -127,6 +127,13 @@
       "when": 1798040077103,
       "tag": "0017_moderation-triggers",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798040727362,
+      "tag": "0018_block-reason",
+      "breakpoints": true
     }
   ]
 }

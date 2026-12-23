@@ -8,8 +8,9 @@ import { fingerprint } from '../../identity/fingerprint';
 import type { SafetyStore } from '../application/ports';
 import type { Report } from '../domain/report';
 import type { Somebody } from '../domain/ticket';
+import { hideIfReported, inTurn } from './hide-reported';
 
-type Queries = Pick<Database, 'select' | 'insert' | 'update' | 'delete'>;
+type Queries = Pick<Database, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
 
 @Injectable()
 export class DrizzleSafetyStore implements SafetyStore {
@@ -37,6 +38,7 @@ export class DrizzleSafetyStore implements SafetyStore {
     now: Date,
   ): Promise<void> {
     await this.db.transaction(async (tx) => {
+      await inTurn(tx, person.id);
       const { account, expiresAt } = await this.end(tx, person, now);
       await tx.insert(report).values({
         reporter,
@@ -48,6 +50,7 @@ export class DrizzleSafetyStore implements SafetyStore {
         expiresAt,
       });
       await this.keepBlock(tx, reporter, person, now);
+      if (account) await hideIfReported(tx, account, now);
     });
   }
 
@@ -56,6 +59,7 @@ export class DrizzleSafetyStore implements SafetyStore {
     if (!person) return;
     const { hash } = person;
     await this.db.transaction(async (tx) => {
+      await inTurn(tx, userId);
       // One for each blocker, even if this address has come and gone more than once.
       await tx.execute(sql`
         update ${block} set blocked = ${userId}, expires_at = null
@@ -72,6 +76,7 @@ export class DrizzleSafetyStore implements SafetyStore {
         .where(
           and(isNull(report.reported), eq(report.reportedHash, hash), gt(report.expiresAt, now)),
         );
+      await hideIfReported(tx, userId, now);
     });
   }
 

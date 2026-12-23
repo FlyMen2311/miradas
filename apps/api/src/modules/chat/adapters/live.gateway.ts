@@ -78,6 +78,10 @@ export class LiveGateway
     }
   }
 
+  cut(person: string): void {
+    for (const { socket } of this.phones.get(person) ?? []) socket.close(NO_SESSION);
+  }
+
   /** Every minute: closes those that no longer answer and those whose session has ended. */
   async check(): Promise<void> {
     const open = [...this.phones].flatMap(([userId, phones]) =>

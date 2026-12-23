@@ -4,6 +4,7 @@ import {
   ConflictException,
   Controller,
   Delete,
+  ForbiddenException,
   Get,
   HttpCode,
   HttpException,
@@ -52,6 +53,7 @@ export class VisibilityController {
     const result = await this.visible.start(userId, body);
     if ('started' in result) return told(result.started);
     const code = { code: result.refused };
+    if (result.refused === 'UNDER_REVIEW') throw new ForbiddenException(code);
     throw result.refused === 'INCOMPLETE'
       ? new ConflictException(code)
       : new BadRequestException(code);

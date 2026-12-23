@@ -57,5 +57,6 @@ import { SendMessage } from './application/send-message';
     },
     ChatCleanupTimer,
   ],
+  exports: [NOTICES],
 })
 export class ChatModule {}

@@ -11,14 +11,17 @@ import {
   pendingObjectDeletion,
   photo,
   rateLimit,
+  restriction,
   user,
   verification,
 } from '../../../db/schema';
 import { decrypt, encrypt } from '../../../encryption';
+import { blockWaysIn } from '../../identity/blocks';
 import { fingerprint } from '../../identity/fingerprint';
 import type { AccountStore } from '../application/ports';
 
 const ATTEMPTS = 5;
+const suspendedForGood = and(eq(restriction.kind, 'suspended'), isNull(restriction.until));
 const deletionCode = (email: string) => `delete-account-otp-${email}`;
 
 @Injectable()
@@ -93,6 +96,15 @@ export class DrizzleAccountStore implements AccountStore {
             ),
           );
       }
+      const [banned] = await tx
+        .select({ person: restriction.person })
+        .from(restriction)
+        .where(and(eq(restriction.person, userId), suspendedForGood));
+      if (banned) {
+        const until = new Date();
+        until.setUTCFullYear(until.getUTCFullYear() + 1);
+        await blockWaysIn(tx, this.config.IDENTITY_HASH_KEY, userId, 'suspended', until);
+      }
       await tx.delete(user).where(eq(user.id, userId));
       return { objectKey: own?.key ?? null, revocation: permission?.queued ?? null };
     });
@@ -146,16 +158,20 @@ export class DrizzleAccountStore implements AccountStore {
   }
 
   async removeInactive(seenBefore: Date, warnedBefore: Date): Promise<void> {
+    const inactive = and(
+      lt(user.lastSeenAt, seenBefore),
+      lt(user.inactivityWarnedAt, warnedBefore),
+      lt(user.lastSeenAt, user.inactivityWarnedAt),
+    );
+    // One by one: their ways in stay shut for another year (spec 007, FR-010).
+    const banned = await this.db
+      .select({ id: user.id })
+      .from(user)
+      .innerJoin(restriction, eq(restriction.person, user.id))
+      .where(and(inactive, suspendedForGood));
+    for (const { id } of banned) await this.remove(id);
     // Decided and removed in one statement: whoever comes in meanwhile stays.
-    await this.db
-      .delete(user)
-      .where(
-        and(
-          lt(user.lastSeenAt, seenBefore),
-          lt(user.inactivityWarnedAt, warnedBefore),
-          lt(user.lastSeenAt, user.inactivityWarnedAt),
-        ),
-      );
+    await this.db.delete(user).where(inactive);
   }
 
   async forgetBlocks(expiredBefore: Date): Promise<void> {

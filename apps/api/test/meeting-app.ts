@@ -52,6 +52,11 @@ export async function startMeetingApp() {
     db,
     valkeyUrl: valkey.url,
     send,
+    /** Into the account of that address, new or not, without answering anything. */
+    async signIn(email: string): Promise<Account> {
+      await db.query('delete from rate_limit');
+      return signInByMail(app, mailbox, email);
+    },
     async person(email: string, name = 'Julia'): Promise<Account> {
       await db.query('delete from rate_limit');
       const account = await signInByMail(app, mailbox, email);

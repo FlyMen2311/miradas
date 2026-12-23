@@ -37,3 +37,23 @@ END $$;
 --> statement-breakpoint
 CREATE TRIGGER evidence_kept BEFORE DELETE ON kept_evidence
   FOR EACH ROW EXECUTE FUNCTION keep_evidence();
+--> statement-breakpoint
+-- Being suspended leaves the others with what a deleted account leaves them (FR-007). In its turn with what is being
+-- written between two people, which holds the same lock.
+CREATE FUNCTION end_what_is_shared() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  PERFORM pg_advisory_xact_lock(hashtextextended(NEW.person, 0));
+  PERFORM end_contact(NEW.person, other) FROM (
+    SELECT CASE WHEN person_a = NEW.person THEN person_b ELSE person_a END AS other
+    FROM mutual WHERE NEW.person IN (person_a, person_b) ORDER BY 1
+  ) others;
+  DELETE FROM mark WHERE NEW.person IN (marker, person);
+  DELETE FROM reunion WHERE NEW.person IN (person_a, person_b);
+  DELETE FROM look WHERE NEW.person IN (sender, recipient);
+  DELETE FROM coincidence WHERE NEW.person IN (person_a, person_b);
+  RETURN NULL;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER suspension_ends_what_is_shared AFTER INSERT OR UPDATE OF kind ON restriction
+  FOR EACH ROW WHEN (NEW.kind = 'suspended')
+  EXECUTE FUNCTION end_what_is_shared();

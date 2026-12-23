@@ -4,7 +4,7 @@ import type { VisibilityStore } from './ports';
 
 const NOW = new Date('2026-12-22T12:00:00Z');
 
-function setUp(complete = true) {
+function setUp(complete = true, restricted = false) {
   const store = {
     start: vi.fn(async () => {}),
     read: vi.fn(async () => null),
@@ -16,7 +16,7 @@ function setUp(complete = true) {
     visibleAmong: vi.fn(async () => new Set<string>()),
   } satisfies VisibilityStore;
   const people = {
-    read: async () => [{ id: 'u', complete }],
+    read: async () => [{ id: 'u', complete, restricted }],
     blockedWith: async () => new Set<string>(),
     apartFrom: async () => new Set<string>(),
     photoKey: async () => null,
@@ -40,6 +40,13 @@ describe('becoming visible', () => {
     const { store, recover, visible } = setUp();
     recover.execute.mockRejectedValue(new Error('down'));
     await expect(visible.start('u', { minutes: 30 })).rejects.toThrow();
+    expect(store.start).not.toHaveBeenCalled();
+  });
+
+  it('is refused to whoever is out of sight or suspended, also if it came back with the address', async () => {
+    const { store, recover, visible } = setUp(true, true);
+    expect(await visible.start('u', { minutes: 30 })).toEqual({ refused: 'UNDER_REVIEW' });
+    expect(recover.execute).toHaveBeenCalled();
     expect(store.start).not.toHaveBeenCalled();
   });
 

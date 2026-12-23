@@ -1,0 +1,1 @@
+ALTER TABLE "blocked_identity" ADD COLUMN "why" text DEFAULT 'underage' NOT NULL;

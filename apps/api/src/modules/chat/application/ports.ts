@@ -40,4 +40,6 @@ export interface ChatStore {
 /** Tells the open phones of someone that there is something new in a chat. Never what. */
 export interface Notices {
   tell(people: string[], chat: string): void;
+  /** Closes what the person has open, as if their session had ended. */
+  cut(person: string): void;
 }
