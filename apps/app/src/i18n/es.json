@@ -202,12 +202,12 @@
     "ended": {
       "time": "Se acabó el tiempo. Ya no eres visible.",
       "left": "Te has alejado del sitio, así que ya no eres visible. Si quieres seguir, actívalo otra vez.",
-      "interrupted": "Has dejado de ser visible antes de tiempo. Puede pasar si se cierra la app o si te haces visible en otro móvil.",
+      "interrupted": "Has dejado de ser visible antes de tiempo. Puede pasar si el móvil cierra la app o si te haces visible en otro móvil.",
       "pending": "Tu móvil ya no envía dónde estás. No hay conexión: el servidor te ocultará cuando vuelva o cuando acabe el tiempo."
     },
     "notification": {
       "title": "Eres visible en Miradas",
-      "body": "Abre la app para ocultarte cuando quieras."
+      "body": "Hasta las {{time}}, aunque la cierres."
     },
     "start": {
       "title": "¿Cuánto rato?",
@@ -218,6 +218,10 @@
         "120": "2 horas"
       },
       "travelling": "Voy de viaje",
+      "closing": {
+        "android": "Seguirás visible aunque cierres la app. Puedes ocultarte desde la notificación.",
+        "ios": "Si cierras la app del todo, dejarás de ser visible. Con el móvil bloqueado sigues siéndolo."
+      },
       "travellingBody": "Si te alejas unos 300 metros te ocultamos solo. Marca esto en un tren o un autobús para que no pase, y ocúltate al llegar.",
       "error": {
         "offline": "No llegamos al servidor. Sigues sin ser visible.",

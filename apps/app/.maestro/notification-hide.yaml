@@ -1,0 +1,31 @@
+# Spec 003, FR-020: hidden from the notification, without opening the app, which was closed.
+appId: app.miradas
+---
+- runFlow: open-shade.yaml
+# The system shows it folded when there are others.
+- runFlow:
+    when:
+      notVisible: "Ocultarme"
+    commands:
+      - tapOn:
+          text: "Expand"
+          rightOf: "Eres visible en Miradas"
+# And long ones above can leave its button below the edge.
+- runFlow:
+    when:
+      notVisible: "Ocultarme"
+    commands:
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 35%
+- tapOn: "Ocultarme"
+- extendedWaitUntil:
+    notVisible: "Eres visible en Miradas"
+    timeout: 15000
+- pressKey: Back
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Hacerme visible"
+    timeout: 15000
+- assertNotVisible: "Has dejado de ser visible antes de tiempo.*"

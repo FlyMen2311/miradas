@@ -104,11 +104,15 @@ llegar a producción.
 ## D15. Seguir visible en Android al cerrar la app (2026-12-23)
 **Decisión**: el servicio en primer plano deja de pararse al quitar la app de las recientes (`killServiceOnDestroy: false`), con el
 mismo permiso «mientras se usa la app». Sustituye a esa parte de D1. En iPhone no cambia nada.
-**Lo que hay que resolver**: al cerrar la app se pierde su memoria, y hoy la tarea se para si no la encuentra. Pasa a guardar en el
-móvil, cifrado, solo hasta cuándo es visible, si va de viaje y el punto de partida, y lo borra al terminar por cualquier motivo.
-**Quién la para**: cada posición mira primero si ha pasado la hora, si la sesión sigue valiendo, si el servidor la da por oculta y si
-se ha alejado 300 metros. Además, un aviso del sistema a la hora de fin la para aunque no llegue ninguna posición.
-**Si Android mata el proceso** y lo levanta después, no se reanuda: se para y quita la notificación. Nadie vuelve a ser visible solo.
+**Medido** (2026-12-23, emulador con Android 14): 11 minutos después de quitarla de las recientes, el mismo proceso seguía vivo y
+había dado 23 posiciones, una cada 30 segundos. La memoria de la app no se pierde mientras viva el servicio, así que no hace
+falta guardar nada más en el móvil. Falta medirlo en móviles reales, sobre todo de marcas que cierran apps (SC-010).
+**Quién la para**: cada posición mira primero si ha pasado la hora, si el servidor la da por oculta y si se ha alejado 300 metros.
+Además, un temporizador y una alarma del sistema la paran a la hora de fin aunque no llegue ninguna posición. La alarma sola llegó
+75 segundos tarde: las exactas piden otro permiso.
+**Si Android mata el proceso**: medido, vuelve a levantar el servicio con su notificación y el código de la app no llega a cargarse,
+así que diría «Eres visible» sin serlo. El módulo propio retira el servicio nada más nacer un proceso nuevo. Nadie vuelve a ser
+visible solo, y al abrir la app se explica.
 **Descartado**: permiso «siempre»; arrancar al encender el móvil.
 
 ## D16. «Ocultarme» en la notificación
@@ -116,6 +120,8 @@ se ha alejado 300 metros. Además, un aviso del sistema a la hora de fin la para
 **Decisión**: un módulo propio pequeño, solo para Android, que añade el botón a esa misma notificación. Al tocarlo se para el
 servicio en el momento y una tarea sin pantalla avisa al servidor; sin conexión, vale lo de siempre: deja de enviar y el servidor
 lo aplica al volver la conexión o al acabar el tiempo.
+**Medido**: funciona con la app cerrada. El sistema puede tardar 10 segundos en mostrar la notificación, y el botón se ve al
+desplegarla.
 **Descartado**: `expo-notifications`, que pondría una segunda notificación; modificar `expo-location`, que se rompería en cada
 actualización.
 
@@ -123,4 +129,5 @@ actualización.
 **Decisión**: tras 5 minutos sin moverse más que el error de la señal, se pide la posición cada 60 segundos en vez de cada 30. Al
 primer movimiento mayor, vuelve a 30.
 **Por qué 60 y no más**: para coincidir, la posición del otro tiene que ser de hace menos de 90 segundos (D6).
-**Por medir**: si el sistema deja cambiar el intervalo con la app cerrada. Si no, se deja en 30 con la app cerrada y se dice.
+**Medido**: `expo-location` rechaza cualquier cambio con la app en segundo plano, pero el sistema lo permite. Lo hace el módulo
+propio, que cambia el intervalo del servicio en marcha sin pararlo.

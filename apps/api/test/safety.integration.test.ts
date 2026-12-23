@@ -137,7 +137,10 @@ describe('keeping away from someone', () => {
     const { ana, bea, ticket } = await met('late');
     await api.send(ana, 'POST', '/blocks', { ticket });
     await api.send(bea, 'DELETE', '/me');
-    await rows('update block set expires_at = now() where blocker = $1', ana.userId);
+    await rows(
+      `update block set expires_at = now() - interval '1 second' where blocker = $1`,
+      ana.userId,
+    );
     const back = await api.person('late-b@x.test', 'Bea');
     await api.send(back, 'POST', '/visibility', again);
     await api.meet(ana, back);
@@ -211,9 +214,10 @@ describe('keeping away from someone', () => {
       const late = await chatting('late');
       await say(late.bea, late.chat, 'Hola');
       await api.send(late.bea, 'DELETE', `/chats/${late.chat}`);
-      await api.db.query('update ended_chat set ends_at = now() where keeper = $1', [
-        late.ana.userId,
-      ]);
+      await api.db.query(
+        `update ended_chat set ends_at = now() - interval '1 second' where keeper = $1`,
+        [late.ana.userId],
+      );
       await report(late.ana, late.ticket);
       expect(await reported(late.ana)).toBeNull();
     });
@@ -238,8 +242,8 @@ describe('keeping away from someone', () => {
       const cleanup = () => api.app.get(ChatCleanupTimer).run();
       await cleanup();
       expect(await left()).toEqual({ copies: 1, apart: 1, messages: true });
-      await api.db.query(`update ended_chat set ends_at = now()`);
-      await api.db.query(`update apart set until = now()`);
+      await api.db.query(`update ended_chat set ends_at = now() - interval '1 second'`);
+      await api.db.query(`update apart set until = now() - interval '1 second'`);
       await api.db.query(`update report set created_at = now() - interval '366 days'`);
       await cleanup();
       expect(await left()).toEqual({ copies: 0, apart: 0, messages: false });

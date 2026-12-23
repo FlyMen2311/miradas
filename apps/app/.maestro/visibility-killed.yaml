@@ -1,0 +1,12 @@
+# Spec 003, research D15: the app says that it ended before its time.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Has dejado de ser visible antes de tiempo.*"
+    timeout: 20000
+- tapOn: "Entendido"
+- extendedWaitUntil:
+    visible: "Hacerme visible"
+    timeout: 15000

@@ -51,6 +51,17 @@ valkey() {
   docker compose exec -T valkey valkey-cli "$@"
 }
 adb shell cmd location set-location-enabled true
+# As swiping it away from the recent apps: the task goes, and the system tells its service.
+close_app() {
+  local task
+  task=$(adb shell am stack list | tr -d '\r' | sed -nE 's/^ *taskId=([0-9]+): app\.miradas.*/\1/p' | head -1)
+  adb shell input keyevent 3
+  adb shell am stack remove "${task:?the app has no task to close}"
+  sleep 2
+}
+notices() {
+  adb shell dumpsys notification --noredact | grep -c "NotificationRecord.*pkg=app.miradas" || true
+}
 (
   step=0
   while true; do
@@ -61,6 +72,8 @@ adb shell cmd location set-location-enabled true
 ) &
 gps=$!
 flow visibility
+# Closed, and then with the phone locked: it goes on (FR-020).
+close_app
 # Stories 2 to 4: other people come to the same place, while the phone is locked and after. Cleo and Dora are for specs 004 and 005.
 node apps/app/.maestro/second-person.mjs Ana:woman:non_binary Bea:woman:non_binary Cleo:woman:non_binary:look &
 others=$!
@@ -70,9 +83,9 @@ adb shell input keyevent 223
 sleep 100
 locked_at=$(($(date +%s) - 60))
 last=$(valkey zrange seen 0 -1 withscores | tail -1)
-echo "Last position with the phone locked: ${last:-none}"
+echo "Last position with the app closed and the phone locked: ${last:-none}"
 if [ -z "$last" ] || [ "$((${last%%.*} / 1000))" -lt "$locked_at" ]; then
-  echo "The phone sent no position in the last minute while it was locked." >&2
+  echo "The phone sent no position in the last minute with the app closed and locked." >&2
   adb logcat -d | grep -E "ReactNativeJS|LocationTaskService" | tail -30 >&2
   exit 1
 fi
@@ -88,6 +101,24 @@ flow chat-end
 flow nearby
 flow block
 flow visibility-hide
+# The system kills the app: it starts the service again by itself, and nobody may become visible again that way.
+flow visibility-again
+adb shell input keyevent 3
+adb shell am crash app.miradas
+sleep 15
+if [ "$(notices)" != 0 ]; then
+  echo "After the system killed the app, the notification still says that this person is visible." >&2
+  exit 1
+fi
+flow visibility-killed
+# «Ocultarme» in the notification, with the app closed.
+flow visibility-again
+close_app
+flow notification-hide
+if [ "$(notices)" != 0 ]; then
+  echo "Hidden from the notification, and it is still there." >&2
+  exit 1
+fi
 kill "$gps"
 gps=
 if [ "$(valkey dbsize)" != 0 ]; then
