@@ -23,7 +23,7 @@ export class SetPhoto {
     if (clean === 'not-a-photo') return { refused: 'NOT_A_PHOTO' };
     if (clean === 'too-large') return { refused: 'PHOTO_TOO_LARGE' };
 
-    const previous = await this.profiles.photoKey(userId);
+    const previous = await this.profiles.newPhotoKey(userId);
     const key = `${this.newId()}.jpg`;
     await this.profiles.queueObject(key);
     await this.photos.put(key, clean.jpeg);

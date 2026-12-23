@@ -23,6 +23,7 @@ describe('loadConfig', () => {
       PORT: 3100,
       HOST: '127.0.0.1',
       S3_REGION: 'us-east-1',
+      MODELS_DIR: 'models',
     });
   });
 

@@ -3,8 +3,9 @@ import { yearsOld } from '../../encounters/domain/can-meet';
 import type { AgeChecking } from '../application/age-check';
 import type { Appealing } from '../application/appeals';
 import type { KeepEvidence } from '../application/keep-evidence';
-import type { AgeFile, AppealFile, CaseFile, ReadReport } from '../application/ports';
+import type { AgeFile, AppealFile, CaseFile, ReadReport, WaitingPhoto } from '../application/ports';
 import type { Review } from '../application/review';
+import type { ReviewPhotos } from '../application/review-photos';
 import { isPossible, MEASURES, type MeasureKind, RULES, type Rule } from '../domain/measures';
 
 const LIST = '/moderacion';
@@ -37,6 +38,12 @@ const hours = (from: Date, to: Date) => Math.floor((to.getTime() - from.getTime(
 const plural = (howMany: number, one: string, more: string) =>
   `${howMany} ${howMany === 1 ? one : more}`;
 
+const PROBLEM = {
+  nudity: 'Puede tener desnudos',
+  violence: 'Puede tener violencia o armas',
+  no_face: 'Puede que no se vea la cara',
+};
+
 const deadline = (dueAt: Date, late: boolean, now: Date) =>
   late
     ? `<span class="late">Fuera de plazo desde hace ${plural(hours(dueAt, now), 'hora', 'horas')}</span>`
@@ -49,6 +56,7 @@ export function listPage(
   cases: Awaited<ReturnType<Review['list']>>,
   appeals: Awaited<ReturnType<Appealing['waiting']>>,
   ages: Awaited<ReturnType<AgeChecking['waiting']>>,
+  photos: Awaited<ReturnType<ReviewPhotos['waiting']>>,
   proofs: Awaited<ReturnType<KeepEvidence['pending']>>,
   now: Date,
 ): string {
@@ -65,6 +73,10 @@ export function listPage(
     ({ id, sentAt, dueAt, late }) =>
       `<li><a href="${LIST}/edades/${id}">Enviada el ${when.format(sentAt)}</a><br>${deadline(dueAt, late, now)}</li>`,
   );
+  const toSee = photos.map(
+    ({ id, reason, reviewAt, dueAt, late }) =>
+      `<li><a href="${LIST}/fotos/${id}">${PROBLEM[reason]}</a><br>Espera desde el ${when.format(reviewAt)}. ${deadline(dueAt, late, now)}</li>`,
+  );
   const kept = proofs.map(
     ({ id, createdAt }) =>
       `<li>Conservada el ${when.format(createdAt)}<br>Identificador: ${id}
@@ -73,7 +85,7 @@ export function listPage(
   return page(
     'Por revisar',
     `<h2>Denuncias</h2>${items.length > 0 ? `<ol>${items.join('')}</ol>` : '<p>No hay ninguna.</p>'}
-${section('Edades por comprobar', toProve)}${section('Reclamaciones', asked)}${section('Pruebas por comunicar', kept)}
+${section('Fotos por mirar', toSee)}${section('Edades por comprobar', toProve)}${section('Reclamaciones', asked)}${section('Pruebas por comunicar', kept)}
 <form method="post" action="${LIST}/salir"><button>Salir</button></form>`,
   );
 }
@@ -89,6 +101,13 @@ function reportItem({ reason, text, messages, createdAt }: ReadReport): string {
       : ''
   }</li>`;
 }
+
+const keepForm = (address: string, reports = '') => `<h2>Si hay abuso de menores</h2>
+<p>Esto suspende la cuenta para siempre, retira la foto y guarda la prueba cifrada para las autoridades. No lo uses para nada más. No se le dice el motivo.</p>
+<form method="post" action="${address}">
+<input type="hidden" name="reports" value="${reports}">
+<label class="sure"><input type="checkbox" name="sure" value="yes" required> He visto abuso o explotación de menores</label>
+<button>Conservar y comunicar</button></form>`;
 
 export function casePage(
   id: string,
@@ -125,12 +144,7 @@ ${hidden ? '<p>Su perfil está oculto hasta que decidas.</p>' : ''}${provedAge ?
 <p>No digas quién ha denunciado, cuándo ni en qué conversación.</p>
 <textarea class="field" id="note" name="note" maxlength="500" rows="5">${asText(note)}</textarea>
 <button>Decidir</button></form>
-<h2>Si hay abuso de menores</h2>
-<p>Esto suspende la cuenta para siempre, retira la foto y guarda la prueba cifrada para las autoridades. No lo uses para nada más. No se le dice el motivo.</p>
-<form method="post" action="${address}/conservar">
-<input type="hidden" name="reports" value="${reports.map((one) => one.id).join(',')}">
-<label class="sure"><input type="checkbox" name="sure" value="yes" required> He visto abuso o explotación de menores</label>
-<button>Conservar y comunicar</button></form>
+${keepForm(`${address}/conservar`, reports.map((one) => one.id).join(','))}
 <p><a href="${LIST}">Volver sin decidir</a></p>`,
     error,
   );
@@ -177,6 +191,23 @@ export function agePage(id: string, file: AgeFile, now: Date, error?: string): s
 <label for="verdict">Qué has visto</label>
 <select class="field" id="verdict" name="verdict" required><option value="">Elige</option><option value="adult">Es mayor de edad</option><option value="again">No se ve bien o enseña datos de más: pedir otras imágenes</option><option value="minor">Es menor de edad: borrar su cuenta</option></select>
 <button>Decidir</button></form>
+<p><a href="${LIST}">Volver sin decidir</a></p>`,
+    error,
+  );
+}
+
+export function photoPage({ id, reason }: WaitingPhoto, error?: string): string {
+  const address = `${LIST}/fotos/${id}`;
+  return page(
+    'Foto por mirar',
+    `<p>${PROBLEM[reason]}. Nadie más la ve hasta que decidas.</p>
+<img src="${address}/imagen" alt="Foto que espera a publicarse">
+<h2>Decidir</h2>
+<form method="post" action="${address}">
+<label for="verdict">Qué has visto</label>
+<select class="field" id="verdict" name="verdict" required><option value="">Elige</option><option value="publish">Está bien: publicarla</option><option value="nudity">Rechazar: desnudos o contenido sexual</option><option value="violence">Rechazar: violencia o armas</option><option value="no_face">Rechazar: no se ve su cara</option></select>
+<button>Decidir</button></form>
+${keepForm(`${address}/conservar`)}
 <p><a href="${LIST}">Volver sin decidir</a></p>`,
     error,
   );

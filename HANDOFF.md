@@ -73,6 +73,11 @@
      tres pull requests de código. La primera, `feat/007-moderacion`, es el servidor de moderación (T001 a T026).
      **Sigue**: el filtro de fotos y textos (T027 a T035) y después la app (T036 a T047). El propietario aprobó fusionar cada
      una cuando esté entera en verde.
+     La segunda va en `feat/007-filtro`, sin subir. Hechas T028 a T032. **Falta**: test de la migración que pasa las fotos de
+     antes a comprobarse (T027); tests por la API del nombre rechazado y de `covered`, cuyo código ya está (T033); el comando
+     que mide el acierto (T034); y de T035: descargar los modelos en la CI antes de los tests (`node
+     scripts/fetch-models.mts` en `apps/api`), construir la imagen de Docker y probar el filtro en ella, y los recorridos.
+     La primera es la PR #38: hay que unir `main` a esta rama cuando entre.
      Comprobado el 2026-12-23: 438 tests de la API con `main` dentro, tipos, formato, arquitectura y contrato.
      Hasta la app, el servidor guarda quién acepta las normas pero no lo exige: la app de hoy no sabría aceptarlas.
      `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.

@@ -1,9 +1,8 @@
+import { NO_REASON } from '../domain/measures';
 import type { Cases, DecisionResult, EvidenceStore, Seal } from './ports';
 
 const REFERENCE_LENGTH = 200;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-/** Says no more: warning someone that they are being reported could spoil the investigation. */
-const NOTE = 'Has incumplido las normas de Miradas.';
 
 /** «Conservar y comunicar» (FR-016, research D9): suspends, removes the photo and keeps the proof, all at once. */
 export class KeepEvidence {
@@ -29,7 +28,7 @@ export class KeepEvidence {
       moderator,
       {
         reports: found.reports,
-        measure: { kind: 'forever', rule: 'other', note: NOTE },
+        measure: { kind: 'forever', rule: 'other', note: NO_REASON },
         evidence: this.seal.close(JSON.stringify(content)),
       },
       this.clock(),

@@ -46,6 +46,7 @@ describe('migrations on a real PostgreSQL', () => {
       'pending_apple_revocation',
       'pending_object_deletion',
       'photo',
+      'photo_candidate',
       'preference',
       'profile',
       'rate_limit',

@@ -18,18 +18,17 @@ export class DeleteAccount {
   ) {}
 
   async execute(userId: string): Promise<void> {
-    const { objectKey, revocation } = await this.accounts.remove(userId);
+    const { objectKeys, revocation } = await this.accounts.remove(userId);
     // The account is gone. If the photo store or Apple do not answer, what is left is queued for the daily cleanup;
     // where the person was is forgotten in minutes in any case.
     await Promise.allSettled([
       this.visible.hide(userId),
-      this.removePhoto(objectKey),
+      ...objectKeys.map((key) => this.removePhoto(key)),
       revocation ? this.apple.giveBack(revocation) : null,
     ]);
   }
 
-  private async removePhoto(objectKey: string | null): Promise<void> {
-    if (!objectKey) return;
+  private async removePhoto(objectKey: string): Promise<void> {
     await this.photos.delete(objectKey);
     await this.accounts.unqueueObject(objectKey);
   }

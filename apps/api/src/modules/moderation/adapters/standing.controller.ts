@@ -17,6 +17,7 @@ import { SessionGuard, UserId } from '../../identity/session.guard';
 import { EvenIfSuspended } from '../../identity/standing';
 import { Appealing } from '../application/appeals';
 import { Enter } from '../application/enter';
+import { ReviewPhotos } from '../application/review-photos';
 import { SeeStanding } from '../application/standing';
 import { AcceptRulesDto, AppealDto, ModerationCodeDto, StandingDto } from './standing.dto';
 
@@ -32,6 +33,7 @@ export class StandingController {
     private readonly standing: SeeStanding,
     private readonly enter: Enter,
     private readonly appealing: Appealing,
+    private readonly photos: ReviewPhotos,
   ) {}
 
   @EvenIfSuspended()
@@ -73,6 +75,16 @@ export class StandingController {
     if (code === 'INVALID') throw new BadRequestException({ code });
     if (code === 'NOT_FOUND') throw notFound();
     throw new ConflictException({ code });
+  }
+
+  @Post('photo/review')
+  @HttpCode(204)
+  @ApiOperation({ operationId: 'askPhotoReview' })
+  @ApiResponse({ status: 204 })
+  @ApiResponse({ status: 409, type: ErrorDto })
+  async askReview(@UserId() userId: string): Promise<void> {
+    const code = await this.photos.ask(userId);
+    if (code !== 'done') throw new ConflictException({ code });
   }
 
   @Put('rules')

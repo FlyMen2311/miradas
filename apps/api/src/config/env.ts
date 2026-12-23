@@ -41,6 +41,8 @@ const Env = z
     S3_SECRET_KEY: z.string().min(1),
     S3_BUCKET: z.string().min(3),
     S3_REGION: z.string().min(1).default('us-east-1'),
+    /** Where `scripts/fetch-models.mts` left the models that check the photos. */
+    MODELS_DIR: z.string().min(1).default('models'),
     /** The clients whose Google tokens are taken, separated by commas. Without them, no sign-in with Google. */
     GOOGLE_CLIENT_IDS: list.optional(),
     /** Sign in with Apple: the app's identifier, and the key that lets the server give its permission back. */

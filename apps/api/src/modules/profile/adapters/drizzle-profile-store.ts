@@ -1,9 +1,17 @@
+import { randomUUID } from 'node:crypto';
 import { Inject, Injectable } from '@nestjs/common';
 import { and, eq, isNull } from 'drizzle-orm';
 import { CONFIG, type Config } from '../../../config/env';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { pendingObjectDeletion, photo, preference, profile, user } from '../../../db/schema';
+import {
+  pendingObjectDeletion,
+  photo,
+  photoCandidate,
+  preference,
+  profile,
+  user,
+} from '../../../db/schema';
 import { removeAndBlock } from '../../identity/blocks';
 import type { ProfileStore } from '../application/profile-store';
 import { isComplete } from '../domain/completion';
@@ -20,6 +28,15 @@ export class DrizzleProfileStore implements ProfileStore {
   async read(userId: string): Promise<Me> {
     const [own] = await this.db.select().from(profile).where(eq(profile.userId, userId));
     const [wanted] = await this.db.select().from(preference).where(eq(preference.userId, userId));
+    const [sent] = await this.db
+      .select({ state: photoCandidate.state, reason: photoCandidate.reason })
+      .from(photoCandidate)
+      .where(eq(photoCandidate.person, userId));
+    const [shown] = await this.db
+      .select({ userId: photo.userId })
+      .from(photo)
+      .where(eq(photo.userId, userId));
+    const published = shown !== undefined;
     const answers = {
       ...(own?.name ? { name: own.name } : {}),
       ...(own?.birthDate ? { birthDate: own.birthDate } : {}),
@@ -29,7 +46,10 @@ export class DrizzleProfileStore implements ProfileStore {
         ? { ageMin: wanted.ageMin, ageMax: wanted.ageMax }
         : {}),
       secondChance: own?.secondChance ?? false,
-      hasPhoto: (await this.photoKey(userId)) !== null,
+      hasPhoto: published || (sent !== undefined && sent.state !== 'rejected'),
+      ...(sent
+        ? { newPhoto: { state: sent.state, ...(sent.reason ? { reason: sent.reason } : {}) } }
+        : {}),
     };
     return { complete: isComplete(answers), ...answers };
   }
@@ -73,6 +93,14 @@ export class DrizzleProfileStore implements ProfileStore {
       .select({ key: photo.objectKey })
       .from(photo)
       .where(eq(photo.userId, userId));
+    return row?.key ?? this.newPhotoKey(userId);
+  }
+
+  async newPhotoKey(userId: string): Promise<string | null> {
+    const [row] = await this.db
+      .select({ key: photoCandidate.objectKey })
+      .from(photoCandidate)
+      .where(eq(photoCandidate.person, userId));
     return row?.key ?? null;
   }
 
@@ -85,17 +113,24 @@ export class DrizzleProfileStore implements ProfileStore {
     saved: { key: string; width: number; height: number; bytes: number },
   ): Promise<void> {
     const values = {
+      // Another photo: nothing that was decided on the previous one falls on it.
+      id: randomUUID(),
       objectKey: saved.key,
       width: saved.width,
       height: saved.height,
       bytes: saved.bytes,
+      state: 'checking' as const,
+      reason: null,
+      final: false,
+      reviewAt: null,
+      notified: 'no' as const,
       createdAt: new Date(),
     };
     await this.db.transaction(async (tx) => {
       await tx
-        .insert(photo)
-        .values({ userId, ...values })
-        .onConflictDoUpdate({ target: photo.userId, set: values });
+        .insert(photoCandidate)
+        .values({ person: userId, ...values })
+        .onConflictDoUpdate({ target: photoCandidate.person, set: values });
       await tx.delete(pendingObjectDeletion).where(eq(pendingObjectDeletion.objectKey, saved.key));
     });
   }

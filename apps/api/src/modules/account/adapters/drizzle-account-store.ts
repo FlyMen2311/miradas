@@ -10,6 +10,7 @@ import {
   pendingAppleRevocation,
   pendingObjectDeletion,
   photo,
+  photoCandidate,
   rateLimit,
   restriction,
   user,
@@ -69,7 +70,7 @@ export class DrizzleAccountStore implements AccountStore {
     return fingerprint(this.config.IDENTITY_HASH_KEY, `delete:${email}:${code}`);
   }
 
-  async remove(userId: string): Promise<{ objectKey: string | null; revocation: string | null }> {
+  async remove(userId: string): Promise<{ objectKeys: string[]; revocation: string | null }> {
     return this.db.transaction(async (tx) => {
       // Locked, so that a photo being changed at this moment is the one before or the one after, never missed.
       const [owner] = await tx
@@ -77,10 +78,16 @@ export class DrizzleAccountStore implements AccountStore {
         .from(user)
         .where(eq(user.id, userId))
         .for('update');
-      const [own] = await tx
+      const photos = await tx
         .select({ key: photo.objectKey })
         .from(photo)
-        .where(eq(photo.userId, userId));
+        .where(eq(photo.userId, userId))
+        .union(
+          tx
+            .select({ key: photoCandidate.objectKey })
+            .from(photoCandidate)
+            .where(eq(photoCandidate.person, userId)),
+        );
       const [permission] = await tx
         .select({ queued: appleToken.refreshToken })
         .from(appleToken)
@@ -106,7 +113,7 @@ export class DrizzleAccountStore implements AccountStore {
         await blockWaysIn(tx, this.config.IDENTITY_HASH_KEY, userId, 'suspended', until);
       }
       await tx.delete(user).where(eq(user.id, userId));
-      return { objectKey: own?.key ?? null, revocation: permission?.queued ?? null };
+      return { objectKeys: photos.map(({ key }) => key), revocation: permission?.queued ?? null };
     });
   }
 

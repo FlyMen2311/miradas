@@ -3,7 +3,7 @@ import { and, eq, lte, sql } from 'drizzle-orm';
 import { CONFIG, type Config } from '../../../config/env';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { ageCheck, measure, moderationSession, user } from '../../../db/schema';
+import { ageCheck, measure, moderationSession, photoCandidate, user } from '../../../db/schema';
 import { blockWaysIn } from '../../identity/blocks';
 import type { Leftovers } from '../application/ports';
 
@@ -43,6 +43,14 @@ export class DrizzleLeftovers implements Leftovers {
 
   async forget(now: Date): Promise<void> {
     await this.db.delete(measure).where(lte(measure.expiresAt, now));
+    await this.db
+      .delete(photoCandidate)
+      .where(
+        and(
+          eq(photoCandidate.state, 'rejected'),
+          lte(photoCandidate.createdAt, sql`now() - interval '30 days'`),
+        ),
+      );
     await this.db.delete(moderationSession).where(lte(moderationSession.expiresAt, now));
     await this.db.execute(
       sql`delete from moderation_log where created_at < now() - interval '1 year'`,

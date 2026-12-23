@@ -11,6 +11,7 @@ const newOnes = [
   sql`update report set notified = 'new' where state = 'open' and notified = 'no'`,
   sql`update appeal set notified = 'new' where accepted is null and notified = 'no'`,
   sql`update age_check set notified = 'new' where state = 'sent' and notified = 'no'`,
+  sql`update photo_candidate set notified = 'new' where state = 'review' and notified = 'no'`,
 ];
 
 /** The limits of FR-004 and FR-015, the same as in the list. */
@@ -25,6 +26,8 @@ const lateOnes = (at: SQL) => [
     where accepted is null and notified <> 'late' and created_at < ${at} - interval '7 days'`,
   sql`update age_check set notified = 'late'
     where state = 'sent' and notified <> 'late' and sent_at < ${at} - interval '72 hours'`,
+  sql`update photo_candidate set notified = 'late'
+    where state = 'review' and notified <> 'late' and review_at < ${at} - interval '72 hours'`,
 ];
 
 @Injectable()

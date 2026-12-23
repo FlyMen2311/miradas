@@ -79,7 +79,9 @@ describe('deleting accounts', () => {
       ]),
     });
     expect(saved.json().complete).toBe(true);
-    const { rows } = await db.query('select object_key from photo where user_id = $1', [userId]);
+    const { rows } = await db.query('select object_key from photo_candidate where person = $1', [
+      userId,
+    ]);
     return { ...account, key: rows[0].object_key as string };
   }
 
