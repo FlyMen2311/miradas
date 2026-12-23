@@ -51,8 +51,8 @@ describe('looks', () => {
       const sent = await api.send(ana, 'PUT', `/nearby/${id}/look`, { when: 'now' });
       expect([sent.statusCode, sent.body]).toEqual([204, '']);
       expect(await look(ana, id)).toBe(204);
-      expect(await counts(ana)).toEqual({ received: 0, mutual: 0, left: 4 });
-      expect(await counts(bea)).toEqual({ received: 1, mutual: 0, left: 5 });
+      expect(await counts(ana)).toEqual({ received: 0, mutual: 0, unreadChats: 0, left: 4 });
+      expect(await counts(bea)).toEqual({ received: 1, mutual: 0, unreadChats: 0, left: 5 });
       expect(fitsSchema('Looks', await counts(bea)).errors).toBe('No errors');
       const [received] = await api.looks(bea, 'received');
       expect(fitsSchema('Person', received).errors).toBe('No errors');
@@ -79,7 +79,7 @@ describe('looks', () => {
       await api.send(ana, 'DELETE', `/nearby/${id}/dismissal`);
       await api.meet(ana, bea, 25);
       expect(await look(ana, id)).toBe(404);
-      expect(await counts(ana)).toEqual({ received: 0, mutual: 0, left: 5 });
+      expect(await counts(ana)).toEqual({ received: 0, mutual: 0, unreadChats: 0, left: 5 });
     });
 
     it('stops at five in 24 hours, says when the next comes, and gives none back', async () => {
@@ -214,7 +214,7 @@ describe('looks', () => {
       expect(fitsSchema('MutualPerson', accepted.json()).errors).toBe('No errors');
       expect(accepted.json()).toMatchObject({ name: 'Ana', new: false });
       expect((await answer(bea, received?.id, 'acceptance')).json().id).toBe(accepted.json().id);
-      expect(await counts(bea)).toEqual({ received: 0, mutual: 0, left: 5 });
+      expect(await counts(bea)).toEqual({ received: 0, mutual: 0, unreadChats: 0, left: 5 });
       expect(await counts(ana)).toMatchObject({ received: 0, mutual: 1 });
       const [mutual] = await api.looks(ana, 'mutual');
       expect(mutual).toMatchObject({ id: accepted.json().id, name: 'Bea', new: true });
@@ -304,8 +304,8 @@ describe('looks', () => {
       await look(bea, id);
       await bothMutual(ana, bea);
       expect([await counts(ana), await counts(bea)]).toEqual([
-        { received: 0, mutual: 1, left: 4 },
-        { received: 0, mutual: 1, left: 4 },
+        { received: 0, mutual: 1, unreadChats: 0, left: 4 },
+        { received: 0, mutual: 1, unreadChats: 0, left: 4 },
       ]);
       const [cleo, dora] = await pair('cross-once');
       const other = await api.meet(cleo, dora);
@@ -445,7 +445,7 @@ describe('looks', () => {
     await look(ana, await api.meet(ana, bea));
     await look(cleo, id);
     expect((await api.send(ana, 'DELETE', '/nearby')).statusCode).toBe(204);
-    expect(await counts(ana)).toEqual({ received: 0, mutual: 0, left: 4 });
+    expect(await counts(ana)).toEqual({ received: 0, mutual: 0, unreadChats: 0, left: 4 });
     expect([await api.looks(ana, 'sent'), await api.looks(bea, 'received')]).toEqual([[], []]);
     // Whoever had looked at her cannot tell.
     expect(await api.looks(cleo, 'sent')).toHaveLength(1);

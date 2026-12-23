@@ -18,6 +18,7 @@ function setUp(complete = true) {
   const people = {
     read: async () => [{ id: 'u', complete }],
     blockedWith: async () => new Set<string>(),
+    apartFrom: async () => new Set<string>(),
     photoKey: async () => null,
   };
   const recover = { execute: vi.fn(async () => {}) };

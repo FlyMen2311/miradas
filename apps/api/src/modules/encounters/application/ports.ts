@@ -43,6 +43,8 @@ export interface People {
   read(ids: string[]): Promise<Person[]>;
   /** Which of the others have a block with that person, whoever made it. */
   blockedWith(userId: string, others: string[]): Promise<Set<string>>;
+  /** Which of the others undid their contact with that person, or the other way round, less than 30 days ago. */
+  apartFrom(userId: string, others: string[], now: Date): Promise<Set<string>>;
   photoKey(id: string): Promise<string | null>;
 }
 
@@ -96,6 +98,8 @@ export interface LookStore {
   /** The same for four days whatever happens with them. */
   sent(userId: string, now: Date, limit: number, after?: string): Promise<Seen[]>;
   mutual(userId: string, limit: number, after?: string): Promise<Mutual[]>;
+  /** Those with messages that the person has not read (spec 005). */
+  unread(userId: string, limit: number): Promise<Seen[]>;
   findReceived(userId: string, id: string, now: Date, evenPassed?: boolean): Promise<Seen | null>;
   findSent(userId: string, id: string, now: Date): Promise<Seen | null>;
   findMutual(userId: string, id: string): Promise<Mutual | null>;

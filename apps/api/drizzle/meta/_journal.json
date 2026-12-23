@@ -85,6 +85,20 @@
       "when": 1797980971600,
       "tag": "0011_look-block",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798010874254,
+      "tag": "0012_chat",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798010874584,
+      "tag": "0013_end-contact",
+      "breakpoints": true
     }
   ]
 }

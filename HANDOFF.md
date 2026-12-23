@@ -59,8 +59,9 @@
    tipos, formato y arquitectura, y el recorrido con dos emuladores (`checklists/manual.md`). Falta el repaso del propietario.
    El hook que impide empujar a `main` ya mira a dónde va cada push y no la rama (PR #24, fusionada).
    El rediseño y el logotipo «El guiño» están en `main` (PR #26, 2026-12-23).
-   Spec 005 (`specs/005-chat-contactos/`): spec, plan y 35 tareas aprobados el 2026-12-23. Siguiente: T001, en la rama
-   `feat/005-servidor` (fases 1 a 3) y después `feat/005-app` (fases 4 a 6). El propietario ha dado permiso para fusionar en verde
+   Spec 005 (`specs/005-chat-contactos/`): spec, plan y 35 tareas aprobados el 2026-12-23. Servidor hecho
+   (T001 a T020) en `feat/005-servidor`: pasan sus 295 tests, los 120 de la app, tipos, arquitectura y compilación. Siguiente: T021,
+   en `feat/005-app` (fases 4 a 6). El propietario ha dado permiso para fusionar en verde
    los documentos, el servidor y la app.
    Cambio de la 003 (seguir visible al cerrar la app en Android): spec y plan aprobados. Se hace después de la 005; empieza por
    medir (plan de la 003, última sección) y le faltan las tareas.

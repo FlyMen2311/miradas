@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canMeet, keepInTouch, type Person, yearsOld } from './can-meet';
+import { canMeet, keepInTouch, NOTHING_BETWEEN, type Person, yearsOld } from './can-meet';
 
 const NOW = new Date('2026-12-22T12:00:00Z');
 
@@ -21,24 +21,31 @@ const marcos: Person = {
 };
 
 /** Whatever the order, the answer has to be the same. */
-function meet(a: Person, b: Person, blocked = false) {
-  const answers = [canMeet(a, b, blocked, NOW), canMeet(b, a, blocked, NOW)];
+function meet(a: Person, b: Person, blocked = false, apart = false) {
+  const between = { blocked, apart };
+  const answers = [canMeet(a, b, between, NOW), canMeet(b, a, between, NOW)];
   expect(answers[0]).toBe(answers[1]);
   return answers[0];
 }
 
+describe('two who undid their contact', () => {
+  it('do not see each other while they are apart', () => {
+    expect([meet(julia, marcos), meet(julia, marcos, false, true)]).toEqual([true, false]);
+  });
+});
+
 describe('who has said yes to whom', () => {
   it('stays, whatever they look for now, until one blocks the other', () => {
     const changed: Person = { ...marcos, seeks: undefined, complete: false };
-    expect(canMeet(julia, changed, false, NOW)).toBe(false);
-    expect([keepInTouch(julia, changed, false), keepInTouch(changed, julia, false)]).toEqual([
-      true,
-      true,
-    ]);
-    expect([keepInTouch(julia, marcos, true), keepInTouch(julia, julia, false)]).toEqual([
-      false,
-      false,
-    ]);
+    expect(canMeet(julia, changed, NOTHING_BETWEEN, NOW)).toBe(false);
+    expect([
+      keepInTouch(julia, changed, NOTHING_BETWEEN),
+      keepInTouch(changed, julia, NOTHING_BETWEEN),
+    ]).toEqual([true, true]);
+    expect([
+      keepInTouch(julia, marcos, { blocked: true, apart: false }),
+      keepInTouch(julia, julia, NOTHING_BETWEEN),
+    ]).toEqual([false, false]);
   });
 });
 

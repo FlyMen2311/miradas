@@ -3,7 +3,13 @@ import { allowance } from '../domain/look';
 import type { Card, Cards, Page } from './cards';
 import type { LookStore, Mutual } from './ports';
 
-export type Looks = { received: number; mutual: number; left: number; nextAt?: Date };
+export type Looks = {
+  received: number;
+  mutual: number;
+  unreadChats: number;
+  left: number;
+  nextAt?: Date;
+};
 export type MutualCard = Card & { new: boolean };
 
 /** More than this many are not counted: the menu only says that there are. */
@@ -19,17 +25,24 @@ export class SeeLooks {
 
   async summary(userId: string): Promise<Looks> {
     const now = this.clock();
-    const [received, mutual, spent] = await Promise.all([
+    const [received, mutual, unread, spent] = await Promise.all([
       this.looks.received(userId, now, COUNTED),
       this.looks.mutual(userId, COUNTED),
+      this.looks.unread(userId, COUNTED),
       this.looks.spent(userId, now),
     ]);
     const unseen = mutual.filter((pair) => pair.new);
-    const [toAnswer, toOpen] = await Promise.all([
+    const [toAnswer, toOpen, toRead] = await Promise.all([
       this.cards.allowed(userId, received, canMeet),
       this.cards.allowed(userId, unseen, keepInTouch),
+      this.cards.allowed(userId, unread, keepInTouch),
     ]);
-    return { received: toAnswer.length, mutual: toOpen.length, ...allowance(spent, now) };
+    return {
+      received: toAnswer.length,
+      mutual: toOpen.length,
+      unreadChats: toRead.length,
+      ...allowance(spent, now),
+    };
   }
 
   received(userId: string, after?: string): Promise<Page<Card>> {

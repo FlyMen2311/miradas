@@ -105,7 +105,7 @@ import { SendLook } from './application/send-look';
     LooksTimer,
     CleanupTimer,
   ],
-  // An account that is deleted or withdraws its consent is hidden too.
-  exports: [BeVisible],
+  // An account that is deleted or withdraws its consent is hidden too. The chat shows people with the same cards.
+  exports: [BeVisible, Cards],
 })
 export class EncountersModule {}

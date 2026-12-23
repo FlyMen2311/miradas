@@ -1,15 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, gt, inArray, isNull, lte, sql } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNull, lte, or, sql } from 'drizzle-orm';
 import { CONFIG, type Config } from '../../../config/env';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { block, report, user } from '../../../db/schema';
+import { block, endedChat, type KeptMessage, mutual, report, user } from '../../../db/schema';
 import { fingerprint } from '../../identity/fingerprint';
 import type { SafetyStore } from '../application/ports';
 import type { Report } from '../domain/report';
 import type { Somebody } from '../domain/ticket';
 
-type Queries = Pick<Database, 'select' | 'insert' | 'update'>;
+type Queries = Pick<Database, 'select' | 'insert' | 'update' | 'delete'>;
 
 @Injectable()
 export class DrizzleSafetyStore implements SafetyStore {
@@ -44,6 +44,7 @@ export class DrizzleSafetyStore implements SafetyStore {
         reportedHash: person.hash,
         reason,
         text,
+        messages: await this.takeMessages(tx, reporter, person, now),
         expiresAt,
       });
       await this.keepBlock(tx, reporter, person, now);
@@ -77,6 +78,35 @@ export class DrizzleSafetyStore implements SafetyStore {
   async forgetExpired(now: Date): Promise<void> {
     await this.db.delete(block).where(lte(block.expiresAt, now));
     await this.db.delete(report).where(lte(report.expiresAt, now));
+  }
+
+  /** Of the open chat or, if the other one ended it, of the hidden copy, which is then no longer needed (spec 005). */
+  private async takeMessages(tx: Queries, reporter: string, person: Somebody, now: Date) {
+    const [open] = await tx
+      .select({ kept: sql<KeptMessage[] | null>`last_messages(${mutual.id}, ${person.id})` })
+      .from(mutual)
+      .where(
+        or(
+          and(eq(mutual.personA, reporter), eq(mutual.personB, person.id)),
+          and(eq(mutual.personB, reporter), eq(mutual.personA, person.id)),
+        ),
+      );
+    if (open) return open.kept;
+    const [ended] = await tx
+      .select({ id: endedChat.id, kept: endedChat.messages })
+      .from(endedChat)
+      .where(
+        and(
+          eq(endedChat.keeper, reporter),
+          or(eq(endedChat.person, person.id), eq(endedChat.personHash, person.hash)),
+          gt(endedChat.endsAt, now),
+        ),
+      )
+      .orderBy(desc(endedChat.endsAt))
+      .limit(1);
+    if (!ended) return null;
+    await tx.delete(endedChat).where(eq(endedChat.id, ended.id));
+    return ended.kept;
   }
 
   private async keepBlock(tx: Queries, blocker: string, person: Somebody, now: Date) {
