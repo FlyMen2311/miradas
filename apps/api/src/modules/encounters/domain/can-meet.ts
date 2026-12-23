@@ -20,6 +20,14 @@ export function canMeet(a: Person, b: Person, blocked: boolean, now: Date): bool
   return a.id !== b.id && !blocked && wants(a, b, now) && wants(b, a, now);
 }
 
+/**
+ * Whether two who said yes to each other are still shown. What they look for no longer counts, only a block: it is the
+ * same in both directions.
+ */
+export function keepInTouch(a: Person, b: Person, blocked: boolean): boolean {
+  return a.id !== b.id && !blocked;
+}
+
 function wants(one: Person, other: Person, now: Date): boolean {
   if (!one.complete || !one.seeks || one.ageMin === undefined || one.ageMax === undefined) {
     return false;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canMeet, type Person, yearsOld } from './can-meet';
+import { canMeet, keepInTouch, type Person, yearsOld } from './can-meet';
 
 const NOW = new Date('2026-12-22T12:00:00Z');
 
@@ -26,6 +26,21 @@ function meet(a: Person, b: Person, blocked = false) {
   expect(answers[0]).toBe(answers[1]);
   return answers[0];
 }
+
+describe('who has said yes to whom', () => {
+  it('stays, whatever they look for now, until one blocks the other', () => {
+    const changed: Person = { ...marcos, seeks: undefined, complete: false };
+    expect(canMeet(julia, changed, false, NOW)).toBe(false);
+    expect([keepInTouch(julia, changed, false), keepInTouch(changed, julia, false)]).toEqual([
+      true,
+      true,
+    ]);
+    expect([keepInTouch(julia, marcos, true), keepInTouch(julia, julia, false)]).toEqual([
+      false,
+      false,
+    ]);
+  });
+});
 
 describe('who can meet whom', () => {
   it('is two people who each want what the other is', () => {

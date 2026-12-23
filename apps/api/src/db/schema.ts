@@ -1,4 +1,4 @@
-// The tables of specs 002 and 003 (their data-model.md). The first five are Better Auth's: property names are its field names, which
+// The tables of specs 002, 003 and 004 (their data-model.md). The first five are Better Auth's: property names are its field names, which
 // its Drizzle adapter looks up; `better-auth/db` getAuthTables() lists them for our configuration.
 import { sql } from 'drizzle-orm';
 import {
@@ -181,6 +181,60 @@ export const dismissal = pgTable(
   'dismissal',
   { viewer: person('viewer'), person: person('person'), until: at('until').notNull() },
   (table) => [primaryKey({ columns: [table.viewer, table.person] })],
+);
+
+/**
+ * The last look of someone at someone. It reaches the other at `arrives_at`; without it, the look is over and the row
+ * only says that they cannot look again for 30 days (specs/004-miradas/data-model.md).
+ */
+export const look = pgTable(
+  'look',
+  {
+    id: uuid('id').notNull().unique().defaultRandom(),
+    sender: person('sender'),
+    recipient: person('recipient'),
+    sentAt: at('sent_at').notNull(),
+    arrivesAt: at('arrives_at'),
+    /** Whoever receives it does not want it. The sender is never told. */
+    passed: boolean('passed').notNull().default(false),
+  },
+  (table) => [
+    primaryKey({ columns: [table.sender, table.recipient] }),
+    index('look_recipient').on(table.recipient),
+    index('look_sent_at').on(table.sentAt),
+    check('look_two_people', sql`${table.sender} <> ${table.recipient}`),
+  ],
+);
+
+/** Apart from the looks, so that blocking or deleting an account does not give back the ones already spent. */
+export const lookSpent = pgTable(
+  'look_spent',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    person: person('person'),
+    spentAt: at('spent_at').notNull(),
+  },
+  (table) => [
+    index('look_spent_person').on(table.person),
+    index('look_spent_spent_at').on(table.spentAt),
+  ],
+);
+
+/** «Os habéis mirado»: both said yes. */
+export const mutual = pgTable(
+  'mutual',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    personA: person('person_a'),
+    personB: person('person_b'),
+    seenA: boolean('seen_a').notNull().default(false),
+    seenB: boolean('seen_b').notNull().default(false),
+  },
+  (table) => [
+    unique('mutual_pair').on(table.personA, table.personB),
+    check('mutual_order', sql`${table.personA} collate "C" < ${table.personB} collate "C"`),
+    index('mutual_person_b').on(table.personB),
+  ],
 );
 
 /** Whose account is gone. The fingerprint lets the row find them again if they come back with the same address. */

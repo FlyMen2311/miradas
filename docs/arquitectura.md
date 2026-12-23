@@ -81,6 +81,15 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 - En la app, `visibility` decide en el móvil cuándo se ha alejado uno del sitio: el punto de partida nunca se envía.
 - La limpieza es cada hora en `encounters` y diaria en `account`.
 
+## Miradas (004)
+
+- También en `encounters`. Mirar exige una coincidencia vigente; responder y ver las listas vuelven a comprobar si encajan.
+- Quien mira nunca recibe nada que dependa de lo que haga la otra persona, hasta que las dos quieren. Lo comprueba
+  `apps/api/test/looks-secrecy.integration.test.ts`: al tocar las miradas, esa prueba es la que manda.
+- Cada cambio entre dos personas espera a los demás entre ellas (cerrojo de las dos, siempre en el mismo orden). Un bloqueo
+  borra sus miradas con un disparador.
+- Una tarea de cada minuto aplaza las de «Cuando nos separemos» de quienes siguen juntos y une las que se han cruzado.
+
 ## Puertos locales
 
 Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, Valkey en `6389`, API en `3100`, Metro en

@@ -15,10 +15,16 @@ export class PersonDto {
   age!: number;
 }
 
+@ApiSchema({ name: 'NearbyPerson' })
+export class NearbyPersonDto extends PersonDto {
+  @ApiProperty()
+  looked!: boolean;
+}
+
 @ApiSchema({ name: 'Nearby' })
 export class NearbyDto {
-  @ApiProperty({ type: [PersonDto], maxItems: 20 })
-  people!: PersonDto[];
+  @ApiProperty({ type: [NearbyPersonDto], maxItems: 20 })
+  people!: NearbyPersonDto[];
 
   @ApiProperty({ required: false, format: 'uuid' })
   next?: string;

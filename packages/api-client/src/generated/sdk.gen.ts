@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetMeData, GetMeErrors, GetMeResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, ReportData, ReportErrors, ReportResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
+import type { AcceptLookData, AcceptLookErrors, AcceptLookResponses, BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetLooksData, GetLooksErrors, GetLooksResponses, GetMeData, GetMeErrors, GetMeResponses, GetMutualLookPhotoData, GetMutualLookPhotoErrors, GetMutualLookPhotoResponses, GetMutualLooksData, GetMutualLooksErrors, GetMutualLooksResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetReceivedLookPhotoData, GetReceivedLookPhotoErrors, GetReceivedLookPhotoResponses, GetReceivedLooksData, GetReceivedLooksErrors, GetReceivedLooksResponses, GetSentLookPhotoData, GetSentLookPhotoErrors, GetSentLookPhotoResponses, GetSentLooksData, GetSentLooksErrors, GetSentLooksResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, LookData, LookErrors, LookResponses, PassLookData, PassLookErrors, PassLookResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, ReportData, ReportErrors, ReportResponses, SeeMutualLookData, SeeMutualLookErrors, SeeMutualLookResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, UndoPassLookData, UndoPassLookErrors, UndoPassLookResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -108,6 +108,37 @@ export const getNearbyPhoto = <ThrowOnError extends boolean = false>(options: Op
 export const undoDismissal = <ThrowOnError extends boolean = false>(options: Options<UndoDismissalData, ThrowOnError>): RequestResult<UndoDismissalResponses, UndoDismissalErrors, ThrowOnError> => (options.client ?? client).delete<UndoDismissalResponses, UndoDismissalErrors, ThrowOnError>({ url: '/v1/nearby/{id}/dismissal', ...options });
 
 export const dismiss = <ThrowOnError extends boolean = false>(options: Options<DismissData, ThrowOnError>): RequestResult<DismissResponses, DismissErrors, ThrowOnError> => (options.client ?? client).put<DismissResponses, DismissErrors, ThrowOnError>({ url: '/v1/nearby/{id}/dismissal', ...options });
+
+export const look = <ThrowOnError extends boolean = false>(options: Options<LookData, ThrowOnError>): RequestResult<LookResponses, LookErrors, ThrowOnError> => (options.client ?? client).put<LookResponses, LookErrors, ThrowOnError>({
+    url: '/v1/nearby/{id}/look',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getLooks = <ThrowOnError extends boolean = false>(options?: Options<GetLooksData, ThrowOnError>): RequestResult<GetLooksResponses, GetLooksErrors, ThrowOnError> => (options?.client ?? client).get<GetLooksResponses, GetLooksErrors, ThrowOnError>({ url: '/v1/looks', ...options });
+
+export const getReceivedLooks = <ThrowOnError extends boolean = false>(options?: Options<GetReceivedLooksData, ThrowOnError>): RequestResult<GetReceivedLooksResponses, GetReceivedLooksErrors, ThrowOnError> => (options?.client ?? client).get<GetReceivedLooksResponses, GetReceivedLooksErrors, ThrowOnError>({ url: '/v1/looks/received', ...options });
+
+export const getReceivedLookPhoto = <ThrowOnError extends boolean = false>(options: Options<GetReceivedLookPhotoData, ThrowOnError>): RequestResult<GetReceivedLookPhotoResponses, GetReceivedLookPhotoErrors, ThrowOnError> => (options.client ?? client).get<GetReceivedLookPhotoResponses, GetReceivedLookPhotoErrors, ThrowOnError>({ url: '/v1/looks/received/{id}/photo', ...options });
+
+export const acceptLook = <ThrowOnError extends boolean = false>(options: Options<AcceptLookData, ThrowOnError>): RequestResult<AcceptLookResponses, AcceptLookErrors, ThrowOnError> => (options.client ?? client).put<AcceptLookResponses, AcceptLookErrors, ThrowOnError>({ url: '/v1/looks/received/{id}/acceptance', ...options });
+
+export const undoPassLook = <ThrowOnError extends boolean = false>(options: Options<UndoPassLookData, ThrowOnError>): RequestResult<UndoPassLookResponses, UndoPassLookErrors, ThrowOnError> => (options.client ?? client).delete<UndoPassLookResponses, UndoPassLookErrors, ThrowOnError>({ url: '/v1/looks/received/{id}/pass', ...options });
+
+export const passLook = <ThrowOnError extends boolean = false>(options: Options<PassLookData, ThrowOnError>): RequestResult<PassLookResponses, PassLookErrors, ThrowOnError> => (options.client ?? client).put<PassLookResponses, PassLookErrors, ThrowOnError>({ url: '/v1/looks/received/{id}/pass', ...options });
+
+export const getSentLooks = <ThrowOnError extends boolean = false>(options?: Options<GetSentLooksData, ThrowOnError>): RequestResult<GetSentLooksResponses, GetSentLooksErrors, ThrowOnError> => (options?.client ?? client).get<GetSentLooksResponses, GetSentLooksErrors, ThrowOnError>({ url: '/v1/looks/sent', ...options });
+
+export const getSentLookPhoto = <ThrowOnError extends boolean = false>(options: Options<GetSentLookPhotoData, ThrowOnError>): RequestResult<GetSentLookPhotoResponses, GetSentLookPhotoErrors, ThrowOnError> => (options.client ?? client).get<GetSentLookPhotoResponses, GetSentLookPhotoErrors, ThrowOnError>({ url: '/v1/looks/sent/{id}/photo', ...options });
+
+export const getMutualLooks = <ThrowOnError extends boolean = false>(options?: Options<GetMutualLooksData, ThrowOnError>): RequestResult<GetMutualLooksResponses, GetMutualLooksErrors, ThrowOnError> => (options?.client ?? client).get<GetMutualLooksResponses, GetMutualLooksErrors, ThrowOnError>({ url: '/v1/looks/mutual', ...options });
+
+export const getMutualLookPhoto = <ThrowOnError extends boolean = false>(options: Options<GetMutualLookPhotoData, ThrowOnError>): RequestResult<GetMutualLookPhotoResponses, GetMutualLookPhotoErrors, ThrowOnError> => (options.client ?? client).get<GetMutualLookPhotoResponses, GetMutualLookPhotoErrors, ThrowOnError>({ url: '/v1/looks/mutual/{id}/photo', ...options });
+
+export const seeMutualLook = <ThrowOnError extends boolean = false>(options: Options<SeeMutualLookData, ThrowOnError>): RequestResult<SeeMutualLookResponses, SeeMutualLookErrors, ThrowOnError> => (options.client ?? client).put<SeeMutualLookResponses, SeeMutualLookErrors, ThrowOnError>({ url: '/v1/looks/mutual/{id}/seen', ...options });
 
 export const putAppleAuthorization = <ThrowOnError extends boolean = false>(options: Options<PutAppleAuthorizationData, ThrowOnError>): RequestResult<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError> => (options.client ?? client).put<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError>({
     url: '/v1/me/apple-authorization',

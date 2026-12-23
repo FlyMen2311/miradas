@@ -12,6 +12,7 @@ function setUp(complete = true) {
     arrive: vi.fn(async () => 'ended' as const),
     place: vi.fn(async () => []),
     forgetSilent: vi.fn(async () => {}),
+    togetherNow: vi.fn(async () => []),
     visibleAmong: vi.fn(async () => new Set<string>()),
   } satisfies VisibilityStore;
   const people = {

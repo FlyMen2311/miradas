@@ -20,16 +20,7 @@ paths:
           description: Personas con una coincidencia vigente.
           content:
             application/json:
-              schema:
-                type: object
-                additionalProperties: false
-                required: [people]
-                properties:
-                  people:
-                    type: array
-                    maxItems: 20
-                    items: { $ref: '#/components/schemas/NearbyPerson' }
-                  next: { type: string, format: uuid }
+              schema: { $ref: '#/components/schemas/Nearby' }
         '400': { $ref: '#/components/responses/Error' }
         '401': { $ref: '#/components/responses/Error' }
   /v1/nearby/{id}/look:
@@ -193,6 +184,16 @@ components:
         ticket: { type: string, description: Vale para bloquear o denunciar. }
         name: { type: string }
         age: { type: integer, minimum: 18 }
+    Nearby:
+      type: object
+      additionalProperties: false
+      required: [people]
+      properties:
+        people:
+          type: array
+          maxItems: 20
+          items: { $ref: '#/components/schemas/NearbyPerson' }
+        next: { type: string, format: uuid }
     NearbyPerson:
       type: object
       additionalProperties: false
