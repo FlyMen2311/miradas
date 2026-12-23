@@ -73,6 +73,7 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
   puntos, con el pie de la foto oscurecido (`velo`); las flechas y «1 de 4», arriba y también sobre la foto. En una lista,
   foto redonda, con aro de color solo si hay algo nuevo.
 - **Visible**: una línea bajo la pantalla, con un punto que late, los minutos que quedan y «Ocultarme» al lado.
+- **Deshacer**: lo que se puede deshacer sale encima del menú, a la vista esté donde esté la pantalla, y se va a los 30 segundos.
 - **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Marcar, Bloquear y Denunciar, siempre a
   la vista en botones redondos con su nombre debajo; en una lista, sin el nombre, que lo dice el lector de pantalla.
 - **Pantallas con menú**: el contenido empieza arriba, sin un panel que lo envuelva todo. Las que piden algo sí lo llevan.

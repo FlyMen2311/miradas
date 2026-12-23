@@ -18,6 +18,7 @@ import { Text } from '@/ui/text';
 import { nearby, useNearby } from './nearby';
 import { Pager, useCurrent } from './pager';
 import { PersonActions } from './person-actions';
+import { UndoRemoval } from './undo-removal';
 import { useActing } from './use-acting';
 
 /** Where someone whose account is complete lands: with whom they have met in the last 24 hours (story 3). */
@@ -45,6 +46,8 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
   const stopLooking = useCallback(() => setLooking(undefined), []);
   const [marking, setMarking] = useState<NearbyPerson>();
   const stopMarking = useCallback(() => setMarking(undefined), []);
+  const [removed, setRemoved] = useState<NearbyPerson>();
+  const forget = useCallback(() => setRemoved(undefined), []);
   const people = state.status === 'ready' ? state.people : NOBODY;
   const { index, go } = useCurrent(people);
   const person = people[index];
@@ -59,7 +62,16 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
   if (marking) return <MarkScreen person={marking} me={me} onMe={onMe} onClose={stopMarking} />;
 
   return (
-    <FormScreen bare title={t('nearby.title')} footer={<Sections current="nearby" />}>
+    <FormScreen
+      bare
+      title={t('nearby.title')}
+      footer={
+        <>
+          {removed && <UndoRemoval key={removed.id} person={removed} onClose={forget} />}
+          <Sections current="nearby" />
+        </>
+      }
+    >
       {state.status === 'loading' && (
         <Text accessibilityLiveRegion="polite">{t('nearby.loading')}</Text>
       )}
@@ -98,6 +110,7 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
       )}
       <PersonActions
         person={person}
+        onRemoved={setRemoved}
         onMark={setMarking}
         onBlock={acting.block}
         onReport={acting.report}
