@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 import { PrivatePhoto } from '@/features/photo/private-photo';
 import { Icon } from '@/ui/icon';
+import { Scrim } from '@/ui/scrim';
 import { Text } from '@/ui/text';
 
 /** `marked`: only in «Cerca», and only by whoever looks at it. */
@@ -35,15 +36,17 @@ export function PersonCard({ person, near, from }: { person: Shown; near: boolea
           className="h-full w-full"
         />
       )}
-      <View className="absolute bottom-3 left-3 right-3 rounded-button border border-glass-border bg-glass-photo px-4 py-3">
-        <Text variant="heading">{t('nearby.person', { name, age })}</Text>
+      <Scrim>
+        <Text variant="name">{t('nearby.person', { name, age })}</Text>
         {marked && (
           <View className="flex-row items-center gap-2">
-            <Icon of={Sparkles} size={16} />
-            <Text className="flex-1">{t('marks.marked')}</Text>
+            <Icon of={Sparkles} size={16} colour="--color-on-photo" />
+            <Text variant="note" className="flex-1">
+              {t('marks.marked')}
+            </Text>
           </View>
         )}
-      </View>
+      </Scrim>
     </View>
   );
 }

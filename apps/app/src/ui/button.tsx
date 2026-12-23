@@ -3,15 +3,22 @@ import { type PressableProps, Text } from 'react-native';
 import { Icon } from './icon';
 import { Springy } from './springy';
 
-type Kind = 'primary' | 'secondary';
+/** One `primary` a screen at most; `quiet`, only words, for what is seldom needed; `small`, beside a text. */
+type Kind = 'primary' | 'secondary' | 'quiet' | 'small';
 
 const KINDS = {
-  primary: { box: 'bg-button', label: 'text-button-text', icon: '--color-button-text' },
+  primary: {
+    box: 'min-h-button px-6 bg-button shadow-lg shadow-shadow',
+    label: 'text-button-text',
+    icon: '--color-button-text',
+  },
   secondary: {
-    box: 'border border-glass-border bg-glass',
+    box: 'min-h-button px-6 border border-glass-border bg-glass',
     label: 'text-text',
     icon: '--color-text',
   },
+  quiet: { box: 'min-h-touch px-4', label: 'text-text-muted', icon: '--color-text-muted' },
+  small: { box: 'min-h-touch px-4 bg-marked', label: 'text-text', icon: '--color-text' },
 } as const;
 
 /**
@@ -31,7 +38,7 @@ export function Button({
   return (
     <Springy
       accessibilityLabel={label}
-      className={`min-h-button min-w-touch flex-row items-center justify-center gap-2 rounded-button px-6 ${box}`}
+      className={`min-w-touch flex-row items-center justify-center gap-2 rounded-button ${box}`}
       {...props}
     >
       {icon && <Icon of={icon} colour={iconColour} />}

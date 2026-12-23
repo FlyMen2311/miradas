@@ -9,6 +9,8 @@ const css = readFileSync(
 
 /** The strongest the blobs are painted, at their centre (blob-background.tsx). */
 const BLOB_OPACITY = 0.85;
+/** What darkens a photo under the name (scrim.tsx). */
+const SCRIM_OPACITY = 0.66;
 
 type Colour = [number, number, number];
 
@@ -20,8 +22,8 @@ function theme(mode: 'light' | 'dark') {
       const hex = value(name);
       return [1, 3, 5].map((at) => Number.parseInt(hex.slice(at, at + 2), 16)) as Colour;
     },
-    glass: () => {
-      const [r = 0, g = 0, b = 0, alpha = 0] = (value('glass').match(/[\d.]+/g) ?? []).map(Number);
+    see: (name: string) => {
+      const [r = 0, g = 0, b = 0, alpha = 0] = (value(name).match(/[\d.]+/g) ?? []).map(Number);
       return { colour: [r, g, b] as Colour, alpha };
     },
   };
@@ -44,8 +46,8 @@ function contrast(a: Colour, b: Colour) {
 }
 
 describe.each(['light', 'dark'] as const)('text in %s mode (WCAG 2.2 AA, 4.5)', (mode) => {
-  const { solid, glass } = theme(mode);
-  const { colour, alpha } = glass();
+  const { solid, see } = theme(mode);
+  const { colour, alpha } = see('glass');
   const background = solid('background');
   // Content scrolls and the blobs drift: any text can end up over the centre of any of them.
   const grounds = [
@@ -65,6 +67,15 @@ describe.each(['light', 'dark'] as const)('text in %s mode (WCAG 2.2 AA, 4.5)', 
   it('is readable on the number of new looks and on the section the menu marks', () => {
     expect(contrast(solid('alert-text'), solid('alert'))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(solid('text-muted'), solid('glass-solid'))).toBeGreaterThanOrEqual(4.5);
+    const marked = see('marked');
+    const ground = over(marked.colour, marked.alpha, solid('glass-solid'));
+    expect(contrast(solid('text'), ground)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('is readable straight on any photo, also a white one', () => {
+    const white: Colour = [255, 255, 255];
+    const ground = over(solid('scrim'), SCRIM_OPACITY, white);
+    expect(contrast(solid('on-photo'), ground)).toBeGreaterThanOrEqual(4.5);
   });
 
   it('is readable in the field and the messages of a chat, over its solid bar', () => {

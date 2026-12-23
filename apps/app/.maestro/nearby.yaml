@@ -11,7 +11,11 @@ appId: app.miradas
 - assertNotVisible: "Ahora no podemos mostrar su foto."
 - scrollUntilVisible:
     element: "Siguiente"
+    direction: UP
 - tapOn: "Siguiente"
+# Until the photo stops: the arrows are always at hand, and it would go past them.
+- waitForAnimationToEnd:
+    timeout: 1500
 - scrollUntilVisible:
     element: "Quitar"
 - tapOn: "Quitar"
