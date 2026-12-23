@@ -72,7 +72,8 @@
           "motionUsagePermission": false,
           "locationFullAccuracyPermission": "Sin la ubicación exacta no se puede saber si has coincidido con alguien. Nadie ve dónde estás.",
           "isIosBackgroundLocationEnabled": true,
-          "isAndroidForegroundServiceEnabled": true
+          "isAndroidForegroundServiceEnabled": true,
+          "androidForegroundServiceIcon": "./assets/notification-icon.png"
         }
       ]
     ],

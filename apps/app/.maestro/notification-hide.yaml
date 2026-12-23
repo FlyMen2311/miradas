@@ -15,6 +15,14 @@ appId: app.miradas
       - tapOn:
           text: "Expand"
           rightOf: "Eres visible en Miradas"
+# And long ones above can leave its button below the edge.
+- runFlow:
+    when:
+      notVisible: "Ocultarme"
+    commands:
+      - swipe:
+          start: 50%, 70%
+          end: 50%, 35%
 - tapOn: "Ocultarme"
 - extendedWaitUntil:
     notVisible: "Eres visible en Miradas"

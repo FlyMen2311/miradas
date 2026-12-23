@@ -23,5 +23,5 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Eres visible en Miradas"
     timeout: 20000
-- assertVisible: "Hasta las .*, también con la app cerrada."
+- assertVisible: "Hasta las .*, aunque la cierres."
 - pressKey: Back

@@ -207,7 +207,7 @@
     },
     "notification": {
       "title": "Eres visible en Miradas",
-      "body": "Hasta las {{time}}, también con la app cerrada."
+      "body": "Hasta las {{time}}, aunque la cierres."
     },
     "start": {
       "title": "¿Cuánto rato?",
