@@ -19,7 +19,8 @@ export function ChatRow({
   const { t } = useTranslation();
   const router = useRouter();
   const { id, name, age, last, unread } = chat;
-  const text = last?.text.replace(/\s+/g, ' ') ?? t('chat.start');
+  const written = last?.covered ? t('chat.covered.text') : last?.text.replace(/\s+/g, ' ');
+  const text = written ?? t('chat.start');
   const latest = last?.mine ? t('chat.you', { text }) : text;
   const news = unread > 0 ? t('chat.unread', { count: unread }) : '';
   const open = () => router.push(`/miradas/${id}`);

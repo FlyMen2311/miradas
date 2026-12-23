@@ -2,7 +2,16 @@
 // screen only has to send the request that `busy` names.
 
 export type Failure =
-  | { kind: 'wrongCode' | 'expiredCode' | 'tooManyAttempts' | 'blocked' | 'offline' | 'google' }
+  | {
+      kind:
+        | 'wrongCode'
+        | 'expiredCode'
+        | 'tooManyAttempts'
+        | 'blocked'
+        | 'suspended'
+        | 'offline'
+        | 'google';
+    }
   /** Google's address already has an account: its code proves it, and then they are joined. */
   | { kind: 'notLinked'; email: string; idToken: string }
   /** `retryAfter`: seconds until another code can be asked for, when the server says. */
@@ -95,6 +104,7 @@ export function signInReducer(state: SignInState, event: SignInEvent): SignInSta
 /** Turns an error of the accounts client into what the screen can explain. */
 export function toFailure(error: { status?: number; code?: string; retryAfter?: number }): Failure {
   if (error.code === 'UNDERAGE_BLOCKED') return { kind: 'blocked' };
+  if (error.code === 'SUSPENDED') return { kind: 'suspended' };
   if (error.code === 'INVALID_OTP') return { kind: 'wrongCode' };
   if (error.code === 'OTP_EXPIRED') return { kind: 'expiredCode' };
   if (error.code === 'TOO_MANY_ATTEMPTS') return { kind: 'tooManyAttempts' };

@@ -1,6 +1,7 @@
 import type { Me } from '@miradas/api-client';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useStandingAsked } from '@/features/standing/standing';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
@@ -15,7 +16,10 @@ export function MeScreen({
   const { t } = useTranslation();
   const { state, reload, replace } = useMe();
 
-  if (state.status === 'loading') {
+  const asked = useStandingAsked();
+
+  // The rules come before the questions: without this, the first of them would be seen for an instant.
+  if (state.status === 'loading' || !asked) {
     return (
       <FormScreen title={t('register.loading')}>
         <Text accessibilityLiveRegion="polite">{t('register.loadingBody')}</Text>

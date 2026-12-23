@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { PrivatePhoto } from './private-photo';
 
 /** The person's own saved photo. `version` changes when the photo does. */
-export function OwnPhoto({ version }: { version: number }) {
+export function OwnPhoto({ version }: { version: string }) {
   const { t } = useTranslation();
   return (
     <PrivatePhoto

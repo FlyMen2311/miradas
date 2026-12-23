@@ -1,7 +1,9 @@
+import EyeOff from 'lucide-react-native/icons/eye-off';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text as NativeText, View } from 'react-native';
 import { Button } from '@/ui/button';
+import { Icon } from '@/ui/icon';
 import { Rise } from '@/ui/rise';
 import { Text } from '@/ui/text';
 import { dayOf, type Item } from './chat-state';
@@ -12,6 +14,37 @@ const timeOf = (at: string) => {
   return `${two(date.getHours())}:${two(date.getMinutes())}`;
 };
 
+/** What the filter took for grave: who receives it decides whether to see it (spec 007, FR-014). */
+function Covered({
+  label,
+  className,
+  onShow,
+  onReport,
+}: {
+  label: string;
+  className: string;
+  onShow: () => void;
+  onReport: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <View className={className}>
+      <View className="gap-2 rounded-panel rounded-bl-md border border-glass-border bg-glass-solid px-4 py-3">
+        <View className="flex-row items-center gap-2">
+          <Icon of={EyeOff} colour="--color-text-muted" />
+          <Text accessibilityLabel={label} className="shrink">
+            {t('chat.covered.text')}
+          </Text>
+        </View>
+        <View className="flex-row flex-wrap gap-2">
+          <Button kind="small" label={t('chat.covered.show')} onPress={onShow} />
+          <Button kind="small" label={t('nearby.report.action')} onPress={onReport} />
+        </View>
+      </View>
+    </View>
+  );
+}
+
 /** A message, one that has not left yet or the day that heads some. A link in a text is only text (FR-004). */
 export function Bubble({
   item,
@@ -19,6 +52,7 @@ export function Bubble({
   arriving,
   onRetry,
   onDiscard,
+  onReport,
 }: {
   item: Item;
   name: string;
@@ -26,10 +60,12 @@ export function Bubble({
   arriving: boolean;
   onRetry: (id: string) => void;
   onDiscard: (id: string) => void;
+  onReport: () => void;
 }) {
   const { t, i18n } = useTranslation();
   // As it was when it came: once sent, it is still the same bubble.
   const [rises] = useState(arriving);
+  const [shown, setShown] = useState(false);
   if (item.kind === 'day') {
     const near = dayOf(item.at, new Date());
     return (
@@ -50,6 +86,16 @@ export function Bubble({
   const unsent = t(failure ? 'chat.unsent' : 'chat.sending');
   const time = item.kind === 'message' ? timeOf(item.message.sentAt) : unsent;
   const place = `max-w-[85%] gap-1 py-1 ${mine ? 'self-end items-end' : 'self-start items-start'}`;
+  if (item.kind === 'message' && item.message.covered && !shown) {
+    return (
+      <Covered
+        label={t('chat.covered.from', { name, time })}
+        className={place}
+        onShow={() => setShown(true)}
+        onReport={onReport}
+      />
+    );
+  }
   const content = (
     <>
       <View

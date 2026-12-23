@@ -7,6 +7,7 @@ import { refreshLists } from '@/features/looks/looks';
 import { Sections } from '@/features/looks/sections';
 import { SendLookScreen } from '@/features/looks/send-look-screen';
 import { MarkScreen } from '@/features/marks/mark-screen';
+import { PhotoNote } from '@/features/photo/photo-note';
 import { MeScreen } from '@/features/register/me-screen';
 import { BecomeVisibleButton } from '@/features/visibility/become-visible-button';
 import { useVisibility } from '@/features/visibility/use-visibility';
@@ -72,6 +73,7 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
         </>
       }
     >
+      <PhotoNote photo={me.newPhoto} onChange={() => router.push('/perfil')} />
       {state.status === 'loading' && (
         <Text accessibilityLiveRegion="polite">{t('nearby.loading')}</Text>
       )}

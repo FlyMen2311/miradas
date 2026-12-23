@@ -6,6 +6,9 @@ import { authClient } from '@/features/auth/auth-client';
 
 export type MeState = { status: 'loading' } | { status: 'error' } | { status: 'ready'; me: Me };
 
+/** While a new photo is being checked. */
+const CHECKING_MS = 3_000;
+
 /** The person's own account, as the server has it. A session the server no longer accepts is closed here too. */
 export function useMe() {
   const [state, setState] = useState<MeState>({ status: 'loading' });
@@ -32,6 +35,14 @@ export function useMe() {
       latest.current += 1;
     };
   }, [read]);
+
+  // Its result comes on its own, in seconds.
+  const checking = state.status === 'ready' && state.me.newPhoto?.state === 'checking';
+  useEffect(() => {
+    if (!checking) return;
+    const timer = setInterval(read, CHECKING_MS);
+    return () => clearInterval(timer);
+  }, [checking, read]);
 
   // And again each time the screen comes to the front, as another screen may have changed the account.
   useFocusEffect(read);
