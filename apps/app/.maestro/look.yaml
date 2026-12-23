@@ -5,8 +5,10 @@ appId: app.miradas
     stopApp: false
 - tapOn: "Cerca"
 - extendedWaitUntil:
-    visible: "(Ana|Bea|Dora), 3[0-9]"
+    visible: "Foto de (Ana|Bea|Dora)"
     timeout: 45000
+- scrollUntilVisible:
+    element: "(Ana|Bea|Dora), 3[0-9]"
 - repeat:
     times: 3
     commands:
@@ -40,7 +42,7 @@ appId: app.miradas
 - scrollUntilVisible:
     element: "Seguir"
 - tapOn: "Seguir"
-- extendedWaitUntil:
-    visible: "(Ana|Bea), 3[0-9]"
-    timeout: 15000
+- scrollUntilVisible:
+    element: "(Ana|Bea), 3[0-9]"
+    direction: UP
 - assertNotVisible: "Dora, 3[0-9]"
