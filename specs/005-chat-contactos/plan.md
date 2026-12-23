@@ -2,7 +2,7 @@
 
 **Rama**: `005-chat-contactos` | **Fecha**: 2026-12-23 | **Spec**: [spec.md](spec.md)
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobado por el propietario el 2026-12-23.
 
 ## Resumen
 
