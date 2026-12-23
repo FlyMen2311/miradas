@@ -7,7 +7,7 @@
 | 003 | Visibilidad y cercanía | Hacerse visible un rato, detectar que dos personas han coincidido, pantalla «Cerca»         | En curso  |
 | 004 | Miradas                | Enviar una mirada ahora o al separarse, aceptarla o dejarla pasar, límite diario            | En curso  |
 | 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | En curso  |
-| 006 | Segunda oportunidad    | Marcar a quien viste; si es mutuo y os volvéis a cruzar, aviso a los dos                    | Pendiente |
+| 006 | Segunda oportunidad    | Marcar a quien viste; si es mutuo y os volvéis a cruzar, aviso a los dos                    | En curso  |
 | 007 | Seguridad              | Bloquear, denunciar, moderar y suspender                                                    | Pendiente |
 | 008 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje, has coincidido                            | Pendiente |
 | 009 | Lanzamiento            | Servidor, copias, textos legales, App Store y Google Play                                   | Pendiente |
