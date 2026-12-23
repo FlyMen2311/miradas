@@ -64,8 +64,8 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
 ## Composición
 
 - **Persona**: la foto, vertical (4:5) y a todo el ancho, con el nombre y la edad sobre cristal. En una lista, foto redonda.
-- **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Bloquear y Denunciar, siempre a la
-  vista en botones redondos con su nombre debajo; en una lista, sin el nombre, que lo dice el lector de pantalla.
+- **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Marcar, Bloquear y Denunciar, siempre a
+  la vista en botones redondos con su nombre debajo; en una lista, sin el nombre, que lo dice el lector de pantalla.
 - **Pantallas con menú**: el contenido empieza arriba, sin un panel que lo envuelva todo. Las que piden algo sí lo llevan.
 - **Iconos**: Lucide (licencia ISC), importados de uno en uno para que la app no cargue los dos mil.
 

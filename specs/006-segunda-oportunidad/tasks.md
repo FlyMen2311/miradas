@@ -43,20 +43,20 @@ marcan, vuelven a coincidir y se separan.
 
 ## Fase 4: App, marcar y tener el control (historias 1 y 3)
 
-- [ ] T017 [US1] Estado con sus tests en `apps/app/src/features/marks/marks-state.ts`: marcar, quitar, activar y marcar, lleno, sin conexión y reintentar
-- [ ] T018 [US1] Botón en `apps/app/src/features/nearby/person-actions.tsx` y hoja en `apps/app/src/features/marks/mark-screen.tsx`: 2 toques, explica que no lo sabrá y que solo cuenta si los dos sois visibles, y activa la opción ahí mismo (SC-001; research D7)
-- [ ] T019 [US3] Lista en `apps/app/src/features/marks/marks-screen.tsx`, desde el perfil: nombre, caducidad, quitar, bloquear y denunciar a un toque (FR-010, FR-011); vacía, cargando y con error
-- [ ] T020 [US3] Avisar antes de apagarla de que se borran las marcas, y cambiar los textos del registro y del perfil en `apps/app/src/i18n/es.json` (FR-014; research D8)
+- [X] T017 [US1] Estado con sus tests en `apps/app/src/features/marks/marks-state.ts`: marcar, quitar, activar y marcar, lleno, sin conexión y reintentar
+- [X] T018 [US1] Botón en `apps/app/src/features/nearby/person-actions.tsx` y hoja en `apps/app/src/features/marks/mark-screen.tsx`: 2 toques, explica que no lo sabrá y que solo cuenta si los dos sois visibles, y activa la opción ahí mismo (SC-001; research D7)
+- [X] T019 [US3] Lista en `apps/app/src/features/marks/marks-screen.tsx`, desde el perfil: nombre, caducidad, quitar, bloquear y denunciar a un toque (FR-010, FR-011); vacía, cargando y con error
+- [X] T020 [US3] Avisar antes de apagarla de que se borran las marcas, y cambiar los textos del registro y del perfil en `apps/app/src/i18n/es.json` (FR-014; research D8)
 
 ## Fase 5: App, el aviso (historia 2)
 
-- [ ] T021 [US2] «Os habéis vuelto a cruzar» en `apps/app/src/features/looks/mutual-screen.tsx` cuando `again` es cierto, con «Escribir», bloquear y denunciar, y sin decir dónde ni cuándo (FR-007, FR-011)
-- [ ] T022 [US2] La segunda persona marca y vuelve a coincidir en `apps/app/.maestro/second-person.mjs`, y flujos `mark.yaml` y `again.yaml` en `apps/app/.maestro/`: las tres historias P1 en el emulador
+- [X] T021 [US2] «Os habéis vuelto a cruzar» en `apps/app/src/features/looks/mutual-screen.tsx` cuando `again` es cierto, con «Escribir», bloquear y denunciar, y sin decir dónde ni cuándo (FR-007, FR-011)
+- [X] T022 [US2] La segunda persona marca y vuelve a coincidir en `apps/app/.maestro/second-person.mjs`, y flujos `mark.yaml` y `again.yaml` en `apps/app/.maestro/`: las tres historias P1 en el emulador
 
 ## Fase 6: Cierre
 
 - [ ] T023 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo, pantalla corta y movimiento reducido en las pantallas nuevas
-- [ ] T024 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`
+- [X] T024 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`
 - [ ] T025 Recorrer `quickstart.md` en el emulador y dejar en `specs/006-segunda-oportunidad/checklists/manual.md` el repaso del propietario, con la prueba con 5 personas (SC-006)
 - [ ] T026 Revisión de código y revisión de seguridad; corregir lo que salga
 
