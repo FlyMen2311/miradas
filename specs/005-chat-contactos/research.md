@@ -2,7 +2,8 @@
 
 ## D1. Un módulo `chat`
 **Decisión**: módulo propio, hexagonal, que depende de `encounters` para saber quiénes se han mirado.
-**Por qué**: `encounters` no necesita saber nada de los mensajes. Lo previó la 004 (D1).
+**Por qué**: `encounters` no necesita saber nada de los mensajes. Lo previó la 004 (D1). Lo único que mira es qué parejas tienen
+alguno sin leer, para que el menú pida todos sus números de una vez.
 
 ## D2. Enterarse de un mensaje
 **Decisión**: un WebSocket en `/v1/live` que solo dice «hay algo nuevo» y, si es de una conversación, su identificador. La app

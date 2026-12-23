@@ -2,7 +2,7 @@
 
 import { type Client, type ClientMeta, formDataBodySerializer, type Options as Options2, type RequestResult, type TDataShape } from './client';
 import { client } from './client.gen';
-import type { AcceptLookData, AcceptLookErrors, AcceptLookResponses, BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetLooksData, GetLooksErrors, GetLooksResponses, GetMeData, GetMeErrors, GetMeResponses, GetMutualLookPhotoData, GetMutualLookPhotoErrors, GetMutualLookPhotoResponses, GetMutualLooksData, GetMutualLooksErrors, GetMutualLooksResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetReceivedLookPhotoData, GetReceivedLookPhotoErrors, GetReceivedLookPhotoResponses, GetReceivedLooksData, GetReceivedLooksErrors, GetReceivedLooksResponses, GetSentLookPhotoData, GetSentLookPhotoErrors, GetSentLookPhotoResponses, GetSentLooksData, GetSentLooksErrors, GetSentLooksResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, LookData, LookErrors, LookResponses, PassLookData, PassLookErrors, PassLookResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, ReportData, ReportErrors, ReportResponses, SeeMutualLookData, SeeMutualLookErrors, SeeMutualLookResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, UndoPassLookData, UndoPassLookErrors, UndoPassLookResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
+import type { AcceptLookData, AcceptLookErrors, AcceptLookResponses, BecomeVisibleData, BecomeVisibleErrors, BecomeVisibleResponses, BlockData, BlockErrors, BlockResponses, DeleteMeData, DeleteMeErrors, DeleteMeResponses, DisappearData, DisappearErrors, DisappearResponses, DismissData, DismissErrors, DismissResponses, EndChatData, EndChatErrors, EndChatResponses, GetChatData, GetChatErrors, GetChatResponses, GetChatsData, GetChatsErrors, GetChatsResponses, GetEndedChatsData, GetEndedChatsErrors, GetEndedChatsResponses, GetHealthData, GetHealthErrors, GetHealthResponses, GetLooksData, GetLooksErrors, GetLooksResponses, GetMeData, GetMeErrors, GetMeResponses, GetMessagesData, GetMessagesErrors, GetMessagesResponses, GetMutualLookPhotoData, GetMutualLookPhotoErrors, GetMutualLookPhotoResponses, GetMutualLooksData, GetMutualLooksErrors, GetMutualLooksResponses, GetNearbyData, GetNearbyErrors, GetNearbyPhotoData, GetNearbyPhotoErrors, GetNearbyPhotoResponses, GetNearbyResponses, GetPhotoData, GetPhotoErrors, GetPhotoResponses, GetReceivedLookPhotoData, GetReceivedLookPhotoErrors, GetReceivedLookPhotoResponses, GetReceivedLooksData, GetReceivedLooksErrors, GetReceivedLooksResponses, GetSentLookPhotoData, GetSentLookPhotoErrors, GetSentLookPhotoResponses, GetSentLooksData, GetSentLooksErrors, GetSentLooksResponses, GetVisibilityData, GetVisibilityErrors, GetVisibilityResponses, HideData, HideErrors, HideResponses, LookData, LookErrors, LookResponses, MarkChatReadData, MarkChatReadErrors, MarkChatReadResponses, PassLookData, PassLookErrors, PassLookResponses, PutAgeRangeData, PutAgeRangeErrors, PutAgeRangeResponses, PutAppleAuthorizationData, PutAppleAuthorizationErrors, PutAppleAuthorizationResponses, PutBirthDateData, PutBirthDateErrors, PutBirthDateResponses, PutPhotoData, PutPhotoErrors, PutPhotoResponses, PutPositionData, PutPositionErrors, PutPositionResponses, PutProfileData, PutProfileErrors, PutProfileResponses, PutSeeksData, PutSeeksErrors, PutSeeksResponses, ReportData, ReportErrors, ReportResponses, SeeMutualLookData, SeeMutualLookErrors, SeeMutualLookResponses, SendMessageData, SendMessageErrors, SendMessageResponses, UndoDismissalData, UndoDismissalErrors, UndoDismissalResponses, UndoPassLookData, UndoPassLookErrors, UndoPassLookResponses, WithdrawSeeksData, WithdrawSeeksResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -139,6 +139,34 @@ export const getMutualLooks = <ThrowOnError extends boolean = false>(options?: O
 export const getMutualLookPhoto = <ThrowOnError extends boolean = false>(options: Options<GetMutualLookPhotoData, ThrowOnError>): RequestResult<GetMutualLookPhotoResponses, GetMutualLookPhotoErrors, ThrowOnError> => (options.client ?? client).get<GetMutualLookPhotoResponses, GetMutualLookPhotoErrors, ThrowOnError>({ url: '/v1/looks/mutual/{id}/photo', ...options });
 
 export const seeMutualLook = <ThrowOnError extends boolean = false>(options: Options<SeeMutualLookData, ThrowOnError>): RequestResult<SeeMutualLookResponses, SeeMutualLookErrors, ThrowOnError> => (options.client ?? client).put<SeeMutualLookResponses, SeeMutualLookErrors, ThrowOnError>({ url: '/v1/looks/mutual/{id}/seen', ...options });
+
+export const getChats = <ThrowOnError extends boolean = false>(options?: Options<GetChatsData, ThrowOnError>): RequestResult<GetChatsResponses, GetChatsErrors, ThrowOnError> => (options?.client ?? client).get<GetChatsResponses, GetChatsErrors, ThrowOnError>({ url: '/v1/chats', ...options });
+
+export const endChat = <ThrowOnError extends boolean = false>(options: Options<EndChatData, ThrowOnError>): RequestResult<EndChatResponses, EndChatErrors, ThrowOnError> => (options.client ?? client).delete<EndChatResponses, EndChatErrors, ThrowOnError>({ url: '/v1/chats/{id}', ...options });
+
+export const getChat = <ThrowOnError extends boolean = false>(options: Options<GetChatData, ThrowOnError>): RequestResult<GetChatResponses, GetChatErrors, ThrowOnError> => (options.client ?? client).get<GetChatResponses, GetChatErrors, ThrowOnError>({ url: '/v1/chats/{id}', ...options });
+
+export const getMessages = <ThrowOnError extends boolean = false>(options: Options<GetMessagesData, ThrowOnError>): RequestResult<GetMessagesResponses, GetMessagesErrors, ThrowOnError> => (options.client ?? client).get<GetMessagesResponses, GetMessagesErrors, ThrowOnError>({ url: '/v1/chats/{id}/messages', ...options });
+
+export const sendMessage = <ThrowOnError extends boolean = false>(options: Options<SendMessageData, ThrowOnError>): RequestResult<SendMessageResponses, SendMessageErrors, ThrowOnError> => (options.client ?? client).put<SendMessageResponses, SendMessageErrors, ThrowOnError>({
+    url: '/v1/chats/{id}/messages/{messageId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const markChatRead = <ThrowOnError extends boolean = false>(options: Options<MarkChatReadData, ThrowOnError>): RequestResult<MarkChatReadResponses, MarkChatReadErrors, ThrowOnError> => (options.client ?? client).put<MarkChatReadResponses, MarkChatReadErrors, ThrowOnError>({
+    url: '/v1/chats/{id}/read',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getEndedChats = <ThrowOnError extends boolean = false>(options?: Options<GetEndedChatsData, ThrowOnError>): RequestResult<GetEndedChatsResponses, GetEndedChatsErrors, ThrowOnError> => (options?.client ?? client).get<GetEndedChatsResponses, GetEndedChatsErrors, ThrowOnError>({ url: '/v1/ended-chats', ...options });
 
 export const putAppleAuthorization = <ThrowOnError extends boolean = false>(options: Options<PutAppleAuthorizationData, ThrowOnError>): RequestResult<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError> => (options.client ?? client).put<PutAppleAuthorizationResponses, PutAppleAuthorizationErrors, ThrowOnError>({
     url: '/v1/me/apple-authorization',

@@ -6,45 +6,45 @@
 **Pruebas**: obligatorias por el principio V. En dominio y casos de uso, el test se escribe antes y falla antes del
 código.
 
-Formato: `- [ ] T000 [P] [US0] Qué y dónde`. `[P]`: se puede hacer a la vez que otras (archivos distintos, sin
+Formato: `- [X] T000 [P] [US0] Qué y dónde`. `[P]`: se puede hacer a la vez que otras (archivos distintos, sin
 dependencias pendientes). Historias: US1 escribirse, US2 saber que me han escrito, US3 dejar de hablar.
 
 En las rutas, `chat/` es `apps/api/src/modules/chat/` y `encounters/` es `apps/api/src/modules/encounters/`.
 
 ## Fase 1: Base común
 
-- [ ] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `mutual.hash_a`, `mutual.hash_b`, `mutual.read_a`, `mutual.read_b`, `message.id`, `message.mutual`, `message.number`, `message.sender`, `message.body`, `message.sent_at`, `ended_chat.id`, `ended_chat.keeper`, `ended_chat.person`, `ended_chat.person_hash`, `ended_chat.name`, `ended_chat.messages`, `ended_chat.ends_at`, `apart.person_a`, `apart.person_b`, `apart.until` y `report.messages`
-- [ ] T002 Test en `apps/api/test/database.integration.test.ts` y función `end_contact` en una migración de `apps/api/drizzle/`: copia para quien se queda si había mensajes, y borra la pareja; la llaman el disparador del bloqueo, que sustituye al de la 004, y uno nuevo antes de borrar una cuenta (research D5; FR-008, FR-011, FR-017)
-- [ ] T003 [P] Añadir el contrato de la 005 a `apps/api/test/contract.ts`, con sus parámetros, y `unreadChats` en `getLooks`
-- [ ] T004 [P] Tests y reglas en `chat/domain/message.ts`: recortar, 1 a 1.000 caracteres Unicode, caracteres de control, 30 por minuto, 10 seguidos sin respuesta y 7 días (FR-004, FR-013; research D8 y D10)
-- [ ] T005 [P] Test y regla de los 30 días sin verse en `encounters/domain/can-meet.ts` (FR-009; research D7)
-- [ ] T006 Puertos en `chat/application/ports.ts`, almacén en `chat/adapters/drizzle-chat-store.ts` y módulo en `chat/chat.module.ts`, con la regla de `.dependency-cruiser.cjs` si hace falta
+- [X] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `mutual.hash_a`, `mutual.hash_b`, `mutual.read_a`, `mutual.read_b`, `message.id`, `message.mutual`, `message.number`, `message.sender`, `message.body`, `message.sent_at`, `ended_chat.id`, `ended_chat.keeper`, `ended_chat.person`, `ended_chat.person_hash`, `ended_chat.name`, `ended_chat.messages`, `ended_chat.ends_at`, `apart.person_a`, `apart.person_b`, `apart.until` y `report.messages`
+- [X] T002 Test en `apps/api/test/database.integration.test.ts` y función `end_contact` en una migración de `apps/api/drizzle/`: copia para quien se queda si había mensajes, y borra la pareja; la llaman el disparador del bloqueo, que sustituye al de la 004, y uno nuevo antes de borrar una cuenta (research D5; FR-008, FR-011, FR-017)
+- [X] T003 [P] Añadir el contrato de la 005 a `apps/api/test/contract.ts`, con sus parámetros, y `unreadChats` en `getLooks`
+- [X] T004 [P] Tests y reglas en `chat/domain/message.ts`: recortar, 1 a 1.000 caracteres Unicode, caracteres de control, 30 por minuto, 10 seguidos sin respuesta y 7 días (FR-004, FR-013; research D8 y D10)
+- [X] T005 [P] Test y regla de los 30 días sin verse en `encounters/domain/can-meet.ts` (FR-009; research D7)
+- [X] T006 Puertos en `chat/application/ports.ts`, almacén en `chat/adapters/drizzle-chat-store.ts` y módulo en `chat/chat.module.ts`, con la regla de `.dependency-cruiser.cjs` si hace falta
 
 ## Fase 2: Servidor de escribirse y de las novedades (historias 1 y 2, P1)
 
 **Objetivo**: los mensajes llegan una vez, en orden y solo a quien toca. **Prueba independiente**: dos cuentas que se han
 mirado y una tercera, por la API.
 
-- [ ] T007 [US1] Test de integración en `apps/api/test/chat.integration.test.ts`: solo quienes se han mirado (FR-001), una tercera persona recibe lo mismo que si no existiera (FR-002, SC-004), texto no válido, los dos límites también con dos móviles a la vez (FR-013) y quien ya no encaja sigue pudiendo hablar
-- [ ] T008 [US1] Enviar en `chat/application/send-message.ts` y `chat/adapters/chat.controller.ts`: identificador del móvil, número correlativo con la pareja bloqueada y huellas en el primer mensaje (FR-003; research D3 y D4)
-- [ ] T009 [US1] Test en `apps/api/test/chat-delivery.integration.test.ts`: 1.000 envíos con cortes y repeticiones, sin perder ni duplicar ninguno y con el mismo orden para los dos (SC-003)
-- [ ] T010 [US1] Leer por páginas en `chat/application/see-chat.ts`, con test: los últimos 50, anteriores y siguientes
-- [ ] T011 [US2] Lista con el último mensaje y las conversaciones sin leer en `chat/application/see-chats.ts`, y `unreadChats` en `GET /v1/looks`, con test de orden, páginas y número (FR-007)
-- [ ] T012 [US2] Marcar como leído en `chat/application/read-chat.ts`, que nunca baja, con test: vale en otro móvil y ninguna respuesta ni aviso a quien escribió cambia (FR-005, SC-005)
-- [ ] T013 [US1] Fijar `@nestjs/websockets` y `@nestjs/platform-ws` en `apps/api/package.json`, y `/v1/live` en `chat/adapters/live.gateway.ts` con el puerto `Notices`: sesión al conectar y cada minuto, 5 conexiones por persona, lo recibido se ignora y ningún aviso lleva texto (research D2)
-- [ ] T014 [US1] Test en `apps/api/test/live.integration.test.ts`: sin sesión no entra, al cerrar la sesión se corta, y 100 mensajes de prueba avisados y leídos, el 95 % en menos de 2 segundos (SC-002)
+- [X] T007 [US1] Test de integración en `apps/api/test/chat.integration.test.ts`: solo quienes se han mirado (FR-001), una tercera persona recibe lo mismo que si no existiera (FR-002, SC-004), texto no válido, los dos límites también con dos móviles a la vez (FR-013) y quien ya no encaja sigue pudiendo hablar
+- [X] T008 [US1] Enviar en `chat/application/send-message.ts` y `chat/adapters/chat.controller.ts`: identificador del móvil, número correlativo con la pareja bloqueada y huellas en el primer mensaje (FR-003; research D3 y D4)
+- [X] T009 [US1] Test en `apps/api/test/chat-delivery.integration.test.ts`: 1.000 envíos con cortes y repeticiones, sin perder ni duplicar ninguno y con el mismo orden para los dos (SC-003)
+- [X] T010 [US1] Leer por páginas en `chat/application/see-chat.ts`, con test: los últimos 50, anteriores y siguientes
+- [X] T011 [US2] Lista con el último mensaje y las conversaciones sin leer en `chat/application/see-chats.ts`, y `unreadChats` en `GET /v1/looks`, con test de orden, páginas y número (FR-007)
+- [X] T012 [US2] Marcar como leído en `chat/application/read-chat.ts`, que nunca baja, con test: vale en otro móvil y ninguna respuesta ni aviso a quien escribió cambia (FR-005, SC-005)
+- [X] T013 [US1] Fijar `@nestjs/websockets` y `@nestjs/platform-ws` en `apps/api/package.json`, y `/v1/live` en `chat/adapters/live.gateway.ts` con el puerto `Notices`: sesión al conectar y cada minuto, 5 conexiones por persona, lo recibido se ignora y ningún aviso lleva texto (research D2)
+- [X] T014 [US1] Test en `apps/api/test/live.integration.test.ts`: sin sesión no entra, al cerrar la sesión se corta, y 100 mensajes de prueba avisados y leídos, el 95 % en menos de 2 segundos (SC-002)
 
 ## Fase 3: Servidor de dejar de hablar (historia 3, P1)
 
 **Objetivo**: salir es definitivo y no se explica, y se puede denunciar después. **Prueba independiente**: comparar lo que ve
 quien se queda en los cuatro finales.
 
-- [ ] T015 [US3] Test en `apps/api/test/chat-secrecy.integration.test.ts` que compara todas las respuestas y avisos a quien se queda entre deshacer, bloquear, denunciar y borrar la cuenta (FR-008, SC-005)
-- [ ] T016 [US3] Deshacer en `chat/application/end-chat.ts`, con test: vale para los dos, repetirlo da lo mismo, no se ven en «Cerca» en 30 días (FR-009) y un mensaje a la vez entra en la copia o no entra (research D4)
-- [ ] T017 [US3] Conversaciones terminadas en `chat/application/see-ended-chats.ts`, con el pase para denunciar; sin foto, mensajes, motivo ni fecha
-- [ ] T018 [US3] Copiar los últimos 50 mensajes en la denuncia en `apps/api/src/modules/safety/adapters/drizzle-safety-store.ts`, con test en `apps/api/test/safety.integration.test.ts`: conversación abierta, terminada, de una cuenta borrada, corta y vacía (FR-016)
-- [ ] T019 [US3] Limpieza en `chat/adapters/cleanup-timer.ts`, con test: copias de más de 7 días, mensajes de denuncias de más de 1 año y `apart` pasado (SC-006)
-- [ ] T020 Test de que ni registros ni direcciones llevan texto, nombre ni correo (FR-012), en `apps/api/test/chat-secrecy.integration.test.ts`; generar `apps/api/openapi.json` y `packages/api-client/`
+- [X] T015 [US3] Test en `apps/api/test/chat-secrecy.integration.test.ts` que compara todas las respuestas y avisos a quien se queda entre deshacer, bloquear, denunciar y borrar la cuenta (FR-008, SC-005)
+- [X] T016 [US3] Deshacer en `chat/application/end-chat.ts`, con test: vale para los dos, repetirlo da lo mismo, no se ven en «Cerca» en 30 días (FR-009) y un mensaje a la vez entra en la copia o no entra (research D4)
+- [X] T017 [US3] Conversaciones terminadas en `chat/application/see-ended-chats.ts`, con el pase para denunciar; sin foto, mensajes, motivo ni fecha
+- [X] T018 [US3] Copiar los últimos 50 mensajes en la denuncia en `apps/api/src/modules/safety/adapters/drizzle-safety-store.ts`, con test en `apps/api/test/safety.integration.test.ts`: conversación abierta, terminada, de una cuenta borrada, corta y vacía (FR-016)
+- [X] T019 [US3] Limpieza en `chat/adapters/cleanup-timer.ts`, con test: copias de más de 7 días, mensajes de denuncias de más de 1 año y `apart` pasado (SC-006)
+- [X] T020 Test de que ni registros ni direcciones llevan texto, nombre ni correo (FR-012), en `apps/api/test/chat-secrecy.integration.test.ts`; generar `apps/api/openapi.json` y `packages/api-client/`
 
 ## Fase 4: App, escribirse y las novedades (historias 1 y 2)
 

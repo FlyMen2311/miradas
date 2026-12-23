@@ -2,7 +2,12 @@ import type { Looks } from '@miradas/api-client';
 import { describe, expect, it, vi } from 'vitest';
 import { LooksCounts, sentAs, totalNew } from './looks-state';
 
-const counts = (received = 0, mutual = 0, left = 5): Looks => ({ received, mutual, left });
+const counts = (received = 0, mutual = 0, left = 5): Looks => ({
+  received,
+  mutual,
+  unreadChats: 0,
+  left,
+});
 
 function setUp(...answers: (Looks | null)[]) {
   const store = new LooksCounts(async () => answers.shift() ?? null);

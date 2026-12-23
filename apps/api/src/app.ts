@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import multipart from '@fastify/multipart';
 import { HttpAdapterHost, NestFactory } from '@nestjs/core';
 import { FastifyAdapter, type NestFastifyApplication } from '@nestjs/platform-fastify';
+import { WsAdapter } from '@nestjs/platform-ws';
 import { DocumentBuilder, type OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import { appModule } from './app.module';
 import type { Config } from './config/env';
@@ -26,6 +27,7 @@ export async function createApp(config: Config): Promise<NestFastifyApplication>
   });
   // The page to delete an account is for people, not for the app: its address has no version.
   app.setGlobalPrefix(API_PREFIX, { exclude: ['borrar-cuenta', 'borrar-cuenta/*path'] });
+  app.useWebSocketAdapter(new WsAdapter(app));
   app.enableShutdownHooks();
   mountAuth(app.getHttpAdapter().getInstance(), app.get(AUTH), config.AUTH_URL);
   return app;

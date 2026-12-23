@@ -31,14 +31,17 @@ export class ReceivePosition {
   }
 
   private async meet(userId: string, others: string[], now: Date): Promise<void> {
-    const [people, blocked] = await Promise.all([
+    const [people, blocked, apart] = await Promise.all([
       this.people.read([userId, ...others]),
       this.people.blockedWith(userId, others),
+      this.people.apartFrom(userId, others, now),
     ]);
     const self = people.find(({ id }) => id === userId);
     if (!self) return;
     const met = people
-      .filter((other) => canMeet(self, other, blocked.has(other.id), now))
+      .filter((other) =>
+        canMeet(self, other, { blocked: blocked.has(other.id), apart: apart.has(other.id) }, now),
+      )
       .map(({ id }) => id);
     if (met.length === 0) return;
     await this.coincidences.renew(userId, met, new Date(now.getTime() + LASTS_MS), (ids) =>

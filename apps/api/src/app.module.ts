@@ -2,6 +2,7 @@ import { type DynamicModule, Module } from '@nestjs/common';
 import { CONFIG, type Config } from './config/env';
 import { DatabaseModule } from './db/database.module';
 import { AccountModule } from './modules/account/account.module';
+import { ChatModule } from './modules/chat/chat.module';
 import { EncountersModule } from './modules/encounters/encounters.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
@@ -31,6 +32,7 @@ export function appModule(config: Config): DynamicModule {
       HealthModule,
       ProfileModule,
       EncountersModule,
+      ChatModule,
       AccountModule,
     ],
   };

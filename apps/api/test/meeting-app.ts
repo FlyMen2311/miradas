@@ -76,6 +76,20 @@ export async function startMeetingApp() {
       );
       return rows[0].id;
     },
+    /** Listening, for what goes through a real connection. */
+    async listen(): Promise<string> {
+      await app.listen(0, '127.0.0.1');
+      return app.getUrl();
+    },
+    /** As if they had looked at each other: the identifier of the pair and of its chat. */
+    async join(a: { userId: string }, b: { userId: string }): Promise<string> {
+      const pair = [a.userId, b.userId].sort((x, y) => (x < y ? -1 : 1));
+      const { rows } = await db.query(
+        'insert into mutual (person_a, person_b) values ($1, $2) returning id',
+        pair,
+      );
+      return rows[0].id;
+    },
     async cards(account: Account): Promise<Card[]> {
       return (await send(account, 'GET', '/nearby')).json().people;
     },

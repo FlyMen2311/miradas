@@ -1,5 +1,7 @@
+import { randomUUID } from 'node:crypto';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { startMeetingApp } from './meeting-app';
+import { ChatCleanupTimer } from '../src/modules/chat/adapters/cleanup-timer';
+import { type Account, startMeetingApp } from './meeting-app';
 
 describe('keeping away from someone', () => {
   let api: Awaited<ReturnType<typeof startMeetingApp>>;
@@ -140,5 +142,107 @@ describe('keeping away from someone', () => {
     await api.send(back, 'POST', '/visibility', again);
     await api.meet(ana, back);
     expect(await api.cards(ana)).toHaveLength(1);
+  });
+
+  describe('with messages', () => {
+    const say = (who: Account, chat: string, text: string) =>
+      api.send(who, 'PUT', `/chats/${chat}/messages/${randomUUID()}`, { text });
+    const report = async (who: Account, ticket: string) =>
+      expect(
+        (await api.send(who, 'POST', '/reports', { ticket, reason: 'harassment' })).statusCode,
+      ).toBe(204);
+    const reported = async ({ userId }: Account) =>
+      (await rows('select messages from report where reporter = $1', userId))[0].messages;
+
+    async function chatting(name: string) {
+      const ana = await api.person(`chat-${name}-a@x.test`, 'Ana');
+      const bea = await api.person(`chat-${name}-b@x.test`, 'Bea');
+      const chat = await api.join(ana, bea);
+      const [card] = (await api.send(ana, 'GET', '/chats')).json().chats;
+      return { ana, bea, chat, ticket: card.ticket as string };
+    }
+
+    it('keeps the last 50 of an open chat, and who wrote each', async () => {
+      const { ana, bea, chat, ticket } = await chatting('open');
+      await say(bea, chat, 'm1');
+      await api.db.query(
+        `insert into message (id, mutual, number, sender, body, sent_at)
+         select gen_random_uuid(), $1, n, case when n % 2 = 0 then $2 else $3 end, 'm' || n, now()
+         from generate_series(2, 60) n`,
+        [chat, ana.userId, bea.userId],
+      );
+      await report(ana, ticket);
+      const kept = await reported(ana);
+      expect(kept).toHaveLength(50);
+      expect(kept[0]).toEqual({ reported: true, text: 'm11', sentAt: expect.any(String) });
+      expect(kept[49]).toMatchObject({ reported: false, text: 'm60' });
+      expect((await api.send(ana, 'GET', '/chats')).json()).toEqual({ chats: [] });
+      expect((await api.send(ana, 'GET', '/ended-chats')).json()).toEqual({ chats: [] });
+    });
+
+    it.each(['undo', 'delete'])(
+      'keeps those of a chat that the other one ended (%s)',
+      async (how) => {
+        const { ana, bea, chat } = await chatting(`ended-${how}`);
+        await say(bea, chat, 'Algo grave');
+        await say(ana, chat, 'Déjame');
+        await api.send(bea, 'DELETE', how === 'undo' ? `/chats/${chat}` : '/me');
+        const ended = async () => (await api.send(ana, 'GET', '/ended-chats')).json().chats;
+        const [one] = await ended();
+        await report(ana, one.ticket);
+        expect(await reported(ana)).toMatchObject([
+          { reported: true, text: 'Algo grave' },
+          { reported: false, text: 'Déjame' },
+        ]);
+        expect(await ended()).toEqual([]);
+        const [{ hash }] = await rows(
+          'select reported_hash as hash from report where reporter = $1',
+          ana.userId,
+        );
+        expect(hash).toMatch(/^[0-9a-f]{64}$/);
+      },
+    );
+
+    it('keeps nothing when they never wrote, or after 7 days', async () => {
+      const silent = await chatting('silent');
+      await report(silent.ana, silent.ticket);
+      expect(await reported(silent.ana)).toBeNull();
+
+      const late = await chatting('late');
+      await say(late.bea, late.chat, 'Hola');
+      await api.send(late.bea, 'DELETE', `/chats/${late.chat}`);
+      await api.db.query('update ended_chat set ends_at = now() where keeper = $1', [
+        late.ana.userId,
+      ]);
+      await report(late.ana, late.ticket);
+      expect(await reported(late.ana)).toBeNull();
+    });
+
+    it('erases on time the hidden copies, the messages of a report and the 30 days', async () => {
+      const { ana, bea, chat } = await chatting('clean');
+      await say(bea, chat, 'Hola');
+      await api.send(bea, 'DELETE', `/chats/${chat}`);
+      const eva = await chatting('clean-report');
+      await say(eva.bea, eva.chat, 'Hola');
+      await report(eva.ana, eva.ticket);
+      const left = async () =>
+        (
+          await rows(
+            `select (select count(*)::int from ended_chat where keeper = $1) as copies,
+               (select count(*)::int from apart where $1 in (person_a, person_b)) as apart,
+               (select messages is not null from report where reporter = $2) as messages`,
+            ana.userId,
+            eva.ana.userId,
+          )
+        )[0];
+      const cleanup = () => api.app.get(ChatCleanupTimer).run();
+      await cleanup();
+      expect(await left()).toEqual({ copies: 1, apart: 1, messages: true });
+      await api.db.query(`update ended_chat set ends_at = now()`);
+      await api.db.query(`update apart set until = now()`);
+      await api.db.query(`update report set created_at = now() - interval '366 days'`);
+      await cleanup();
+      expect(await left()).toEqual({ copies: 0, apart: 0, messages: false });
+    });
   });
 });

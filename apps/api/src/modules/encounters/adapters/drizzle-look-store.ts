@@ -3,7 +3,7 @@ import { and, eq, gt, isNotNull, lte, or, type SQL, sql } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/pg-core';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { coincidence, dismissal, look, lookSpent, mutual } from '../../../db/schema';
+import { coincidence, dismissal, look, lookSpent, message, mutual } from '../../../db/schema';
 import type { LookStore, Mutual, Seen, Waiting } from '../application/ports';
 import { allowance, arrival, LOOK, type When } from '../domain/look';
 import { DISMISSED } from './drizzle-coincidence-store';
@@ -33,6 +33,12 @@ const NOT_REFUSED = sql`not ${look.passed} and not exists (
   where ${back.sender} = ${look.recipient} and ${back.recipient} = ${look.sender} and ${back.passed}
 )`;
 
+/** The other one, and the last message that this one has read. */
+export const ownSide = (userId: string) => ({
+  person: sql<string>`case when ${mutual.personA} = ${userId} then ${mutual.personB} else ${mutual.personA} end`,
+  read: sql<number>`coalesce(case when ${mutual.personA} = ${userId} then ${mutual.readA} else ${mutual.readB} end, 0)`,
+});
+
 @Injectable()
 export class DrizzleLookStore implements LookStore {
   constructor(@Inject(DATABASE) private readonly db: Database) {}
@@ -58,6 +64,23 @@ export class DrizzleLookStore implements LookStore {
   mutual(userId: string, limit: number, after?: string): Promise<Mutual[]> {
     return this.pairs(this.db, userId, after ? gt(mutual.id, after) : undefined)
       .orderBy(mutual.id)
+      .limit(limit);
+  }
+
+  unread(userId: string, limit: number): Promise<Seen[]> {
+    const { read, person } = ownSide(userId);
+    return this.db
+      .select({ id: mutual.id, person })
+      .from(mutual)
+      .where(
+        and(
+          or(eq(mutual.personA, userId), eq(mutual.personB, userId)),
+          sql`exists (
+            select 1 from ${message}
+            where ${message.mutual} = ${mutual.id} and ${message.sender} <> ${userId} and ${message.number} > ${read}
+          )`,
+        ),
+      )
       .limit(limit);
   }
 

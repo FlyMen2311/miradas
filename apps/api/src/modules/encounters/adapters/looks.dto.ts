@@ -15,6 +15,9 @@ export class LooksDto {
   @ApiProperty({ type: 'integer', minimum: 0 })
   mutual!: number;
 
+  @ApiProperty({ type: 'integer', minimum: 0 })
+  unreadChats!: number;
+
   @ApiProperty({ type: 'integer', minimum: 0, maximum: 5 })
   left!: number;
 

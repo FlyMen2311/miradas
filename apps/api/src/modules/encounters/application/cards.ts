@@ -1,6 +1,6 @@
 import type { PhotoStore } from '../../profile/application/photo-ports';
 import type { Tickets } from '../../safety/application/tickets';
-import { type Person, yearsOld } from '../domain/can-meet';
+import { type Between, type Person, yearsOld } from '../domain/can-meet';
 import type { People, Seen } from './ports';
 
 /** All that is said of another person: not where, nor when, nor whether they are still there. */
@@ -8,7 +8,10 @@ export type Card = { id: string; ticket: string; name: string; age: number };
 export type Page<T> = { people: T[]; next?: string };
 
 /** One of the rules of `domain/can-meet.ts`. */
-type Rule = (a: Person, b: Person, blocked: boolean, now: Date) => boolean;
+export type Rule = (a: Person, b: Person, between: Between, now: Date) => boolean;
+
+/** Where a list goes on. By identifier, unless the row says otherwise. */
+const placeOf = (row?: Seen & { place?: string }) => row?.place ?? row?.id;
 
 const PAGE = 20;
 const READ = 50;
@@ -37,12 +40,12 @@ export class Cards {
       const rows = await read(READ, from);
       shown.push(...(await this.allowed(userId, rows, rule)));
       if (rows.length < READ) break;
-      from = rows.at(-1)?.id;
+      from = placeOf(rows.at(-1));
     }
     const page = shown.slice(0, PAGE);
     const people = await this.tell(userId, page, more);
     const last = page.at(-1);
-    return shown.length > PAGE && last ? { people, next: last.row.id } : { people };
+    return shown.length > PAGE && last ? { people, next: placeOf(last.row) } : { people };
   }
 
   async card<T extends Seen, M extends object>(
@@ -67,15 +70,17 @@ export class Cards {
     if (rows.length === 0) return [];
     const now = this.clock();
     const others = rows.map(({ person }) => person);
-    const [read, blocked] = await Promise.all([
+    const [read, blocked, apart] = await Promise.all([
       this.people.read([userId, ...others]),
       this.people.blockedWith(userId, others),
+      this.people.apartFrom(userId, others, now),
     ]);
     const byId = new Map(read.map((person) => [person.id, person]));
     const self = byId.get(userId);
     return rows.flatMap((row) => {
       const who = byId.get(row.person);
-      if (!self || !who || !rule(self, who, blocked.has(row.person), now)) return [];
+      const between = { blocked: blocked.has(row.person), apart: apart.has(row.person) };
+      if (!self || !who || !rule(self, who, between, now)) return [];
       return [{ row, who }];
     });
   }

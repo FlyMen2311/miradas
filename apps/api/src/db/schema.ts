@@ -8,6 +8,7 @@ import {
   date,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   text,
@@ -229,11 +230,75 @@ export const mutual = pgTable(
     personB: person('person_b'),
     seenA: boolean('seen_a').notNull().default(false),
     seenB: boolean('seen_b').notNull().default(false),
+    /** Fingerprints of their addresses, to report whoever deletes the account; empty until the first message. */
+    hashA: text('hash_a'),
+    hashB: text('hash_b'),
+    /** Number of the last message each has seen; empty if the chat was never opened. It only goes up. */
+    readA: integer('read_a'),
+    readB: integer('read_b'),
   },
   (table) => [
     unique('mutual_pair').on(table.personA, table.personB),
     check('mutual_order', sql`${table.personA} collate "C" < ${table.personB} collate "C"`),
     index('mutual_person_b').on(table.personB),
+  ],
+);
+
+export const message = pgTable(
+  'message',
+  {
+    /** Given by the phone, so that sending it again does not repeat it. */
+    id: uuid('id').primaryKey(),
+    mutual: uuid('mutual')
+      .notNull()
+      .references(() => mutual.id, { onDelete: 'cascade' }),
+    number: integer('number').notNull(),
+    /** One of the two; it goes with the pair, so it needs no reference of its own. */
+    sender: text('sender').notNull(),
+    body: text('body').notNull(),
+    sentAt: at('sent_at').notNull(),
+  },
+  (table) => [
+    unique('message_number').on(table.mutual, table.number),
+    index('message_sender').on(table.sender, table.sentAt),
+    check('message_body', sql`char_length(${table.body}) between 1 and 1000`),
+  ],
+);
+
+/** What is kept of a message for a report; `reported` says whether the reported person wrote it. */
+export type KeptMessage = { reported: boolean; text: string; sentAt: string };
+
+/** A chat that the other person ended. Its messages are never shown: they are only for a report. */
+export const endedChat = pgTable(
+  'ended_chat',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    keeper: person('keeper'),
+    /** Without a reference: the account may no longer exist. */
+    person: text('person').notNull(),
+    personHash: text('person_hash').notNull(),
+    name: text('name').notNull(),
+    messages: jsonb('messages').$type<KeptMessage[]>().notNull(),
+    endsAt: at('ends_at').notNull(),
+  },
+  (table) => [
+    index('ended_chat_keeper').on(table.keeper),
+    index('ended_chat_ends_at').on(table.endsAt),
+  ],
+);
+
+/** Two who undid their contact: they do not see each other until then. */
+export const apart = pgTable(
+  'apart',
+  {
+    personA: person('person_a'),
+    personB: person('person_b'),
+    until: at('until').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.personA, table.personB] }),
+    check('apart_order', sql`${table.personA} collate "C" < ${table.personB} collate "C"`),
+    index('apart_person_b').on(table.personB),
   ],
 );
 
@@ -280,6 +345,8 @@ export const report = pgTable(
     reportedHash: text('reported_hash').notNull(),
     reason: text('reason', { enum: REPORT_REASONS }).notNull(),
     text: text('text'),
+    /** The last 50 of their chat; emptied a year after the report. */
+    messages: jsonb('messages').$type<KeptMessage[]>(),
     expiresAt: at('expires_at'),
   },
   (table) => [

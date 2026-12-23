@@ -9,6 +9,7 @@ const CONTRACTS = [
   '002-identidad-perfil/contracts/me.openapi.yaml',
   '003-visibilidad-cercania/contracts/nearby.openapi.yaml',
   '004-miradas/contracts/looks.openapi.yaml',
+  '005-chat-contactos/contracts/chat.openapi.yaml',
 ];
 
 const documents = CONTRACTS.map((path) =>

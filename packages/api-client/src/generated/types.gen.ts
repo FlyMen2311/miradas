@@ -87,6 +87,7 @@ export type SendLook = {
 export type Looks = {
     received: number;
     mutual: number;
+    unreadChats: number;
     left: number;
     nextAt?: string;
 };
@@ -114,6 +115,52 @@ export type MutualPerson = {
 export type MutualPeople = {
     people: Array<MutualPerson>;
     next?: string;
+};
+
+export type Message = {
+    id: string;
+    number: number;
+    mine: boolean;
+    text: string;
+    sentAt: string;
+};
+
+export type Chat = {
+    id: string;
+    name: string;
+    age: number;
+    ticket: string;
+    last?: Message;
+    unread: number;
+    opened: boolean;
+};
+
+export type Chats = {
+    chats: Array<Chat>;
+    next?: string;
+};
+
+export type Messages = {
+    messages: Array<Message>;
+    more: boolean;
+};
+
+export type SendMessage = {
+    text: string;
+};
+
+export type ReadChat = {
+    number: number;
+};
+
+export type EndedChat = {
+    id: string;
+    name: string;
+    ticket: string;
+};
+
+export type EndedChats = {
+    chats: Array<EndedChat>;
 };
 
 export type AppleAuthorizationDto = {
@@ -784,6 +831,165 @@ export type SeeMutualLookResponses = {
 };
 
 export type SeeMutualLookResponse = SeeMutualLookResponses[keyof SeeMutualLookResponses];
+
+export type GetChatsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        after?: string;
+    };
+    url: '/v1/chats';
+};
+
+export type GetChatsErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type GetChatsError = GetChatsErrors[keyof GetChatsErrors];
+
+export type GetChatsResponses = {
+    200: Chats;
+};
+
+export type GetChatsResponse = GetChatsResponses[keyof GetChatsResponses];
+
+export type EndChatData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/chats/{id}';
+};
+
+export type EndChatErrors = {
+    401: ErrorDto;
+};
+
+export type EndChatError = EndChatErrors[keyof EndChatErrors];
+
+export type EndChatResponses = {
+    204: void;
+};
+
+export type EndChatResponse = EndChatResponses[keyof EndChatResponses];
+
+export type GetChatData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/chats/{id}';
+};
+
+export type GetChatErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type GetChatError = GetChatErrors[keyof GetChatErrors];
+
+export type GetChatResponses = {
+    200: Chat;
+};
+
+export type GetChatResponse = GetChatResponses[keyof GetChatResponses];
+
+export type GetMessagesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        before?: number;
+        after?: number;
+    };
+    url: '/v1/chats/{id}/messages';
+};
+
+export type GetMessagesErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type GetMessagesError = GetMessagesErrors[keyof GetMessagesErrors];
+
+export type GetMessagesResponses = {
+    200: Messages;
+};
+
+export type GetMessagesResponse = GetMessagesResponses[keyof GetMessagesResponses];
+
+export type SendMessageData = {
+    body: SendMessage;
+    path: {
+        id: string;
+        messageId: string;
+    };
+    query?: never;
+    url: '/v1/chats/{id}/messages/{messageId}';
+};
+
+export type SendMessageErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+    409: ErrorDto;
+    429: ErrorDto;
+};
+
+export type SendMessageError = SendMessageErrors[keyof SendMessageErrors];
+
+export type SendMessageResponses = {
+    200: Message;
+};
+
+export type SendMessageResponse = SendMessageResponses[keyof SendMessageResponses];
+
+export type MarkChatReadData = {
+    body: ReadChat;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/chats/{id}/read';
+};
+
+export type MarkChatReadErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type MarkChatReadError = MarkChatReadErrors[keyof MarkChatReadErrors];
+
+export type MarkChatReadResponses = {
+    204: void;
+};
+
+export type MarkChatReadResponse = MarkChatReadResponses[keyof MarkChatReadResponses];
+
+export type GetEndedChatsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/ended-chats';
+};
+
+export type GetEndedChatsErrors = {
+    401: ErrorDto;
+};
+
+export type GetEndedChatsError = GetEndedChatsErrors[keyof GetEndedChatsErrors];
+
+export type GetEndedChatsResponses = {
+    200: EndedChats;
+};
+
+export type GetEndedChatsResponse = GetEndedChatsResponses[keyof GetEndedChatsResponses];
 
 export type PutAppleAuthorizationData = {
     body: AppleAuthorizationDto;

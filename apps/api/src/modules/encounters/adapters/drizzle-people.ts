@@ -3,7 +3,7 @@ import { and, eq, gt, inArray, isNull, or, sql } from 'drizzle-orm';
 import { CONFIG, type Config } from '../../../config/env';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { block, photo, preference, profile, user } from '../../../db/schema';
+import { apart, block, photo, preference, profile, user } from '../../../db/schema';
 import { fingerprint } from '../../identity/fingerprint';
 import { isComplete } from '../../profile/domain/completion';
 import type { People } from '../application/ports';
@@ -46,6 +46,22 @@ export class DrizzlePeople implements People {
       .from(photo)
       .where(eq(photo.userId, id));
     return row?.key ?? null;
+  }
+
+  async apartFrom(userId: string, others: string[], now: Date): Promise<Set<string>> {
+    const rows = await this.db
+      .select({ a: apart.personA, b: apart.personB })
+      .from(apart)
+      .where(
+        and(
+          or(
+            and(eq(apart.personA, userId), inArray(apart.personB, others)),
+            and(eq(apart.personB, userId), inArray(apart.personA, others)),
+          ),
+          gt(apart.until, now),
+        ),
+      );
+    return new Set(rows.map(({ a, b }) => (a === userId ? b : a)));
   }
 
   async blockedWith(userId: string, others: string[]): Promise<Set<string>> {

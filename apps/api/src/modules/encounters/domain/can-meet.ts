@@ -12,19 +12,23 @@ export type Person = {
   ageMax?: number;
 };
 
+/** What two people have done about each other: a block, whoever made it, or having undone their contact. */
+export type Between = { blocked: boolean; apart: boolean };
+export const NOTHING_BETWEEN: Between = { blocked: false, apart: false };
+
 /**
  * The only place that says who may know of whom (research D7): when they meet, and again each time one is shown to the
  * other. It is the same in both directions.
  */
-export function canMeet(a: Person, b: Person, blocked: boolean, now: Date): boolean {
-  return a.id !== b.id && !blocked && wants(a, b, now) && wants(b, a, now);
+export function canMeet(a: Person, b: Person, { blocked, apart }: Between, now: Date): boolean {
+  return a.id !== b.id && !blocked && !apart && wants(a, b, now) && wants(b, a, now);
 }
 
 /**
  * Whether two who said yes to each other are still shown. What they look for no longer counts, only a block: it is the
  * same in both directions.
  */
-export function keepInTouch(a: Person, b: Person, blocked: boolean): boolean {
+export function keepInTouch(a: Person, b: Person, { blocked }: Between): boolean {
   return a.id !== b.id && !blocked;
 }
 
