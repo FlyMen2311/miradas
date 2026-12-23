@@ -2,7 +2,7 @@
 
 **Rama**: `006-segunda-oportunidad` · **Fecha**: 2026-12-23
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobada por el propietario el 2026-12-23.
 
 **Objetivo**: que quien coincidió con alguien y no se atrevió a mirarle pueda guardarse esa posibilidad en secreto. Si la otra
 persona hizo lo mismo y vuelven a coincidir, lo saben las dos a la vez. Si no, no lo sabe nadie.
