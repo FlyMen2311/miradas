@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, hkdfSync, randomBytes } from 'node:crypto';
 
 /** What is encrypted. Each one has a key of its own, so that one can never pass for the other. */
-type Purpose = 'apple-token' | 'ticket';
+type Purpose = 'apple-token' | 'ticket' | 'totp' | 'age-image' | 'evidence';
 
 const keyFrom = (secret: string, purpose: Purpose) =>
   Buffer.from(hkdfSync('sha256', secret, '', purpose, 32));

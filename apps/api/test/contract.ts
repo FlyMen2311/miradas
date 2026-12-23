@@ -11,6 +11,16 @@ const CONTRACTS = [
   '004-miradas/contracts/looks.openapi.yaml',
   '005-chat-contactos/contracts/chat.openapi.yaml',
   '006-segunda-oportunidad/contracts/marks.openapi.yaml',
+  '007-seguridad-moderacion/contracts/safety.openapi.yaml',
+];
+
+/** Approved and still to be written; empty when spec 007 is finished. */
+const NOT_YET = [
+  '/v1/me/measures/{id}/appeal',
+  '/v1/me/age-check',
+  '/v1/me/photo/review',
+  '/v1/me/rules',
+  '/v1/me/report-answers/seen',
 ];
 
 const documents = CONTRACTS.map((path) =>
@@ -25,6 +35,7 @@ export const contract = {
   // A later spec may change one operation of a path and leave the others as they were.
   paths: documents.reduce((all, { paths }) => {
     for (const [path, methods] of Object.entries(paths)) {
+      if (NOT_YET.includes(path)) continue;
       all[path] = { ...all[path], ...(methods as object) };
     }
     return all;

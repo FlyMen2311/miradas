@@ -176,6 +176,45 @@ export type EndedChats = {
     chats: Array<EndedChat>;
 };
 
+export type AgeCheck = {
+    state: 'asked' | 'sent';
+    expiresAt: string;
+};
+
+export type Measure = {
+    id: string;
+    kind: 'photo_removed' | 'name_removed' | 'warning' | 'week' | 'forever' | 'age_check';
+    rule: 'underage' | 'impersonation' | 'harassment' | 'photo' | 'name' | 'other';
+    note: string;
+    automatic: boolean;
+    createdAt: string;
+    seen: boolean;
+    appeal: 'possible' | 'waiting' | 'accepted' | 'rejected' | 'too_late';
+    answer?: string;
+};
+
+export type ReportAnswers = {
+    acted: number;
+    dismissed: number;
+};
+
+export type Standing = {
+    state: 'good' | 'hidden' | 'suspended';
+    rule?: 'underage' | 'impersonation' | 'harassment' | 'photo' | 'name' | 'other';
+    until?: string;
+    ageCheck?: AgeCheck;
+    measures: Array<Measure>;
+    reportAnswers: ReportAnswers;
+    rulesVersion: number;
+    rulesAccepted: boolean;
+    moderates: boolean;
+};
+
+export type ModerationCode = {
+    code: string;
+    expiresAt: string;
+};
+
 export type AppleAuthorizationDto = {
     code: string;
 };
@@ -1088,6 +1127,67 @@ export type GetEndedChatsResponses = {
 };
 
 export type GetEndedChatsResponse = GetEndedChatsResponses[keyof GetEndedChatsResponses];
+
+export type GetStandingData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/standing';
+};
+
+export type GetStandingErrors = {
+    401: ErrorDto;
+};
+
+export type GetStandingError = GetStandingErrors[keyof GetStandingErrors];
+
+export type GetStandingResponses = {
+    200: Standing;
+};
+
+export type GetStandingResponse = GetStandingResponses[keyof GetStandingResponses];
+
+export type SeeMeasureData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/me/measures/{id}/seen';
+};
+
+export type SeeMeasureErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type SeeMeasureError = SeeMeasureErrors[keyof SeeMeasureErrors];
+
+export type SeeMeasureResponses = {
+    204: void;
+};
+
+export type SeeMeasureResponse = SeeMeasureResponses[keyof SeeMeasureResponses];
+
+export type CreateModerationCodeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/moderation-code';
+};
+
+export type CreateModerationCodeErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type CreateModerationCodeError = CreateModerationCodeErrors[keyof CreateModerationCodeErrors];
+
+export type CreateModerationCodeResponses = {
+    200: ModerationCode;
+};
+
+export type CreateModerationCodeResponse = CreateModerationCodeResponses[keyof CreateModerationCodeResponses];
 
 export type PutAppleAuthorizationData = {
     body: AppleAuthorizationDto;
