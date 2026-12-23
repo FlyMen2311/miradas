@@ -14,7 +14,7 @@
 ## Emulador
 
 - [x] Aceptar las normas, un nombre rechazado, un mensaje tapado, una suspensión, su reclamación y la respuesta.
-- [x] Foto comprobándose, en revisión y rechazada.
+- [x] Foto en revisión y rechazada. «Comprobándose» dura alrededor de un segundo y usa el mismo panel: no se ha llegado a ver.
 - [x] Demostrar la edad con dos imágenes inventadas. Después de enviarlas no queda ninguna copia en el móvil.
 - [x] Letra del sistema al máximo, pantalla corta y modo oscuro.
 
