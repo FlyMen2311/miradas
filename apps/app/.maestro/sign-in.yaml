@@ -22,6 +22,12 @@ appId: app.miradas
 - inputText: ${output.code}
 - tapOn: "Entrar"
 - extendedWaitUntil:
+    visible: "Antes de empezar"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Acepto las normas"
+- tapOn: "Acepto las normas"
+- extendedWaitUntil:
     visible: "¿Cuándo naciste?"
     timeout: 15000
 # The day field is focused; the other two are tapped by their id, as their label is also a text.
@@ -40,6 +46,16 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "¿Cómo te llamas?"
     timeout: 15000
+# Refused with its reason, and what was typed can be changed (spec 007, story 3).
+- inputText: "Prueba 612345678"
+- hideKeyboard
+- tapOn: "Continuar"
+- extendedWaitUntil:
+    visible: "Ese nombre no se puede usar.*"
+    timeout: 15000
+- tapOn:
+    id: "name"
+- eraseText: 20
 - inputText: "Prueba"
 - hideKeyboard
 - tapOn: "Continuar"

@@ -28,6 +28,14 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Dora, [0-9:]+: Encantada"
     timeout: 15000
+# Spec 007: covered until who receives it asks to see it.
+- extendedWaitUntil:
+    visible: "Dora, [0-9:]+: mensaje tapado.*"
+    timeout: 15000
+- assertNotVisible: ".*Te voy a matar"
+- assertVisible: "Denunciar"
+- tapOn: "Ver"
+- assertVisible: "Dora, [0-9:]+: Te voy a matar"
 - tapOn: "Volver"
 - extendedWaitUntil:
     visible: "Os habéis mirado"
