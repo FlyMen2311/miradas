@@ -6,7 +6,7 @@ import { withUniwind } from 'uniwind';
 import { ServerNotice } from '@/features/server-status/server-notice';
 import { useServerStatus } from '@/features/server-status/use-server-status';
 import { Button } from '@/ui/button';
-import { GlassPanel, GlassScreen } from '@/ui/glass-panel';
+import { GlassScreen } from '@/ui/glass-panel';
 import { Radar } from '@/ui/radar';
 import { Rise } from '@/ui/rise';
 import { Text } from '@/ui/text';
@@ -38,11 +38,9 @@ export function WelcomeScreen() {
 
           <ServerNotice status={server.status} onRetry={server.retry} />
 
-          <Rise order={1}>
-            <GlassPanel className="gap-3 p-5">
-              <Button label={t('welcome.createAccount')} onPress={signIn} />
-              <Button kind="secondary" label={t('welcome.signIn')} onPress={signIn} />
-            </GlassPanel>
+          <Rise order={1} className="gap-2">
+            <Button label={t('welcome.createAccount')} onPress={signIn} />
+            <Button kind="quiet" label={t('welcome.signIn')} onPress={signIn} />
           </Rise>
         </ScrollView>
       </SafeAreaView>

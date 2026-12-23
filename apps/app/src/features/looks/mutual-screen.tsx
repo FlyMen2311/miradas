@@ -72,7 +72,7 @@ function Both({ person }: { person: MutualPerson }) {
         }
       />
       <Button label={t('chat.write')} onPress={() => router.replace(`/miradas/${id}`)} />
-      <Button kind="secondary" label={t('looks.mutual.go')} onPress={() => router.back()} />
+      <Button kind="quiet" label={t('looks.mutual.go')} onPress={() => router.back()} />
       <View className="flex-row justify-center">
         <SafetyButtons
           person={person}
