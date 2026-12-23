@@ -48,14 +48,14 @@ export function SectionMenu({
   );
   return (
     <View className="px-6 pb-3 pt-1">
-      <View className="rounded-button border border-glass-border bg-glass-solid p-1">
+      <View className="rounded-panel border border-glass-border bg-glass-solid p-1.5 shadow-lg shadow-shadow">
         <View
           accessibilityRole="tablist"
           className="flex-row"
           onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
         >
           <Animated.View
-            className="absolute bottom-0 top-0 rounded-button bg-button"
+            className="absolute bottom-0 top-0 rounded-button bg-marked"
             style={bubble}
           />
           {items.map(({ key, label, icon, count, spoken }, index) => (
@@ -69,14 +69,11 @@ export function SectionMenu({
                 if (index !== current) onSelect(key);
               }}
             >
-              <Icon
-                of={icon}
-                colour={index === current ? '--color-button-text' : '--color-text-muted'}
-              />
+              <Icon of={icon} colour={index === current ? '--color-text' : '--color-text-muted'} />
               <NativeText
                 // Three side by side: beyond this they would not fit, and a screen reader says them.
                 maxFontSizeMultiplier={1.5}
-                className={`font-medium text-caption ${index === current ? 'text-button-text' : 'text-text-muted'}`}
+                className={`font-medium text-caption ${index === current ? 'text-text' : 'text-text-muted'}`}
               >
                 {label}
               </NativeText>

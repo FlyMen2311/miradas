@@ -22,18 +22,22 @@ primero.
 | `boton-texto`  | `#FFFFFF`                     | `#04211B`                     | Texto del botón principal                          |
 | `aviso`        | `#FF5C7A`                     | `#FF5C7A`                     | Contador de miradas nuevas                         |
 | `aviso-texto`  | `#0B2621`                     | `#0B2621`                     | Número sobre `aviso`                               |
+| `sobre-foto`   | `#FFFFFF`                     | `#FFFFFF`                     | Nombre y edad sobre una foto                       |
+| `velo`         | `#041411` al 66 %             | `#041411` al 66 %             | Oscurece el pie de la foto bajo el nombre          |
+| `marcado`      | `#0A9A79` al 16 %             | `#5EE6C1` al 18 %             | Sección actual del menú y botón pequeño            |
 | `mancha-1/2/3` | `#7DF0CF` `#9CCBFF` `#C9F59E` | `#095344` `#1A4985` `#26521D` | Manchas del fondo                                  |
 
 Contraste comprobado (WCAG 2.2 AA), claro y oscuro: texto 14,6 y 18,0; texto suave 6,6 y 12,3; acento como texto 4,9 y
 12,1; botón 16,0 y 11,0. El acento claro `#0A9A79` da 3,3 sobre el fondo: solo para elementos que no son texto.
-El texto y el texto suave dan 4,5 o más también sobre el centro de las manchas; lo mide `contrast.test.ts`.
+El texto y el texto suave dan 4,5 o más también sobre el centro de las manchas, y el nombre, sobre una foto blanca; lo mide
+`contrast.test.ts`.
 
 **Cristal**: fondo blanco al 55 % (oscuro: al 7 %), desenfoque de 22 y saturación 1,6, borde interior de 1 punto blanco
 al 85 % (oscuro: al 12 %) y sombra suave. Sobre una foto, el panel sube al 84 % (oscuro: `#061513` al 78 %) para que el
 texto se lea. Donde el sistema no desenfoca, se usa el color sólido equivalente.
 
 **Letra**: Plus Jakarta Sans. Títulos en 800 con interletraje −0,035 em, de 48 puntos en la bienvenida, 34 en cada
-pantalla y 22 dentro de ella; texto de 16 puntos; nada por debajo de 13.
+pantalla, 28 en el nombre sobre la foto y 22 dentro de ella; texto de 16 puntos; nada por debajo de 13.
 
 **Formas**: botones de 56 a 58 puntos de alto con radio 22; tarjetas de foto con radio 30 a 34; paneles con radio 24 a
 34. Objetivos táctiles de 44 puntos como mínimo.
@@ -63,7 +67,12 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
 
 ## Composición
 
-- **Persona**: la foto, vertical (4:5) y a todo el ancho, con el nombre y la edad sobre cristal. En una lista, foto redonda.
+- **Calma**: un solo botón oscuro por pantalla, el de lo que se viene a hacer. Lo secundario, en cristal; lo que se usa poco,
+  solo con palabras (`quiet`). El menú y la barra de «visible» no compiten con él.
+- **Persona**: la foto, vertical (4:5) y a todo el ancho. El nombre y la edad van en blanco directamente sobre ella, a 28
+  puntos, con el pie de la foto oscurecido (`velo`); las flechas y «1 de 4», arriba y también sobre la foto. En una lista,
+  foto redonda.
+- **Visible**: una línea bajo la pantalla, con un punto que late, los minutos que quedan y «Ocultarme» al lado.
 - **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Marcar, Bloquear y Denunciar, siempre a
   la vista en botones redondos con su nombre debajo; en una lista, sin el nombre, que lo dice el lector de pantalla.
 - **Pantallas con menú**: el contenido empieza arriba, sin un panel que lo envuelva todo. Las que piden algo sí lo llevan.

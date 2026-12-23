@@ -104,7 +104,7 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
       />
       <BecomeVisibleButton quiet={person !== undefined && !person.looked} />
       <Button
-        kind="secondary"
+        kind="quiet"
         label={t('nearby.disappear.action')}
         onPress={() => router.push('/cerca/desaparecer')}
       />

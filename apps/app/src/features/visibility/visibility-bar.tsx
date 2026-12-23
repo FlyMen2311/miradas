@@ -5,6 +5,7 @@ import { AccessibilityInfo, View } from 'react-native';
 import { SafeAreaView as NativeSafeAreaView } from 'react-native-safe-area-context';
 import { withUniwind } from 'uniwind';
 import { Button } from '@/ui/button';
+import { LiveDot } from '@/ui/live-dot';
 import { Text } from '@/ui/text';
 import { useVisibility } from './use-visibility';
 import { visibility } from './visibility';
@@ -44,31 +45,40 @@ export function VisibilityBar() {
   };
   return (
     <SafeAreaView edges={['bottom', 'left', 'right']} className="bg-glass-solid">
-      <View className="gap-3 border-t border-glass-border px-6 py-3">
-        <Text>
-          {until === null ? reason : t('visibility.bar.left', { count: minutesLeft(until, now) })}
-        </Text>
-        {explain && (
-          <Button
-            kind="secondary"
-            label={t('nearby.disappear.action')}
-            onPress={() => {
-              setByHand(false);
-              router.push('/cerca/desaparecer');
-            }}
-          />
-        )}
+      <View className="gap-3 border-t border-glass-border px-6 py-2">
         {until === null ? (
-          <Button
-            kind="secondary"
-            label={t('visibility.understood')}
-            onPress={() => {
-              setByHand(false);
-              void visibility.dismiss();
-            }}
-          />
+          <>
+            <Text>{reason}</Text>
+            {explain && (
+              <Button
+                kind="secondary"
+                label={t('nearby.disappear.action')}
+                onPress={() => {
+                  setByHand(false);
+                  router.push('/cerca/desaparecer');
+                }}
+              />
+            )}
+            <Button
+              kind="secondary"
+              label={t('visibility.understood')}
+              onPress={() => {
+                setByHand(false);
+                void visibility.dismiss();
+              }}
+            />
+          </>
         ) : (
-          <Button label={t('visibility.hide')} onPress={hide} />
+          // One line, or two with large text: the button never leaves the screen.
+          <View className="flex-row flex-wrap items-center justify-between gap-x-3">
+            <View className="shrink flex-row items-center gap-3">
+              <LiveDot />
+              <Text variant="strong" className="shrink">
+                {t('visibility.bar.left', { count: minutesLeft(until, now) })}
+              </Text>
+            </View>
+            <Button kind="small" label={t('visibility.hide')} onPress={hide} />
+          </View>
         )}
       </View>
     </SafeAreaView>
