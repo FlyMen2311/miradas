@@ -39,9 +39,9 @@ En las rutas, `moderation/` es `apps/api/src/modules/moderation/` y `standing/` 
 
 - [X] T014 [US1] Comando para autorizar y retirar a quien modera, en `apps/api/src/modules/moderation/moderator.ts`, para que vaya en la imagen, con su clave de autenticación
 - [X] T015 [US1] Test en `apps/api/test/moderation-access.integration.test.ts` y entrada en `moderation/adapters/enter-page.ts`: código de un uso de 2 minutos, segundo código que no vale dos veces, intentos limitados, sesión de 8 horas, y 404 en `/moderacion` para los demás (FR-001; research D3)
-- [ ] T016 [US1] Lista y ficha en `moderation/adapters/moderation-page.ts`, con test de que no aparecen correos, posiciones, a quién busca ni otras conversaciones (FR-002), y de que la foto solo se abre con esa sesión
-- [ ] T017 [US1] Decidir en `moderation/application/decide.ts`, con test: cada medida, gana la primera decisión, nadie resuelve lo suyo, y todo queda anotado (FR-003, FR-005)
-- [ ] T018 [US1] Correos de aviso, al llegar una denuncia y al pasarse de plazo, sin datos (FR-004, FR-021), en `moderation/adapters/moderation-timer.ts`, con test
+- [X] T016 [US1] Lista y ficha en `moderation/adapters/moderation-page.ts`, con test de que no aparecen correos, posiciones, a quién busca ni otras conversaciones (FR-002), y de que la foto solo se abre con esa sesión
+- [X] T017 [US1] Decidir en `moderation/application/decide.ts`, con test: cada medida, gana la primera decisión, nadie resuelve lo suyo, y todo queda anotado (FR-003, FR-005)
+- [X] T018 [US1] Correos de aviso, al llegar una denuncia y al pasarse de plazo, sin datos (FR-004, FR-021), en `moderation/adapters/moderation-timer.ts`, con test
 - [ ] T019 [US1] «Conservar y comunicar» en `moderation/application/keep-evidence.ts`, con test, y el borrador de `docs/proteccion-menores.md` (FR-016; research D9)
 
 ## Fase 4: Servidor de reclamar, edad y respuesta (historias 4, 5 y 6, P2)

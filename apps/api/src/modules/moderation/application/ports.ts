@@ -1,4 +1,7 @@
 import type { MeasureKind, Restriction, Rule } from '../domain/measures';
+import type { Case, OpenReport } from '../domain/reports';
+
+export type KeptMessage = { reported: boolean; text: string; sentAt: string };
 
 export const RESTRICTED = Symbol('Restricted');
 
@@ -56,4 +59,46 @@ export interface EntryCodes {
   keep(code: string, person: string, milliseconds: number): Promise<void>;
   /** Whose it is, only the first time. */
   take(code: string): Promise<string | null>;
+}
+
+export const CASES = Symbol('Cases');
+
+/** All the open reports about one person. `id` is that of the oldest: an address must not carry anything of theirs. */
+export type OpenCase = Case & { id: string };
+
+export type CaseFile = {
+  reports: (OpenReport & { text: string | null; messages: KeptMessage[] | null })[];
+  /** Null if the account is gone. */
+  person: { name: string | null; birthDate: string | null; hasPhoto: boolean } | null;
+  hidden: boolean;
+  provedAge: boolean;
+  measures: Pick<OwnMeasure, 'kind' | 'rule' | 'note' | 'createdAt'>[];
+};
+
+export type Decision = {
+  /** Those that were on the page: one that came later stays open. */
+  reports: string[];
+  /** Null dismisses them. */
+  measure: { kind: MeasureKind; rule: Rule; note: string } | null;
+};
+
+export type DecisionResult = 'done' | 'ALREADY_DECIDED' | 'NOT_POSSIBLE';
+
+/** Nobody finds here a case in which they take part, as the one reported or as one of those who report. */
+export interface Cases {
+  open(moderator: string): Promise<OpenCase[]>;
+  /** Notes down that it was opened. */
+  read(moderator: string, id: string): Promise<CaseFile | null>;
+  photoKey(moderator: string, id: string): Promise<string | null>;
+  decide(moderator: string, decision: Decision, now: Date): Promise<DecisionResult>;
+}
+
+export const REVIEW_NOTICES = Symbol('ReviewNotices');
+
+export interface ReviewNotices {
+  /**
+   * Those who moderate and what they have not been told, marked as told if `tell` ends well. In turns, so that two
+   * copies of the API do not tell the same.
+   */
+  pending(now: Date, tell: (to: string[], late: boolean) => Promise<void>): Promise<void>;
 }

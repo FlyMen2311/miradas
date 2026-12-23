@@ -1,26 +1,85 @@
-import { Controller, Get, Post, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Param, Post, Req, Res, UseGuards } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import type { FastifyReply, FastifyRequest } from 'fastify';
-import { page, send } from '../../../pages/page';
+import { CLOCK, type Clock } from '../../../clock';
+import { field, send } from '../../../pages/page';
 import { Enter } from '../application/enter';
-import { ModeratorGuard, readSession } from './moderation-session';
+import { Review } from '../application/review';
+import { ModeratorGuard, ModeratorId, noSuchPage, readSession } from './moderation-session';
+import { casePage, decidedPage, listPage } from './review-views';
+
+const REFUSED = {
+  INCOMPLETE:
+    'Elige qué se hace. Si no la descartas, elige también la norma y escribe la explicación.',
+  NOT_POSSIBLE: 'Esa medida ya no se puede tomar con esta persona. Elige otra.',
+};
 
 @ApiExcludeController()
 @Controller('moderacion')
 @UseGuards(ModeratorGuard)
 export class ModerationPage {
-  constructor(private readonly enter: Enter) {}
+  constructor(
+    private readonly enter: Enter,
+    private readonly review: Review,
+    @Inject(CLOCK) private readonly clock: Clock,
+  ) {}
 
   @Get()
-  async list(@Res() reply: FastifyReply): Promise<void> {
-    await send(
-      reply,
-      200,
-      page(
-        'Denuncias',
-        '<form method="post" action="/moderacion/salir"><button>Salir</button></form>',
-      ),
-    );
+  async list(@ModeratorId() moderator: string, @Res() reply: FastifyReply): Promise<void> {
+    await send(reply, 200, listPage(await this.review.list(moderator), this.clock()));
+  }
+
+  @Get('denuncias/:id')
+  async read(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const file = await this.review.read(moderator, id);
+    if (!file) throw noSuchPage(request);
+    await send(reply, 200, casePage(id, file, this.clock()));
+  }
+
+  @Get('denuncias/:id/foto')
+  async photo(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Req() request: FastifyRequest,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const jpeg = await this.review.photo(moderator, id);
+    if (!jpeg) throw noSuchPage(request);
+    await reply
+      .header('content-type', 'image/jpeg')
+      .header('cache-control', 'no-store')
+      .header('x-content-type-options', 'nosniff')
+      .send(jpeg);
+  }
+
+  @Post('denuncias/:id')
+  async decide(
+    @ModeratorId() moderator: string,
+    @Param('id') id: string,
+    @Body() body: unknown,
+    @Res() reply: FastifyReply,
+  ): Promise<void> {
+    const result = await this.review.decide(moderator, {
+      reports: field(body, 'reports'),
+      kind: field(body, 'kind'),
+      rule: field(body, 'rule'),
+      note: field(body, 'note'),
+    });
+    if (result === 'done') {
+      return send(reply, 200, decidedPage('Decidido', 'La decisión ya tiene efecto.'));
+    }
+    const file = result === 'ALREADY_DECIDED' ? null : await this.review.read(moderator, id);
+    if (result === 'ALREADY_DECIDED' || !file) {
+      const text = 'Otra persona ha decidido antes. Vale su decisión, no la tuya.';
+      return send(reply, 409, decidedPage('Ya estaba decidido', text));
+    }
+    const note = field(body, 'note');
+    return send(reply, 400, casePage(id, file, this.clock(), REFUSED[result], note));
   }
 
   @Post('salir')

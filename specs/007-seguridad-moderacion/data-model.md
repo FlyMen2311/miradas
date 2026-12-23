@@ -10,6 +10,7 @@ En PostgreSQL. Las reglas están en `domain/`; aquí, lo que se guarda y quién 
 | `state` | texto | `open`, `dismissed` o `acted`. Las que ya existen empiezan en `open` |
 | `decided_at` | fecha | Vacía mientras está abierta |
 | `answer_seen` | sí o no | Si quien denunció ya ha leído la respuesta |
+| `notified` | texto | `no`, `new` o `late`: qué correo de aviso se ha enviado. También en `appeal` y `age_check` |
 
 Se sigue borrando al año. Índice por (`state`, `created_at`).
 

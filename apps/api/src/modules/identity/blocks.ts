@@ -1,6 +1,6 @@
-import { and, eq, gt } from 'drizzle-orm';
+import { and, eq, gt, isNull } from 'drizzle-orm';
 import type { Database } from '../../db/database';
-import { account, blockedIdentity, user } from '../../db/schema';
+import { account, blockedIdentity, measure, user } from '../../db/schema';
 import { fingerprint } from './fingerprint';
 
 const emailBlock = (key: string, email: string) => fingerprint(key, `email:${email}`);
@@ -10,8 +10,29 @@ const accountBlock = (key: string, provider: string, id: string) =>
 
 export type WhyBlocked = 'underage' | 'suspended';
 
-export const whyBlockedEmail = (db: Database, key: string, email: string, now: Date) =>
-  whyBlocked(db, emailBlock(key, email), now);
+export async function whyBlockedEmail(
+  db: Database,
+  key: string,
+  email: string,
+  now: Date,
+): Promise<WhyBlocked | null> {
+  const why = await whyBlocked(db, emailBlock(key, email), now);
+  if (why) return why;
+  // Suspended for good when the account was already gone: only its fingerprint was left (spec 007, FR-010).
+  const [banned] = await db
+    .select({ id: measure.id })
+    .from(measure)
+    .where(
+      and(
+        eq(measure.personHash, fingerprint(key, email)),
+        eq(measure.kind, 'forever'),
+        isNull(measure.person),
+        isNull(measure.annulledAt),
+        gt(measure.expiresAt, now),
+      ),
+    );
+  return banned ? 'suspended' : null;
+}
 
 /** `id` is the person's identifier at Google or Apple: it stays the same when their address changes. */
 export const whyBlockedAccount = (

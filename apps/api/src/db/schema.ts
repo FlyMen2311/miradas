@@ -380,6 +380,12 @@ export const REPORT_REASONS = [
   'other',
 ] as const;
 
+/** What whoever moderates was told about it by mail: nothing, that it is there, or that it is late. */
+const notified = () =>
+  text('notified', { enum: ['no', 'new', 'late'] })
+    .notNull()
+    .default('no');
+
 export const REPORT_STATES = ['open', 'dismissed', 'acted'] as const;
 
 /** For the moderation of spec 007. The same trigger as in `block` gives it its end. */
@@ -399,6 +405,7 @@ export const report = pgTable(
     decidedAt: at('decided_at'),
     /** Whether the reporter has read that it was decided. */
     answerSeen: boolean('answer_seen').notNull().default(false),
+    notified: notified(),
     expiresAt: at('expires_at'),
   },
   (table) => [
@@ -491,6 +498,7 @@ export const appeal = pgTable(
     accepted: boolean('accepted'),
     answer: text('answer'),
     answeredAt: at('answered_at'),
+    notified: notified(),
   },
   (table) => [
     check('appeal_text', sql`char_length(${table.text}) between 1 and 1000`),
@@ -511,6 +519,7 @@ export const ageCheck = pgTable(
     selfieKey: text('selfie_key'),
     /** Null once it is proved. */
     expiresAt: at('expires_at'),
+    notified: notified(),
   },
   (table) => [
     index('age_check_expires').on(table.expiresAt),

@@ -58,3 +58,15 @@ export function appealEnds(decidedAt: Date): Date {
   if (end.getUTCDate() !== day) end.setUTCDate(0);
   return end;
 }
+
+/** A year, except being suspended for good, which has no end while the account exists (data-model.md). */
+export function measureExpires(kind: MeasureKind, accountExists: boolean, now: Date): Date | null {
+  if (kind === 'forever' && accountExists) return null;
+  const end = new Date(now);
+  end.setUTCFullYear(end.getUTCFullYear() + 1);
+  return end;
+}
+
+/** With the account gone there is no photo, name or person left to act on: only the way back. */
+export const isPossible = (kind: MeasureKind, accountExists: boolean, provedAge: boolean) =>
+  accountExists ? !(kind === 'age_check' && provedAge) : kind === 'forever';

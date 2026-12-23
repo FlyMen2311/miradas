@@ -9,12 +9,14 @@ label{display:block;font-weight:600;margin-top:1.25rem}.sure{display:flex;gap:.7
 .sure input{width:1.5rem;height:1.5rem;flex:none}
 .field{width:100%;min-height:3rem;margin-top:.35rem;padding:.6rem .9rem;font:inherit;color:inherit;background:transparent;border:2px solid currentColor;border-radius:.75rem}
 button{min-height:3rem;width:100%;margin-top:1.5rem;border:0;border-radius:1.5rem;background:var(--action);color:var(--on);font:inherit;font-weight:700;cursor:pointer}
+img{display:block;max-width:100%;border-radius:1rem}blockquote{margin:.5rem 0;padding:.6rem .9rem;border-left:4px solid var(--action);overflow-wrap:anywhere}li{margin-bottom:.75rem}.late{color:var(--bad);font-weight:600}
 :focus-visible{outline:3px solid var(--action);outline-offset:3px}.error{color:var(--bad);font-weight:600}a{color:inherit}`;
 
 const POLICY = [
   "default-src 'none'",
   `style-src 'sha256-${createHash('sha256').update(STYLE).digest('base64')}'`,
   "form-action 'self'",
+  "img-src 'self'",
   "base-uri 'none'",
   "frame-ancestors 'none'",
 ].join('; ');

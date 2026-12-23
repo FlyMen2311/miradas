@@ -52,6 +52,7 @@ export async function startMeetingApp() {
     db,
     valkeyUrl: valkey.url,
     send,
+    mails: () => mailbox.messages(),
     /** Into the account of that address, new or not, without answering anything. */
     async signIn(email: string): Promise<Account> {
       await db.query('delete from rate_limit');

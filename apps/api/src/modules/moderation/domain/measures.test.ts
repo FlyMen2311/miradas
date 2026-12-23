@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { appealEnds, isLive, type Restriction, restrictionAfter } from './measures';
+import {
+  appealEnds,
+  isLive,
+  isPossible,
+  measureExpires,
+  type Restriction,
+  restrictionAfter,
+} from './measures';
 
 const now = new Date('2027-01-10T10:00:00Z');
 const inDays = (days: number) => new Date(now.getTime() + days * 86_400_000);
@@ -46,5 +53,21 @@ describe('the time to appeal', () => {
   it('is six months, to the last day of a shorter month', () => {
     expect(appealEnds(now)).toEqual(new Date('2027-07-10T10:00:00Z'));
     expect(appealEnds(new Date('2026-08-31T10:00:00Z'))).toEqual(new Date('2027-02-28T10:00:00Z'));
+  });
+});
+
+describe('what can be decided and how long it is kept', () => {
+  it('is only the way back once the account is gone, and never the age twice', () => {
+    expect(isPossible('forever', false, false)).toBe(true);
+    expect(isPossible('warning', false, false)).toBe(false);
+    expect(isPossible('age_check', true, false)).toBe(true);
+    expect(isPossible('age_check', true, true)).toBe(false);
+  });
+
+  it('is a year, or as long as the account of whoever is suspended for good', () => {
+    const year = new Date('2028-01-10T10:00:00Z');
+    expect(measureExpires('warning', true, now)).toEqual(year);
+    expect(measureExpires('forever', true, now)).toBeNull();
+    expect(measureExpires('forever', false, now)).toEqual(year);
   });
 });
