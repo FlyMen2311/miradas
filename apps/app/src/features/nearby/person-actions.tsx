@@ -71,7 +71,6 @@ export function PersonActions({
           />
         </>
       )}
-      {person?.marked && <Text>{t('marks.marked')}</Text>}
       {person && (
         <View className="flex-row justify-center">
           <RoundButton

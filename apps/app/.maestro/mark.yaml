@@ -12,8 +12,24 @@ appId: app.miradas
 - extendedWaitUntil:
     visible: "Foto de (Ana|Bea|Eva)"
     timeout: 45000
+# It stays on whoever was being shown, so first back to the beginning.
+- scrollUntilVisible:
+    element: "[1-3] de 3"
 - repeat:
-    times: 3
+    times: 2
+    commands:
+      - runFlow:
+          when:
+            notVisible: "1 de 3"
+          commands:
+            - tapOn: "Anterior"
+            - waitForAnimationToEnd
+# The name is under the photo: without looking for it first, whoever is shown would be passed by.
+- scrollUntilVisible:
+    element: "(Ana|Bea|Eva), 3[0-9]"
+    direction: UP
+- repeat:
+    times: 2
     commands:
       - runFlow:
           when:

@@ -1,4 +1,3 @@
-import type { Person } from '@miradas/api-client';
 import { useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import Animated, {
@@ -10,9 +9,9 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
 } from 'react-native-reanimated';
-import { type From, PersonCard } from './person-card';
+import { type From, PersonCard, type Shown } from './person-card';
 
-type Props = { people: Person[]; index: number; onIndex: (index: number) => void; from: From };
+type Props = { people: Shown[]; index: number; onIndex: (index: number) => void; from: From };
 
 /**
  * The card of the centre in front and those at its sides tilted and a little blurred (docs/diseno.md). It can be
