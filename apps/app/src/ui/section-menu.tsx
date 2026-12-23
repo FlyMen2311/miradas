@@ -1,16 +1,19 @@
-import { useEffect, useState } from 'react';
+import type { LucideIcon } from 'lucide-react-native';
+import { type ReactNode, useEffect, useState } from 'react';
 import { Text as NativeText, Pressable, View } from 'react-native';
 import Animated, {
-  Easing,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  withTiming,
+  withSpring,
 } from 'react-native-reanimated';
+
+import { Icon } from './icon';
 
 export type MenuItem = {
   key: string;
   label: string;
+  icon: LucideIcon;
   /** How many new things there are, and how a screen reader says it with the label. */
   count: number;
   spoken: string;
@@ -36,9 +39,7 @@ export function SectionMenu({
 
   useEffect(() => {
     last = current;
-    place.value = reduceMotion
-      ? current
-      : withTiming(current, { duration: 350, easing: Easing.out(Easing.cubic) });
+    place.value = reduceMotion ? current : withSpring(current, { damping: 16, stiffness: 180 });
   }, [current, place, reduceMotion]);
 
   const bubble = useAnimatedStyle(
@@ -57,17 +58,21 @@ export function SectionMenu({
             className="absolute bottom-0 top-0 rounded-button bg-button"
             style={bubble}
           />
-          {items.map(({ key, label, count, spoken }, index) => (
+          {items.map(({ key, label, icon, count, spoken }, index) => (
             <Pressable
               key={key}
               accessibilityRole="tab"
               accessibilityState={{ selected: index === current }}
               accessibilityLabel={count > 0 ? spoken : label}
-              className="min-h-touch flex-1 flex-row items-center justify-center gap-1 px-1 active:opacity-80"
+              className="min-h-button flex-1 items-center justify-center gap-0.5 px-1 py-1 active:opacity-80"
               onPress={() => {
                 if (index !== current) onSelect(key);
               }}
             >
+              <Icon
+                of={icon}
+                colour={index === current ? '--color-button-text' : '--color-text-muted'}
+              />
               <NativeText
                 // Three side by side: beyond this they would not fit, and a screen reader says them.
                 maxFontSizeMultiplier={1.5}
@@ -76,19 +81,37 @@ export function SectionMenu({
                 {label}
               </NativeText>
               {count > 0 && (
-                <View className="min-w-5 items-center rounded-button bg-alert px-1">
+                <Pop key={count}>
                   <NativeText
                     maxFontSizeMultiplier={1.5}
                     className="font-medium text-caption text-alert-text"
                   >
                     {count > 99 ? '99+' : count}
                   </NativeText>
-                </View>
+                </Pop>
               )}
             </Pressable>
           ))}
         </View>
       </View>
     </View>
+  );
+}
+
+/** The count, which jumps in each time it changes. */
+function Pop({ children }: { children: ReactNode }) {
+  const still = useReducedMotion();
+  const size = useSharedValue(still ? 1 : 0);
+  useEffect(() => {
+    if (!still) size.value = withSpring(1, { damping: 9, stiffness: 260 });
+  }, [still, size]);
+  const style = useAnimatedStyle(() => ({ transform: [{ scale: size.value }] }));
+  return (
+    <Animated.View
+      className="absolute right-3 top-1 min-w-5 items-center rounded-button bg-alert px-1"
+      style={style}
+    >
+      {children}
+    </Animated.View>
   );
 }

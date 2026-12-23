@@ -6,10 +6,13 @@ import { View } from 'react-native';
 import { nearby } from '@/features/nearby/nearby';
 import type { NearbyList, NearbyState } from '@/features/nearby/nearby-state';
 import { Pager, useCurrent } from '@/features/nearby/pager';
+import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
 import { MeScreen } from '@/features/register/me-screen';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
+import { GlassPanel } from '@/ui/glass-panel';
+import { Radar } from '@/ui/radar';
 import { Text } from '@/ui/text';
 import { looks, mutual, received, refreshLists, sent, useLists } from './looks';
 import { PersonRow } from './person-row';
@@ -39,26 +42,20 @@ function Lists() {
   if (acting.screen) return acting.screen;
   const act = { onBlock: acting.block, onReport: acting.report };
   return (
-    <FormScreen title={t('looks.title')} footer={<Sections current="looks" />}>
+    <FormScreen bare title={t('looks.title')} footer={<Sections current="looks" />}>
       <List title={t('looks.received.title')} state={lists.received} list={received}>
-        {!person && <Text>{t('looks.received.empty')}</Text>}
+        {!person && (
+          <GlassPanel className="gap-1 p-5">
+            <Radar />
+            <Text className="text-center">{t('looks.received.empty')}</Text>
+          </GlassPanel>
+        )}
         {person && <Pager people={waiting} index={index} go={go} from="looks/received" />}
         <ReceivedActions person={person} />
         {person && (
-          <>
-            <Button
-              kind="secondary"
-              label={t('nearby.block.action')}
-              accessibilityLabel={t('looks.blockWho', { name: person.name })}
-              onPress={() => acting.block(person)}
-            />
-            <Button
-              kind="secondary"
-              label={t('nearby.report.action')}
-              accessibilityLabel={t('looks.reportWho', { name: person.name })}
-              onPress={() => acting.report(person)}
-            />
-          </>
+          <View className="flex-row justify-center">
+            <SafetyButtons person={person} who outer="flex-1" {...act} />
+          </View>
         )}
       </List>
       <List title={t('looks.mutual.title')} state={lists.mutual} list={mutual}>
@@ -114,9 +111,7 @@ function List<T extends Person>({
   const rows = typeof children === 'function';
   return (
     <View className="gap-3 pb-6">
-      <Text accessibilityRole="header" variant="strong">
-        {title}
-      </Text>
+      <Text variant="heading">{title}</Text>
       {state.status === 'loading' && (
         <Text accessibilityLiveRegion="polite">{t('looks.loading')}</Text>
       )}

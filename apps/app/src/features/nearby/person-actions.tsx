@@ -1,10 +1,14 @@
 import { dismiss, type Person, undoDismissal } from '@miradas/api-client';
+import Undo2 from 'lucide-react-native/icons/undo-2';
+import X from 'lucide-react-native/icons/x';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo } from 'react-native';
+import { AccessibilityInfo, View } from 'react-native';
 import { Button } from '@/ui/button';
+import { RoundButton } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 import { nearby } from './nearby';
+import { SafetyButtons } from './safety-buttons';
 import { useSend } from './use-send';
 
 /** «Quitar», which can be undone, and one tap away from blocking and reporting (FR-013, FR-017). */
@@ -49,6 +53,7 @@ export function PersonActions({
           <Text>{t('nearby.removed', { name: removed.name })}</Text>
           <Button
             kind="secondary"
+            icon={Undo2}
             label={t('nearby.undo')}
             disabled={busy}
             onPress={() => undo(removed)}
@@ -56,24 +61,16 @@ export function PersonActions({
         </>
       )}
       {person && (
-        <>
-          <Button
-            kind="secondary"
+        <View className="flex-row justify-center">
+          <RoundButton
+            outer="flex-1"
+            icon={X}
             label={t('nearby.remove')}
             disabled={busy}
             onPress={() => remove(person)}
           />
-          <Button
-            kind="secondary"
-            label={t('nearby.block.action')}
-            onPress={() => onBlock(person)}
-          />
-          <Button
-            kind="secondary"
-            label={t('nearby.report.action')}
-            onPress={() => onReport(person)}
-          />
-        </>
+          <SafetyButtons person={person} outer="flex-1" onBlock={onBlock} onReport={onReport} />
+        </View>
       )}
     </>
   );
