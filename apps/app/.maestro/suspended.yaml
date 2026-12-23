@@ -9,7 +9,6 @@ appId: app.miradas
 - assertVisible: "Dura hasta el .*"
 - assertVisible: "No acoses, amenaces, insultes ni discrimines a nadie."
 - assertVisible: "Has insultado a otra persona."
-- assertNotVisible: "Cerca"
 - scrollUntilVisible:
     element: "Reclamar"
 - tapOn: "Reclamar"

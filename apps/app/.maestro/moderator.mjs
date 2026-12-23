@@ -18,14 +18,15 @@ function authenticator(secret) {
   return String((hash.readUInt32BE(from) & 0x7fffffff) % 1_000_000).padStart(6, '0');
 }
 
-async function page(path, { cookie = '', fields } = {}) {
+/** Entering leads to the list; everything else answers with a page. */
+async function page(path, { cookie = '', fields, expected = 200 } = {}) {
   const response = await fetch(`${SERVER}${path}`, {
     method: fields ? 'POST' : 'GET',
     headers: { origin: SERVER, cookie },
     redirect: 'manual',
     ...(fields ? { body: new URLSearchParams(fields) } : {}),
   });
-  if (response.status !== (fields ? 303 : 200)) throw new Error(`${path}: ${response.status}`);
+  if (response.status !== expected) throw new Error(`${path}: ${response.status}`);
   return response;
 }
 
@@ -35,7 +36,10 @@ async function enter() {
   const added = execFileSync('docker', [...command, 'add', email], { encoding: 'utf8' });
   const secret = new URL(added.match(/otpauth:\S+/)[0]).searchParams.get('secret');
   const { code } = await (await call('/me/moderation-code', { method: 'POST', cookie })).json();
-  const opened = await page('/entrar', { fields: { code, second: authenticator(secret) } });
+  const opened = await page('/entrar', {
+    expected: 303,
+    fields: { code, second: authenticator(secret) },
+  });
   return opened.headers.getSetCookie()[0].split(';')[0];
 }
 
