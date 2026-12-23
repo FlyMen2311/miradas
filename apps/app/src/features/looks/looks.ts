@@ -9,21 +9,16 @@ import {
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
-import { answered } from '@/features/api/answered';
-import { authClient } from '@/features/auth/auth-client';
+import { ask, chats, endedChats, forgetChats } from '@/features/chat/chats';
+import { live } from '@/features/live/use-live';
 import { NearbyList, type Page } from '@/features/nearby/nearby-state';
 import { LooksCounts } from './looks-state';
 
 /** A look has to be seen within 10 seconds with the app open (SC-002). */
 const EVERY_MS = 8_000;
 
-type Answer<T> = { data?: T | undefined; response?: Response | undefined };
-
-async function read<T>(ask: (signal: AbortSignal) => Promise<Answer<T>>): Promise<T | null> {
-  const answer = await answered(ask);
-  if (answer?.response?.status === 401) void authClient.signOut();
-  return answer?.data ?? null;
-}
+const read = async <T>(run: Parameters<typeof ask<T>>[0]): Promise<T | null> =>
+  (await ask(run))?.data ?? null;
 
 const from = (after?: string) => (after ? { query: { after } } : {});
 
@@ -36,7 +31,6 @@ export const sent = new NearbyList<Person>((after) =>
 );
 const mutualPage = (after?: string): Promise<Page<MutualPerson> | null> =>
   read((signal) => getMutualLooks({ signal, ...from(after) }));
-export const mutual = new NearbyList<MutualPerson>(mutualPage);
 
 /** «Os habéis mirado» shows this one. Those already opened are not opened again if the server could not be told. */
 export const meeting: { person?: MutualPerson; opened: Set<string> } = { opened: new Set() };
@@ -53,7 +47,7 @@ export async function newMutual(): Promise<MutualPerson | undefined | null> {
 }
 
 export const refreshLists = () =>
-  Promise.all([received.refresh(), mutual.refresh(), sent.refresh()]);
+  Promise.all([received.refresh(), chats.refresh(), sent.refresh(), endedChats.refresh()]);
 
 const whenActive = (run: () => unknown) => () => {
   if (AppState.currentState === 'active') void run();
@@ -67,10 +61,13 @@ export function useLooksOf(signedIn: boolean | undefined) {
     refresh();
     const timer = setInterval(refresh, EVERY_MS);
     const subscription = AppState.addEventListener('change', refresh);
+    const silence = live.listen(refresh);
     return () => {
       clearInterval(timer);
+      silence();
       subscription.remove();
-      for (const store of [looks, received, sent, mutual]) store.clear();
+      for (const store of [looks, received, sent]) store.clear();
+      forgetChats();
       meeting.person = undefined;
       meeting.opened.clear();
     };
@@ -79,7 +76,7 @@ export function useLooksOf(signedIn: boolean | undefined) {
 
 export const useLooks = () => useSyncExternalStore(looks.subscribe, () => looks.state);
 
-/** The three lists, read again on arriving, on coming back to the app and when the numbers change. */
+/** The lists, read again on arriving, on coming back to the app and when there is something new. */
 export function useLists() {
   const counts = useLooks();
   useFocusEffect(
@@ -87,12 +84,21 @@ export function useLists() {
     useCallback(() => {
       void refreshLists();
       const subscription = AppState.addEventListener('change', whenActive(refreshLists));
-      return () => subscription.remove();
+      // A second message in the same chat does not change the numbers.
+      const again = whenActive(() => chats.refresh());
+      const silence = live.listen(again);
+      const timer = setInterval(again, EVERY_MS);
+      return () => {
+        subscription.remove();
+        silence();
+        clearInterval(timer);
+      };
     }, [counts]),
   );
   return {
     received: useSyncExternalStore(received.subscribe, () => received.state),
-    mutual: useSyncExternalStore(mutual.subscribe, () => mutual.state),
+    chats: useSyncExternalStore(chats.subscribe, () => chats.state),
+    ended: useSyncExternalStore(endedChats.subscribe, () => endedChats.state),
     sent: useSyncExternalStore(sent.subscribe, () => sent.state),
   };
 }

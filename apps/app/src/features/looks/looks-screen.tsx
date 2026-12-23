@@ -3,6 +3,9 @@ import { Redirect } from 'expo-router';
 import { type ReactNode, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { ChatRow } from '@/features/chat/chat-row';
+import { chats, endedChats } from '@/features/chat/chats';
+import { EndedChats } from '@/features/chat/ended-chats';
 import { nearby } from '@/features/nearby/nearby';
 import type { NearbyList, NearbyState } from '@/features/nearby/nearby-state';
 import { Pager, useCurrent } from '@/features/nearby/pager';
@@ -14,7 +17,7 @@ import { FormScreen } from '@/ui/form-screen';
 import { GlassPanel } from '@/ui/glass-panel';
 import { Radar } from '@/ui/radar';
 import { Text } from '@/ui/text';
-import { looks, mutual, received, refreshLists, sent, useLists } from './looks';
+import { looks, received, refreshLists, sent, useLists } from './looks';
 import { PersonRow } from './person-row';
 import { ReceivedActions } from './received-actions';
 import { Sections } from './sections';
@@ -28,7 +31,7 @@ function Lists() {
   const { t } = useTranslation();
   const lists = useLists();
   const acting = useActing(({ id }) => {
-    for (const list of [received, mutual, sent]) list.drop(id);
+    for (const list of [received, chats, sent, endedChats]) list.drop(id);
     void Promise.all([refreshLists(), looks.refresh(), nearby.refresh()]);
   });
   const waiting = lists.received.status === 'ready' ? lists.received.people : NOBODY;
@@ -41,10 +44,30 @@ function Lists() {
 
   if (acting.screen) return acting.screen;
   const act = { onBlock: acting.block, onReport: acting.report };
+  // With nothing to answer, those to talk with are what one comes for.
+  const talksFirst =
+    lists.received.status === 'ready' &&
+    !person &&
+    lists.chats.status === 'ready' &&
+    lists.chats.people.length > 0;
+  const talks = (
+    <List title={t('looks.mutual.title')} state={lists.chats} list={chats}>
+      {(people) => (
+        <>
+          {people.length === 0 && <Text variant="muted">{t('looks.mutual.empty')}</Text>}
+          {people.map((chat) => (
+            <ChatRow key={chat.id} chat={chat} {...act} />
+          ))}
+        </>
+      )}
+    </List>
+  );
   return (
     <FormScreen bare title={t('looks.title')} footer={<Sections current="looks" />}>
+      {talksFirst && talks}
       <List title={t('looks.received.title')} state={lists.received} list={received}>
-        {!person && (
+        {talksFirst && <Text variant="muted">{t('looks.received.empty')}</Text>}
+        {!person && !talksFirst && (
           <GlassPanel className="gap-1 p-5">
             <Radar />
             <Text className="text-center">{t('looks.received.empty')}</Text>
@@ -58,24 +81,7 @@ function Lists() {
           </View>
         )}
       </List>
-      <List title={t('looks.mutual.title')} state={lists.mutual} list={mutual}>
-        {(people) => (
-          <>
-            <Text variant="muted">
-              {t(people.length ? 'looks.mutual.talk' : 'looks.mutual.empty')}
-            </Text>
-            {people.map((who) => (
-              <PersonRow
-                key={who.id}
-                person={who}
-                from="looks/mutual"
-                status={t('looks.mutual.title')}
-                {...act}
-              />
-            ))}
-          </>
-        )}
-      </List>
+      {!talksFirst && talks}
       <List title={t('looks.sentTo.title')} state={lists.sent} list={sent}>
         {(people) => (
           <>
@@ -92,11 +98,14 @@ function Lists() {
           </>
         )}
       </List>
+      {lists.ended.status === 'ready' && (
+        <EndedChats ended={lists.ended.people} onReport={(person) => acting.report(person, true)} />
+      )}
     </FormScreen>
   );
 }
 
-function List<T extends Person>({
+function List<T extends { id: string }>({
   title,
   state,
   list,

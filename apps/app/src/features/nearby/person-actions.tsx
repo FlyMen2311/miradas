@@ -8,7 +8,7 @@ import { Button } from '@/ui/button';
 import { RoundButton } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 import { nearby } from './nearby';
-import { SafetyButtons } from './safety-buttons';
+import { SafetyButtons, type Someone } from './safety-buttons';
 import { useSend } from './use-send';
 
 /** «Quitar», which can be undone, and one tap away from blocking and reporting (FR-013, FR-017). */
@@ -18,8 +18,8 @@ export function PersonActions({
   onReport,
 }: {
   person: Person | undefined;
-  onBlock: (person: Person) => void;
-  onReport: (person: Person) => void;
+  onBlock: (person: Someone) => void;
+  onReport: (person: Someone) => void;
 }) {
   const { t } = useTranslation();
   const [removed, setRemoved] = useState<Person>();

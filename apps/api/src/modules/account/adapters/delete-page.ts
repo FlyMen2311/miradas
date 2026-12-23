@@ -48,8 +48,8 @@ function page(title: string, content: string, error?: string): string {
 const askPage = (error?: string, email = '') =>
   page(
     'Borrar tu cuenta de Miradas',
-    `<p>Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer.</p>
-<p>Solo hay una excepción: si alguien te ha bloqueado o denunciado, eso vale 1 año más por si vuelves con el mismo correo. Guardamos una huella cifrada, sin tu nombre ni tu correo, y lo que diga la denuncia.</p>
+    `<p>Se borran tu perfil, tu foto, tus respuestas, tus conversaciones y tus sesiones. No se puede deshacer.</p>
+<p>Hay dos excepciones. Si alguien te ha bloqueado o denunciado, eso vale 1 año más por si vuelves con el mismo correo: guardamos una huella cifrada, sin tu nombre ni tu correo, y lo que diga la denuncia. Y los mensajes que has intercambiado se guardan ocultos 7 días, solo por si te denuncian; después se borran.</p>
 <p>Escribe el correo de tu cuenta y te enviaremos un código para confirmar que es tuya.</p>
 <form method="post" action="${PATH}/codigo">
 <label for="email">Correo</label>

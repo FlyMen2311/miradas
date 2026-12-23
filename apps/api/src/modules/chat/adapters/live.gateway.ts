@@ -11,6 +11,8 @@ const PER_PERSON = 5;
 /** Close codes of our own: the app does not come back with a session that is no longer valid. */
 const NO_SESSION = 4401;
 const TOO_MANY = 4429;
+/** The standard «try again later»: the session could not be checked. */
+const LATER = 1013;
 
 type Phone = { socket: WebSocket; cookie: string | undefined; answers: boolean };
 
@@ -43,7 +45,7 @@ export class LiveGateway
     socket.on('error', () => socket.terminate());
     const { cookie } = request.headers;
     const userId = await this.whose(cookie);
-    if (!userId) return socket.close(NO_SESSION);
+    if (!userId) return socket.close(userId === null ? NO_SESSION : LATER);
     if (socket.readyState !== socket.OPEN) return;
 
     const phone: Phone = { socket, cookie, answers: true };
@@ -82,17 +84,19 @@ export class LiveGateway
       }
       phone.answers = false;
       phone.socket.ping(() => {});
-      if ((await this.whose(phone.cookie)) !== userId) phone.socket.close(NO_SESSION);
+      const now = await this.whose(phone.cookie);
+      if (now !== undefined && now !== userId) phone.socket.close(NO_SESSION);
     }
   }
 
-  private async whose(cookie: string | undefined): Promise<string | null> {
+  /** Null without a valid session, undefined if it could not be known. */
+  private async whose(cookie: string | undefined): Promise<string | null | undefined> {
     try {
       return await signedIn(this.auth, cookie);
     } catch {
-      // Not why: an error's own text can carry someone's data. The app connects again, and asks meanwhile.
+      // Not why: an error's own text can carry someone's data.
       this.log.error('A session could not be checked');
-      return null;
+      return undefined;
     }
   }
 }

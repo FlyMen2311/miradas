@@ -12,6 +12,8 @@ import Animated, {
 const DURATION_MS = 600;
 const STAGGER_MS = 80;
 const DISTANCE = 25;
+/** For something small that comes often, like a message. */
+const QUICK = { duration: 180, distance: 12 };
 
 /**
  * Rises and fades in, 0.6 s, easing out, 80 ms after the one before (docs/diseno.md). With reduced motion it is a
@@ -22,17 +24,19 @@ const DISTANCE = 25;
  */
 export function Rise({
   order,
+  quick = false,
   className,
   children,
 }: {
   order: number;
+  quick?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) return <View className={className}>{children}</View>;
   return (
-    <Rising order={order} className={className}>
+    <Rising order={order} quick={quick} className={className}>
       {children}
     </Rising>
   );
@@ -40,25 +44,28 @@ export function Rise({
 
 function Rising({
   order,
+  quick,
   className,
   children,
 }: {
   order: number;
+  quick: boolean;
   className?: string | undefined;
   children: ReactNode;
 }) {
   const progress = useSharedValue(0);
+  const { duration, distance } = quick ? QUICK : { duration: DURATION_MS, distance: DISTANCE };
 
   useEffect(() => {
     progress.value = withDelay(
       order * STAGGER_MS,
-      withTiming(1, { duration: DURATION_MS, easing: Easing.out(Easing.cubic) }),
+      withTiming(1, { duration, easing: Easing.out(Easing.cubic) }),
     );
-  }, [order, progress]);
+  }, [order, progress, duration]);
 
   const style = useAnimatedStyle(() => ({
     opacity: progress.value,
-    transform: [{ translateY: (1 - progress.value) * DISTANCE }],
+    transform: [{ translateY: (1 - progress.value) * distance }],
   }));
 
   return (

@@ -1,0 +1,79 @@
+# Spec 005, stories 1 to 3, after look.yaml: Dora writes first, answers, and undoes the contact when told goodbye.
+appId: app.miradas
+---
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Miradas, 1 nueva"
+    timeout: 20000
+- tapOn: "Miradas, 1 nueva"
+- scrollUntilVisible:
+    element: "Abrir la conversación con Dora, 1 mensaje sin leer. Hola, soy Dora"
+- tapOn: "Abrir la conversación con Dora.*"
+- extendedWaitUntil:
+    visible: "Dora, [0-9:]+: Hola, soy Dora"
+    timeout: 15000
+- assertVisible: "Antes de empezar"
+- assertVisible: "Bloquear a Dora"
+- assertVisible: "Denunciar a Dora"
+- tapOn: "Entendido"
+- assertNotVisible: "Antes de empezar"
+- tapOn:
+    id: "chat-text"
+- inputText: "Hola Dora"
+- tapOn: "Enviar"
+- extendedWaitUntil:
+    visible: "Tú, [0-9:]+: Hola Dora"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Dora, [0-9:]+: Encantada"
+    timeout: 15000
+- tapOn: "Volver"
+- extendedWaitUntil:
+    visible: "Os habéis mirado"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Abrir la conversación con Dora.*"
+# It has been read.
+- assertNotVisible: ".*mensajes? sin leer.*"
+- tapOn: "Abrir la conversación con Dora.*"
+- extendedWaitUntil:
+    visible: "Dora, [0-9:]+: Encantada"
+    timeout: 15000
+- assertNotVisible: "Antes de empezar"
+- tapOn:
+    id: "chat-text"
+- inputText: "Hasta luego"
+- tapOn: "Enviar"
+- extendedWaitUntil:
+    visible: "Esta conversación ya no está disponible"
+    timeout: 20000
+- assertNotVisible: ".*Encantada"
+- tapOn: "Volver a «Miradas»"
+- extendedWaitUntil:
+    visible: "Miradas"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Conversaciones terminadas"
+- scrollUntilVisible:
+    element: "Denunciar a Dora"
+- assertNotVisible: "Abrir la conversación con Dora.*"
+- tapOn: "Denunciar a Dora"
+- extendedWaitUntil:
+    visible: "Con la denuncia se envían los últimos 50 mensajes.*"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Acoso"
+- tapOn: "Acoso"
+- scrollUntilVisible:
+    element: "Enviar la denuncia"
+- tapOn: "Enviar la denuncia"
+- extendedWaitUntil:
+    visible: "Hemos recibido tu denuncia"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Volver"
+- tapOn: "Volver"
+- extendedWaitUntil:
+    notVisible: "Conversaciones terminadas"
+    timeout: 15000

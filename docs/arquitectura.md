@@ -26,7 +26,7 @@ Fijadas en `mise.toml` (herramientas) y `pnpm-lock.yaml` (paquetes). Cambiar una
 | Valkey (posiciones, solo en memoria y durante minutos), iovalkey | 9.2, 0.4 | 003 |
 | expo-location, expo-task-manager | 58 | 003 |
 
-Entra más adelante, con su spec: WebSockets.
+WebSocket (`@nestjs/platform-ws`) solo avisa de que hay algo nuevo en un chat; el contenido va siempre por la API.
 
 ## Estructura
 
@@ -90,6 +90,16 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
   borra sus miradas con un disparador.
 - Una tarea de cada minuto aplaza las de «Cuando nos separemos» de quienes siguen juntos y une las que se han cruzado.
 - En la app, `features/looks`: pregunta cuántas hay cada 8 segundos solo con la app delante, y no guarda nada en el móvil.
+
+## Chat (005)
+
+- Módulo `chat`. Una conversación es la pareja que se ha mirado (`mutual`); al terminar se borra, y con ella sus mensajes.
+- Termina siempre por `end_contact` en PostgreSQL, sea por deshacer, bloquear, denunciar o borrar la cuenta. Así quien se
+  queda recibe lo mismo en los cuatro casos; lo comprueba `apps/api/test/chat-secrecy.integration.test.ts`.
+- Los últimos 50 mensajes quedan ocultos 7 días en `ended_chat`, solo para una denuncia; con ella pasan a `report` 1 año.
+- El móvil pone el identificador de cada mensaje, así que reintentar no lo repite. Lo que no ha salido vive solo en memoria.
+- El aviso por WebSocket puede perderse: con la conversación abierta se pregunta además cada 8 segundos.
+- En la app, `features/chat/chat-state.ts` lleva los mensajes y `features/live` la conexión, solo con la app delante.
   «Os habéis mirado» se abre sola desde las pantallas con menú, nunca encima de una pregunta o de una denuncia a medias.
 - Bloquear y denunciar salen de un único sitio, `features/nearby/use-acting.tsx`, en todas las pantallas con otra persona.
 

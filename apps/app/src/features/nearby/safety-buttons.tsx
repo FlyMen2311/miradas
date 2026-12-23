@@ -4,6 +4,9 @@ import Flag from 'lucide-react-native/icons/flag';
 import { useTranslation } from 'react-i18next';
 import { RoundButton } from '@/ui/round-button';
 
+/** What it takes to block or report someone. */
+export type Someone = Pick<Person, 'id' | 'name' | 'ticket'>;
+
 /** Blocking and reporting, one tap away wherever someone appears (principle II). `who` names them where there are more. */
 export function SafetyButtons({
   person,
@@ -13,12 +16,12 @@ export function SafetyButtons({
   onBlock,
   onReport,
 }: {
-  person: Person;
+  person: Someone;
   who?: boolean;
   bare?: boolean;
   outer?: string;
-  onBlock: (person: Person) => void;
-  onReport: (person: Person) => void;
+  onBlock: (person: Someone) => void;
+  onReport: (person: Someone) => void;
 }) {
   const { t } = useTranslation();
   const { name } = person;

@@ -48,6 +48,7 @@ pantalla y 22 dentro de ella; texto de 16 puntos; nada por debajo de 13.
 - «Cerca»: carrusel con profundidad; la tarjeta del centro delante y las de los lados inclinadas y algo borrosas.
 - Enviar mirada: ondas que salen de la foto.
 - Os habéis mirado: las dos fotos llegan desde los lados, se juntan y salen burbujas de colores.
+- Chat: el mensaje nuevo sube un poco (0,18 s). Los propios, en el color del botón y a la derecha; los otros, a la izquierda.
 - Menú (Cerca, Miradas y Perfil): cada sección con su icono; una burbuja marca la actual y se desliza con rebote al
   cambiar. El número de miradas nuevas salta al cambiar. Su letra crece hasta 1,5 veces,
   porque son tres en una fila; el lector de pantalla dice la sección y cuántas miradas nuevas hay.

@@ -86,6 +86,21 @@ describe('news while the app is open', () => {
     await expect.poll(() => [phones(ana), phones(bea)]).toEqual([0, 0]);
   });
 
+  it('does not take a failure of its own for a session that has ended', async () => {
+    const ana = await api.person('failure@x.test', 'Ana');
+    const { socket } = await open(ana);
+    await api.db.query('alter table session rename to session_away');
+    try {
+      await api.app.get(LiveGateway).check();
+      // The app comes back after this code, and not after 4401.
+      expect(await closed(connect(ana.cookie))).toBe(1013);
+      expect(socket.readyState).toBe(1);
+    } finally {
+      await api.db.query('alter table session_away rename to session');
+    }
+    socket.close();
+  });
+
   it('keeps 5 phones for each person: the oldest gives way', async () => {
     const ana = await api.person('many@x.test', 'Ana');
     const first = await open(ana);

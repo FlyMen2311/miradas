@@ -61,10 +61,10 @@ adb shell cmd location set-location-enabled true
 ) &
 gps=$!
 flow visibility
-# Stories 2 to 4: other people come to the same place, while the phone is locked and after. Cleo and Dora are for spec 004.
+# Stories 2 to 4: other people come to the same place, while the phone is locked and after. Cleo and Dora are for specs 004 and 005.
 node apps/app/.maestro/second-person.mjs Ana:woman:non_binary Bea:woman:non_binary Cleo:woman:non_binary:look &
 others=$!
-node apps/app/.maestro/second-person.mjs Dora:woman:non_binary:accept > "$out/dora.log" 2>&1 &
+node apps/app/.maestro/second-person.mjs Dora:woman:non_binary:talk > "$out/dora.log" 2>&1 &
 dora=$!
 adb shell input keyevent 223
 sleep 100
@@ -82,7 +82,9 @@ wait "$others"
 until grep -q "has met" "$out/dora.log" || ! kill -0 "$dora" 2> /dev/null; do sleep 2; done
 flow answer
 flow look
+flow chat
 wait "$dora" || { cat "$out/dora.log" >&2; exit 1; }
+flow chat-end
 flow nearby
 flow block
 flow visibility-hide
@@ -96,9 +98,9 @@ fi
 sql() {
   docker compose exec -T postgres sh -c "psql -tA -U \"\$POSTGRES_USER\" -d \"\$POSTGRES_DB\" -c \"$1\""
 }
-kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report), (select count(*) from mutual), (select count(*) from look where arrives_at is not null)")
-if [ "$kept" != "0|2|1|2|0" ]; then
-  echo "Expected no coincidence, two blocks, a report, two mutual looks and none pending, and there are: $kept" >&2
+kept=$(sql "select (select count(*) from coincidence), (select count(*) from block), (select count(*) from report), (select count(*) from mutual), (select count(*) from look where arrives_at is not null), (select count(*) from message), (select jsonb_array_length(messages) from report where messages is not null)")
+if [ "$kept" != "0|3|2|0|0|0|4" ]; then
+  echo "Expected no coincidence, three blocks, two reports, no mutual look, none pending, no message and the four of the report, and there are: $kept" >&2
   exit 1
 fi
 

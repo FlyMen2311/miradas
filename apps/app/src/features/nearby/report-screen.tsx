@@ -1,4 +1,4 @@
-import { type Person, report } from '@miradas/api-client';
+import { report } from '@miradas/api-client';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/ui/button';
@@ -7,15 +7,18 @@ import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
 import { TextField } from '@/ui/text-field';
 import { MAX_TEXT, REASONS, type Reason, reportOf } from './report-state';
+import type { Someone } from './safety-buttons';
 import { useBack, useSend } from './use-send';
 
 /** Reports that person, which also blocks them. What was chosen and written stays if it cannot be sent. */
 export function ReportScreen({
   person,
+  talked,
   onSent,
   onClose,
 }: {
-  person: Person;
+  person: Someone;
+  talked: boolean;
   onSent: () => void;
   onClose: () => void;
 }) {
@@ -45,6 +48,7 @@ export function ReportScreen({
       title={t('nearby.report.title', { name: person.name })}
       body={t('nearby.report.body')}
     >
+      {talked && <Text variant="strong">{t('nearby.report.messages')}</Text>}
       {REASONS.map((option) => (
         <Choice
           key={option}

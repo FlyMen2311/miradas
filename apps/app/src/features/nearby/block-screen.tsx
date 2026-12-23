@@ -1,8 +1,9 @@
-import { block, type Person } from '@miradas/api-client';
+import { block } from '@miradas/api-client';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { Text } from '@/ui/text';
+import type { Someone } from './safety-buttons';
 import { useBack, useSend } from './use-send';
 
 /** Says that it is for good before blocking (story 4). */
@@ -11,7 +12,7 @@ export function BlockScreen({
   onBlocked,
   onClose,
 }: {
-  person: Person;
+  person: Someone;
   onBlocked: () => void;
   onClose: () => void;
 }) {

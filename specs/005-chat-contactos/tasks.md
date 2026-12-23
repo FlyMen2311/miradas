@@ -48,25 +48,25 @@ quien se queda en los cuatro finales.
 
 ## Fase 4: App, escribirse y las novedades (historias 1 y 2)
 
-- [ ] T021 [P] [US1] Tests y estado de la conversación en `apps/app/src/features/chat/chat-state.ts`: pendientes, enviados, fallidos, reintentar, unir páginas, días y límites
-- [ ] T022 [P] [US1] Tests y conexión en `apps/app/src/features/live/live.ts`: solo con la app delante, esperas de 1 a 30 segundos y volver a preguntar al reconectar
-- [ ] T023 [US1] Conversación en `apps/app/src/app/miradas/[id].tsx` y `apps/app/src/features/chat/chat-screen.tsx`: burbujas, horas por días (FR-006), escribir con el teclado abierto, cargando, vacía, error y terminada; enlaces como texto
-- [ ] T024 [US1] Aviso de seguridad la primera vez que se abre en `apps/app/src/features/chat/safety-note.tsx` (FR-014), y límites explicados
-- [ ] T025 [US1] «Escribir» en `apps/app/src/features/looks/mutual-screen.tsx` y abrir la conversación con 1 toque desde «Miradas» (SC-001); quitar la frase de que hablar llegará más adelante
-- [ ] T026 [US2] Último mensaje y sin leer en `apps/app/src/features/looks/sections.tsx`, sin depender solo del color, y número del menú con miradas y conversaciones en `apps/app/src/ui/section-menu.tsx`
+- [X] T021 [P] [US1] Tests y estado de la conversación en `apps/app/src/features/chat/chat-state.ts`: pendientes, enviados, fallidos, reintentar, unir páginas, días y límites
+- [X] T022 [P] [US1] Tests y conexión en `apps/app/src/features/live/live.ts`: solo con la app delante, esperas de 1 a 30 segundos y volver a preguntar al reconectar
+- [X] T023 [US1] Conversación en `apps/app/src/app/miradas/[id].tsx` y `apps/app/src/features/chat/chat-screen.tsx`: burbujas, horas por días (FR-006), escribir con el teclado abierto, cargando, vacía, error y terminada; enlaces como texto
+- [X] T024 [US1] Aviso de seguridad la primera vez que se abre en `apps/app/src/features/chat/safety-note.tsx` (FR-014), y límites explicados
+- [X] T025 [US1] «Escribir» en `apps/app/src/features/looks/mutual-screen.tsx` y abrir la conversación con 1 toque desde «Miradas» (SC-001); quitar la frase de que hablar llegará más adelante
+- [X] T026 [US2] Último mensaje y sin leer en `apps/app/src/features/looks/sections.tsx`, sin depender solo del color, y número del menú con miradas y conversaciones en `apps/app/src/ui/section-menu.tsx`
 
 ## Fase 5: App, dejar de hablar (historia 3)
 
-- [ ] T027 [US3] Menú de la conversación con «Deshacer contacto», bloquear y denunciar a un toque, también en la lista (FR-010); la confirmación dice lo de los 7 días
-- [ ] T028 [US3] Decir antes de denunciar que se mandan los últimos 50 mensajes y que se guardan 1 año, solo si los hay, en la pantalla de denuncia de la 003
-- [ ] T029 [US3] «Conversaciones terminadas» en `apps/app/src/features/chat/ended-chats.tsx`, con denunciar
-- [ ] T030 [US3] Decir los 7 días al borrar la cuenta en `apps/app/src/features/profile/delete-account-screen.tsx` y en `apps/api/src/modules/account/adapters/delete-page.ts` (FR-011); textos en `apps/app/src/i18n/es.json`
+- [X] T027 [US3] Menú de la conversación con «Deshacer contacto», bloquear y denunciar a un toque, también en la lista (FR-010); la confirmación dice lo de los 7 días
+- [X] T028 [US3] Decir antes de denunciar que se mandan los últimos 50 mensajes y que se guardan 1 año, solo si los hay, en la pantalla de denuncia de la 003
+- [X] T029 [US3] «Conversaciones terminadas» en `apps/app/src/features/chat/ended-chats.tsx`, con denunciar
+- [X] T030 [US3] Decir los 7 días al borrar la cuenta en `apps/app/src/features/profile/delete-account-screen.tsx` y en `apps/api/src/modules/account/adapters/delete-page.ts` (FR-011); textos en `apps/app/src/i18n/es.json`
 - [ ] T031 [US3] La segunda persona escribe y termina en `apps/app/.maestro/second-person.mjs`, y flujos `chat.yaml` y `chat-end.yaml` en `apps/app/.maestro/`: las tres historias P1 en el emulador
 
 ## Fase 6: Cierre
 
 - [ ] T032 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo, pantalla corta con teclado y movimiento reducido (SC-007), con sus casos en `apps/app/src/ui/contrast.test.ts`
-- [ ] T033 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`: WebSocket, datos en la UE y que no es cifrado de extremo a extremo (FR-015), para la 009
+- [X] T033 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`: WebSocket, datos en la UE y que no es cifrado de extremo a extremo (FR-015), para la 009
 - [ ] T034 Recorrer `quickstart.md` con dos emuladores y dejar en `specs/005-chat-contactos/checklists/manual.md` el repaso del propietario
 - [ ] T035 Revisión de código y revisión de seguridad; corregir lo que salga
 

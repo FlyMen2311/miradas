@@ -1,11 +1,14 @@
 import type { Person } from '@miradas/api-client';
 
-export type Page<T extends Person = Person> = { people: T[]; next?: string | undefined };
-export type NearbyState<T extends Person = Person> =
+/** Anyone in a list, by the identifier that the list gives them. */
+type Listed = { id: string };
+
+export type Page<T extends Listed = Person> = { people: T[]; next?: string | undefined };
+export type NearbyState<T extends Listed = Person> =
   { status: 'loading' } | { status: 'error' } | { status: 'ready'; people: T[]; next?: string };
 
 /** The people of «Cerca», or of a list of «Miradas», as the server last gave them. Nothing of it is written in the phone. */
-export class NearbyList<T extends Person = Person> {
+export class NearbyList<T extends Listed = Person> {
   state: NearbyState<T> = { status: 'loading' };
   private readonly listeners = new Set<() => void>();
   /** Grows with each change, so that an answer asked for before it is not used. */

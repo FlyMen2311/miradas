@@ -1,7 +1,8 @@
 // Other people for the end-to-end run (spec 003, research D14): they use the API as the app does, stay where the
 // emulator is, and it ends well once each has met somebody. The 5 minutes are the real ones.
-// With a fourth part, spec 004: `look` looks at whoever they meet, and `accept` waits for a look and accepts it.
-// Usage: node second-person.mjs Ana:woman:non_binary Cleo:woman:non_binary:look Dora:woman:non_binary:accept
+// With a fourth part, spec 004: `look` looks at whoever they meet, and `talk` waits for a look and accepts it.
+// Spec 005: it then writes first, answers what it is told and undoes the contact when it hears goodbye.
+// Usage: node second-person.mjs Ana:woman:non_binary Cleo:woman:non_binary:look Dora:woman:non_binary:talk
 import { readFile } from 'node:fs/promises';
 
 const API = 'http://127.0.0.1:3100/v1';
@@ -75,6 +76,30 @@ async function acceptOne(name, cookie) {
   throw new Error(`Nobody has looked at ${name}`);
 }
 
+async function say(cookie, id, text) {
+  const path = `/chats/${id}/messages/${crypto.randomUUID()}`;
+  await call(path, { method: 'PUT', cookie, body: { text } });
+}
+
+async function hears(name, cookie, id, text) {
+  for (const end = Date.now() + LIMIT_MS; Date.now() < end; await wait(1_000)) {
+    const { messages } = await (await call(`/chats/${id}/messages`, { cookie })).json();
+    if (messages.some((one) => !one.mine && one.text === text)) return;
+  }
+  throw new Error(`${name} has not been told: ${text}`);
+}
+
+async function talk(name, cookie) {
+  const { chats } = await (await call('/chats', { cookie })).json();
+  const { id } = chats[0];
+  await say(cookie, id, `Hola, soy ${name}`);
+  await hears(name, cookie, id, `Hola ${name}`);
+  await say(cookie, id, 'Encantada');
+  await hears(name, cookie, id, 'Hasta luego');
+  await call(`/chats/${id}`, { method: 'DELETE', cookie });
+  process.stdout.write(`${name} has talked and gone\n`);
+}
+
 async function stayUntilMet(person) {
   const [name, gender, seeks, then] = person.split(':');
   const cookie = await signUp(name, gender, seeks);
@@ -89,7 +114,10 @@ async function stayUntilMet(person) {
       if (people.length > 0) {
         process.stdout.write(`${name} has met ${people.map((met) => met.name).join(', ')}\n`);
         if (then === 'look') await lookAt(name, cookie, people[0]);
-        if (then === 'accept') await acceptOne(name, cookie);
+        if (then === 'talk') {
+          await acceptOne(name, cookie);
+          await talk(name, cookie);
+        }
         return;
       }
     }

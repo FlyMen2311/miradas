@@ -183,7 +183,7 @@
   },
   "deleteAccount": {
     "title": "¿Borrar tu cuenta?",
-    "body": "Se borran tu perfil, tu foto, tus respuestas y tus sesiones. No se puede deshacer. Solo hay una excepción: si alguien te ha bloqueado o denunciado, eso vale 1 año más por si vuelves con el mismo correo. Guardamos una huella cifrada, sin tu nombre ni tu correo, y lo que diga la denuncia.",
+    "body": "Se borran tu perfil, tu foto, tus respuestas, tus conversaciones y tus sesiones. No se puede deshacer. Hay dos excepciones. Si alguien te ha bloqueado o denunciado, eso vale 1 año más por si vuelves con el mismo correo: guardamos una huella cifrada, sin tu nombre ni tu correo, y lo que diga la denuncia. Y los mensajes que has intercambiado se guardan ocultos 7 días, solo por si te denuncian; después se borran.",
     "confirm": "Sí, borrar mi cuenta",
     "busy": "Borrando…",
     "keep": "No, conservarla",
@@ -296,7 +296,8 @@
         "title": "Hemos recibido tu denuncia",
         "body": "No volveréis a veros en Miradas. Si estás en peligro, llama al 112.",
         "action": "Volver"
-      }
+      },
+      "messages": "Con la denuncia se envían los últimos 50 mensajes que os habéis escrito, tuyos y suyos. Los guardamos 1 año para revisarla."
     },
     "disappear": {
       "action": "Desaparecer de Cerca",
@@ -354,8 +355,7 @@
     "over": "Esta mirada ya no está disponible.",
     "mutual": {
       "title": "Os habéis mirado",
-      "body": "{{name}} y tú habéis querido. Hablar por aquí llegará más adelante.",
-      "talk": "Hablar por aquí llegará más adelante.",
+      "body": "{{name}} y tú habéis querido. Ya podéis escribiros.",
       "empty": "Aquí verás con quién os habéis mirado.",
       "go": "Seguir"
     },
@@ -366,5 +366,59 @@
     },
     "blockWho": "Bloquear a {{name}}",
     "reportWho": "Denunciar a {{name}}"
+  },
+  "chat": {
+    "write": "Escribir",
+    "open": "Abrir la conversación con {{name}}",
+    "you": "Tú: {{text}}",
+    "start": "Todavía no os habéis escrito.",
+    "unread_one": "{{count}} mensaje sin leer",
+    "unread_other": "{{count}} mensajes sin leer",
+    "back": "Volver",
+    "loading": "Abriendo la conversación…",
+    "error": "No llegamos al servidor, así que no podemos abrir la conversación.",
+    "empty": "Empieza tú: di hola a {{name}} o pregúntale por el sitio en el que habéis coincidido.",
+    "today": "Hoy",
+    "yesterday": "Ayer",
+    "field": "Escribe un mensaje",
+    "send": "Enviar",
+    "mine": "Tú, {{time}}: {{text}}",
+    "theirs": "{{name}}, {{time}}: {{text}}",
+    "sending": "Enviando…",
+    "unsent": "sin enviar",
+    "retry": "Reintentar",
+    "discard": "Descartar",
+    "failure": {
+      "offline": "No se ha enviado. Comprueba tu conexión.",
+      "too many_one": "Vas muy deprisa. Podrás seguir en {{count}} segundo.",
+      "too many_other": "Vas muy deprisa. Podrás seguir en {{count}} segundos.",
+      "unanswered": "Has escrito 10 mensajes seguidos. Podrás seguir cuando {{name}} te conteste."
+    },
+    "over_one": "Te sobra {{count}} carácter. El máximo son 1.000.",
+    "over_other": "Te sobran {{count}} caracteres. El máximo son 1.000.",
+    "gone": {
+      "title": "Esta conversación ya no está disponible",
+      "action": "Volver a «Miradas»"
+    },
+    "safety": {
+      "title": "Antes de empezar",
+      "money": "No envíes dinero ni datos del banco, te cuente lo que te cuente.",
+      "meet": "Si quedáis, que sea en un sitio público, y díselo a alguien.",
+      "report": "Arriba puedes bloquear o denunciar en cualquier momento.",
+      "ok": "Entendido"
+    },
+    "end": {
+      "action": "Deshacer contacto",
+      "who": "Deshacer el contacto con {{name}}",
+      "title": "¿Deshacer el contacto con {{name}}?",
+      "body": "La conversación se borra para los dos y no os veréis en «Cerca» durante 30 días. No le avisamos ni le decimos por qué, y no se puede deshacer. Si os habéis escrito, guardamos los mensajes ocultos 7 días, solo por si te denuncia.",
+      "confirm": "Sí, deshacer contacto",
+      "done": "Has deshecho el contacto."
+    },
+    "ended": {
+      "title": "Conversaciones terminadas",
+      "body": "Ya no están disponibles. Durante 7 días todavía puedes denunciar lo que te escribieron.",
+      "who": "Denunciar a {{name}}"
+    }
   }
 }

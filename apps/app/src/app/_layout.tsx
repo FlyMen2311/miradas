@@ -11,6 +11,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { useSignedIn } from '@/features/auth/use-signed-in';
+import { useLiveOf } from '@/features/live/use-live';
 import { useLooksOf } from '@/features/looks/looks';
 import { useVisibilityOf } from '@/features/visibility/use-visibility';
 import { VisibilityBar } from '@/features/visibility/visibility-bar';
@@ -28,6 +29,7 @@ export default function RootLayout() {
 
   const signedIn = useSignedIn();
   useVisibilityOf(signedIn);
+  useLiveOf(signedIn);
   useLooksOf(signedIn);
   const ready = (loaded || error) && signedIn !== undefined;
 
@@ -53,6 +55,7 @@ export default function RootLayout() {
           <Stack.Screen name="cerca/index" options={{ animation: 'none' }} />
           <Stack.Screen name="cerca/desaparecer" />
           <Stack.Screen name="miradas/index" options={{ animation: 'none' }} />
+          <Stack.Screen name="miradas/[id]" />
           <Stack.Screen name="miradas/nueva" options={{ animation: 'fade' }} />
           <Stack.Screen name="perfil/index" options={{ animation: 'none' }} />
           <Stack.Screen name="perfil/borrar" />
