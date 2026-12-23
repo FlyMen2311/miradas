@@ -11,7 +11,7 @@ import { longDate } from '@/features/register/birth-date-state';
 import { useSave } from '@/features/register/use-save';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
-import { RoundButton } from '@/ui/round-button';
+import { RoundButton, usePlace } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 
 /** The second chance, from the profile: turning it on and off, and whom one has marked (spec 006, story 3). */
@@ -128,6 +128,7 @@ function Row({
 }: { mark: Mark; onRemoved: () => void } & Acting) {
   const { t } = useTranslation();
   const { id, name } = mark;
+  const place = usePlace();
   const { busy, message, send } = useSend({ gone: '', failed: t('nearby.failed') });
   const remove = async () => {
     const result = await send((signal) => removeMark({ path: { id }, signal }));
@@ -146,16 +147,16 @@ function Row({
           {message}
         </Text>
       ) : null}
-      <View className="flex-row justify-center">
+      <View className="flex-row flex-wrap justify-center gap-y-3">
         <RoundButton
-          outer="flex-1"
+          outer={place}
           icon={X}
           label={t('marks.remove')}
           accessibilityLabel={t('marks.removeWho', { name })}
           disabled={busy}
           onPress={remove}
         />
-        <SafetyButtons person={mark} who outer="flex-1" onBlock={onBlock} onReport={onReport} />
+        <SafetyButtons person={mark} who outer={place} onBlock={onBlock} onReport={onReport} />
       </View>
     </View>
   );

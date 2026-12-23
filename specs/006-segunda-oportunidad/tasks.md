@@ -55,10 +55,10 @@ marcan, vuelven a coincidir y se separan.
 
 ## Fase 6: Cierre
 
-- [ ] T023 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo, pantalla corta y movimiento reducido en las pantallas nuevas
+- [X] T023 [P] Contraste, 44 puntos, lector de pantalla, letra al máximo, pantalla corta y movimiento reducido en las pantallas nuevas
 - [X] T024 [P] Documentación en `docs/arquitectura.md`, `docs/diseno.md` y `docs/roadmap.md`
-- [ ] T025 Recorrer `quickstart.md` en el emulador y dejar en `specs/006-segunda-oportunidad/checklists/manual.md` el repaso del propietario, con la prueba con 5 personas (SC-006)
-- [ ] T026 Revisión de código y revisión de seguridad; corregir lo que salga
+- [X] T025 Recorrer `quickstart.md` en el emulador y dejar en `specs/006-segunda-oportunidad/checklists/manual.md` el repaso del propietario, con la prueba con 5 personas (SC-006)
+- [X] T026 Revisión de código y revisión de seguridad; corregir lo que salga
 
 ## Dependencias
 

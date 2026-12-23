@@ -13,10 +13,10 @@
 
 ## Emulador
 
-- [ ] Marcar en 2 toques, activándola ahí mismo; quitar la marca desde la tarjeta y desde el perfil.
-- [ ] «Os habéis vuelto a cruzar» se abre sola, deja escribir y bloquear.
-- [ ] Sin conexión, y con 20 marcas ya puestas: dice por qué no se ha marcado.
-- [ ] Letra del sistema al máximo, pantalla corta y modo oscuro.
+- [x] Marcar en 2 toques, activándola ahí mismo; quitar la marca desde la tarjeta y desde el perfil.
+- [x] «Os habéis vuelto a cruzar» se abre sola, deja escribir y bloquear.
+- [x] Sin conexión, y con 20 marcas ya puestas: dice por qué no se ha marcado.
+- [x] Letra del sistema al máximo, pantalla corta y modo oscuro.
 
 ## Propietario
 

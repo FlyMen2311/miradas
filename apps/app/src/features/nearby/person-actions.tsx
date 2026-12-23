@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
 import { Button } from '@/ui/button';
-import { RoundButton } from '@/ui/round-button';
+import { RoundButton, usePlace } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 import { nearby } from './nearby';
 import { SafetyButtons, type Someone } from './safety-buttons';
@@ -25,6 +25,7 @@ export function PersonActions({
   onReport: (person: Someone) => void;
 }) {
   const { t } = useTranslation();
+  const place = usePlace();
   const [removed, setRemoved] = useState<NearbyPerson>();
   // Gone by itself is as good as taken out.
   const { busy, message, send } = useSend({ gone: '', failed: t('nearby.failed') });
@@ -72,16 +73,16 @@ export function PersonActions({
         </>
       )}
       {person && (
-        <View className="flex-row justify-center">
+        <View className="flex-row flex-wrap justify-center gap-y-3">
           <RoundButton
-            outer="flex-1"
+            outer={place}
             icon={X}
             label={t('nearby.remove')}
             disabled={busy}
             onPress={() => remove(person)}
           />
           <RoundButton
-            outer="flex-1"
+            outer={place}
             icon={Sparkles}
             label={t(person.marked ? 'marks.remove' : 'marks.mark')}
             accessibilityLabel={t(person.marked ? 'marks.removeWho' : 'marks.markWho', {
@@ -90,7 +91,7 @@ export function PersonActions({
             disabled={busy}
             onPress={() => (person.marked ? unmark(person) : onMark(person))}
           />
-          <SafetyButtons person={person} outer="flex-1" onBlock={onBlock} onReport={onReport} />
+          <SafetyButtons person={person} outer={place} onBlock={onBlock} onReport={onReport} />
         </View>
       )}
     </>
