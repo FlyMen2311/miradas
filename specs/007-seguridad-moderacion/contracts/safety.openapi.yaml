@@ -1,0 +1,204 @@
+openapi: 3.1.0
+info:
+  title: Miradas API, spec 007
+  version: 1.0.0
+  description: |
+    Lo que se añade a /v1. Todas las rutas piden sesión. Cualquier ruta de las demás specs puede contestar además 403 con
+    SUSPENDED, UNDER_REVIEW o RULES_REQUIRED. Ninguna respuesta dice quién ha denunciado, ni que otra persona esté oculta o
+    suspendida.
+
+    Fuera de /v1 y de este contrato, en páginas del servidor: /normas, /proteccion-menores, /contacto, /entrar y
+    /moderacion. La última contesta 404 sin sesión de moderación.
+security:
+  - session: []
+paths:
+  /v1/me/standing:
+    get:
+      operationId: getStanding
+      description: Cómo está la cuenta de quien pregunta y qué tiene por leer. Funciona también con la cuenta suspendida.
+      responses:
+        '200':
+          description: Su estado.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Standing' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/me/measures/{id}/seen:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: seeMeasure
+      responses:
+        '204': { description: Leída. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/me/measures/{id}/appeal:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    post:
+      operationId: appealMeasure
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1, maxLength: 1000 }
+      responses:
+        '204': { description: Recibida. Respuesta en 7 días. }
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        # ALREADY_APPEALED, o TOO_LATE pasados 6 meses.
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/me/age-check:
+    put:
+      operationId: sendAgeCheck
+      description: Solo si se le ha pedido. Enviar otra vez sustituye lo anterior mientras no se haya decidido.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [document, selfie]
+              properties:
+                document: { type: string, format: binary }
+                selfie: { type: string, format: binary }
+      responses:
+        '204': { description: Recibido. Nadie puede volver a descargarlo desde la app. }
+        # NOT_A_PHOTO o PHOTO_TOO_LARGE, como en la 002.
+        '400': { $ref: '#/components/responses/Error' }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/me/photo/review:
+    post:
+      operationId: askPhotoReview
+      description: Pide que una persona mire la foto rechazada.
+      responses:
+        '204': { description: Pedido. }
+        '401': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/me/rules:
+    put:
+      operationId: acceptRules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [version]
+              properties:
+                version: { type: integer }
+      responses:
+        '204': { description: Aceptadas. }
+        '401': { $ref: '#/components/responses/Error' }
+        # RULES_CHANGED: hay una versión más nueva que leer.
+        '409': { $ref: '#/components/responses/Error' }
+  /v1/me/report-answers/seen:
+    put:
+      operationId: seeReportAnswers
+      responses:
+        '204': { description: Leídas todas las que había. }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/me/moderation-code:
+    post:
+      operationId: createModerationCode
+      description: Solo para quien modera. A cualquier otra persona le contesta 404, como una ruta que no existe.
+      responses:
+        '200':
+          description: Un código de un uso que dura 2 minutos.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [code, expiresAt]
+                properties:
+                  code: { type: string }
+                  expiresAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+components:
+  securitySchemes:
+    session: { type: apiKey, in: cookie, name: better-auth.session_token }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Error:
+      description: Error con su código.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code: { type: string }
+    Rule:
+      type: string
+      enum: [underage, impersonation, harassment, photo, name, other]
+    Standing:
+      type: object
+      additionalProperties: false
+      required: [state, measures, reportAnswers, rulesVersion, rulesAccepted, moderates]
+      properties:
+        state: { type: string, enum: [good, hidden, suspended] }
+        rule: { $ref: '#/components/schemas/Rule' }
+        until: { type: string, format: date-time, description: Falta si no tiene fin. }
+        ageCheck:
+          type: object
+          additionalProperties: false
+          required: [state, expiresAt]
+          properties:
+            state: { type: string, enum: [asked, sent] }
+            expiresAt: { type: string, format: date-time }
+        measures:
+          description: Las que faltan por leer y las que todavía se pueden reclamar.
+          type: array
+          items: { $ref: '#/components/schemas/Measure' }
+        reportAnswers:
+          description: Denuncias propias resueltas y sin leer. No dice de quién eran.
+          type: object
+          additionalProperties: false
+          required: [acted, dismissed]
+          properties:
+            acted: { type: integer }
+            dismissed: { type: integer }
+        rulesVersion: { type: integer }
+        rulesAccepted: { type: boolean }
+        moderates: { type: boolean }
+    Measure:
+      type: object
+      additionalProperties: false
+      required: [id, kind, rule, note, automatic, createdAt, seen, appeal]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [photo_removed, name_removed, warning, week, forever, age_check] }
+        rule: { $ref: '#/components/schemas/Rule' }
+        note: { type: string }
+        automatic: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        seen: { type: boolean }
+        appeal: { type: string, enum: [possible, waiting, accepted, rejected, too_late] }
+        answer: { type: string }
+    PhotoStatus:
+      description: Se añade a `Me` como `newPhoto`, si hay una foto sin publicar.
+      type: object
+      additionalProperties: false
+      required: [state]
+      properties:
+        state: { type: string, enum: [checking, review, rejected] }
+        reason: { type: string, enum: [nudity, violence, no_face] }
+    ChatMessage:
+      description: El de la 005, con `covered`, que solo aparece en los mensajes recibidos.
+      type: object
+      properties:
+        covered: { type: boolean }
