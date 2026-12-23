@@ -62,7 +62,7 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | 009 | Las copias de seguridad caducan en 30 días o menos, para que una cuenta borrada desaparezca también de ellas | RGPD; spec 002, FR-007 |
 | 009 | Política de privacidad, ficha de privacidad de Apple y de seguridad de datos de Google | Las dos tiendas |
 | 009 | Declarar el servicio de ubicación en primer plano, con un vídeo, y la de ubicación en segundo plano si Google la pide | Google Play; spec 003 |
-| 009 | Aviso legal sobre la ubicación, los bloqueos y las denuncias que se guardan 1 año, revisado por el asesor | RGPD; spec 003, FR-015 |
+| 009 | Aviso legal sobre la ubicación, los bloqueos y las denuncias que se guardan 1 año, con sus mensajes (005, FR-016), revisado por el asesor | RGPD; spec 003, FR-015 |
 | 009 | Probar en un iPhone real que la ubicación sigue con el móvil bloqueado, y hacer en él la lista de la 003 | Spec 003, `checklists/manual.md` |
 | 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
 | 009 | Entrar con Google: pasar la app de «en pruebas» a publicada, botón con el logotipo que pide su guía de marca, y un cliente de Android con la firma de Google Play | Google |

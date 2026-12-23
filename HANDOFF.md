@@ -58,7 +58,7 @@
    del propietario para fusionar las dos en verde (2026-12-23). Comprobado el 2026-12-23: 243 tests de la API, 120 de la app,
    tipos, formato y arquitectura, y el recorrido con dos emuladores (`checklists/manual.md`). Falta el repaso del propietario.
    El hook que impide empujar a `main` ya mira a dónde va cada push y no la rama (PR #24, fusionada).
-   Spec 005 (`specs/005-chat-contactos/`, rama `005-chat-contactos`): borrador escrito, a la espera de tres respuestas
-   del propietario. Después, su aprobación, el plan y las tareas.
+   Spec 005 (`specs/005-chat-contactos/`, rama `005-chat-contactos`): completa, a la espera de que el
+   propietario la apruebe. Después, el plan y las tareas.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
