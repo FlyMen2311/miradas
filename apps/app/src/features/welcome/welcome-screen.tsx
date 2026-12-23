@@ -33,7 +33,10 @@ export function WelcomeScreen() {
           </View>
           <Rise order={0} className="gap-3">
             <Text variant="display">{t('welcome.name')}</Text>
-            <Text variant="muted">{t('welcome.tagline')}</Text>
+            {/* Two even lines, instead of a last word on its own. */}
+            <Text variant="muted" textBreakStrategy="balanced">
+              {t('welcome.tagline')}
+            </Text>
           </Rise>
 
           <ServerNotice status={server.status} onRetry={server.retry} />
