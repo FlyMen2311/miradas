@@ -93,7 +93,7 @@ packages/api-client/            cliente generado
 
 ## Cambio del 2026-12-23: seguir visible al cerrar la app
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobado por el propietario el 2026-12-23. Se hace después de la 005.
 
 Solo Android, FR-020, FR-021 y SC-010 (D15 a D17). El servidor, los datos y la API no cambian. Ninguna dependencia ni permiso nuevo.
 
