@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
 import { signOutHere } from '@/features/auth/auth-client';
 import { Sections } from '@/features/looks/sections';
+import { MarksScreen } from '@/features/marks/marks-screen';
 import { OwnPhoto } from '@/features/photo/own-photo';
 import { PhotoScreen } from '@/features/photo/photo-screen';
 import { longDate } from '@/features/register/birth-date-state';
@@ -16,7 +17,6 @@ import {
   AgeRangeQuestion,
   GenderQuestion,
   NameQuestion,
-  SecondChanceQuestion,
   SeeksQuestion,
 } from '@/features/register/questions';
 import { useSave } from '@/features/register/use-save';
@@ -34,9 +34,8 @@ const QUESTIONS = {
   gender: GenderQuestion,
   seeks: SeeksQuestion,
   ageRange: AgeRangeQuestion,
-  secondChance: SecondChanceQuestion,
 };
-type Editing = keyof typeof QUESTIONS | 'withdraw' | 'photo' | null;
+type Editing = keyof typeof QUESTIONS | 'secondChance' | 'withdraw' | 'photo' | null;
 
 export function ProfileScreen() {
   return <MeScreen>{(me, { replace }) => <Answers me={me} onSaved={replace} />}</MeScreen>;
@@ -67,6 +66,9 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
   if (editing === 'withdraw') {
     return <Withdraw onDone={done} onCancel={() => setEditing(null)} />;
   }
+  if (editing === 'secondChance') {
+    return <MarksScreen me={me} onMe={onSaved} onClose={() => setEditing(null)} />;
+  }
   if (editing) {
     const Question = QUESTIONS[editing];
     return (
@@ -80,7 +82,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
   }
 
   const none = t('profile.none');
-  const rows: [keyof typeof QUESTIONS, string][] = [
+  const rows: [keyof typeof QUESTIONS | 'secondChance', string][] = [
     ['name', me.name ?? none],
     ['gender', me.gender ? t(`question.gender.${me.gender}`) : none],
     ['seeks', me.seeks?.map((gender) => t(`question.seeks.${gender}`)).join(', ') ?? none],

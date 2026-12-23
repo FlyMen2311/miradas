@@ -1,44 +1,54 @@
-import { dismiss, type Person, undoDismissal } from '@miradas/api-client';
+import { dismiss, type NearbyPerson, undoDismissal, unmarkPerson } from '@miradas/api-client';
+import Sparkles from 'lucide-react-native/icons/sparkles';
 import Undo2 from 'lucide-react-native/icons/undo-2';
 import X from 'lucide-react-native/icons/x';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, View } from 'react-native';
 import { Button } from '@/ui/button';
-import { RoundButton } from '@/ui/round-button';
+import { RoundButton, usePlace } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 import { nearby } from './nearby';
 import { SafetyButtons, type Someone } from './safety-buttons';
 import { useSend } from './use-send';
 
-/** «Quitar», which can be undone, and one tap away from blocking and reporting (FR-013, FR-017). */
+/** «Quitar», which can be undone, marking in secret, and one tap away from blocking and reporting (FR-013, FR-017). */
 export function PersonActions({
   person,
+  onMark,
   onBlock,
   onReport,
 }: {
-  person: Person | undefined;
+  person: NearbyPerson | undefined;
+  onMark: (person: NearbyPerson) => void;
   onBlock: (person: Someone) => void;
   onReport: (person: Someone) => void;
 }) {
   const { t } = useTranslation();
-  const [removed, setRemoved] = useState<Person>();
+  const place = usePlace();
+  const [removed, setRemoved] = useState<NearbyPerson>();
   // Gone by itself is as good as taken out.
   const { busy, message, send } = useSend({ gone: '', failed: t('nearby.failed') });
 
-  const remove = async ({ id }: Person) => {
+  const remove = async ({ id, name, marked }: NearbyPerson) => {
     const result = await send((signal) => dismiss({ path: { id }, signal }));
     if (result !== 'done' && result !== 'gone') return;
     nearby.drop(id);
     if (result === 'gone') return;
     setRemoved(person);
-    AccessibilityInfo.announceForAccessibility(t('nearby.removed', { name: person?.name }));
+    AccessibilityInfo.announceForAccessibility(
+      t(marked ? 'nearby.removedMarked' : 'nearby.removed', { name }),
+    );
   };
-  const undo = async ({ id }: Person) => {
+  const undo = async ({ id }: NearbyPerson) => {
     const result = await send((signal) => undoDismissal({ path: { id }, signal }));
     if (result !== 'done' && result !== 'gone') return;
     setRemoved(undefined);
     await nearby.refresh();
+  };
+  const unmark = async ({ id }: NearbyPerson) => {
+    const result = await send((signal) => unmarkPerson({ path: { id }, signal }));
+    if (result === 'done' || result === 'gone') await nearby.refresh();
   };
 
   return (
@@ -50,7 +60,9 @@ export function PersonActions({
       ) : null}
       {removed && (
         <>
-          <Text>{t('nearby.removed', { name: removed.name })}</Text>
+          <Text>
+            {t(removed.marked ? 'nearby.removedMarked' : 'nearby.removed', { name: removed.name })}
+          </Text>
           <Button
             kind="secondary"
             icon={Undo2}
@@ -61,15 +73,25 @@ export function PersonActions({
         </>
       )}
       {person && (
-        <View className="flex-row justify-center">
+        <View className="flex-row flex-wrap justify-center gap-y-3">
           <RoundButton
-            outer="flex-1"
+            outer={place}
             icon={X}
             label={t('nearby.remove')}
             disabled={busy}
             onPress={() => remove(person)}
           />
-          <SafetyButtons person={person} outer="flex-1" onBlock={onBlock} onReport={onReport} />
+          <RoundButton
+            outer={place}
+            icon={Sparkles}
+            label={t(person.marked ? 'marks.remove' : 'marks.mark')}
+            accessibilityLabel={t(person.marked ? 'marks.removeWho' : 'marks.markWho', {
+              name: person.name,
+            })}
+            disabled={busy}
+            onPress={() => (person.marked ? unmark(person) : onMark(person))}
+          />
+          <SafetyButtons person={person} outer={place} onBlock={onBlock} onReport={onReport} />
         </View>
       )}
     </>

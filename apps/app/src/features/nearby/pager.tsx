@@ -1,4 +1,3 @@
-import type { Person } from '@miradas/api-client';
 import ChevronLeft from 'lucide-react-native/icons/chevron-left';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import { useEffect, useRef, useState } from 'react';
@@ -7,7 +6,7 @@ import { AccessibilityInfo, View } from 'react-native';
 import { RoundButton } from '@/ui/round-button';
 import { Text } from '@/ui/text';
 import { Carousel } from './carousel';
-import type { From } from './person-card';
+import type { From, Shown } from './person-card';
 
 /** One person at a time: with a finger, or with the two buttons, which also say who comes. */
 export function Pager({
@@ -16,7 +15,7 @@ export function Pager({
   go,
   from,
 }: {
-  people: Person[];
+  people: Shown[];
   index: number;
   go: (to: number) => void;
   from: From;
@@ -63,7 +62,7 @@ export function Pager({
 }
 
 /** Follows the person being looked at when the list changes; if they leave it, whoever takes their place. */
-export function useCurrent(people: Person[]) {
+export function useCurrent(people: Shown[]) {
   const [current, setCurrent] = useState<{ id: string | undefined; index: number }>({
     id: undefined,
     index: 0,

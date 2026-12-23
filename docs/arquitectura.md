@@ -106,6 +106,19 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
   «Os habéis mirado» se abre sola desde las pantallas con menú, nunca encima de una pregunta o de una denuncia a medias.
 - Bloquear y denunciar salen de un único sitio, `features/nearby/use-acting.tsx`, en todas las pantallas con otra persona.
 
+## Segunda oportunidad (006)
+
+- También en `encounters`. `mark` es quién ha marcado a quién y hasta cuándo; `reunion`, que dos que se marcaron han vuelto a
+  coincidir y falta decírselo. Ni sitio ni posición.
+- Nadie recibe nada que dependa de que le hayan marcado, ni de si la otra persona la tiene apagada. Lo comprueba
+  `apps/api/test/marks-secrecy.integration.test.ts`.
+- Volver a coincidir se decide al anotar la coincidencia, en la misma transacción: las dos marcas vigentes y 20 minutos o más
+  desde la última vez juntos (15 separados y los 5 de coincidir).
+- Una marca termina por disparadores, sea cual sea el camino (apagar, quitar, bloquear, denunciar, mirarse), y con ella el aviso
+  pendiente. La misma revisión de cada minuto de las miradas espera a que se separen y crea la pareja con `again`.
+- En la app, `features/marks`. La marca se pone desde «Cerca» y la lista está en el perfil; el aviso es «Os habéis mirado» con
+  otro texto.
+
 ## Puertos locales
 
 Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, Valkey en `6389`, API en `3100`, Metro en

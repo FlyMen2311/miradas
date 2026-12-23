@@ -117,7 +117,7 @@
     },
     "secondChance": {
       "title": "Segunda oportunidad",
-      "body": "Si marcas a alguien con quien ya coincidiste y esa persona te marca a ti, os avisaremos cuando volváis a cruzaros. Si no es mutuo, nadie lo sabe. Llegará más adelante y puedes cambiarlo cuando quieras.",
+      "body": "Marca en secreto a alguien con quien has coincidido. Si también te marca y volvéis a coincidir, os lo decimos a los dos cuando os hayáis separado. Solo cuenta cuando los dos sois visibles. Si no es mutuo, nadie lo sabe.",
       "activate": "Activar la segunda oportunidad"
     },
     "error": {
@@ -310,7 +310,8 @@
       "confirm": "Sí, desaparecer",
       "done": "Ya no estás en el «Cerca» de nadie.",
       "failed": "No llegamos al servidor, así que puede que aún te vean. Inténtalo de nuevo."
-    }
+    },
+    "removedMarked": "Has quitado a {{name}}. Tu marca también se ha borrado."
   },
   "sections": {
     "nearby": "Cerca",
@@ -361,7 +362,11 @@
       "title": "Os habéis mirado",
       "body": "{{name}} y tú habéis querido. Ya podéis escribiros.",
       "empty": "Aquí verás con quién os habéis mirado.",
-      "go": "Seguir"
+      "go": "Seguir",
+      "again": {
+        "title": "Os habéis vuelto a cruzar",
+        "body": "{{name}} y tú os habíais marcado en secreto. Ya podéis escribiros."
+      }
     },
     "sentTo": {
       "title": "Enviadas",
@@ -423,6 +428,30 @@
       "title": "Conversaciones terminadas",
       "body": "Ya no están disponibles. Durante 7 días todavía puedes denunciar lo que te escribieron.",
       "who": "Denunciar a {{name}}"
+    }
+  },
+  "marks": {
+    "mark": "Marcar",
+    "markWho": "Marcar a {{name}} en secreto",
+    "remove": "Quitar marca",
+    "removeWho": "Quitar la marca de {{name}}",
+    "marked": "Le has marcado en secreto.",
+    "explain": "No lo sabrá. Solo si también te marca y volvéis a coincidir, os lo decimos a los dos a la vez, cuando ya os hayáis separado.",
+    "visible": "Volver a coincidir solo cuenta cuando los dos sois visibles. La marca dura 90 días.",
+    "off": "Para marcar, activa la segunda oportunidad. Puedes apagarla cuando quieras en tu perfil.",
+    "confirm": "Marcar en secreto",
+    "activate": "Activar y marcar",
+    "full": "Ya has marcado a 20 personas, que es el máximo. Quita alguna marca en tu perfil, en «Segunda oportunidad».",
+    "title": "A quién has marcado",
+    "loading": "Buscando tus marcas…",
+    "error": "No llegamos al servidor, así que no podemos enseñarte tus marcas.",
+    "empty": "No has marcado a nadie. Puedes hacerlo desde «Cerca».",
+    "until": "Hasta el {{date}}",
+    "turnOff": {
+      "action": "Desactivar la segunda oportunidad",
+      "title": "¿Desactivar la segunda oportunidad?",
+      "body": "Se borrarán todas tus marcas y no podrás recuperarlas. Nadie lo sabrá.",
+      "confirm": "Sí, desactivar y borrar"
     }
   }
 }
