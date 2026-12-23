@@ -2,7 +2,7 @@
 
 **Rama**: `008-avisos` | **Fecha**: 2026-12-24 | **Spec**: [spec.md](spec.md)
 
-Estado: borrador, pendiente de aprobación del propietario.
+Estado: aprobado por el propietario el 2026-12-24, con la excepción de D2 (Google y Apple reparten los avisos).
 
 ## Resumen
 

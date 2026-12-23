@@ -9,7 +9,7 @@
 | 005 | Chat y contactos       | Conversación cuando los dos quieren, guardar el contacto, deshacerlo                        | En curso  |
 | 006 | Segunda oportunidad    | Marcar a quien viste; si es mutuo y os volvéis a cruzar, aviso a los dos                    | En curso  |
 | 007 | Seguridad              | Bloquear, denunciar, moderar y suspender                                                    | En curso  |
-| 008 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje, has coincidido                            | Pendiente |
+| 008 | Avisos                 | Notificaciones: te han mirado, tienes un mensaje, has coincidido                            | En curso  |
 | 009 | Lanzamiento            | Servidor, copias, textos legales, App Store y Google Play                                   | Pendiente |
 
 La app no se abre a nadie sin la 007.
@@ -69,6 +69,7 @@ Revisados el 2026-12-21 para que no aparezcan al final. Cada spec los incluye en
 | 009 | Explicar al revisor de Apple qué aporta Miradas frente a otras apps de citas | Apple 4.3: categoría saturada |
 | 009 | Comprobar el logotipo y el nombre en los registros de marcas (EUIPO y OEPM): hay apps de citas llamadas «Wink» y caras con guiño registradas | Propietario |
 | 009 | Entrar con Google: pasar la app de «en pruebas» a publicada, botón con el logotipo que pide su guía de marca, y un cliente de Android con la firma de Google Play | Google |
+| 009 | La política de privacidad cuenta que Google y Apple reparten los avisos, qué ven y que puede ser fuera de la UE | RGPD; plan 008, D2 |
 | 009 | Pantalla de licencias con los avisos de las dependencias | Licencias MIT, Apache-2.0, ISC y OFL: todas permiten una app comercial |
 
 ## Pendiente de cuentas o terceros
