@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: Miradas API, spec 006
+  version: 1.0.0
+  description: |
+    Lo que se añade a /v1. Todas las rutas piden sesión. Ninguna respuesta dice que otra persona haya marcado, ni que tenga
+    apagada la segunda oportunidad.
+paths:
+  /v1/nearby/{id}/mark:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    put:
+      operationId: markPerson
+      description: Marca a quien se tiene en «Cerca». Repetirlo no cambia nada.
+      responses:
+        '204': { description: Marcada. La respuesta es la misma tenga lo que tenga la otra persona. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+        '409':
+          description: SECOND_CHANCE_OFF si quien marca la tiene apagada; TOO_MANY_MARKS si ya tiene 20.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+    delete:
+      operationId: unmarkPerson
+      responses:
+        '204': { description: Sin marca, la hubiera o no. }
+        '401': { $ref: '#/components/responses/Error' }
+        '404': { $ref: '#/components/responses/Error' }
+  /v1/marks:
+    get:
+      operationId: getMarks
+      description: A quién ha marcado quien pregunta. Como mucho 20, de la que antes caduca a la última.
+      responses:
+        '200':
+          description: Solo el nombre y cuándo caduca.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Marks' }
+        '401': { $ref: '#/components/responses/Error' }
+  /v1/marks/{id}:
+    parameters:
+      - { $ref: '#/components/parameters/Id' }
+    delete:
+      operationId: removeMark
+      responses:
+        '204': { description: Quitada, la hubiera o no. }
+        '401': { $ref: '#/components/responses/Error' }
+components:
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Error:
+      description: Error con su código.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+  schemas:
+    Error:
+      type: object
+      required: [code]
+      properties:
+        code: { type: string }
+    NearbyPerson:
+      description: Se añade a lo que ya devuelve la 004.
+      type: object
+      required: [marked]
+      properties:
+        marked: { type: boolean, description: Si quien pregunta ha marcado a esta persona. }
+    MutualPerson:
+      description: Se añade a lo que ya devuelven la 004 y la 005.
+      type: object
+      required: [again]
+      properties:
+        again: { type: boolean, description: Viene de una segunda oportunidad. }
+    Marks:
+      type: object
+      required: [marks]
+      properties:
+        marks:
+          type: array
+          maxItems: 20
+          items: { $ref: '#/components/schemas/Mark' }
+    Mark:
+      type: object
+      required: [id, ticket, name, expiresAt]
+      properties:
+        id: { type: string, format: uuid }
+        ticket: { type: string, description: Para bloquear o denunciar, como en las demás listas. }
+        name: { type: string }
+        expiresAt: { type: string, format: date-time }
