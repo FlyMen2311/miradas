@@ -73,6 +73,7 @@ export type NearbyPerson = {
     name: string;
     age: number;
     looked: boolean;
+    marked: boolean;
 };
 
 export type Nearby = {
@@ -110,11 +111,23 @@ export type MutualPerson = {
     name: string;
     age: number;
     new: boolean;
+    again: boolean;
 };
 
 export type MutualPeople = {
     people: Array<MutualPerson>;
     next?: string;
+};
+
+export type Mark = {
+    id: string;
+    ticket: string;
+    name: string;
+    expiresAt: string;
+};
+
+export type Marks = {
+    marks: Array<Mark>;
 };
 
 export type Message = {
@@ -831,6 +844,91 @@ export type SeeMutualLookResponses = {
 };
 
 export type SeeMutualLookResponse = SeeMutualLookResponses[keyof SeeMutualLookResponses];
+
+export type UnmarkPersonData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/nearby/{id}/mark';
+};
+
+export type UnmarkPersonErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+};
+
+export type UnmarkPersonError = UnmarkPersonErrors[keyof UnmarkPersonErrors];
+
+export type UnmarkPersonResponses = {
+    204: void;
+};
+
+export type UnmarkPersonResponse = UnmarkPersonResponses[keyof UnmarkPersonResponses];
+
+export type MarkPersonData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/nearby/{id}/mark';
+};
+
+export type MarkPersonErrors = {
+    401: ErrorDto;
+    404: ErrorDto;
+    409: ErrorDto;
+};
+
+export type MarkPersonError = MarkPersonErrors[keyof MarkPersonErrors];
+
+export type MarkPersonResponses = {
+    204: void;
+};
+
+export type MarkPersonResponse = MarkPersonResponses[keyof MarkPersonResponses];
+
+export type GetMarksData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/marks';
+};
+
+export type GetMarksErrors = {
+    401: ErrorDto;
+};
+
+export type GetMarksError = GetMarksErrors[keyof GetMarksErrors];
+
+export type GetMarksResponses = {
+    200: Marks;
+};
+
+export type GetMarksResponse = GetMarksResponses[keyof GetMarksResponses];
+
+export type RemoveMarkData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/marks/{id}';
+};
+
+export type RemoveMarkErrors = {
+    401: ErrorDto;
+};
+
+export type RemoveMarkError = RemoveMarkErrors[keyof RemoveMarkErrors];
+
+export type RemoveMarkResponses = {
+    204: void;
+};
+
+export type RemoveMarkResponse = RemoveMarkResponses[keyof RemoveMarkResponses];
 
 export type GetChatsData = {
     body?: never;

@@ -39,6 +39,7 @@ describe('«Cerca»', () => {
       age: expect.any(Number),
       ticket: expect.any(String),
       looked: false,
+      marked: false,
     });
     expect(answer.body).not.toContain(bea.userId);
     expect(await api.cards(bea)).toEqual([expect.objectContaining({ id, name: 'Ana' })]);

@@ -13,33 +13,33 @@ En las rutas, `encounters/` es `apps/api/src/modules/encounters/`.
 
 ## Fase 1: Base común
 
-- [ ] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `mark.id`, `mark.marker`, `mark.person`, `mark.expires_at`, `reunion.person_a`, `reunion.person_b`, `reunion.arrives_at`, `reunion.latest_at` y `mutual.again` (FR-012)
-- [ ] T002 Tests en `apps/api/test/database.integration.test.ts` y disparadores en una migración de `apps/api/drizzle/`: apagar la segunda oportunidad, quitar de «Cerca», bloquear, denunciar y formar una pareja borran las marcas; borrar una marca borra la `reunion`; borrar una cuenta lo borra todo (research D4; FR-009)
-- [ ] T003 [P] Añadir el contrato de la 006 a `apps/api/test/contract.ts`, con `marked` en `getNearby` y `again` en la lista de parejas
-- [ ] T004 [P] Tests y reglas en `encounters/domain/mark.ts`: 90 días, máximo de 20 y cuándo es una coincidencia nueva, con los límites de 20 minutos (FR-005, FR-008, FR-009; research D2)
-- [ ] T005 Puertos en `encounters/application/ports.ts` y almacén en `encounters/adapters/drizzle-mark-store.ts`
+- [X] T001 Esquema en `apps/api/src/db/schema.ts` y migración en `apps/api/drizzle/`, según data-model.md: `mark.id`, `mark.marker`, `mark.person`, `mark.expires_at`, `reunion.person_a`, `reunion.person_b`, `reunion.arrives_at`, `reunion.latest_at` y `mutual.again` (FR-012)
+- [X] T002 Tests en `apps/api/test/database.integration.test.ts` y disparadores en una migración de `apps/api/drizzle/`: apagar la segunda oportunidad, quitar de «Cerca», bloquear, denunciar y formar una pareja borran las marcas; borrar una marca borra la `reunion`; borrar una cuenta lo borra todo (research D4; FR-009)
+- [X] T003 [P] Añadir el contrato de la 006 a `apps/api/test/contract.ts`, con `marked` en `getNearby` y `again` en la lista de parejas
+- [X] T004 [P] Tests y reglas en `encounters/domain/mark.ts`: 90 días, máximo de 20 y cuándo es una coincidencia nueva, con los límites de 20 minutos (FR-005, FR-008, FR-009; research D2)
+- [X] T005 Puertos en `encounters/application/ports.ts` y almacén en `encounters/adapters/drizzle-mark-store.ts`
 
 ## Fase 2: Servidor de marcar y de tener el control (historias 1 y 3, P1)
 
 **Objetivo**: marcar, quitar y listar sin que nadie lo note. **Prueba independiente**: dos cuentas que han coincidido, por la API.
 
-- [ ] T006 [US1] Test de integración en `apps/api/test/marks.integration.test.ts`: solo a quien se tiene en «Cerca» (FR-002), solo con la opción activada (FR-001), repetir no cambia nada, y 20 como máximo también con dos móviles a la vez (FR-008)
-- [ ] T007 [US1] Marcar y quitar en `encounters/application/mark-person.ts`, con las rutas en `encounters/adapters/marks.controller.ts`; `marked` en «Cerca» (research D5)
-- [ ] T008 [US3] Listar y quitar por su identificador en `encounters/application/see-marks.ts`, con test: solo las propias, solo nombre y caducidad, con lo necesario para bloquear y denunciar, y también quien ya no encaja (FR-010, FR-011; research D6)
-- [ ] T009 [US3] Test: apagar la opción a la vez que se marca no deja ninguna marca (SC-005), y la caducidad en `encounters/adapters/cleanup-timer.ts`, que respeta una `reunion` pendiente (FR-009)
+- [X] T006 [US1] Test de integración en `apps/api/test/marks.integration.test.ts`: solo a quien se tiene en «Cerca» (FR-002), solo con la opción activada (FR-001), repetir no cambia nada, y 20 como máximo también con dos móviles a la vez (FR-008)
+- [X] T007 [US1] Marcar y quitar en `encounters/application/marks.ts`, con las rutas en `encounters/adapters/marks.controller.ts`; `marked` en «Cerca» (research D5)
+- [X] T008 [US3] Listar y quitar por su identificador en `encounters/application/marks.ts`, con test: solo las propias, solo nombre y caducidad, con lo necesario para bloquear y denunciar, y también quien ya no encaja (FR-010, FR-011; research D6)
+- [X] T009 [US3] Test: apagar la opción a la vez que se marca no deja ninguna marca (SC-005), y la caducidad en `encounters/adapters/cleanup-timer.ts`, que respeta una `reunion` pendiente (FR-009)
 
 ## Fase 3: Servidor de volver a coincidir (historia 2, P1)
 
 **Objetivo**: el aviso llega a los dos a la vez, separados, y solo si es mutuo. **Prueba independiente**: dos cuentas que se
 marcan, vuelven a coincidir y se separan.
 
-- [ ] T010 [US2] Test en `apps/api/test/reunion.integration.test.ts`: con las dos marcas y una coincidencia nueva se prepara el aviso; no con una sola marca (SC-004), ni siguiendo juntos, ni si la marca llega después de coincidir, ni si uno no es visible (FR-004, FR-005)
-- [ ] T011 [US2] Preparar el aviso al anotar la coincidencia en `encounters/adapters/drizzle-coincidence-store.ts` y `encounters/application/receive-position.ts`, en la misma transacción
-- [ ] T012 [US2] Test y hacerlo llegar en `encounters/application/move-reunions.ts`, desde la revisión de cada minuto: espera 15 minutos separados, 24 horas como tarde, espera si Valkey no responde, no llega si ya no encajan y crea la pareja con `again` para los dos a la vez (FR-006, SC-003; research D3)
-- [ ] T013 [US2] Test: quitar la marca, apagar, bloquear o denunciar antes del aviso lo anula para los dos; si solo caduca, llega (casos límite de la spec)
-- [ ] T014 [US2] Test: desde el aviso pueden hablar, deshacer, bloquear y denunciar con las reglas de la 005, y mirarse antes borra las marcas sin avisar (FR-013)
-- [ ] T015 [US1] Test en `apps/api/test/marks-secrecy.integration.test.ts`: todas las respuestas de una persona son idénticas antes y después de que la marquen, y marcar a quien la tiene apagada responde igual (FR-003, SC-002); ninguna dice dónde, cuándo ni a qué distancia (FR-007)
-- [ ] T016 OpenAPI, cliente generado en `packages/api-client/`, `pnpm check` y pull request del servidor
+- [X] T010 [US2] Test en `apps/api/test/reunion.integration.test.ts`: con las dos marcas y una coincidencia nueva se prepara el aviso; no con una sola marca (SC-004), ni siguiendo juntos, ni si la marca llega después de coincidir, ni si uno no es visible (FR-004, FR-005)
+- [X] T011 [US2] Preparar el aviso al anotar la coincidencia en `encounters/adapters/drizzle-coincidence-store.ts` y `encounters/application/receive-position.ts`, en la misma transacción
+- [X] T012 [US2] Test y hacerlo llegar en `encounters/application/move-reunions.ts`, desde la revisión de cada minuto: espera 15 minutos separados, 24 horas como tarde, espera si Valkey no responde, no llega si ya no encajan y crea la pareja con `again` para los dos a la vez (FR-006, SC-003; research D3)
+- [X] T013 [US2] Test: quitar la marca, apagar, bloquear o denunciar antes del aviso lo anula para los dos; si solo caduca, llega (casos límite de la spec)
+- [X] T014 [US2] Test: desde el aviso pueden hablar, deshacer, bloquear y denunciar con las reglas de la 005, y mirarse antes borra las marcas sin avisar (FR-013)
+- [X] T015 [US1] Test en `apps/api/test/marks-secrecy.integration.test.ts`: todas las respuestas de una persona son idénticas antes y después de que la marquen, y marcar a quien la tiene apagada responde igual (FR-003, SC-002); ninguna dice dónde, cuándo ni a qué distancia (FR-007)
+- [X] T016 OpenAPI, cliente generado en `packages/api-client/`, `pnpm check` y pull request del servidor
 
 ## Fase 4: App, marcar y tener el control (historias 1 y 3)
 

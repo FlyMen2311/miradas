@@ -20,7 +20,7 @@ export class SeeNearby {
       userId,
       (limit, from) => this.coincidences.list(userId, now, limit, from),
       canMeet,
-      ({ looked }) => ({ looked }),
+      ({ looked, marked }) => ({ looked, marked }),
       after,
     );
   }

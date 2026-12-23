@@ -236,11 +236,50 @@ export const mutual = pgTable(
     /** Number of the last message each has seen; empty if the chat was never opened. It only goes up. */
     readA: integer('read_a'),
     readB: integer('read_b'),
+    /** They had marked each other and met again (spec 006). */
+    again: boolean('again').notNull().default(false),
   },
   (table) => [
     unique('mutual_pair').on(table.personA, table.personB),
     check('mutual_order', sql`${table.personA} collate "C" < ${table.personB} collate "C"`),
     index('mutual_person_b').on(table.personB),
+  ],
+);
+
+/**
+ * Who has secretly marked whom (spec 006). Nobody but the marker can ever tell. The database erases them when they no
+ * longer hold, whatever the path (0015_mark-triggers.sql).
+ */
+export const mark = pgTable(
+  'mark',
+  {
+    id: uuid('id').notNull().unique().defaultRandom(),
+    marker: person('marker'),
+    person: person('person'),
+    expiresAt: at('expires_at').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.marker, table.person] }),
+    index('mark_person').on(table.person),
+    index('mark_expires_at').on(table.expiresAt),
+    check('mark_two_people', sql`${table.marker} <> ${table.person}`),
+  ],
+);
+
+/** Two who had marked each other and have met again. They are told once they are apart, and by `latest_at` in any case. */
+export const reunion = pgTable(
+  'reunion',
+  {
+    personA: person('person_a'),
+    personB: person('person_b'),
+    arrivesAt: at('arrives_at').notNull(),
+    latestAt: at('latest_at').notNull(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.personA, table.personB] }),
+    check('reunion_order', sql`${table.personA} collate "C" < ${table.personB} collate "C"`),
+    index('reunion_person_b').on(table.personB),
+    index('reunion_arrives_at').on(table.arrivesAt),
   ],
 );
 

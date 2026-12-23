@@ -9,22 +9,28 @@ import { SafetyModule } from '../safety/safety.module';
 import { CleanupTimer } from './adapters/cleanup-timer';
 import { DrizzleCoincidenceStore } from './adapters/drizzle-coincidence-store';
 import { DrizzleLookStore } from './adapters/drizzle-look-store';
+import { DrizzleMarkStore } from './adapters/drizzle-mark-store';
 import { DrizzlePeople } from './adapters/drizzle-people';
 import { ForgetTimer } from './adapters/forget-timer';
 import { LooksController } from './adapters/looks.controller';
 import { LooksTimer } from './adapters/looks-timer';
+import { MarksController } from './adapters/marks.controller';
 import { NearbyController } from './adapters/nearby.controller';
 import { ValkeyVisibilityStore } from './adapters/valkey-visibility-store';
 import { VisibilityController } from './adapters/visibility.controller';
 import { AnswerLook } from './application/answer-look';
 import { BeVisible } from './application/be-visible';
 import { Cards } from './application/cards';
+import { Marks } from './application/marks';
 import { MoveLooks } from './application/move-looks';
+import { MoveReunions } from './application/move-reunions';
 import {
   COINCIDENCE_STORE,
   type CoincidenceStore,
   LOOK_STORE,
   type LookStore,
+  MARK_STORE,
+  type MarkStore,
   PEOPLE,
   type People,
   VISIBILITY_STORE,
@@ -35,15 +41,16 @@ import { SeeLooks } from './application/see-looks';
 import { SeeNearby } from './application/see-nearby';
 import { SendLook } from './application/send-look';
 
-/** Being visible, meeting others (spec 003) and looking at them (spec 004). */
+/** Being visible, meeting others (spec 003) looking at them (spec 004) and marking them in secret (spec 006). */
 @Module({
   imports: [SafetyModule, PhotoStoreModule],
-  controllers: [VisibilityController, NearbyController, LooksController],
+  controllers: [VisibilityController, NearbyController, LooksController, MarksController],
   providers: [
     { provide: VISIBILITY_STORE, useClass: ValkeyVisibilityStore },
     { provide: PEOPLE, useClass: DrizzlePeople },
     { provide: COINCIDENCE_STORE, useClass: DrizzleCoincidenceStore },
     { provide: LOOK_STORE, useClass: DrizzleLookStore },
+    { provide: MARK_STORE, useClass: DrizzleMarkStore },
     {
       provide: BeVisible,
       useFactory: (store: VisibilityStore, people: People, recover: Recover, clock: Clock) =>
@@ -100,6 +107,18 @@ import { SendLook } from './application/send-look';
       useFactory: (looks: LookStore, store: VisibilityStore, cards: Cards, clock: Clock) =>
         new MoveLooks(looks, store, cards, clock),
       inject: [LOOK_STORE, VISIBILITY_STORE, Cards, CLOCK],
+    },
+    {
+      provide: Marks,
+      useFactory: (coincidences: CoincidenceStore, marks: MarkStore, cards: Cards, clock: Clock) =>
+        new Marks(coincidences, marks, cards, clock),
+      inject: [COINCIDENCE_STORE, MARK_STORE, Cards, CLOCK],
+    },
+    {
+      provide: MoveReunions,
+      useFactory: (marks: MarkStore, store: VisibilityStore, cards: Cards, clock: Clock) =>
+        new MoveReunions(marks, store, cards, clock),
+      inject: [MARK_STORE, VISIBILITY_STORE, Cards, CLOCK],
     },
     ForgetTimer,
     LooksTimer,

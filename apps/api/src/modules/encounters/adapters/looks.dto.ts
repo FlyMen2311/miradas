@@ -38,6 +38,9 @@ export class PeopleDto {
 export class MutualPersonDto extends PersonDto {
   @ApiProperty()
   new!: boolean;
+
+  @ApiProperty()
+  again!: boolean;
 }
 
 @ApiSchema({ name: 'MutualPeople' })

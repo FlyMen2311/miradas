@@ -6,13 +6,11 @@ import { DATABASE } from '../../../db/database.module';
 import { coincidence, dismissal, look, lookSpent, message, mutual } from '../../../db/schema';
 import type { LookStore, Mutual, Seen, Waiting } from '../application/ports';
 import { allowance, arrival, LOOK, type When } from '../domain/look';
+import { between, ordered, type Queries } from './between';
 import { DISMISSED } from './drizzle-coincidence-store';
-
-type Queries = Pick<Database, 'select' | 'insert' | 'update' | 'delete' | 'execute'>;
 
 const DAY_MS = 24 * 60 * 60_000;
 const ago = (now: Date, ms: number) => new Date(now.getTime() - ms);
-const ordered = (a: string, b: string): [string, string] => (a < b ? [a, b] : [b, a]);
 
 /** What the sender sees: it depends only on when it was sent. */
 const live = (now: Date) => and(isNotNull(look.arrivesAt), gt(look.sentAt, ago(now, LOOK.sentMs)));
@@ -117,7 +115,7 @@ export class DrizzleLookStore implements LookStore {
   }
 
   send(userId: string, { id, person }: Seen, when: When, now: Date) {
-    return this.between(userId, person, async (tx) => {
+    return between(this.db, userId, person, async (tx) => {
       // As the other one sees it: whether they had taken this person out of their «Cerca».
       const [met] = await tx
         .select({ dismissed: sql<boolean>`${DISMISSED}`, mutual: mutual.id })
@@ -166,7 +164,7 @@ export class DrizzleLookStore implements LookStore {
       .from(look)
       .where(and(eq(look.id, id), eq(look.recipient, userId)));
     if (!mine) return null;
-    return this.between(userId, mine.sender, async (tx) => {
+    return between(this.db, userId, mine.sender, async (tx) => {
       const [pending] = await tx
         .select({ id: look.id })
         .from(look)
@@ -179,7 +177,7 @@ export class DrizzleLookStore implements LookStore {
   }
 
   pass(userId: string, { id, person }: Seen, until: Date, now: Date): Promise<void> {
-    return this.between(userId, person, async (tx) => {
+    return between(this.db, userId, person, async (tx) => {
       const passed = await tx
         .update(look)
         .set({ passed: true })
@@ -194,7 +192,7 @@ export class DrizzleLookStore implements LookStore {
   }
 
   undoPass(userId: string, { person }: Seen, now: Date): Promise<void> {
-    return this.between(userId, person, async (tx) => {
+    return between(this.db, userId, person, async (tx) => {
       await tx
         .update(look)
         .set({ passed: false })
@@ -206,7 +204,7 @@ export class DrizzleLookStore implements LookStore {
   }
 
   dismissed(userId: string, person: string, now: Date): Promise<void> {
-    return this.between(userId, person, async (tx) => {
+    return between(this.db, userId, person, async (tx) => {
       const [own] = await tx
         .select({ id: look.id })
         .from(look)
@@ -220,7 +218,7 @@ export class DrizzleLookStore implements LookStore {
   }
 
   undoDismissed(userId: string, person: string): Promise<void> {
-    return this.between(userId, person, async (tx) => {
+    return between(this.db, userId, person, async (tx) => {
       await tx.update(look).set({ passed: false }).where(from(person, userId));
     });
   }
@@ -287,7 +285,7 @@ export class DrizzleLookStore implements LookStore {
   }
 
   meet([a, b]: [string, string], now: Date): Promise<void> {
-    return this.between(a, b, (tx) => this.cross(tx, a, b, now));
+    return between(this.db, a, b, (tx) => this.cross(tx, a, b, now));
   }
 
   async forgetExpired(now: Date): Promise<void> {
@@ -327,6 +325,7 @@ export class DrizzleLookStore implements LookStore {
           then ${mutual.personB} else ${mutual.personA} end`,
         new: sql<boolean>`not case when ${mutual.personA} = ${userId}
           then ${mutual.seenA} else ${mutual.seenB} end`,
+        again: mutual.again,
       })
       .from(mutual)
       .where(and(or(eq(mutual.personA, userId), eq(mutual.personB, userId)), more))
@@ -356,19 +355,6 @@ export class DrizzleLookStore implements LookStore {
       .insert(mutual)
       .values({ personA, personB, seenA: personA === seenBy, seenB: personB === seenBy })
       .onConflictDoNothing();
-  }
-
-  /** One change at a time for each of the two, always in the same order, as in `coincidence`. */
-  private between<T>(a: string, b: string, change: (tx: Queries) => Promise<T>): Promise<T> {
-    return this.db.transaction(async (tx) => {
-      const both = JSON.stringify([a, b]);
-      await tx.execute(sql`
-        select pg_advisory_xact_lock(key) from (
-          select distinct hashtextextended(id, 0) as key
-          from jsonb_array_elements_text(${both}::jsonb) id order by key
-        ) keys`);
-      return change(tx);
-    });
   }
 }
 
