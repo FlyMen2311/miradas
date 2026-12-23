@@ -15,12 +15,11 @@ commit-msg:
 # docs/git.md: nothing is pushed to main, and what the CI would reject is caught before pushing.
 pre-push:
   jobs:
+    # A script and not a `run`: lefthook skips a `run` when the current branch has nothing new to push, whatever is pushed.
     - name: not-main
-      run: |
-        if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ]; then
-          echo "Do not push to main: open a pull request (docs/git.md)."
-          exit 1
-        fi
+      script: not-main.sh
+      runner: sh
+      use_stdin: true
     - name: typecheck
       run: pnpm typecheck
     - name: arch
