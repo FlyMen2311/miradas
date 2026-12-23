@@ -188,4 +188,26 @@ describe('secret marks', () => {
     const { rows } = await api.db.query('select marker from mark order by marker collate "C"');
     expect(rows.map(({ marker }) => marker)).toEqual(pair);
   });
+
+  it('do not outlive a block or a mutual look that came while marking', async () => {
+    const blocked = await met('while-blocked');
+    const joined = await met('while-joined');
+    await api.db.query(
+      `insert into block (blocker, blocked, blocked_hash) values ($1, $2, 'while')`,
+      [blocked.bea.userId, blocked.ana.userId],
+    );
+    await api.join(joined.ana, joined.bea);
+    for (const { ana, bea } of [blocked, joined]) {
+      await api.db.query(`insert into mark values (default, $1, $2, now() + interval '90 days')`, [
+        ana.userId,
+        bea.userId,
+      ]);
+    }
+    await api.app.get(CleanupTimer, { strict: false }).run();
+    const { rowCount } = await api.db.query('select 1 from mark where marker in ($1, $2)', [
+      blocked.ana.userId,
+      joined.ana.userId,
+    ]);
+    expect(rowCount).toBe(0);
+  });
 });

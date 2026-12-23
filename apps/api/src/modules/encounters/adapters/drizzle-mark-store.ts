@@ -1,8 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq, gt, inArray, lt, lte, or, sql } from 'drizzle-orm';
+import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import type { Database } from '../../../db/database';
 import { DATABASE } from '../../../db/database.module';
-import { look, mark, mutual, profile, reunion } from '../../../db/schema';
+import { block, look, mark, mutual, profile, reunion } from '../../../db/schema';
 import type { Mark, MarkStore, Reunion } from '../application/ports';
 import { MARK, markEnds } from '../domain/mark';
 import { between } from './between';
@@ -111,14 +112,18 @@ export class DrizzleMarkStore implements MarkStore {
   }
 
   async forgetExpired(now: Date): Promise<void> {
+    const areThey = (a: AnyPgColumn, b: AnyPgColumn) => sql`(
+      (${a} = ${mark.marker} and ${b} = ${mark.person}) or (${a} = ${mark.person} and ${b} = ${mark.marker})
+    )`;
     await this.db.delete(mark).where(
-      and(
-        lte(mark.expiresAt, now),
-        sql`not exists (
-          select 1 from ${reunion}
-          where (${reunion.personA} = ${mark.marker} and ${reunion.personB} = ${mark.person})
-            or (${reunion.personA} = ${mark.person} and ${reunion.personB} = ${mark.marker})
-        )`,
+      or(
+        and(
+          lte(mark.expiresAt, now),
+          sql`not exists (select 1 from ${reunion} where ${areThey(reunion.personA, reunion.personB)})`,
+        ),
+        // Put at the same moment as what should have erased it, which could not see it yet.
+        sql`exists (select 1 from ${block} where ${areThey(block.blocker, block.blocked)})`,
+        sql`exists (select 1 from ${mutual} where ${areThey(mutual.personA, mutual.personB)})`,
       ),
     );
   }
