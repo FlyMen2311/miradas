@@ -18,6 +18,7 @@ import type { FastifyReply } from 'fastify';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
 import { InGoodStanding, WithRules } from '../../identity/standing';
+import { SeenNotices } from '../../notices/application/seen-notices';
 import { SeeNearby } from '../application/see-nearby';
 import { SendLook } from '../application/send-look';
 import { isUuid } from '../domain/visibility';
@@ -34,6 +35,7 @@ export class NearbyController {
   constructor(
     private readonly nearby: SeeNearby,
     private readonly looks: SendLook,
+    private readonly notices: SeenNotices,
   ) {}
 
   @Get()
@@ -41,8 +43,14 @@ export class NearbyController {
   @After()
   @ApiResponse({ status: 200, type: NearbyDto })
   @ApiResponse({ status: 400, type: ErrorDto })
-  list(@UserId() userId: string, @Query('after') after?: unknown): Promise<NearbyDto> {
-    return this.nearby.list(userId, pageAfter(after));
+  async list(@UserId() userId: string, @Query('after') after?: unknown): Promise<NearbyDto> {
+    const page = await this.nearby.list(userId, pageAfter(after));
+    await this.notices.execute(
+      userId,
+      ['coincidence'],
+      page.people.map(({ id }) => id),
+    );
+    return page;
   }
 
   @Delete()

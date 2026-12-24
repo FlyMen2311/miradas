@@ -621,3 +621,67 @@ export const keptEvidence = pgTable('kept_evidence', {
   toldAt: at('told_at'),
   reference: text('reference'),
 });
+
+/**
+ * A phone that gets the notices of whoever is signed in on it (spec 008). It goes with the session, whatever ends it;
+ * the token is personal data and is never logged.
+ */
+export const phone = pgTable(
+  'phone',
+  {
+    sessionId: text('session_id')
+      .primaryKey()
+      .references(() => session.id, { onDelete: 'cascade' }),
+    platform: text('platform', { enum: ['android', 'ios'] }).notNull(),
+    /** Unique: a phone tells a single account. */
+    token: text('token').notNull().unique(),
+    updatedAt: updatedAt(),
+  },
+  (table) => [
+    check('phone_platform', sql`${table.platform} in ('android', 'ios')`),
+    check('phone_token', sql`char_length(${table.token}) between 1 and 4096`),
+  ],
+);
+
+/** What each person wants to be told. Without a row, everything. */
+export const noticeSetting = pgTable('notice_setting', {
+  person: person('person').primaryKey(),
+  looks: boolean('looks').notNull().default(true),
+  messages: boolean('messages').notNull().default(true),
+  coincidences: boolean('coincidences').notNull().default(true),
+  /** The last time they were told of a coincidence: the next one waits (research D5). */
+  coincidenceToldAt: at('coincidence_told_at'),
+});
+
+export const NOTICE_KINDS = [
+  'look',
+  'mutual',
+  'again',
+  'message',
+  'coincidence',
+  'account',
+] as const;
+
+/** Something to tell someone, until they see it or it stops making sense. Never what it says of whom. */
+export const notice = pgTable(
+  'notice',
+  {
+    person: person('person'),
+    kind: text('kind', { enum: NOTICE_KINDS }).notNull(),
+    /** The look, the pair or the coincidence; empty for the account, with a single one per person. */
+    about: text('about').notNull().default(''),
+    /** Empty once it is told: then it is only there to be taken away from their other phones. */
+    dueAt: at('due_at'),
+    expiresAt: at('expires_at').notNull(),
+    tries: integer('tries').notNull().default(0),
+  },
+  (table) => [
+    primaryKey({ columns: [table.person, table.kind, table.about] }),
+    index('notice_due_at').on(table.dueAt),
+    index('notice_expires_at').on(table.expiresAt),
+    check(
+      'notice_kind',
+      sql`${table.kind} in (${sql.raw(NOTICE_KINDS.map((kind) => `'${kind}'`).join(', '))})`,
+    ),
+  ],
+);

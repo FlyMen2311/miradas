@@ -133,6 +133,16 @@ Un CRUD sin reglas puede ser controlador + repositorio; pasa a hexagonal con su 
 - **Edad y pruebas**: cifradas con su propia clave, fuera del almacén de fotos, y con fecha de borrado.
 - **En la app**: `features/standing/` pregunta cómo está la cuenta y pone lo que haya que contar encima de todo lo demás.
 
+## Avisos con la app cerrada (008)
+
+- Una mirada, una pareja, un mensaje, una coincidencia o una medida dejan un pendiente en `notice` con un disparador, en su misma
+  transacción. `notices` los revisa cada 2 segundos, pregunta otra vez si esa persona puede verlo (`application/announced.ts`) y
+  los envía. Lo que no toca o ya no es, no sale.
+- El de coincidencia espera a que lleven 15 minutos separados, cuenta por todas las pendientes y deja una hora hasta el siguiente.
+- Google (FCM) y Apple (APNs) reciben solo un texto fijo y qué abrir. Sin sus credenciales, todo funciona y no se envía nada.
+- `phone` es el móvil de una sesión y desaparece con ella. Su identificador es un dato personal: no va a los registros.
+- `PhonesModule` va aparte de `NoticesModule` para que cualquier módulo pueda decir que algo ya se ha visto (`SeenNotices`).
+
 ## Puertos locales
 
 Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `127.0.0.1:5442`, Valkey en `6389`, API en `3100`, Metro en

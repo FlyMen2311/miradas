@@ -244,6 +244,17 @@ export type Report = {
     text?: string;
 };
 
+export type Phone = {
+    platform: 'android' | 'ios';
+    token: string;
+};
+
+export type NoticeSettings = {
+    looks: boolean;
+    messages: boolean;
+    coincidences: boolean;
+};
+
 export type GetHealthData = {
     body?: never;
     path?: never;
@@ -1374,3 +1385,81 @@ export type ReportResponses = {
 };
 
 export type ReportResponse = ReportResponses[keyof ReportResponses];
+
+export type ForgetPhoneData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/phone';
+};
+
+export type ForgetPhoneErrors = {
+    401: ErrorDto;
+};
+
+export type ForgetPhoneError = ForgetPhoneErrors[keyof ForgetPhoneErrors];
+
+export type ForgetPhoneResponses = {
+    204: void;
+};
+
+export type ForgetPhoneResponse = ForgetPhoneResponses[keyof ForgetPhoneResponses];
+
+export type RegisterPhoneData = {
+    body: Phone;
+    path?: never;
+    query?: never;
+    url: '/v1/me/phone';
+};
+
+export type RegisterPhoneErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type RegisterPhoneError = RegisterPhoneErrors[keyof RegisterPhoneErrors];
+
+export type RegisterPhoneResponses = {
+    204: void;
+};
+
+export type RegisterPhoneResponse = RegisterPhoneResponses[keyof RegisterPhoneResponses];
+
+export type GetNoticeSettingsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/v1/me/notices';
+};
+
+export type GetNoticeSettingsErrors = {
+    401: ErrorDto;
+};
+
+export type GetNoticeSettingsError = GetNoticeSettingsErrors[keyof GetNoticeSettingsErrors];
+
+export type GetNoticeSettingsResponses = {
+    200: NoticeSettings;
+};
+
+export type GetNoticeSettingsResponse = GetNoticeSettingsResponses[keyof GetNoticeSettingsResponses];
+
+export type PutNoticeSettingsData = {
+    body: NoticeSettings;
+    path?: never;
+    query?: never;
+    url: '/v1/me/notices';
+};
+
+export type PutNoticeSettingsErrors = {
+    400: ErrorDto;
+    401: ErrorDto;
+};
+
+export type PutNoticeSettingsError = PutNoticeSettingsErrors[keyof PutNoticeSettingsErrors];
+
+export type PutNoticeSettingsResponses = {
+    204: void;
+};
+
+export type PutNoticeSettingsResponse = PutNoticeSettingsResponses[keyof PutNoticeSettingsResponses];

@@ -20,6 +20,7 @@ import { ErrorDto } from '../../../error.dto';
 import { isUuid } from '../../encounters/domain/visibility';
 import { SessionGuard, UserId } from '../../identity/session.guard';
 import { InGoodStanding, WithRules } from '../../identity/standing';
+import { SeenNotices } from '../../notices/application/seen-notices';
 import { EndChat } from '../application/end-chat';
 import type { Which } from '../application/ports';
 import { ReadChat } from '../application/read-chat';
@@ -55,6 +56,7 @@ export class ChatController {
     private readonly reading: ReadChat,
     private readonly ending: EndChat,
     private readonly endedChats: SeeEndedChats,
+    private readonly notices: SeenNotices,
   ) {}
 
   @Get('chats')
@@ -165,6 +167,7 @@ export class ChatController {
     const result = isUuid(id) ? await this.reading.execute(userId, id, body) : 'NOT_FOUND';
     if (result === 'NOT_FOUND') throw notFound();
     if (result === 'INVALID') throw new BadRequestException({ code: 'INVALID_NUMBER' });
+    await this.notices.execute(userId, ['message', 'mutual', 'again'], [id]);
   }
 
   @Get('ended-chats')

@@ -6,6 +6,7 @@ import { NOTICES, type Notices } from '../chat/application/ports';
 import { ChatModule } from '../chat/chat.module';
 import { BeVisible } from '../encounters/application/be-visible';
 import { EncountersModule } from '../encounters/encounters.module';
+import { PhonesModule } from '../notices/phones.module';
 import {
   PHOTO_CLEANER,
   PHOTO_STORE,
@@ -79,7 +80,7 @@ const random = {
 
 /** Reading the reports and keeping out whoever does harm (spec 007). */
 @Module({
-  imports: [ChatModule, EncountersModule, PhotoStoreModule],
+  imports: [ChatModule, EncountersModule, PhonesModule, PhotoStoreModule],
   controllers: [StandingController, AgeCheckController, EnterPage, ModerationPage, RulesPages],
   providers: [
     { provide: RESTRICTED, useClass: DrizzleRestricted },

@@ -1,5 +1,6 @@
-import { createPrivateKey, sign } from 'node:crypto';
+import { createPrivateKey } from 'node:crypto';
 import type { Config } from '../../../config/env';
+import { signedToken } from '../../../signed-token';
 import type { Apple } from '../application/ports';
 
 const APPLE_URL = 'https://appleid.apple.com';
@@ -13,11 +14,9 @@ export function createApple(config: Config): Apple | null {
 
   /** Apple's «client secret»: a token signed for each request, so there is none to renew (research D2). */
   const secret = () => {
-    const part = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
-    const now = Math.floor(Date.now() / 1000);
-    const text = `${part({ alg: 'ES256', kid: keyId })}.${part({ iss: team, iat: now, exp: now + 300, aud: APPLE_URL, sub: bundle })}`;
-    const signature = sign('sha256', Buffer.from(text), { key, dsaEncoding: 'ieee-p1363' });
-    return `${text}.${signature.toString('base64url')}`;
+    const iat = Math.floor(Date.now() / 1000);
+    const claims = { iss: team, iat, exp: iat + 300, aud: APPLE_URL, sub: bundle };
+    return signedToken('ES256', key, { kid: keyId }, claims);
   };
   const post = (path: string, fields: Record<string, string>) =>
     fetch(`${APPLE_URL}${path}`, {

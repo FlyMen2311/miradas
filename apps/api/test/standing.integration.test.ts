@@ -18,7 +18,16 @@ const NOT_HIDDEN = [
   'sendMessage',
 ];
 /** The only ones left to someone suspended (FR-009). */
-const EVEN_SUSPENDED = ['appealMeasure', 'deleteMe', 'getStanding', 'seeMeasure'];
+const EVEN_SUSPENDED = [
+  'appealMeasure',
+  'deleteMe',
+  'forgetPhone',
+  'getNoticeSettings',
+  'getStanding',
+  'putNoticeSettings',
+  'registerPhone',
+  'seeMeasure',
+];
 
 const operations = Object.entries(document.paths)
   .flatMap(([path, methods]) =>

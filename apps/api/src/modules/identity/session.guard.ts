@@ -21,7 +21,7 @@ import {
   type Standing,
 } from './standing';
 
-type SignedRequest = FastifyRequest & { userId?: string };
+type SignedRequest = FastifyRequest & { userId?: string; sessionId?: string };
 
 /** Lets through only a request with a live session, of an account that may do it, and remembers whose it is. */
 /**
@@ -29,10 +29,14 @@ type SignedRequest = FastifyRequest & { userId?: string };
  * phone's would end before the session. The app asks for its session each time it is opened, and that renews both.
  */
 export async function signedIn(auth: Auth, cookie: string | undefined): Promise<string | null> {
+  return (await liveSession(auth, cookie))?.userId ?? null;
+}
+
+async function liveSession(auth: Auth, cookie: string | undefined) {
   if (!cookie) return null;
   const headers = new Headers({ cookie });
   const session = await auth.api.getSession({ headers, query: { disableRefresh: true } });
-  return session?.user.id ?? null;
+  return session && { id: session.session.id, userId: session.user.id };
 }
 
 @Injectable()
@@ -45,8 +49,9 @@ export class SessionGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest<SignedRequest>();
-    const userId = await signedIn(this.auth, request.headers.cookie);
-    if (!userId) throw new UnauthorizedException({ code: 'NO_SESSION' });
+    const session = await liveSession(this.auth, request.headers.cookie);
+    if (!session) throw new UnauthorizedException({ code: 'NO_SESSION' });
+    const { userId } = session;
     const standing = (await restricted(this.db, [userId])).get(userId) ?? 'good';
     const least = this.reflector.get<Standing | undefined>(LEAST_STANDING, context.getHandler());
     const code = refusal(standing, least ?? 'hidden');
@@ -58,6 +63,7 @@ export class SessionGuard implements CanActivate {
       throw new ForbiddenException({ code: 'RULES_REQUIRED' });
     }
     request.userId = userId;
+    request.sessionId = session.id;
     return true;
   }
 }
@@ -67,4 +73,11 @@ export const UserId = createParamDecorator((_: unknown, context: ExecutionContex
   const { userId } = context.switchToHttp().getRequest<SignedRequest>();
   if (!userId) throw new UnauthorizedException({ code: 'NO_SESSION' });
   return userId;
+});
+
+/** For what belongs to the phone in the person's hand, and not to all of theirs. */
+export const SessionId = createParamDecorator((_: unknown, context: ExecutionContext) => {
+  const { sessionId } = context.switchToHttp().getRequest<SignedRequest>();
+  if (!sessionId) throw new UnauthorizedException({ code: 'NO_SESSION' });
+  return sessionId;
 });

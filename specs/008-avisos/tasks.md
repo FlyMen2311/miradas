@@ -8,40 +8,40 @@ el test va antes que el código. Las rutas sin prefijo son de `apps/api/`.
 
 ## Fase 1: Base
 
-- [ ] T001 Tablas `phone`, `notice_setting` y `notice` y columnas `known_a`, `known_b` en `src/db/schema.ts` y su migración, con los
+- [X] T001 Tablas `phone`, `notice_setting` y `notice` y sus triggers en `src/db/schema.ts` y su migración, con los
   límites de `phone.token`, `phone.platform` y `notice.kind` de data-model.md; test en `test/database.integration.test.ts`
-- [ ] T002 [P] `FCM_SERVICE_ACCOUNT`, la clave de APNs y sus direcciones en `src/config/env.ts`, opcionales y sin escribir nunca su
+- [X] T002 [P] `FCM_SERVICE_ACCOUNT`, la clave de APNs y sus direcciones en `src/config/env.ts`, opcionales y sin escribir nunca su
   valor en un error; `.env.example`
-- [ ] T003 [P] Test y `src/modules/notices/domain/notice.ts`: clases, texto fijo, vida de cada una, pantalla que abre y esperas entre
+- [X] T003 [P] Test y `src/modules/notices/domain/notice.ts`: clases, texto fijo, vida de cada una, pantalla que abre y esperas entre
   intentos (FR-002, FR-004, FR-008)
-- [ ] T004 Servidor de mentira de FCM y APNs en `test/push-services.ts`: comprueba la firma y contesta aceptado, no registrado y
+- [X] T004 Servidor de mentira de FCM y APNs en `test/push-services.ts`: comprueba la firma y contesta aceptado, no registrado y
   pasajero
 
 ## Fase 2: Servidor, móviles y preferencias (historia 3)
 
-- [ ] T005 [US3] Tests de `/v1/me/phone`: se registra, pasa a otra cuenta, se borra al cerrar sesión, al caducar y al borrar la
+- [X] T005 [US3] Tests de `/v1/me/phone`: se registra, pasa a otra cuenta, se borra al cerrar sesión, al caducar y al borrar la
   cuenta (FR-012, SC-005)
-- [ ] T006 [US3] Registrar y olvidar el móvil en `src/modules/notices/`
-- [ ] T007 [US3] Tests y rutas de `/v1/me/notices` (FR-011)
-- [ ] T008 Contrato de la 008 en `test/contract.ts`; OpenAPI y cliente generado
+- [X] T006 [US3] Registrar y olvidar el móvil en `src/modules/notices/`
+- [X] T007 [US3] Tests y rutas de `/v1/me/notices` (FR-011)
+- [X] T008 Contrato de la 008 en `test/contract.ts`; OpenAPI y cliente generado
 
 ## Fase 3: Servidor, enviar (historias 1, 2 y 4)
 
-- [ ] T009 [P] [US1] Test y `adapters/fcm.ts`: JWT con RS256, etiqueta, canal, vida y prioridad (D1, D6)
-- [ ] T010 [P] [US1] Test y `adapters/apns.ts`: JWT con ES256 sobre HTTP/2 (D1, D6)
-- [ ] T011 [US1] Tests y `application/send-due.ts`: toma lo que toca, comprueba, envía, pospone o borra; quita el móvil que ya no vale;
+- [X] T009 [P] [US1] Test y `adapters/fcm.ts`: JWT con RS256, etiqueta, canal, vida y prioridad (D1, D6)
+- [X] T010 [P] [US1] Test y `adapters/apns.ts`: JWT con ES256 sobre HTTP/2 (D1, D6)
+- [X] T011 [US1] Tests y `application/send-due.ts`: toma lo que toca, comprueba, envía, pospone o borra; quita el móvil que ya no vale;
   dos copias no envían dos veces; sin credenciales no hace nada (D3, D9, FR-007)
-- [ ] T012 [US1] Tests: mirada al llegar y nunca antes, mutua, segunda oportunidad a los dos y mensajes con un solo aviso (FR-005,
-  FR-008); dejar el pendiente en `modules/encounters` y `modules/chat` dentro de su transacción
-- [ ] T013 [US1] Tests: nada tras bloquear, denunciar, deshacer, dejar pasar, caducar, leer, quedar oculto o suspendido (FR-006)
-- [ ] T014 [US2] Tests y regla de la coincidencia en `domain/coincidence-notice.ts`: espera a la separación, agrupa, no repite en una
-  hora, no avisa de lo ya visto y espera si no se sabe (D5, FR-003); `known_*` al ver «Cerca»
-- [ ] T015 [US4] Tests y avisos de la cuenta: medida, respuesta, edad con su recordatorio a 2 días y foto decidida, también a quien
+- [X] T012 [US1] Tests: mirada al llegar y nunca antes, mutua, segunda oportunidad a los dos y mensajes con un solo aviso (FR-005,
+  FR-008); los triggers dejan el pendiente en la misma transacción
+- [X] T013 [US1] Tests: nada tras bloquear, denunciar, deshacer, dejar pasar, caducar, leer, quedar oculto o suspendido (FR-006)
+- [X] T014 [US2] Tests y regla de la coincidencia en `domain/coincidence-notice.ts`: espera a la separación, agrupa, no repite en una
+  hora, no avisa de lo ya visto y espera si no se sabe (D5, FR-003); verla en «Cerca» la borra
+- [X] T015 [US4] Tests y avisos de la cuenta: medida, respuesta, edad con su recordatorio a 2 días y foto decidida, también a quien
   está oculto o suspendido, en `modules/moderation`
-- [ ] T016 [US1] Retirar en los demás móviles lo ya leído (D7)
-- [ ] T017 Test de secreto: ningún envío, de ninguna clase, lleva nombre, texto, correo, foto, lugar ni motivo; ni los registros
+- [X] T016 [US1] Retirar en los demás móviles lo ya leído (D7)
+- [X] T017 Test de secreto: ningún envío, de ninguna clase, lleva nombre, texto, correo, foto, lugar ni motivo; ni los registros
   llevan el identificador (FR-002, FR-004, FR-012, SC-003)
-- [ ] T018 Revisión de código y de seguridad del servidor, `docs/arquitectura.md`, y primera pull request con la CI en verde
+- [X] T018 Revisión de código y de seguridad del servidor, `docs/arquitectura.md`, y primera pull request con la CI en verde
 
 ## Fase 4: App (historias 1, 2, 3 y 4)
 

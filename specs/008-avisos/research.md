@@ -35,6 +35,9 @@ qué se refiere y desde cuándo puede salir. Una revisión cada 2 segundos toma 
 comprobación (FR-007) usa las reglas que ya deciden quién ve a quién (`cards.isAllowed`): lo bloqueado, oculto, caducado o ya leído
 no sale.
 
+**Dónde se deja**: en triggers de la base de datos, como los borrados de la 006: una mirada, una pareja o un mensaje nacen por varias
+vías y ninguna puede olvidarse.
+
 **Descartado**: enviar en el momento, dentro de la petición (si Google tarda, tarda quien escribe; si falla, se pierde); una cola
 aparte (principio IX: PostgreSQL basta, con `for update skip locked` para varias copias).
 
@@ -45,11 +48,11 @@ hora. Así el aviso nunca se adelanta (FR-005) y la regla de esperar sigue en un
 
 ## D5. La coincidencia
 
-**Decisión**: al anotar una coincidencia nueva se prepara un aviso por persona, sin decir de quién, para 15 minutos después. Al
-tocarle, se miran las coincidencias que esa persona no ha visto: si hay alguna con quien ya no está, sale; si sigue con todas, se
-mira otra vez un minuto después, hasta que caducan. Sin saberlo (Valkey caído), espera, como en la 004 y la 006.
+**Decisión**: cada coincidencia nueva deja un pendiente para cada una de las dos, para 15 minutos después. Cada minuto se mira
+quiénes siguen juntas y a esas se les vuelve a contar desde cero, como en la 006. El que sale cuenta por todas las que esa persona
+tiene sin ver y separadas. Sin saberlo (Valkey caído), espera.
 
-- **Vista**: `coincidence` guarda si cada una la ha visto ya en «Cerca» o ha recibido el aviso.
+- **Vista**: verla en «Cerca» borra su pendiente.
 - **Agrupar**: después de uno, el siguiente espera al menos una hora. En una fiesta no suena por cada persona.
 - **Límite conocido**: si me separo de una persona mientras otra nueva sigue a mi lado, llega el aviso de la primera. No dice de
   quién es, y dentro de «Cerca» están las dos, como ahora.
@@ -62,8 +65,8 @@ guarda como mucho 4 grupos distintos para un móvil apagado, así que en ese cas
 
 ## D7. Retirar un aviso ya leído
 
-**Decisión**: al leer una conversación o abrir una lista, la app quita sus avisos en ese móvil. A los demás móviles de la persona les
-llega un envío silencioso que lo quita. En iPhone los silenciosos no están garantizados: se quita al abrir la app.
+**Decisión**: al leer una conversación o abrir una lista, la app quita sus avisos en ese móvil. El servidor sabe cuáles habían salido
+y manda un envío silencioso que los quita de los demás. En iPhone los silenciosos no están garantizados: se quita al abrir la app.
 
 ## D8. El permiso
 

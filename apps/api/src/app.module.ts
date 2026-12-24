@@ -7,6 +7,7 @@ import { EncountersModule } from './modules/encounters/encounters.module';
 import { HealthModule } from './modules/health/health.module';
 import { IdentityModule } from './modules/identity/identity.module';
 import { ModerationModule } from './modules/moderation/moderation.module';
+import { NoticesModule } from './modules/notices/notices.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { ValkeyModule } from './valkey/valkey.module';
 
@@ -35,6 +36,7 @@ export function appModule(config: Config): DynamicModule {
       EncountersModule,
       ChatModule,
       ModerationModule,
+      NoticesModule,
       AccountModule,
     ],
   };

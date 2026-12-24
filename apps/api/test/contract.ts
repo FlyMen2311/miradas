@@ -12,6 +12,7 @@ const CONTRACTS = [
   '005-chat-contactos/contracts/chat.openapi.yaml',
   '006-segunda-oportunidad/contracts/marks.openapi.yaml',
   '007-seguridad-moderacion/contracts/safety.openapi.yaml',
+  '008-avisos/contracts/notices.openapi.yaml',
 ];
 
 /** Approved and still to be written; empty when spec 007 is finished. */

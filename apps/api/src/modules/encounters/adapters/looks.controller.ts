@@ -14,6 +14,7 @@ import type { FastifyReply } from 'fastify';
 import { ErrorDto } from '../../../error.dto';
 import { SessionGuard, UserId } from '../../identity/session.guard';
 import { InGoodStanding, WithRules } from '../../identity/standing';
+import { SeenNotices } from '../../notices/application/seen-notices';
 import { AnswerLook } from '../application/answer-look';
 import { SeeLooks } from '../application/see-looks';
 import { isUuid } from '../domain/visibility';
@@ -28,6 +29,7 @@ export class LooksController {
   constructor(
     private readonly looks: SeeLooks,
     private readonly answer: AnswerLook,
+    private readonly notices: SeenNotices,
   ) {}
 
   @Get()
@@ -43,8 +45,14 @@ export class LooksController {
   @After()
   @ApiResponse({ status: 200, type: PeopleDto })
   @ApiResponse({ status: 400, type: ErrorDto })
-  received(@UserId() userId: string, @Query('after') after?: unknown): Promise<PeopleDto> {
-    return this.looks.received(userId, pageAfter(after));
+  async received(@UserId() userId: string, @Query('after') after?: unknown): Promise<PeopleDto> {
+    const page = await this.looks.received(userId, pageAfter(after));
+    await this.notices.execute(
+      userId,
+      ['look'],
+      page.people.map(({ id }) => id),
+    );
+    return page;
   }
 
   @Get('received/:id/photo')
@@ -145,5 +153,6 @@ export class LooksController {
   @ApiResponse({ status: 404, type: ErrorDto })
   async see(@UserId() userId: string, @Param('id') id: string): Promise<void> {
     if (!isUuid(id) || !(await this.looks.see(userId, id))) throw notFound();
+    await this.notices.execute(userId, ['mutual', 'again'], [id]);
   }
 }

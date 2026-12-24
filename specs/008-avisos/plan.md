@@ -16,7 +16,7 @@ registra el móvil al dar permiso, abre la pantalla que toca y deja elegir qué 
 
 - **Lenguaje y base**: los de las specs anteriores.
 - **Dependencias nuevas**: `expo-notifications` en la app (MIT), que en Android trae Firebase Cloud Messaging. Ninguna en el servidor.
-- **Datos**: tres tablas y dos columnas. Ningún servicio nuevo que arrancar.
+- **Datos**: tres tablas. Ningún servicio nuevo que arrancar.
 - **Servicios de fuera**: FCM de Google y APNs de Apple, gratuitos.
 - **Pruebas**: Vitest; Testcontainers; un FCM y un APNs de mentira, locales; Maestro.
 - **Permisos nuevos**: ninguno; el de avisos ya se pedía para «visible».

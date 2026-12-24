@@ -86,6 +86,9 @@ services:
       APPLE_TEAM_ID: ${APPLE_TEAM_ID:-}
       APPLE_KEY_ID: ${APPLE_KEY_ID:-}
       APPLE_PRIVATE_KEY: ${APPLE_PRIVATE_KEY:-}
+      FCM_SERVICE_ACCOUNT: ${FCM_SERVICE_ACCOUNT:-}
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_PRIVATE_KEY: ${APNS_PRIVATE_KEY:-}
     # Only this machine by default; MIRADAS_API_BIND=0.0.0.0 lets a phone on the same network reach it (research D7).
     ports:
       - "${MIRADAS_API_BIND:-127.0.0.1}:3100:3100"

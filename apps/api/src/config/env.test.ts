@@ -1,3 +1,4 @@
+import { generateKeyPairSync } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import { loadConfig } from './env';
 
@@ -24,6 +25,9 @@ describe('loadConfig', () => {
       HOST: '127.0.0.1',
       S3_REGION: 'us-east-1',
       MODELS_DIR: 'models',
+      FCM_URL: 'https://fcm.googleapis.com',
+      GOOGLE_TOKEN_URL: 'https://oauth2.googleapis.com/token',
+      APNS_URL: 'https://api.push.apple.com',
     });
   });
 
@@ -107,5 +111,38 @@ describe('the keys of Google and Apple', () => {
 
   it('go together for Apple', () => {
     expect(() => load({ APPLE_BUNDLE_ID: 'app.miradas' })).toThrow('APPLE_');
+  });
+
+  it('read the account for notices, and never say what a wrong one had', () => {
+    const { privateKey } = generateKeyPairSync('rsa', {
+      modulusLength: 2048,
+      privateKeyEncoding: { type: 'pkcs8', format: 'pem' },
+      publicKeyEncoding: { type: 'spki', format: 'pem' },
+    });
+    const file = { project_id: 'p', client_email: 'a@b', private_key: privateKey };
+    expect(load({ FCM_SERVICE_ACCOUNT: JSON.stringify(file) }).FCM_SERVICE_ACCOUNT).toEqual({
+      projectId: 'p',
+      email: 'a@b',
+      privateKey,
+    });
+    expect(load({ FCM_SERVICE_ACCOUNT: '' }).FCM_SERVICE_ACCOUNT).toBeUndefined();
+    for (const wrong of [
+      '{"private_key": "secreto',
+      JSON.stringify({ ...file, private_key: 'secreto' }),
+    ]) {
+      let said = '';
+      try {
+        load({ FCM_SERVICE_ACCOUNT: wrong });
+      } catch (error) {
+        said = String(error);
+      }
+      expect(said).toContain('FCM_SERVICE_ACCOUNT');
+      expect(said).not.toContain('secreto');
+    }
+  });
+
+  it('go together for the notices of Apple', () => {
+    expect(() => load({ APNS_KEY_ID: 'K' })).toThrow('APNS_');
+    expect(() => load({ APNS_KEY_ID: 'K', APNS_PRIVATE_KEY: 'k' })).toThrow('APNS_');
   });
 });
