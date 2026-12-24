@@ -11,9 +11,9 @@
 
 ## Emulador
 
-- [ ] La explicación antes del permiso, negarla y darla después desde el perfil.
-- [ ] Los tres interruptores, y que se conservan.
-- [ ] Tocar un aviso con la app cerrada y en segundo plano.
+- [x] La explicación antes del permiso, negarla y darla después desde el perfil.
+- [x] Los tres interruptores, y que se conservan.
+- [x] Tocar un aviso con la app cerrada y en segundo plano.
 - [ ] Letra del sistema al máximo, pantalla corta y modo oscuro.
 
 ## Firebase

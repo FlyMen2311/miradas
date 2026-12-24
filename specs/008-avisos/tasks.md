@@ -53,7 +53,7 @@ el test va antes que el código. Las rutas sin prefijo son de `apps/api/`.
 - [X] T022 [US1] Test y abrir la pantalla de cada aviso, con la app cerrada, en segundo plano o sin sesión (FR-009, SC-002)
 - [X] T023 [US1] Con la app abierta no se enseña; al leer, se quita del móvil, también en segundo plano (D7)
 - [X] T024 [US3] Los tres interruptores en el perfil y el paso a los ajustes del móvil si están bloqueados (FR-011)
-- [ ] T025 [US1] Recorridos en `.maestro/` con el permiso negado, la explicación y las preferencias, y en `run-e2e.sh`
+- [X] T025 [US1] Recorridos en `.maestro/` con el permiso negado, la explicación y las preferencias, y en `run-e2e.sh`
 
 ## Fase 5: Cierre
 
@@ -61,8 +61,8 @@ el test va antes que el código. Las rutas sin prefijo son de `apps/api/`.
 - [ ] T027 Con Firebase de verdad, en el emulador: cada aviso con la app cerrada, 10 mensajes en uno y los tiempos de SC-001, SC-002 y
   SC-004
 - [ ] T028 Letra al máximo, modo oscuro, lector de pantalla, contraste y 44 puntos (SC-006); movimiento reducido
-- [ ] T029 Revisión de código y de seguridad de la app; que nada se use para publicidad (FR-014)
-- [ ] T030 [P] `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`
+- [X] T029 Revisión de código y de seguridad de la app; que nada se use para publicidad (FR-014)
+- [X] T030 [P] `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`
 - [ ] T031 `pnpm check`, `HANDOFF.md`, hoja de ruta y segunda pull request con la CI en verde
 
 ## Orden

@@ -15,7 +15,7 @@ type Following = { notice: Notice; onLocation: (location: Location.LocationObjec
  */
 let following: Following | undefined;
 
-// Defined as the app loads: the system may call it before any screen exists.
+// Defined as the app loads (index.js): the system may call it without any screen.
 TaskManager.defineTask<{ locations: Location.LocationObject[] }>(TASK, async ({ data, error }) => {
   if (!following) return stopLocations();
   // The system may have drawn the notification again without it.
