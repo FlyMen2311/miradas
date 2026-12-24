@@ -78,6 +78,7 @@
      T018) en `feat/008-servidor`, PR #42. App escrita (T019 a T024 y T026) en `feat/008-app`: 179 tests, tipos, lint y
      arquitectura en verde (2026-12-24). **Sigue**: T025, los recorridos en el emulador; T028 a T031, y la segunda pull request.
      T027 espera los dos archivos de Firebase del propietario (`specs/008-avisos/firebase.md`), que no van en el repositorio.
+     El propietario ha pedido hacerlo al final (2026-12-24): no volver a pedirlo hasta que lo demás esté terminado.
      El propietario aprobó fusionar cada pull request cuando esté entera en verde.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.

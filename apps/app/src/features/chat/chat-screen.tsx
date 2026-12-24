@@ -1,5 +1,5 @@
 import type { Chat } from '@miradas/api-client';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
 import ArrowLeft from 'lucide-react-native/icons/arrow-left';
 import UserRoundX from 'lucide-react-native/icons/user-round-x';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -37,18 +37,19 @@ const SafeAreaView = withUniwind(NativeSafeAreaView);
 
 /** The chat of two who have looked at each other (specs/005-chat-contactos). */
 export function ChatScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, from } = useLocalSearchParams<{ id: string; from?: string }>();
   // Another chat is another screen: nothing of the one before stays.
-  return <OneChat key={id} id={id} />;
+  return <OneChat key={id} id={id} fromNotice={from === 'notice'} />;
 }
 
-function OneChat({ id }: { id: string }) {
+function OneChat({ id, fromNotice }: { id: string; fromNotice: boolean }) {
   useSeen(`message:${id}`);
   const { t } = useTranslation();
   const router = useRouter();
   const { thread, state, chat, lost, load } = useChat(id);
   const [left, setLeft] = useState(false);
   const [ending, setEnding] = useState(false);
+  const opened = chat !== undefined;
   const typing = useKeyboard();
   const acting = useActing(() => setLeft(true));
 
@@ -68,6 +69,8 @@ function OneChat({ id }: { id: string }) {
 
   if (acting.screen) return acting.screen;
   if (left) return null;
+  // Ended since the notice was sent: the list, without saying what has happened (spec 008).
+  if (state.status === 'gone' && fromNotice && !opened) return <Redirect href="/miradas" />;
   if (state.status === 'gone') {
     return (
       <FormScreen title={t('chat.gone.title')}>

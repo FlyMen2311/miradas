@@ -17,7 +17,7 @@ export function opens(data: unknown): Href | null {
       return '/miradas';
     case 'message':
       return typeof chat === 'string' && UUID.test(chat)
-        ? { pathname: '/miradas/[id]', params: { id: chat } }
+        ? { pathname: '/miradas/[id]', params: { id: chat, from: 'notice' } }
         : '/miradas';
     case 'coincidence':
       return '/cerca';

@@ -117,6 +117,9 @@ flow notice-message
 adb shell input keyevent 3
 touch_notice coincidence
 flow notice-coincidence
+adb shell input keyevent 3
+touch_notice message 00000000-0000-4000-8000-000000000000
+flow notice-ended
 wait "$dora" || { cat "$out/dora.log" >&2; exit 1; }
 flow chat-end
 # Spec 006. Eva marks this person too, and they meet again: the database says so, and the real clock of the server tells

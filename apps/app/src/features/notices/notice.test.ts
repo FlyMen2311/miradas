@@ -10,7 +10,7 @@ describe('touching a notice', () => {
     expect(opens({ kind: 'account' })).toBe('/perfil');
     expect(opens({ kind: 'message', chat })).toEqual({
       pathname: '/miradas/[id]',
-      params: { id: chat },
+      params: { id: chat, from: 'notice' },
     });
   });
 
