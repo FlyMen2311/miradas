@@ -11,6 +11,7 @@ import type { NearbyList, NearbyState } from '@/features/nearby/nearby-state';
 import { Pager, useCurrent } from '@/features/nearby/pager';
 import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
+import { useSeen } from '@/features/notices/use-notices';
 import { MeScreen } from '@/features/register/me-screen';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
@@ -28,6 +29,7 @@ export function LooksScreen() {
 }
 
 function Lists() {
+  useSeen('look');
   const { t } = useTranslation();
   const lists = useLists();
   const acting = useActing(({ id }) => {

@@ -45,24 +45,24 @@ el test va antes que el código. Las rutas sin prefijo son de `apps/api/`.
 
 ## Fase 4: App (historias 1, 2, 3 y 4)
 
-- [ ] T019 `expo-notifications` en `apps/app`, icono, canales y `google-services.json` desde fuera del repositorio; sin él, compila y
+- [X] T019 `expo-notifications` en `apps/app`, icono, canales y `google-services.json` desde fuera del repositorio; sin él, compila y
   funciona
-- [ ] T020 [US3] Test y `features/notices/`: cuándo explicar y pedir el permiso, una sola vez, junto al de «visible» (FR-010, FR-013)
-- [ ] T021 [US3] Registrar el móvil al dar permiso, al abrir y al cambiar de identificador; olvidarlo al cerrar sesión, también en
+- [X] T020 [US3] Test y `features/notices/`: cuándo explicar y pedir el permiso, una sola vez, junto al de «visible» (FR-010, FR-013)
+- [X] T021 [US3] Registrar el móvil al dar permiso, al abrir y al cambiar de identificador; olvidarlo al cerrar sesión, también en
   Firebase
-- [ ] T022 [US1] Test y abrir la pantalla de cada aviso, con la app cerrada, en segundo plano o sin sesión (FR-009, SC-002)
-- [ ] T023 [US1] Con la app abierta no se enseña; al leer, se quita del móvil, también en segundo plano (D7)
-- [ ] T024 [US3] Los tres interruptores en el perfil y el paso a los ajustes del móvil si están bloqueados (FR-011)
-- [ ] T025 [US1] Recorridos en `.maestro/` con el permiso negado, la explicación y las preferencias, y en `run-e2e.sh`
+- [X] T022 [US1] Test y abrir la pantalla de cada aviso, con la app cerrada, en segundo plano o sin sesión (FR-009, SC-002)
+- [X] T023 [US1] Con la app abierta no se enseña; al leer, se quita del móvil, también en segundo plano (D7)
+- [X] T024 [US3] Los tres interruptores en el perfil y el paso a los ajustes del móvil si están bloqueados (FR-011)
+- [X] T025 [US1] Recorridos en `.maestro/` con el permiso negado, la explicación y las preferencias, y en `run-e2e.sh`
 
 ## Fase 5: Cierre
 
-- [ ] T026 `specs/008-avisos/firebase.md` con los pasos para el propietario
+- [X] T026 `specs/008-avisos/firebase.md` con los pasos para el propietario
 - [ ] T027 Con Firebase de verdad, en el emulador: cada aviso con la app cerrada, 10 mensajes en uno y los tiempos de SC-001, SC-002 y
   SC-004
-- [ ] T028 Letra al máximo, modo oscuro, lector de pantalla, contraste y 44 puntos (SC-006); movimiento reducido
-- [ ] T029 Revisión de código y de seguridad de la app; que nada se use para publicidad (FR-014)
-- [ ] T030 [P] `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`
+- [X] T028 Letra al máximo, modo oscuro, lector de pantalla, contraste y 44 puntos (SC-006); movimiento reducido
+- [X] T029 Revisión de código y de seguridad de la app; que nada se use para publicidad (FR-014)
+- [X] T030 [P] `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`
 - [ ] T031 `pnpm check`, `HANDOFF.md`, hoja de ruta y segunda pull request con la CI en verde
 
 ## Orden

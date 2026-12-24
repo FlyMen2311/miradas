@@ -81,6 +81,7 @@ notices() {
 ) &
 gps=$!
 flow visibility
+flow notices
 # Closed, and then with the phone locked: it goes on (FR-020).
 close_app
 # Stories 2 to 4: other people come to the same place, while the phone is locked and after. Cleo and Dora are for specs 004 and 005.
@@ -105,6 +106,25 @@ until grep -q "has met" "$out/dora.log" || ! kill -0 "$dora" 2> /dev/null; do sl
 flow answer
 flow look
 flow chat
+# Spec 008, FR-009: what Android does when a notice is touched, which is to open the app with what Google brought.
+to_background() {
+  adb shell input keyevent 3
+  # Until it has left, Android gives it the notice and then goes on to the home screen.
+  sleep 3
+}
+touch_notice() {
+  adb shell am start -W -n app.miradas/.MainActivity --es google.message_id "e2e-$(date +%s)" --es kind "$1" ${2:+--es chat "$2"}
+}
+cleo=$(sql "select id from mutual where (select user_id from profile where name = 'Cleo') in (person_a, person_b)")
+close_app
+touch_notice message "${cleo:?there is no mutual look with Cleo}"
+flow notice-message
+to_background
+touch_notice coincidence
+flow notice-coincidence
+to_background
+touch_notice message 00000000-0000-4000-8000-000000000000
+flow notice-ended
 wait "$dora" || { cat "$out/dora.log" >&2; exit 1; }
 flow chat-end
 # Spec 006. Eva marks this person too, and they meet again: the database says so, and the real clock of the server tells

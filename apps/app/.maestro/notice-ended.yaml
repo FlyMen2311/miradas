@@ -1,0 +1,7 @@
+# Spec 008, edge case: the notice of a chat that is over opens the list, and does not say what has happened.
+appId: app.miradas
+---
+- extendedWaitUntil:
+    visible: "Os habéis mirado"
+    timeout: 15000
+- assertNotVisible: "Esta conversación ya no está disponible"

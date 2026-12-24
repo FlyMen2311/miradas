@@ -9,6 +9,7 @@ import { chats } from '@/features/chat/chats';
 import { nearby } from '@/features/nearby/nearby';
 import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
+import { useSeen } from '@/features/notices/use-notices';
 import { PrivatePhoto } from '@/features/photo/private-photo';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
@@ -25,6 +26,7 @@ export function MutualScreen() {
 const known = () => (chats.state.status === 'ready' ? chats.state.people : undefined);
 
 function Both({ person }: { person: MutualPerson }) {
+  useSeen('mutual', 'again');
   const { t } = useTranslation();
   const router = useRouter();
   const [gone, setGone] = useState(false);

@@ -255,7 +255,7 @@
       "ask": {
         "title": "Para saber quién está cerca",
         "body": "Usamos tu ubicación solo mientras eres visible, también con el móvil bloqueado, para saber con quién coincides. Nadie ve dónde estás, ni en un mapa ni a qué distancia. Tus posiciones se borran en 15 minutos como máximo. Te recomendamos no hacerte visible en casa.",
-        "note": "Ahora tu móvil te pedirá permiso. Elige la ubicación precisa. En Android también te pediremos mostrar un aviso mientras seas visible.",
+        "note": "Ahora tu móvil te pedirá permiso. Elige la ubicación precisa.",
         "action": "Continuar"
       },
       "denied": {
@@ -599,6 +599,7 @@
       }
     },
     "help": {
+      "notices": "Avisos",
       "age": "Demostrar mi edad",
       "measures": "Avisos y medidas",
       "rules": "Normas",
@@ -615,5 +616,32 @@
       "over": "Ese código ha caducado."
     },
     "refused": "Mientras revisamos tu perfil no puedes hacerlo."
+  },
+  "notices": {
+    "title": "Avisos",
+    "ask": {
+      "title": "¿Te avisamos?",
+      "body": "Cuando alguien te mire, te escriba o hayáis coincidido, aunque tengas la app cerrada.",
+      "private": "En la pantalla solo se lee que hay algo nuevo. Nunca quién, ni qué te ha escrito, ni dónde.",
+      "who": "Los reparte Google en Android y Apple en iPhone. No ven nombres ni mensajes.",
+      "note": "Tu móvil te pedirá permiso. Sirve también para el aviso fijo de que eres visible.",
+      "yes": "Sí, avísame",
+      "no": "Ahora no"
+    },
+    "body": "Elige de qué quieres enterarte con la app cerrada. Lo que pasa con tu cuenta se avisa siempre.",
+    "looks": "Miradas",
+    "messages": "Mensajes",
+    "coincidences": "Coincidencias",
+    "looksHint": "Cuando te miran, os habéis mirado o volvéis a cruzaros",
+    "messagesHint": "Cuando te escriben",
+    "coincidencesHint": "Cuando has coincidido con alguien, después de separaros",
+    "account": "Tu cuenta",
+    "blocked": "Tu móvil no deja que Miradas te avise.",
+    "allow": "Activar avisos",
+    "settings": "Abrir los ajustes",
+    "failed": "No se ha podido guardar. Inténtalo otra vez.",
+    "unread": "No hemos podido leer lo que tenías elegido.",
+    "again": "Reintentar",
+    "close": "Volver"
   }
 }

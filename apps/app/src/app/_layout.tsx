@@ -14,6 +14,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useSignedIn } from '@/features/auth/use-signed-in';
 import { useLiveOf } from '@/features/live/use-live';
 import { useLooksOf } from '@/features/looks/looks';
+import { useNoticesOf } from '@/features/notices/use-notices';
 import { useStandingOf } from '@/features/standing/standing';
 import { StandingGate } from '@/features/standing/standing-gate';
 import { useVisibilityOf } from '@/features/visibility/use-visibility';
@@ -35,7 +36,8 @@ export default function RootLayout() {
   useStandingOf(signedIn);
   useLiveOf(signedIn);
   useLooksOf(signedIn);
-  const ready = (loaded || error) && signedIn !== undefined;
+  const ready = Boolean(loaded || error) && signedIn !== undefined;
+  useNoticesOf(signedIn, ready);
 
   useEffect(() => {
     // Without the fonts the app still opens, in the system font: better than staying on the splash screen.

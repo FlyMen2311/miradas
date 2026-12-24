@@ -4,6 +4,7 @@ appId: app.miradas
 - launchApp:
     permissions:
       location: deny
+      notifications: deny
 - extendedWaitUntil:
     visible: "Ahora no hay nadie"
     timeout: 15000
@@ -31,9 +32,13 @@ appId: app.miradas
     visible: "While using the app"
     timeout: 15000
 - tapOn: "While using the app"
-- tapOn:
-    text: "Allow"
-    optional: true
+# Spec 008, FR-010: our own question goes before the system's, and saying no takes nothing away.
+- extendedWaitUntil:
+    visible: "¿Te avisamos\\?"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Ahora no"
+- tapOn: "Ahora no"
 - extendedWaitUntil:
     visible: "¿Cuánto rato?"
     timeout: 15000

@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Sections } from '@/features/looks/sections';
 import { MarksScreen } from '@/features/marks/marks-screen';
+import { NoticeSettingsScreen } from '@/features/notices/settings-screen';
 import { OwnPhoto } from '@/features/photo/own-photo';
 import { PhotoNote } from '@/features/photo/photo-note';
 import { PhotoScreen } from '@/features/photo/photo-screen';
@@ -40,7 +41,14 @@ const QUESTIONS = {
   ageRange: AgeRangeQuestion,
 };
 type Editing =
-  keyof typeof QUESTIONS | 'secondChance' | 'withdraw' | 'photo' | 'measures' | 'code' | null;
+  | keyof typeof QUESTIONS
+  | 'secondChance'
+  | 'withdraw'
+  | 'photo'
+  | 'measures'
+  | 'code'
+  | 'notices'
+  | null;
 
 export function ProfileScreen() {
   return <MeScreen>{(me, { replace }) => <Answers me={me} onSaved={replace} />}</MeScreen>;
@@ -70,6 +78,7 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
     );
   }
   if (editing === 'measures') return <MeasuresScreen onClose={() => setEditing(null)} />;
+  if (editing === 'notices') return <NoticeSettingsScreen onClose={() => setEditing(null)} />;
   if (editing === 'code') return <ModerationCodeScreen onClose={() => setEditing(null)} />;
   if (editing === 'withdraw') {
     return <Withdraw onDone={done} onCancel={() => setEditing(null)} />;
@@ -157,7 +166,11 @@ function Answers({ me, onSaved }: { me: Me; onSaved: (me: Me) => void }) {
           </Springy>
         ))}
       </GlassPanel>
-      <HelpRows onMeasures={() => setEditing('measures')} onCode={() => setEditing('code')} />
+      <HelpRows
+        onNotices={() => setEditing('notices')}
+        onMeasures={() => setEditing('measures')}
+        onCode={() => setEditing('code')}
+      />
       {me.seeks && (
         <Button
           kind="quiet"

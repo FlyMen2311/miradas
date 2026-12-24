@@ -90,6 +90,12 @@ Bienvenida; registro en tres pasos (a quién conocer y edades, nacionalidades, s
 Cerca; perfil, con mirada a una foto o a una respuesta concreta; mirada enviada; Miradas; os habéis mirado; chat;
 preferencias. Cada spec construye las suyas y añade los estados vacío, cargando y error, que el lienzo no muestra.
 
+## Interruptores
+
+`ui/toggle.tsx`, para algo que se enciende o se apaga y se guarda al tocarlo. Toda la fila se toca, con el nombre y una línea que
+dice qué cambia. Encendido se distingue por el lado y por el relleno, no solo por el color. Para elegir entre opciones y
+confirmar después, `ui/choice.tsx`.
+
 ## Fotos
 
 Las del lienzo son de Pexels, con su licencia, y solo para las maquetas. No entran en el repositorio ni en la app.

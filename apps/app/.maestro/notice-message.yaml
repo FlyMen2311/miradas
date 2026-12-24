@@ -1,0 +1,11 @@
+# Spec 008, FR-009: run-e2e.sh has just touched the notice of a message of Cleo's, with the app closed.
+appId: app.miradas
+---
+- extendedWaitUntil:
+    visible: "Empieza tú: di hola a Cleo.*"
+    timeout: 30000
+# Back to the app, not out of it.
+- tapOn: "Volver"
+- extendedWaitUntil:
+    visible: "Perfil"
+    timeout: 15000
