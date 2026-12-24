@@ -46,7 +46,8 @@ Pendiente.
 
 ## T045: SC-001, de una copia limpia a la API en marcha
 
-- **Fecha**: 2026-12-21. **Resultado**: parcial.
-- Clon nuevo de la rama, pasos de «Arrancar» de `docs/instalacion.md`: 85 s hasta `{"status":"ok"}`.
-- Con cachés: mise ya tenía las herramientas, pnpm su almacén y Docker las imágenes base. Falta medirlo en un ordenador
-  sin nada instalado.
+- **Fecha**: 2026-12-24. **Resultado**: cumple, muy por debajo de 10 minutos.
+- Copia de GitHub en este ordenador, sin paquetes guardados y construyendo la API desde cero: 87 s hasta `{"status":"ok"}`.
+  mise ya tenía las herramientas y Docker las imágenes base.
+- Máquina limpia de la CI (trabajo `stack`), con las imágenes base por descargar: 80 s de `docker compose up --build --wait`.
+- Sin medir: la descarga de las herramientas de mise (1,1 GB), que no hacen falta para arrancar el servidor.
