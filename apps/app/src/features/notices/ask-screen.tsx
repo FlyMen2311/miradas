@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
-import { GlassPanel } from '@/ui/glass-panel';
 import { Text } from '@/ui/text';
 import { askPermission, register, setAsked } from './phone';
 
@@ -23,10 +22,8 @@ export function AskNoticesScreen({ onDone }: { onDone: () => void }) {
   };
   return (
     <FormScreen title={t('notices.ask.title')} body={t('notices.ask.body')}>
-      <GlassPanel className="gap-3 p-5">
-        <Text variant="strong">{t('notices.ask.private')}</Text>
-        <Text variant="muted">{t('notices.ask.who')}</Text>
-      </GlassPanel>
+      <Text variant="strong">{t('notices.ask.private')}</Text>
+      <Text variant="muted">{t('notices.ask.who')}</Text>
       <Text variant="muted">{t('notices.ask.note')}</Text>
       <View className="gap-3">
         <Button label={t('notices.ask.yes')} disabled={busy} onPress={() => void answer(true)} />

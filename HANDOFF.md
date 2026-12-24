@@ -77,7 +77,8 @@
    - **Spec 008** (`specs/008-avisos/`), avisos: spec y plan aprobados (2026-12-24), 31 tareas. Servidor hecho (T001 a
      T018) en `main` (PR #42). App escrita (T019 a T024 y T026) en `feat/008-app`: 179 tests, tipos, lint y
      arquitectura en verde (2026-12-24). Los recorridos
-     pasan en el emulador (T025). **Sigue**: T028 (letra grande y modo oscuro) y la pull request de la app con la CI en verde.
+     pasan en el emulador (T025). **Sigue**: la pull
+     request de la app con la CI en verde (T031), y después la spec 009.
      T027 espera los dos archivos de Firebase del propietario (`specs/008-avisos/firebase.md`), que no van en el repositorio.
      El propietario ha pedido hacerlo al final (2026-12-24): no volver a pedirlo hasta que lo demás esté terminado.
      El propietario aprobó fusionar cada pull request cuando esté entera en verde.
