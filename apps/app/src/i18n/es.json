@@ -83,6 +83,7 @@
     "back": "Volver al inicio"
   },
   "question": {
+    "place": "Pregunta {{at}} de {{of}}",
     "continue": "Continuar",
     "name": {
       "title": "¿Cómo te llamas?",

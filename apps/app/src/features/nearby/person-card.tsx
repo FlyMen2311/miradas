@@ -12,7 +12,7 @@ export type Shown = Person & { marked?: boolean };
 export type From = 'nearby' | 'looks/received' | 'looks/sent' | 'looks/mutual';
 
 /** What the title, the button, the actions with their names and the menu take: all of it in sight without scrolling. */
-const AROUND = 415;
+const AROUND = 425;
 const SHORTEST = 240;
 const MARGINS = 48;
 

@@ -6,6 +6,7 @@ import { withUniwind } from 'uniwind';
 import { EdgeFade, FADE } from './edge-fade';
 import { GlassPanel, GlassScreen } from './glass-panel';
 import { hiddenContent } from './hidden-content';
+import { Progress } from './progress';
 import { Rise } from './rise';
 import { Text } from './text';
 
@@ -67,6 +68,7 @@ export function FormScreen({
           </ScrollView>
         </KeyboardAvoidingView>
         <EdgeFade side="top" shown={above} />
+        <Progress />
         <View>
           <EdgeFade side="bottom" shown={below} />
           {footer}

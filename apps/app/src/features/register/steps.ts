@@ -5,6 +5,23 @@ import type { Me } from '@miradas/api-client';
 export type Step =
   'birthDate' | 'name' | 'gender' | 'seeks' | 'ageRange' | 'secondChance' | 'photo' | 'done';
 
+/** In the order they are asked. */
+const ASKED = [
+  'birthDate',
+  'name',
+  'gender',
+  'seeks',
+  'ageRange',
+  'secondChance',
+  'photo',
+] as const satisfies readonly Step[];
+
+/** Which question this is, and of how many. */
+export const placeOf = (step: Exclude<Step, 'done'>) => ({
+  at: ASKED.indexOf(step) + 1,
+  of: ASKED.length,
+});
+
 export const GENDERS = ['woman', 'man', 'non_binary'] as const;
 export type Gender = (typeof GENDERS)[number];
 
