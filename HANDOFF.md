@@ -80,9 +80,12 @@
      T027 espera los dos archivos de Firebase del propietario (`specs/008-avisos/firebase.md`), que no van en el repositorio.
      El propietario ha pedido hacerlo al final (2026-12-24): no volver a pedirlo hasta que lo demás esté terminado.
      El propietario aprobó fusionar cada pull request cuando esté entera en verde.
-   - **Pulido** (rama `feat/pulido`, 2026-12-24): bordes difuminados, «Miradas» vacía, «Mirar a…», «¿Cuánto rato?», registro
-     con progreso y apertura; reglas en `docs/diseno.md`. 185 tests, tipos, lint y arquitectura en verde, y todos los recorridos en
-     el emulador. **Falta**: el visto bueno del propietario para fusionarla. El propietario ha pedido (2026-12-24) pulir y terminar
-     todo antes del lanzamiento: la 009 y Firebase, lo último; no empezar su spec hasta que lo diga.
+   - **Pulido** (2026-12-24): la primera tanda está en `main` (PR #44, aprobada por el propietario): bordes difuminados,
+     «Miradas» vacía, «Mirar a…», «¿Cuánto rato?», registro con progreso y apertura; reglas en `docs/diseno.md`.
+     La segunda está en `feat/pulido-2`: aire en los botones de dos líneas y vista previa de la foto. Con la letra
+     al máximo se ha mirado toda la app menos «Avisos» y moderación, ya vistas en sus specs. **Falta** su pull request y el
+     permiso del propietario para fusionarla.
+   - El propietario ha pedido (2026-12-24) pulir y terminar todo antes del lanzamiento: la 009 y Firebase, lo último.
+     No empezar la spec 009 hasta que lo diga.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
