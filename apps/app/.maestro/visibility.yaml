@@ -4,6 +4,7 @@ appId: app.miradas
 - launchApp:
     permissions:
       location: deny
+      notifications: deny
 - extendedWaitUntil:
     visible: "Ahora no hay nadie"
     timeout: 15000

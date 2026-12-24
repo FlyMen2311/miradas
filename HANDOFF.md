@@ -75,7 +75,9 @@
      modera, y medir el acierto del filtro con `measure-filter`. 530 tests de la API y 175 de la app.
      `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.
    - **Spec 008** (`specs/008-avisos/`), avisos: spec y plan aprobados (2026-12-24), 31 tareas. Servidor hecho (T001 a
-     T018) en `feat/008-servidor`. **Sigue**: la app (T019 a T031) en `feat/008-app`. El propietario aprobó fusionar cada pull request cuando esté entera en
-     verde. T027 necesita su proyecto de Firebase; hasta entonces se prueba con un servicio de mentira.
+     T018) en `feat/008-servidor`, PR #42. App escrita (T019 a T024 y T026) en `feat/008-app`: 179 tests, tipos, lint y
+     arquitectura en verde (2026-12-24). **Sigue**: T025, los recorridos en el emulador; T028 a T031, y la segunda pull request.
+     T027 espera los dos archivos de Firebase del propietario (`specs/008-avisos/firebase.md`), que no van en el repositorio.
+     El propietario aprobó fusionar cada pull request cuando esté entera en verde.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
