@@ -47,7 +47,7 @@ export function RegisterScreen() {
             <PhotoScreen me={me} onSaved={replace}>
               {/* The answers can be looked over and changed before the last step. */}
               <Button
-                kind="secondary"
+                kind="quiet"
                 label={t('profile.open')}
                 onPress={() => router.push('/perfil')}
               />

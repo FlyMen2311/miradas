@@ -1,4 +1,6 @@
 import { type Me, putPhoto } from '@miradas/api-client';
+import Camera from 'lucide-react-native/icons/camera';
+import Images from 'lucide-react-native/icons/images';
 import { type ReactNode, useEffect, useReducer } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Image, Linking, View } from 'react-native';
@@ -95,8 +97,13 @@ export function PhotoScreen({
         </View>
       ) : (
         <View className="gap-3">
-          <Button label={t('photo.camera')} onPress={() => pick('camera')} />
-          <Button kind="secondary" label={t('photo.gallery')} onPress={() => pick('gallery')} />
+          <Button icon={Camera} label={t('photo.camera')} onPress={() => pick('camera')} />
+          <Button
+            kind="secondary"
+            icon={Images}
+            label={t('photo.gallery')}
+            onPress={() => pick('gallery')}
+          />
         </View>
       )}
       {onCancel && <CancelButton disabled={state.busy} onPress={onCancel} />}
