@@ -85,6 +85,7 @@
      La segunda está en `feat/pulido-2`: aire en los botones de dos líneas y vista previa de la foto. Con la letra
      al máximo se ha mirado toda la app menos «Avisos» y moderación, ya vistas en sus specs. **Falta** su pull request y el
      permiso del propietario para fusionarla.
+   - Lo que solo pueden probar personas y móviles de verdad está reunido en `docs/pruebas-finales.md`.
    - El propietario ha pedido (2026-12-24) pulir y terminar todo antes del lanzamiento: la 009 y Firebase, lo último.
      No empezar la spec 009 hasta que lo diga.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
