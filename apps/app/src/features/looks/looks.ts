@@ -12,6 +12,7 @@ import { AppState } from 'react-native';
 import { useSignedOut } from '@/features/auth/use-signed-out';
 import { ask, chats, endedChats, forgetChats } from '@/features/chat/chats';
 import { live } from '@/features/live/use-live';
+import { nearby } from '@/features/nearby/nearby';
 import { NearbyList, type Page } from '@/features/nearby/nearby-state';
 import { LooksCounts } from './looks-state';
 
@@ -70,7 +71,7 @@ export function useLooksOf(signedIn: boolean | undefined) {
     };
   }, [signedIn]);
   useSignedOut(signedIn, () => {
-    for (const store of [looks, received, sent]) store.clear();
+    for (const store of [looks, received, sent, nearby]) store.clear();
     forgetChats();
     meeting.person = undefined;
     meeting.opened.clear();
