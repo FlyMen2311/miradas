@@ -238,6 +238,16 @@
         "60": "1 hora",
         "120": "2 horas"
       },
+      "amount": {
+        "30": "30",
+        "60": "1",
+        "120": "2"
+      },
+      "unit": {
+        "30": "minutos",
+        "60": "hora",
+        "120": "horas"
+      },
       "travelling": "Voy de viaje",
       "closing": {
         "android": "Seguirás visible aunque cierres la app. Puedes ocultarte desde la notificación.",

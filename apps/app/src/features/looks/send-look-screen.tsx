@@ -18,7 +18,10 @@ import { Waves } from '@/ui/waves';
 import { looks, useLooks } from './looks';
 import { type Sent, sentAs } from './looks-state';
 
-/** «Mirar»: now, or once they have been apart for a while. Two taps from «Cerca» (SC-001). */
+/**
+ * «Mirar»: now, or once they have been apart for a while. Two taps from «Cerca» (SC-001). Blocking and reporting are
+ * in sight here too: someone is seen (principle II).
+ */
 export function SendLookScreen({
   person,
   onClose,
@@ -52,12 +55,6 @@ export function SendLookScreen({
   };
 
   const { name } = person;
-  // Wherever someone is seen, both are one tap away (principle II).
-  const safety = (
-    <View className="flex-row justify-center">
-      <SafetyButtons person={person} who outer="flex-1" onBlock={onBlock} onReport={onReport} />
-    </View>
-  );
   if (state === 'sent') {
     return (
       <FormScreen title={t('looks.sent.title')} body={t('looks.sent.body')}>
@@ -67,12 +64,14 @@ export function SendLookScreen({
               path={`/nearby/${person.id}/photo`}
               label={t('nearby.photo', { name })}
               unseen=""
-              className="h-40 w-40 rounded-photo"
+              className="h-40 w-40 rounded-full"
             />
           </Waves>
         </View>
         <Button label={t('looks.back')} onPress={onClose} />
-        {safety}
+        <View className="flex-row justify-center">
+          <SafetyButtons person={person} who outer="flex-1" onBlock={onBlock} onReport={onReport} />
+        </View>
       </FormScreen>
     );
   }
@@ -91,13 +90,18 @@ export function SendLookScreen({
       title={t('looks.lookAt', { name })}
       body={t('looks.explain')}
       lead={
-        <View className="h-24 w-24 overflow-hidden rounded-full border-2 border-glass-border bg-glass">
-          <PrivatePhoto
-            path={`/nearby/${person.id}/photo`}
-            label={t('nearby.photo', { name })}
-            unseen=""
-            className="h-full w-full"
-          />
+        <View className="flex-row items-center justify-between">
+          <View className="h-24 w-24 overflow-hidden rounded-full border-2 border-glass-border bg-glass">
+            <PrivatePhoto
+              path={`/nearby/${person.id}/photo`}
+              label={t('nearby.photo', { name })}
+              unseen=""
+              className="h-full w-full"
+            />
+          </View>
+          <View className="flex-row gap-1">
+            <SafetyButtons person={person} who bare onBlock={onBlock} onReport={onReport} />
+          </View>
         </View>
       }
     >
@@ -144,7 +148,6 @@ export function SendLookScreen({
         disabled={busy}
         onPress={onClose}
       />
-      {safety}
     </FormScreen>
   );
 }
