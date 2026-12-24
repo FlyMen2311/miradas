@@ -66,7 +66,7 @@ close_app() {
   task=$(adb shell am stack list | tr -d '\r' | sed -nE 's/^ *taskId=([0-9]+): app\.miradas.*/\1/p' | head -1)
   adb shell input keyevent 3
   adb shell am stack remove "${task:?the app has no task to close}"
-  sleep 2
+  sleep "${1:-2}"
 }
 notices() {
   adb shell dumpsys notification --noredact | grep -c "NotificationRecord.*pkg=app.miradas" || true
@@ -119,6 +119,16 @@ cleo=$(sql "select id from mutual where (select user_id from profile where name 
 close_app
 touch_notice message "${cleo:?there is no mutual look with Cleo}"
 flow notice-message
+# Touched while the app is still going away: for a moment there are two in the same process, and the new one opens it.
+close_app 0
+touch_notice message "$cleo"
+flow notice-message
+# And opened again from its icon at that moment, it does not stay on «Un momento».
+for _ in 1 2 3; do
+  close_app 0
+  adb shell am start -W -n app.miradas/.MainActivity
+  flow reopened
+done
 to_background
 touch_notice coincidence
 flow notice-coincidence

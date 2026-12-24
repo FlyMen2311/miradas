@@ -85,6 +85,9 @@
      La segunda está en `feat/pulido-2`: aire en los botones de dos líneas y vista previa de la foto. Con la letra
      al máximo se ha mirado toda la app menos «Avisos» y moderación, ya vistas en sus specs. **Falta** su pull request y el
      permiso del propietario para fusionarla.
+   - Fallos de la 003 y la 008 corregidos en `feat/pulido-2` (2026-12-24): al cerrar la app estando visible se ejecutaba la
+     limpieza de cerrar sesión, que daba de baja el móvil de los avisos y podía dejar «Un momento» al reabrir; y un aviso tocado
+     mientras se cerraba abría «Cerca». Reproducidos, corregidos y con su paso en `run-e2e.sh` (`docs/arquitectura.md`).
    - Lo que solo pueden probar personas y móviles de verdad está reunido en `docs/pruebas-finales.md`.
    - El propietario ha pedido (2026-12-24) pulir y terminar todo antes del lanzamiento: la 009 y Firebase, lo último.
      No empezar la spec 009 hasta que lo diga.

@@ -42,5 +42,5 @@ cuentas que encajen. Cada punto dice de qué spec sale, para marcarlo en su `che
 
 ## Al final, con las cuentas
 
-- [ ] Firebase: cada aviso con la app cerrada (008, T027).
+- [ ] Firebase: cada aviso con la app cerrada, también después de cerrarla desde las recientes estando visible (008, T027).
 - [ ] iPhone: todo lo anterior, con la cuenta de Apple Developer (009).

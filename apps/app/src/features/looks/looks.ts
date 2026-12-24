@@ -9,6 +9,7 @@ import {
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useSyncExternalStore } from 'react';
 import { AppState } from 'react-native';
+import { useSignedOut } from '@/features/auth/use-signed-out';
 import { ask, chats, endedChats, forgetChats } from '@/features/chat/chats';
 import { live } from '@/features/live/use-live';
 import { NearbyList, type Page } from '@/features/nearby/nearby-state';
@@ -66,12 +67,14 @@ export function useLooksOf(signedIn: boolean | undefined) {
       clearInterval(timer);
       silence();
       subscription.remove();
-      for (const store of [looks, received, sent]) store.clear();
-      forgetChats();
-      meeting.person = undefined;
-      meeting.opened.clear();
     };
   }, [signedIn]);
+  useSignedOut(signedIn, () => {
+    for (const store of [looks, received, sent]) store.clear();
+    forgetChats();
+    meeting.person = undefined;
+    meeting.opened.clear();
+  });
 }
 
 export const useLooks = () => useSyncExternalStore(looks.subscribe, () => looks.state);
