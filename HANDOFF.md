@@ -75,7 +75,7 @@
      modera, y medir el acierto del filtro con `measure-filter`. 530 tests de la API y 175 de la app.
      `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.
    - **Spec 008** (`specs/008-avisos/`), avisos: spec y plan aprobados (2026-12-24), 31 tareas. Servidor hecho (T001 a
-     T018) en `feat/008-servidor`, PR #42. App escrita (T019 a T024 y T026) en `feat/008-app`: 179 tests, tipos, lint y
+     T018) en `main` (PR #42). App escrita (T019 a T024 y T026) en `feat/008-app`: 179 tests, tipos, lint y
      arquitectura en verde (2026-12-24). **Sigue**: T025, los recorridos en el emulador; T028 a T031, y la segunda pull request.
      T027 espera los dos archivos de Firebase del propietario (`specs/008-avisos/firebase.md`), que no van en el repositorio.
      El propietario ha pedido hacerlo al final (2026-12-24): no volver a pedirlo hasta que lo demás esté terminado.
