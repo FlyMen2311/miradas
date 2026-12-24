@@ -58,12 +58,15 @@ const inTurn = (run: () => Promise<void>) => {
 };
 
 /** Says to the server that this phone gets the notices of this session. Asked again each time the app opens. */
-export const register = () => inTurn(tellServer);
+export const register = (token?: string) => inTurn(() => tellServer(token));
 
-/** When Google or Apple give this phone another identifier. Expo Go has none and refuses: there it never happens. */
-export function onNewToken(run: () => void): () => void {
+/**
+ * When Google or Apple give this phone another identifier. It comes with it: asking for it here would, on iPhone, announce
+ * it again without end. Expo Go has none and refuses: there it never happens.
+ */
+export function onNewToken(run: (token: string) => void): () => void {
   try {
-    const subscription = Notifications.addPushTokenListener(run);
+    const subscription = Notifications.addPushTokenListener(({ data }) => run(String(data)));
     return () => subscription.remove();
   } catch {
     return () => undefined;
@@ -73,24 +76,27 @@ export function onNewToken(run: () => void): () => void {
 /** On signing out: the server has already forgotten this phone; so do Google or Apple, and nothing stays on it. */
 export const forget = () => inTurn(forgetHere);
 
-async function tellServer(): Promise<void> {
+async function tellServer(known?: string): Promise<void> {
   try {
     if ((await readPermission()) !== 'allowed') {
       // Taken back in the settings: nothing is kept of this phone.
       await answered((signal) => forgetPhone({ signal }));
       return;
     }
-    const { data } = await Notifications.getDevicePushTokenAsync();
+    // With a limit, as whatever comes next waits for its turn.
+    const token =
+      known ?? (await answered(() => Notifications.getDevicePushTokenAsync()))?.data?.toString();
+    if (!token) return;
     const platform = Platform.OS === 'ios' ? 'ios' : 'android';
-    await answered((signal) => registerPhone({ body: { platform, token: String(data) }, signal }));
+    await answered((signal) => registerPhone({ body: { platform, token }, signal }));
   } catch {
     // A build without its Firebase file, or without a connection: the next time the app opens.
   }
 }
 
 async function forgetHere(): Promise<void> {
-  await Promise.allSettled([
-    Notifications.dismissAllNotificationsAsync(),
-    Notifications.unregisterForNotificationsAsync(),
+  await Promise.all([
+    answered(() => Notifications.dismissAllNotificationsAsync()),
+    answered(() => Notifications.unregisterForNotificationsAsync()),
   ]);
 }

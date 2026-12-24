@@ -21,7 +21,7 @@ export function useNoticesOf(signedIn: boolean | undefined, ready: boolean) {
       void dismiss('account');
     };
     opened();
-    const token = onNewToken(() => void register());
+    const token = onNewToken((token) => void register(token));
     const received = Notifications.addNotificationReceivedListener(({ request }) => {
       const tag = withdrawn(request.content.data);
       if (tag) void dismiss(tag);
