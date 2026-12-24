@@ -60,7 +60,7 @@ export function NoticeSettingsScreen({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <FormScreen title={t('notices.title')} body={t('notices.body')}>
+    <FormScreen bare title={t('notices.title')} body={t('notices.body')}>
       {permission !== undefined && permission !== 'allowed' && (
         <GlassPanel className="gap-3 p-5">
           <Text variant="strong">{t('notices.blocked')}</Text>

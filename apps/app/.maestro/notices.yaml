@@ -2,9 +2,7 @@
 # profile, and each kind is switched on its own.
 appId: app.miradas
 ---
-- launchApp:
-    stopApp: false
-- tapOn: "Perfil"
+# Still on «Perfil», where visibility.yaml ends. Not launched again: Maestro would give every permission.
 - scrollUntilVisible:
     element: "Avisos"
 - tapOn: "Avisos"

@@ -2,5 +2,7 @@
 appId: app.miradas
 ---
 - extendedWaitUntil:
-    visible: "Desaparecer de Cerca"
+    visible:
+      text: "Cerca"
+      selected: true
     timeout: 15000
