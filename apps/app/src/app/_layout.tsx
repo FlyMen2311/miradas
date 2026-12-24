@@ -9,7 +9,6 @@ import {
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useSignedIn } from '@/features/auth/use-signed-in';
 import { useLiveOf } from '@/features/live/use-live';
@@ -22,6 +21,9 @@ import { VisibilityBar } from '@/features/visibility/visibility-bar';
 import { Opening } from '@/ui/opening';
 
 SplashScreen.preventAutoHideAsync();
+const hideSplash = () => {
+  void SplashScreen.hideAsync();
+};
 
 /** Root: Brisa's fonts, the texts and the status bar; the theme follows the phone (Uniwind's system theme). */
 export default function RootLayout() {
@@ -39,11 +41,7 @@ export default function RootLayout() {
   const ready = Boolean(loaded || error) && signedIn !== undefined;
   useNoticesOf(signedIn, ready);
 
-  useEffect(() => {
-    // Without the fonts the app still opens, in the system font: better than staying on the splash screen.
-    if (ready) SplashScreen.hideAsync();
-  }, [ready]);
-
+  // Without the fonts the app still opens, in the system font: better than staying on the splash screen.
   if (!ready) return null;
 
   return (
@@ -76,7 +74,7 @@ export default function RootLayout() {
         </SafeAreaProvider>
         {signedIn && <VisibilityBar />}
       </StandingGate>
-      <Opening />
+      <Opening onReady={hideSplash} />
     </>
   );
 }

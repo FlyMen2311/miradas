@@ -20,6 +20,7 @@ import { SafetyButtons } from '@/features/nearby/safety-buttons';
 import { useActing } from '@/features/nearby/use-acting';
 import { useSeen } from '@/features/notices/use-notices';
 import { PrivatePhoto } from '@/features/photo/private-photo';
+import { BarBackground } from '@/ui/bar-background';
 import { Button } from '@/ui/button';
 import { FormScreen } from '@/ui/form-screen';
 import { GlassScreen } from '@/ui/glass-panel';
@@ -171,7 +172,8 @@ function Header({
   const { fontScale } = useWindowDimensions();
   const { id, name, age } = chat;
   return (
-    <View className="flex-row flex-wrap items-center gap-1 border-b border-glass-border bg-glass-solid px-2 py-1">
+    <View className="flex-row flex-wrap items-center gap-1 border-b border-glass-border px-2 py-1">
+      <BarBackground side="top" />
       <RoundButton bare icon={ArrowLeft} label={t('chat.back')} onPress={onBack} />
       <View className="h-10 w-10 overflow-hidden rounded-full border-2 border-glass-border bg-glass">
         <PrivatePhoto
@@ -245,7 +247,11 @@ function Messages({
       onEndReached={() => void thread.older()}
       onEndReachedThreshold={0.5}
       // The list is upside down: this is under the last message, where it is seen on opening.
-      ListHeaderComponent={<View>{note && <SafetyNote onRead={() => setNote(false)} />}</View>}
+      ListHeaderComponent={
+        <View className={note ? 'pt-3' : ''}>
+          {note && <SafetyNote onRead={() => setNote(false)} />}
+        </View>
+      }
       ListEmptyComponent={
         // The list turns this box over, as it does with the rest.
         <View>

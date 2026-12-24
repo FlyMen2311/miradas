@@ -39,11 +39,6 @@ export function RulesScreen({ version }: { version: number }) {
           <Text className="flex-1">{t(`standing.rules.${rule}`)}</Text>
         </View>
       ))}
-      <Button
-        kind="quiet"
-        label={t('standing.rules.read')}
-        onPress={() => void openPage('normas')}
-      />
       {state === 'failed' && (
         <Text accessibilityLiveRegion="polite" variant="strong">
           {t('standing.failed')}
@@ -53,6 +48,11 @@ export function RulesScreen({ version }: { version: number }) {
         label={t('standing.rules.accept')}
         disabled={state === 'busy'}
         onPress={() => void submit()}
+      />
+      <Button
+        kind="quiet"
+        label={t('standing.rules.read')}
+        onPress={() => void openPage('normas')}
       />
       <SignOut quiet />
     </FormScreen>

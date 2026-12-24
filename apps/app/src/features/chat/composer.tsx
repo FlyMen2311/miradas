@@ -2,6 +2,7 @@ import SendHorizontal from 'lucide-react-native/icons/send-horizontal';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TextInput, View } from 'react-native';
+import { BarBackground } from '@/ui/bar-background';
 import { Icon } from '@/ui/icon';
 import { Springy } from '@/ui/springy';
 import { Text } from '@/ui/text';
@@ -18,7 +19,8 @@ export function Composer({ thread }: { thread: Thread }) {
   const over = lengthOf(text) - MAX_TEXT;
   const ready = canSend(text);
   return (
-    <View className="gap-2 border-t border-glass-border bg-glass-solid px-4 py-3">
+    <View className="gap-2 border-t border-glass-border px-4 py-3">
+      <BarBackground side="bottom" />
       {over > 0 && (
         <Text accessibilityLiveRegion="polite" variant="strong">
           {t('chat.over', { count: over })}

@@ -37,7 +37,7 @@ function Ring({ order }: { order: number }) {
   return (
     <Animated.View
       pointerEvents="none"
-      className="absolute h-40 w-40 rounded-photo border-2 border-accent"
+      className="absolute h-40 w-40 rounded-full border-2 border-accent"
       style={style}
     />
   );

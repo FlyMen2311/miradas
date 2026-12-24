@@ -130,14 +130,17 @@ export function SeeksQuestion({ me, onSaved, submitLabel, onCancel }: QuestionPr
           }}
         />
       ))}
-      <Choice
-        label={t('question.seeks.consent')}
-        checked={consent}
-        onPress={() => {
-          setConsent(!consent);
-          setMissing(null);
-        }}
-      />
+      {/* Apart from the answers: it is not one more of them. */}
+      <View className="pt-5">
+        <Choice
+          label={t('question.seeks.consent')}
+          checked={consent}
+          onPress={() => {
+            setConsent(!consent);
+            setMissing(null);
+          }}
+        />
+      </View>
       <Problem message={missing ? t(`question.seeks.missing.${missing}`) : message} />
       <Button label={submitLabel} disabled={busy} onPress={submit} />
       {onCancel && <CancelButton disabled={busy} onPress={onCancel} />}

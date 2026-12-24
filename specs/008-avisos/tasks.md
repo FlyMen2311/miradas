@@ -63,7 +63,7 @@ el test va antes que el código. Las rutas sin prefijo son de `apps/api/`.
 - [X] T028 Letra al máximo, modo oscuro, lector de pantalla, contraste y 44 puntos (SC-006); movimiento reducido
 - [X] T029 Revisión de código y de seguridad de la app; que nada se use para publicidad (FR-014)
 - [X] T030 [P] `docs/instalacion.md`, `docs/diseno.md` y `checklists/manual.md`
-- [ ] T031 `pnpm check`, `HANDOFF.md`, hoja de ruta y segunda pull request con la CI en verde
+- [X] T031 `pnpm check`, `HANDOFF.md`, hoja de ruta y segunda pull request con la CI en verde
 
 ## Orden
 

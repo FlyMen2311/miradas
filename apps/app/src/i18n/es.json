@@ -83,6 +83,7 @@
     "back": "Volver al inicio"
   },
   "question": {
+    "place": "Pregunta {{at}} de {{of}}",
     "continue": "Continuar",
     "name": {
       "title": "¿Cómo te llamas?",
@@ -238,6 +239,16 @@
         "60": "1 hora",
         "120": "2 horas"
       },
+      "amount": {
+        "30": "30",
+        "60": "1",
+        "120": "2"
+      },
+      "unit": {
+        "30": "minutos",
+        "60": "hora",
+        "120": "horas"
+      },
       "travelling": "Voy de viaje",
       "closing": {
         "android": "Seguirás visible aunque cierres la app. Puedes ocultarte desde la notificación.",
@@ -344,6 +355,11 @@
   },
   "looks": {
     "title": "Miradas",
+    "nothing": {
+      "title": "Ahora no hay miradas",
+      "body": "Cuando coincidas con alguien, envíale una mirada. Si también quiere, podréis hablar aquí.",
+      "go": "Ver quién hay cerca"
+    },
     "loading": "Buscando tus miradas…",
     "error": "No llegamos al servidor, así que no podemos enseñarte estas miradas.",
     "more": "Ver más",

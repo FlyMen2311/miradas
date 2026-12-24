@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { nextStep, parseAges, parseName, toggle } from './steps';
+import { nextStep, parseAges, parseName, placeOf, toggle } from './steps';
 
 const nothing = { complete: false, secondChance: false, hasPhoto: false };
 const answers = {
@@ -25,6 +25,12 @@ describe('the order of sign-up', () => {
       ['secondChance', { ...nothing, ...answers }],
     ] as const;
     for (const [step, me] of order) expect(nextStep(me, false)).toBe(step);
+  });
+
+  it('says which question it is, in the order they are asked, the photo last', () => {
+    expect(placeOf('birthDate')).toEqual({ at: 1, of: 7 });
+    expect(placeOf('seeks')).toEqual({ at: 4, of: 7 });
+    expect(placeOf('photo')).toEqual({ at: 7, of: 7 });
   });
 
   it('goes on where it was left, keeping what was answered', () => {

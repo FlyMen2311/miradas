@@ -75,12 +75,14 @@
      modera, y medir el acierto del filtro con `measure-filter`. 530 tests de la API y 175 de la app.
      `docs/proteccion-menores.md` es un borrador hasta que lo confirme el asesor legal.
    - **Spec 008** (`specs/008-avisos/`), avisos: spec y plan aprobados (2026-12-24), 31 tareas. Servidor hecho (T001 a
-     T018) en `main` (PR #42). App escrita (T019 a T024 y T026) en `feat/008-app`: 179 tests, tipos, lint y
-     arquitectura en verde (2026-12-24). Los recorridos
-     pasan en el emulador (T025). **Sigue**: la pull
-     request de la app con la CI en verde (T031), y después la spec 009.
+     T018) en `main` (PR #42). App en `main` (PR #43), con todos los
+     recorridos y la CI en verde (2026-12-24). Solo queda T027.
      T027 espera los dos archivos de Firebase del propietario (`specs/008-avisos/firebase.md`), que no van en el repositorio.
      El propietario ha pedido hacerlo al final (2026-12-24): no volver a pedirlo hasta que lo demás esté terminado.
      El propietario aprobó fusionar cada pull request cuando esté entera en verde.
+   - **Pulido** (rama `feat/pulido`, 2026-12-24): bordes difuminados, «Miradas» vacía, «Mirar a…», «¿Cuánto rato?», registro
+     con progreso y apertura; reglas en `docs/diseno.md`. 185 tests, tipos, lint y arquitectura en verde, y todos los recorridos en
+     el emulador. **Falta**: el visto bueno del propietario para fusionarla. El propietario ha pedido (2026-12-24) pulir y terminar
+     todo antes del lanzamiento: la 009 y Firebase, lo último; no empezar su spec hasta que lo diga.
 7. Propietario, de la 001: T020 (bienvenida en Android e iPhone con Expo Go), T044 (rendimiento en un Android de gama
    media) y T045 desde un ordenador sin nada instalado.
