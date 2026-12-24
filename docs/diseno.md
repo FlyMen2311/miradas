@@ -72,6 +72,14 @@ Antes de publicar (009) hay que comprobar que no choca con una marca registrada:
 - **Persona**: la foto, vertical (4:5) y a todo el ancho. El nombre y la edad van en blanco directamente sobre ella, a 28
   puntos, con el pie de la foto oscurecido (`velo`); las flechas y «1 de 4», arriba y también sobre la foto. En una lista,
   foto redonda, con aro de color solo si hay algo nuevo.
+- **Lo que se pregunta, primero**: la respuesta va justo debajo del título («¿Cuánto rato?»: los tres tiempos, en grande y en
+  fila). Las opciones y las explicaciones, después.
+- **Elegir una forma de hacer algo** («Mirar a…»): tarjetas con icono, nombre y su explicación dentro (`option-button.tsx`). La
+  habitual, en oscuro. Con la foto de la persona, «Bloquear» y «Denunciar» a la vista.
+- **Bordes**: lo que sigue más allá se difumina en 28 puntos bajo la hora y sobre el menú, solo si hay algo escondido
+  (`edge-fade.tsx`). Una barra de arriba o de abajo llega hasta el borde de la pantalla (`bar-background.tsx`).
+- **Vacío**: una sola invitación con un botón, no un apartado por cada cosa que falta.
+- **Registro**: una marca por pregunta, arriba, con las hechas y la actual en oscuro (`progress.tsx`).
 - **Visible**: una línea bajo la pantalla, con un punto que late, los minutos que quedan y «Ocultarme» al lado.
 - **Deshacer**: lo que se puede deshacer sale encima del menú, a la vista esté donde esté la pantalla, y se va a los 30 segundos.
 - **Acciones**: una sola principal por persona, en un botón ancho con icono. Quitar, Marcar, Bloquear y Denunciar, siempre a
