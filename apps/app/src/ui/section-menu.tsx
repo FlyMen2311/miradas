@@ -80,7 +80,8 @@ export function SectionMenu({
               {count > 0 && (
                 <Pop key={count}>
                   <NativeText
-                    maxFontSizeMultiplier={1.5}
+                    // Larger, it would leave its circle and cover the icon.
+                    maxFontSizeMultiplier={1.2}
                     className="font-medium text-caption text-alert-text"
                   >
                     {count > 99 ? '99+' : count}
@@ -105,7 +106,7 @@ function Pop({ children }: { children: ReactNode }) {
   const style = useAnimatedStyle(() => ({ transform: [{ scale: size.value }] }));
   return (
     <Animated.View
-      className="absolute right-3 top-1 min-w-5 items-center rounded-button bg-alert px-1"
+      className="absolute right-3 top-1 min-w-6 items-center rounded-button bg-alert px-1"
       style={style}
     >
       {children}
