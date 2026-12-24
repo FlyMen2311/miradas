@@ -107,6 +107,11 @@ flow answer
 flow look
 flow chat
 # Spec 008, FR-009: what Android does when a notice is touched, which is to open the app with what Google brought.
+to_background() {
+  adb shell input keyevent 3
+  # Until it has left, Android gives it the notice and then goes on to the home screen.
+  sleep 3
+}
 touch_notice() {
   adb shell am start -W -n app.miradas/.MainActivity --es google.message_id "e2e-$(date +%s)" --es kind "$1" ${2:+--es chat "$2"}
 }
@@ -114,10 +119,10 @@ cleo=$(sql "select id from mutual where (select user_id from profile where name 
 close_app
 touch_notice message "${cleo:?there is no mutual look with Cleo}"
 flow notice-message
-adb shell input keyevent 3
+to_background
 touch_notice coincidence
 flow notice-coincidence
-adb shell input keyevent 3
+to_background
 touch_notice message 00000000-0000-4000-8000-000000000000
 flow notice-ended
 wait "$dora" || { cat "$out/dora.log" >&2; exit 1; }
