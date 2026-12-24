@@ -8,17 +8,17 @@ type Kind = 'primary' | 'secondary' | 'quiet' | 'small';
 
 const KINDS = {
   primary: {
-    box: 'min-h-button px-6 bg-button shadow-lg shadow-shadow',
+    box: 'min-h-button px-6 py-3 bg-button shadow-lg shadow-shadow',
     label: 'text-button-text',
     icon: '--color-button-text',
   },
   secondary: {
-    box: 'min-h-button px-6 border border-glass-border bg-glass',
+    box: 'min-h-button px-6 py-3 border border-glass-border bg-glass',
     label: 'text-text',
     icon: '--color-text',
   },
-  quiet: { box: 'min-h-touch px-4', label: 'text-text-muted', icon: '--color-text-muted' },
-  small: { box: 'min-h-touch px-4 bg-marked', label: 'text-text', icon: '--color-text' },
+  quiet: { box: 'min-h-touch px-4 py-2', label: 'text-text-muted', icon: '--color-text-muted' },
+  small: { box: 'min-h-touch px-4 py-2 bg-marked', label: 'text-text', icon: '--color-text' },
 } as const;
 
 /**
