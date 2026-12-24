@@ -10,6 +10,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppState } from 'react-native';
 import { Latest } from '@/features/api/latest';
+import { useSignedOut } from '@/features/auth/use-signed-out';
 import { ask } from '@/features/chat/chats';
 import { live } from '@/features/live/use-live';
 import type { Later } from './standing-state';
@@ -89,6 +90,8 @@ export function useStandingOf(signedIn: boolean | undefined) {
     const refresh = () => {
       if (AppState.currentState === 'active') void standing.refresh();
     };
+    // What was left for later comes back each time the app opens.
+    standing.bringBack();
     refresh();
     const timer = setInterval(refresh, EVERY_MS);
     const subscription = AppState.addEventListener('change', refresh);
@@ -97,11 +100,13 @@ export function useStandingOf(signedIn: boolean | undefined) {
       clearInterval(timer);
       subscription.remove();
       silence();
-      standing.asked = false;
-      standing.later = new Set();
-      standing.clear();
     };
   }, [signedIn]);
+  useSignedOut(signedIn, () => {
+    standing.asked = false;
+    standing.later = new Set();
+    standing.clear();
+  });
 }
 
 export const useStanding = () => useSyncExternalStore(standing.subscribe, () => standing.state);

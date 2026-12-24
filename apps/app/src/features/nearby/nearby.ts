@@ -20,10 +20,11 @@ export const nearby = new NearbyList<NearbyPerson>(async (after) => {
 export function useNearby() {
   const state = useSyncExternalStore(nearby.subscribe, () => nearby.state);
 
-  // The first reading does not wait for the focus (see use-me.ts), and nothing is left for the next session.
+  // The first reading does not wait for the focus (see use-me.ts). It starts from nothing, as those of the last time may
+  // no longer be there; on leaving nothing is cleared, as another screen may already be showing them (use-signed-out.ts).
   useEffect(() => {
+    nearby.clear();
     void nearby.refresh();
-    return () => nearby.clear();
   }, []);
 
   useFocusEffect(

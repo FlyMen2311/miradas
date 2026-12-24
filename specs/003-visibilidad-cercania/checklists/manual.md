@@ -16,7 +16,8 @@ Revisión del código del 2026-12-22 (T046, T047 y T049). «Código» es lo comp
 
 ## Móviles (dos cuentas que encajen)
 
-- [ ] Hacerse visible en 3 toques como máximo, con el permiso ya dado (SC-001).
+- [x] Hacerse visible en 3 toques como máximo, con el permiso ya dado (SC-001). Son 2: «Hacerme visible» y el
+  tiempo; 3 la primera vez, con la pregunta de los avisos.
 - [ ] 10 minutos juntos en un sitio real, con los móviles bloqueados: los dos aparecen en «Cerca» antes de 2 minutos tras
   cumplir los 5. Repetirlo en un bar, en la calle y en un tren con «Voy de viaje» (SC-003).
 - [ ] Cruzarse por la calle sin pararse, 10 veces: nadie aparece (SC-004).
@@ -26,6 +27,7 @@ Revisión del código del 2026-12-22 (T046, T047 y T049). «Código» es lo comp
   marcas que cierran apps, como Xiaomi, Samsung o Huawei (SC-010).
 - [ ] En el mismo móvil y quieto, gasta menos batería que antes del cambio (SC-010).
 - [ ] TalkBack: hacerse visible, ver «Cerca», quitar, bloquear y denunciar sin mirar la pantalla.
-- [ ] Letra del sistema al máximo: ningún texto cortado ni botón fuera de alcance.
+- [x] Letra del sistema al máximo: ningún texto cortado ni botón fuera de alcance. En el emulador,
+  2026-12-24: «Cerca», «¿Cuánto rato?», bloquear y denunciar.
 - [ ] El carrusel con el movimiento activado: va fluido y las tarjetas de los lados se ven inclinadas.
 - [ ] Lo mismo en un iPhone real, antes de publicar (009).

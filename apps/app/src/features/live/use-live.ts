@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 import { authClient } from '@/features/auth/auth-client';
+import { useSignedOut } from '@/features/auth/use-signed-out';
 import { Live, type Socket } from './live';
 
 const URL = `${process.env.EXPO_PUBLIC_API_URL ?? ''}/v1/live`.replace(/^http/, 'ws');
@@ -24,9 +25,7 @@ export function useLiveOf(signedIn: boolean | undefined) {
     const follow = () => (AppState.currentState === 'active' ? live.start() : live.stop());
     follow();
     const subscription = AppState.addEventListener('change', follow);
-    return () => {
-      subscription.remove();
-      live.stop();
-    };
+    return () => subscription.remove();
   }, [signedIn]);
+  useSignedOut(signedIn, () => live.stop());
 }

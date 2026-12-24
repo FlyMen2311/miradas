@@ -1,0 +1,8 @@
+# Spec 003, FR-020: opened again while it was still closing, with the person visible. run-e2e.sh has just opened it.
+appId: app.miradas
+---
+- extendedWaitUntil:
+    visible:
+      text: "Cerca"
+      selected: true
+    timeout: 30000

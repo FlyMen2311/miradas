@@ -17,8 +17,10 @@ un teléfono de verdad y está **pendiente del propietario**.
 ## Móvil (Android y iPhone)
 
 - [ ] TalkBack y VoiceOver: crear una cuenta entera sin mirar la pantalla.
-- [ ] Letra del sistema al máximo: ningún texto cortado ni botón fuera de alcance.
-- [ ] Foto con la cámara; y con el permiso denegado, la explicación y el botón de los ajustes.
+- [x] Letra del sistema al máximo: ningún texto cortado ni botón fuera de alcance. En el emulador,
+  2026-12-24.
+- [x] Foto con la cámara; y con el permiso denegado, la explicación y el botón de los ajustes. En el emulador,
+  2026-12-24; guardar la foto lo cubre `photo.yaml` con una de la galería.
 - [ ] Registro completo en menos de 3 minutos (SC-001), con cronómetro.
 
 ## Entrar con Google (en Android, con la compilación de desarrollo)

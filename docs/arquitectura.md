@@ -152,3 +152,9 @@ Elegidos para no chocar con otros proyectos del mismo ordenador: PostgreSQL en `
 
 `pnpm check` es lo mismo que corre la CI: formato y reglas (Biome), documentos de las specs, tipos (`tsc`), arquitectura
 (dependency-cruiser), pruebas (Vitest y `node --test`) y compilación.
+
+## Cerrar la app no es cerrar sesión
+
+En Android, con alguien visible, el proceso sigue vivo al cerrar la app: las pantallas se destruyen y al volver se crean otras,
+a veces antes de que las viejas se hayan ido. Por eso lo que se olvida al cerrar sesión va en `useSignedOut`, nunca en la
+limpieza de un efecto, y un aviso tocado lo abre siempre la pantalla más nueva (`features/notices/touches.ts`).

@@ -1,7 +1,7 @@
 import { type Me, putPhoto } from '@miradas/api-client';
 import Camera from 'lucide-react-native/icons/camera';
 import Images from 'lucide-react-native/icons/images';
-import { type ReactNode, useEffect, useReducer } from 'react';
+import { type ReactNode, useEffect, useReducer, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Image, Linking, View } from 'react-native';
 import { answered } from '@/features/api/answered';
@@ -61,14 +61,7 @@ export function PhotoScreen({
   return (
     <FormScreen title={t('photo.title')} body={t('photo.body')}>
       {!state.uri && <RejectedPhoto photo={me.newPhoto} />}
-      {state.uri && (
-        <Image
-          source={{ uri: state.uri }}
-          accessibilityLabel={t('photo.preview')}
-          className="aspect-square w-full rounded-button"
-          resizeMode="contain"
-        />
-      )}
+      {state.uri && <Preview key={state.uri} uri={state.uri} label={t('photo.preview')} />}
       {message && (
         <Text accessibilityLiveRegion="polite" variant="strong">
           {message}
@@ -109,5 +102,23 @@ export function PhotoScreen({
       {onCancel && <CancelButton disabled={state.busy} onPress={onCancel} />}
       {children}
     </FormScreen>
+  );
+}
+
+/** The whole photo, with its own shape: the round corners are the picture's, not those of an empty box around it. */
+function Preview({ uri, label }: { uri: string; label: string }) {
+  const [shape, setShape] = useState(1);
+  return (
+    <View className="aspect-square w-full items-center justify-center">
+      <Image
+        source={{ uri }}
+        accessibilityLabel={label}
+        className={`rounded-button ${shape < 1 ? 'h-full' : 'w-full'}`}
+        style={{ aspectRatio: shape }}
+        onLoad={({ nativeEvent: { source } }) => {
+          if (source.width > 0 && source.height > 0) setShape(source.width / source.height);
+        }}
+      />
+    </View>
   );
 }
