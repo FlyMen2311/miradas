@@ -11,8 +11,8 @@ import { Text } from '@/ui/text';
 export type Shown = Person & { marked?: boolean };
 export type From = 'nearby' | 'looks/received' | 'looks/sent' | 'looks/mutual';
 
-/** What the title, the menu and the «Ocultarme» bar take: the name stays in sight above them on a short phone. */
-const AROUND = 375;
+/** What the title, the button, the actions with their names and the menu take: all of it in sight without scrolling. */
+const AROUND = 415;
 const SHORTEST = 240;
 const MARGINS = 48;
 

@@ -11,7 +11,7 @@ import Animated, {
 import { Logo } from './logo';
 
 /** As the app opens: the logo of the splash screen winks and gives way to the app. Not there with reduced motion. */
-export function Opening() {
+export function Opening({ onReady }: { onReady: () => void }) {
   const still = useReducedMotion();
   const [gone, setGone] = useState(false);
   const leaving = useSharedValue(0);
@@ -25,15 +25,24 @@ export function Opening() {
     );
   });
   useEffect(() => {
+    // Without the animation there is nothing to wait for.
+    if (still) onReady();
+  }, [still, onReady]);
+  useEffect(() => {
     // Should the system cut the animation short, the app is not left covered.
-    const timer = setTimeout(() => setGone(true), 5000);
+    const timer = setTimeout(() => {
+      setGone(true);
+      onReady();
+    }, 5000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [onReady]);
   if (still || gone) return null;
   return (
     <Animated.View
       // It never takes a tap from the app underneath.
       pointerEvents="none"
+      // Two frames later it is drawn: only then may the splash screen go, or there would be a blank in between.
+      onLayout={() => requestAnimationFrame(() => requestAnimationFrame(onReady))}
       style={[StyleSheet.absoluteFill, style]}
       className="items-center justify-center bg-background"
     >

@@ -61,7 +61,22 @@ function People({ me, onMe }: { me: Me; onMe: (me: Me) => void }) {
   }, [index, state]);
 
   if (acting.screen) return acting.screen;
-  if (looking) return <SendLookScreen person={looking} onClose={stopLooking} />;
+  if (looking) {
+    return (
+      <SendLookScreen
+        person={looking}
+        onClose={stopLooking}
+        onBlock={(person) => {
+          stopLooking();
+          acting.block(person);
+        }}
+        onReport={(person) => {
+          stopLooking();
+          acting.report(person);
+        }}
+      />
+    );
+  }
   if (marking) return <MarkScreen person={marking} me={me} onMe={onMe} onClose={stopMarking} />;
 
   return (

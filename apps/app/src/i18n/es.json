@@ -344,6 +344,11 @@
   },
   "looks": {
     "title": "Miradas",
+    "nothing": {
+      "title": "Ahora no hay miradas",
+      "body": "Cuando coincidas con alguien, envíale una mirada. Si también quiere, podréis hablar aquí.",
+      "go": "Ver quién hay cerca"
+    },
     "loading": "Buscando tus miradas…",
     "error": "No llegamos al servidor, así que no podemos enseñarte estas miradas.",
     "more": "Ver más",

@@ -6,7 +6,8 @@ type Colour =
   | '--color-text-muted'
   | '--color-button-text'
   | '--color-accent'
-  | '--color-on-photo';
+  | '--color-on-photo'
+  | '--color-logo-ink';
 
 /** A drawing next to words that already say the same: a screen reader skips it. */
 export function Icon({

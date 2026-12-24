@@ -1,5 +1,5 @@
 import type { Person } from '@miradas/api-client';
-import { Redirect } from 'expo-router';
+import { Redirect, useRouter } from 'expo-router';
 import { type ReactNode, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -31,6 +31,7 @@ export function LooksScreen() {
 function Lists() {
   useSeen('look');
   const { t } = useTranslation();
+  const router = useRouter();
   const lists = useLists();
   const acting = useActing(({ id }) => {
     for (const list of [received, chats, sent, endedChats]) list.drop(id);
@@ -52,6 +53,14 @@ function Lists() {
     !person &&
     lists.chats.status === 'ready' &&
     lists.chats.people.length > 0;
+  // With nothing at all, one invitation instead of three sections that say so.
+  const nothing =
+    lists.received.status === 'ready' &&
+    !person &&
+    lists.chats.status === 'ready' &&
+    lists.chats.people.length === 0 &&
+    lists.sent.status === 'ready' &&
+    lists.sent.people.length === 0;
   const talks = (
     <List title={t('looks.mutual.title')} state={lists.chats} list={chats}>
       {(people) => (
@@ -67,9 +76,25 @@ function Lists() {
   return (
     <FormScreen bare title={t('looks.title')} footer={<Sections current="looks" />}>
       {talksFirst && talks}
-      <List title={t('looks.received.title')} state={lists.received} list={received}>
+      <List
+        title={nothing ? undefined : t('looks.received.title')}
+        state={lists.received}
+        list={received}
+      >
+        {nothing && (
+          <>
+            <GlassPanel className="gap-3 p-5">
+              <Radar />
+              <Text variant="heading" className="text-center">
+                {t('looks.nothing.title')}
+              </Text>
+              <Text className="text-center">{t('looks.nothing.body')}</Text>
+            </GlassPanel>
+            <Button label={t('looks.nothing.go')} onPress={() => router.dismissTo('/cerca')} />
+          </>
+        )}
         {talksFirst && <Text variant="muted">{t('looks.received.empty')}</Text>}
-        {!person && !talksFirst && (
+        {!person && !talksFirst && !nothing && (
           <GlassPanel className="gap-1 p-5">
             <Radar />
             <Text className="text-center">{t('looks.received.empty')}</Text>
@@ -83,23 +108,25 @@ function Lists() {
           </View>
         )}
       </List>
-      {!talksFirst && talks}
-      <List title={t('looks.sentTo.title')} state={lists.sent} list={sent}>
-        {(people) => (
-          <>
-            {people.length === 0 && <Text variant="muted">{t('looks.sentTo.empty')}</Text>}
-            {people.map((who) => (
-              <PersonRow
-                key={who.id}
-                person={who}
-                from="looks/sent"
-                status={t('looks.sentTo.status')}
-                {...act}
-              />
-            ))}
-          </>
-        )}
-      </List>
+      {!talksFirst && !nothing && talks}
+      {!nothing && (
+        <List title={t('looks.sentTo.title')} state={lists.sent} list={sent}>
+          {(people) => (
+            <>
+              {people.length === 0 && <Text variant="muted">{t('looks.sentTo.empty')}</Text>}
+              {people.map((who) => (
+                <PersonRow
+                  key={who.id}
+                  person={who}
+                  from="looks/sent"
+                  status={t('looks.sentTo.status')}
+                  {...act}
+                />
+              ))}
+            </>
+          )}
+        </List>
+      )}
       {lists.ended.status === 'ready' && (
         <EndedChats ended={lists.ended.people} onReport={(person) => acting.report(person, true)} />
       )}
@@ -113,7 +140,7 @@ function List<T extends { id: string }>({
   list,
   children,
 }: {
-  title: string;
+  title: string | undefined;
   state: NearbyState<T>;
   list: NearbyList<T>;
   children: ReactNode | ((people: T[]) => ReactNode);
@@ -122,7 +149,7 @@ function List<T extends { id: string }>({
   const rows = typeof children === 'function';
   return (
     <View className="gap-3 pb-6">
-      <Text variant="heading">{title}</Text>
+      {title && <Text variant="heading">{title}</Text>}
       {state.status === 'loading' && (
         <Text accessibilityLiveRegion="polite">{t('looks.loading')}</Text>
       )}

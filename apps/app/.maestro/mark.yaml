@@ -6,7 +6,7 @@ appId: app.miradas
     stopApp: false
 - tapOn: "Miradas"
 - extendedWaitUntil:
-    visible: "Por responder"
+    visible: "(Por responder|Ahora no hay miradas)"
     timeout: 15000
 - tapOn: "Cerca"
 - extendedWaitUntil:
